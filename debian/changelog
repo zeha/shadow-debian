@@ -30,8 +30,17 @@ shadow (1:4.4-1) UNRELEASED; urgency=medium
   * Imported Upstream version 4.4
   * Disable Vietnamese translation patch because it does not apply cleanly
   * Bump debhelper compat level to 10
+  * ACK NMU by Samuel Thibault dropping the patch which is integrated
+    upstream
 
  -- Serge Hallyn <serge.hallyn@ubuntu.com>  Sun, 18 Sep 2016 22:14:43 -0500
+
+shadow (1:4.2-3.3) unstable; urgency=medium
+
+  * Non-maintainer upload.
+  * Apply upstream patch to fix build on hurd-i386. (Closes: #750480)
+
+ -- Samuel Thibault <sthibault@debian.org>  Tue, 22 Nov 2016 18:31:28 +0000
 
 shadow (1:4.2-3.2) unstable; urgency=medium
 
