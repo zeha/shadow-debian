@@ -17,4 +17,5 @@
 505_useradd_recommend_adduser
 501_commonio_group_shadow
 1000_configure_userns
-1010_vietnamese_translation
+# does not apply cleanly, please merge at upstream
+#1010_vietnamese_translation
