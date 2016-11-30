@@ -1,10 +1,33 @@
-shadow (1:4.4-1) unstable; urgency=medium
+shadow (1:4.4-1) UNRELEASED; urgency=medium
 
+  [ Christian Perrier ]
+  * Delete extraneous files
+  * Imported Upstream version 4.2
+  * Mark that I 'released' 4.2 on Apr 30th
+  * Debian patch: Fix typo in su.1.xml
+  * Configure userns
+  * ietnamese translation update
+  * French translation update
+  * German translation update
+  * Update NEWS file
+  * Issue a warning if no manpages have been generated
+  * Regenerate PO files
+  * Regenerate manpages PO files
+  * Version is no 4.2.1
+  * No idea what these are about but they're here after 'make redist'
+    so better have them in the VCS
+  * Imported Upstream version 4.2.1
+
+  [ Serge Hallyn ]
   * Import new upstream
   * Patch changes:
     - Update 501_commonio_group_shadow to work with upstream changes
     - Update 1010_vietnamese_translation
     - Drop userns patches which are now all upstream
+
+  [ Balint Reczey ]
+  * Update debian/watch to use GitHub releases
+  * Imported Upstream version 4.4
 
  -- Serge Hallyn <serge.hallyn@ubuntu.com>  Sun, 18 Sep 2016 22:14:43 -0500
 
