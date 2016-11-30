@@ -28,6 +28,8 @@ shadow (1:4.4-1) UNRELEASED; urgency=medium
   [ Balint Reczey ]
   * Update debian/watch to use GitHub releases
   * Imported Upstream version 4.4
+  * Disable Vietnamese translation patch because it does not apply cleanly
+  * Bump debhelper compat level to 10
 
  -- Serge Hallyn <serge.hallyn@ubuntu.com>  Sun, 18 Sep 2016 22:14:43 -0500
 
