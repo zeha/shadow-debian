@@ -12,7 +12,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2016-09-18 21:41-0500\n"
+"POT-Creation-Date: 2016-09-18 14:03-0500\n"
 "PO-Revision-Date: 2012-01-13 17:09+0100\n"
 "Last-Translator: Thomas Blein <tblein@tblein.eu>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -1978,11 +1978,9 @@ msgstr "%s : défaut de fonctionnement de masquage du signal\n"
 msgid "Session terminated, terminating shell..."
 msgstr "Session terminée, arrêt de l'interpréteur de commandes…"
 
-#, c-format
 msgid " ...killed.\n"
 msgstr "… Tué.\n"
 
-#, c-format
 msgid " ...waiting for child to terminate.\n"
 msgstr "… en attente que les processus fils se terminent.\n"
 
