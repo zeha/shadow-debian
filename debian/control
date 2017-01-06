@@ -41,7 +41,7 @@ Description: change and administer password and group data
 
 Package: login
 Architecture: any
-Essential: 1
+Essential: yes
 Pre-Depends: ${shlibs:Depends},
              ${misc:Depends},
              libpam-runtime,
