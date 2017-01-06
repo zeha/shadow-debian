@@ -1,21 +1,16 @@
-shadow (1:4.4-1) UNRELEASED; urgency=medium
+shadow (1:4.4-1) unstable; urgency=medium
 
   [ Christian Perrier ]
-  * Delete extraneous files
   * Imported Upstream version 4.2
-  * Mark that I 'released' 4.2 on Apr 30th
   * Debian patch: Fix typo in su.1.xml
   * Configure userns
-  * ietnamese translation update
-  * French translation update
+  * Vietnamese translation update
+  * French translation update (Closes: #725793)
   * German translation update
   * Update NEWS file
   * Issue a warning if no manpages have been generated
   * Regenerate PO files
   * Regenerate manpages PO files
-  * Version is no 4.2.1
-  * No idea what these are about but they're here after 'make redist'
-    so better have them in the VCS
   * Imported Upstream version 4.2.1
 
   [ Serge Hallyn ]
@@ -28,12 +23,16 @@ shadow (1:4.4-1) UNRELEASED; urgency=medium
   [ Balint Reczey ]
   * Update debian/watch to use GitHub releases
   * Imported Upstream version 4.4
+    - Fix incorrect integer handling (CVE-2016-6252) (Closes: #832170)
   * Disable Vietnamese translation patch because it does not apply cleanly
   * Bump debhelper compat level to 10
   * ACK NMU by Samuel Thibault dropping the patch which is integrated
     upstream
+  * Stop build-depending on build-essential dpkg-dev
+  * Tag login package as essential properly
+  * Adopt the package under the Shadow Team's umbrella (Closes: #801707)
 
- -- Serge Hallyn <serge.hallyn@ubuntu.com>  Sun, 18 Sep 2016 22:14:43 -0500
+ -- Balint Reczey <balint@balintreczey.hu>  Fri, 06 Jan 2017 16:19:18 +0100
 
 shadow (1:4.2-3.3) unstable; urgency=medium
 
