@@ -7,7 +7,6 @@ lib*.a
 .deps
 .libs
 
-*.patch
 *.rej
 *.orig
 
