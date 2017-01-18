@@ -1,4 +1,5 @@
 0001-Typos-fix-in-german-translation-of-man-pages.patch
+0002-Last-bits-of-enabling-subuids.patch
 # These patches are only for the testsuite:
 #900_testsuite_groupmems
 #901_testsuite_gcov
@@ -17,6 +18,5 @@
 508_nologin_in_usr_sbin
 505_useradd_recommend_adduser
 501_commonio_group_shadow
-1000_configure_userns
 # does not apply cleanly, please merge at upstream
 #1010_vietnamese_translation
