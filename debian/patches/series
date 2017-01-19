@@ -20,4 +20,4 @@
 505_useradd_recommend_adduser
 501_commonio_group_shadow
 # does not apply cleanly, please merge at upstream
-#1010_vietnamese_translation
+1010_vietnamese_translation
