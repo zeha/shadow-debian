@@ -4,6 +4,7 @@
 0004-Updated-Czech-translation.patch
 0005-Update-for-German-man-pages.patch
 0006-French-manpage-translation.patch
+0007-Fix-some-spelling-issues-in-the-Norwegian-translatio.patch
 # These patches are only for the testsuite:
 #900_testsuite_groupmems
 #901_testsuite_gcov
