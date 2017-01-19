@@ -2,6 +2,7 @@
 0002-Last-bits-of-enabling-subuids.patch
 0003-Dutch-translation-update.patch
 0004-Updated-Czech-translation.patch
+0005-Update-for-German-man-pages.patch
 # These patches are only for the testsuite:
 #900_testsuite_groupmems
 #901_testsuite_gcov
