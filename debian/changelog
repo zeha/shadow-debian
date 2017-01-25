@@ -1,8 +1,14 @@
-shadow (1:4.4-3) UNRELEASED; urgency=medium
+shadow (1:4.4-3) unstable; urgency=medium
 
-  *
+  [ Balint Reczey ]
+  * Clean up stale locks on boot (Closes: #478771)
+  * Sync motd handling with sshd.
+    Using patch from Ubuntu (Closes: #757148)
 
- -- Balint Reczey <balint@balintreczey.hu>  Fri, 20 Jan 2017 20:08:23 +0100
+  [ Stéphane Graber ]
+  * Add missing /etc/{subgid|subuid} in postinst
+
+ -- Balint Reczey <balint@balintreczey.hu>  Wed, 25 Jan 2017 16:43:09 +0100
 
 shadow (1:4.4-2) unstable; urgency=medium
 
