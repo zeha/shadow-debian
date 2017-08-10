@@ -8,11 +8,9 @@ Etch.
 
 Status wrt upstream: This patch is Debian specific.
 
-Index: shadow-4.4/src/su.c
-===================================================================
---- shadow-4.4.orig/src/su.c
-+++ shadow-4.4/src/su.c
-@@ -104,6 +104,19 @@ static char caller_name[BUFSIZ];
+--- a/src/su.c
++++ b/src/su.c
+@@ -104,6 +104,19 @@
  /* If nonzero, change some environment vars to indicate the user su'd to. */
  static bool change_environment = true;
  
@@ -32,7 +30,7 @@ Index: shadow-4.4/src/su.c
  #ifdef USE_PAM
  static char kill_msg[256];
  static char wait_msg[256];
-@@ -952,6 +965,8 @@ int main (int argc, char **argv)
+@@ -983,6 +996,8 @@
  	int ret;
  #endif				/* USE_PAM */
  
@@ -41,7 +39,7 @@ Index: shadow-4.4/src/su.c
  	(void) setlocale (LC_ALL, "");
  	(void) bindtextdomain (PACKAGE, LOCALEDIR);
  	(void) textdomain (PACKAGE);
-@@ -1159,7 +1174,7 @@ int main (int argc, char **argv)
+@@ -1205,7 +1220,7 @@
  		 * resulting string is always given to the shell with its
  		 * -c option.
  		 */
