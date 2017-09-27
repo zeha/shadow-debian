@@ -1,4 +1,4 @@
-shadow (1:4.5-1) UNRELEASED; urgency=medium
+shadow (1:4.5-1) unstable; urgency=medium
 
   * New upstream version 4.5
     - Fix buffer overflow if NULL line is present in db (CVE-2017-12424)
@@ -9,8 +9,12 @@ shadow (1:4.5-1) UNRELEASED; urgency=medium
   * Refresh patches
   * Drop patches manipulating su argument concatenation:
   * Cut redundant information from Debian-specific README files
+  * Revert adding pts/0 and pts/1 to securetty.
+    Adding pts/* defeats the purpose of securetty. Let containers add it if
+    needed as described in #830255.
+  * Use my @ubuntu.com email address in Maintainer field
 
- -- Balint Reczey <rbalint@ubuntu.com>  Sun, 13 Aug 2017 01:34:34 -0400
+ -- Balint Reczey <rbalint@ubuntu.com>  Wed, 27 Sep 2017 12:45:23 -0400
 
 shadow (1:4.4-4.1) unstable; urgency=high
 
