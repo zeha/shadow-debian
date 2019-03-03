@@ -15,10 +15,8 @@ Details:
  than '-' as the leading character).  Thus, the maintenance tools don't
  anymore.  closes: #79682, #166798, #171179
 
-Index: git/libmisc/chkname.c
-===================================================================
---- git.orig/libmisc/chkname.c
-+++ git/libmisc/chkname.c
+--- a/libmisc/chkname.c
++++ b/libmisc/chkname.c
 @@ -48,6 +48,7 @@
  
  static bool is_valid_name (const char *name)
@@ -54,11 +52,9 @@ Index: git/libmisc/chkname.c
  
  	return true;
  }
-Index: git/man/useradd.8.xml
-===================================================================
---- git.orig/man/useradd.8.xml
-+++ git/man/useradd.8.xml
-@@ -633,12 +633,20 @@
+--- a/man/useradd.8.xml
++++ b/man/useradd.8.xml
+@@ -650,12 +650,20 @@
      </para>
  
      <para>
@@ -80,11 +76,9 @@ Index: git/man/useradd.8.xml
        Usernames may only be up to 32 characters long.
      </para>
    </refsect1>
-Index: git/man/groupadd.8.xml
-===================================================================
---- git.orig/man/groupadd.8.xml
-+++ git/man/groupadd.8.xml
-@@ -256,12 +256,18 @@
+--- a/man/groupadd.8.xml
++++ b/man/groupadd.8.xml
+@@ -273,12 +273,18 @@
     <refsect1 id='caveats'>
       <title>CAVEATS</title>
       <para>

@@ -12,7 +12,7 @@ Fixes: #166793
  #include "nscd.h"
  #ifdef WITH_TCB
  #include <tcb.h>
-@@ -963,12 +964,23 @@
+@@ -983,12 +984,23 @@
  			goto fail;
  		}
  	} else {
