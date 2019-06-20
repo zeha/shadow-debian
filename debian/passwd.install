@@ -1,3 +1,5 @@
+debian/default/useradd etc/default
+debian/shadowconfig sbin
 usr/bin/chage
 usr/bin/chfn
 usr/bin/chsh
