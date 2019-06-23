@@ -1,4 +1,4 @@
-shadow (1:4.6-1) UNRELEASED; urgency=medium
+shadow (1:4.7-1) UNRELEASED; urgency=medium
 
   [ Ondřej Nový ]
   * d/changelog: Remove trailing whitespaces
@@ -8,11 +8,6 @@ shadow (1:4.6-1) UNRELEASED; urgency=medium
     The shadow package currently requires (fake)root to produce the debs
     due to static non-root:root ownerships in the debs.
 
-  [ Balint Reczey ]
-  * New upstream version 4.6
-  * Refresh patches
-  * Add Salsa CI configuration
-
   [ Bryan Quigley ]
   * Remove cron daily backup.
     It was added in 2010 (#554170) as a split off from a previous cron
@@ -21,11 +16,17 @@ shadow (1:4.6-1) UNRELEASED; urgency=medium
     it will provide variable recovery time of 0 to 24hours.
 
   [ Balint Reczey ]
+  * Add Salsa CI configuration
   * Drop Lintian override for su, it is not shipped in login anymore
   * Stop shipping and honoring /etc/securetty
     (Closes: #731656, #830255, #879903, #920764, #771675, #917893, #607073)
+  * Migrate to dh from cdbs
+  * Ship some missing man files
+  * Fix checking upstream tarball's OpenPGP signature
+  * New upstream version 4.7
+  * Refresh patches
 
- -- Balint Reczey <rbalint@ubuntu.com>  Sun, 23 Jun 2019 15:48:05 +0200
+ -- Balint Reczey <rbalint@ubuntu.com>  Sun, 23 Jun 2019 22:12:24 +0200
 
 shadow (1:4.5-1.1) unstable; urgency=medium
 
