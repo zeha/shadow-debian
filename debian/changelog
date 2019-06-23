@@ -16,14 +16,16 @@ shadow (1:4.6-1) UNRELEASED; urgency=medium
   [ Bryan Quigley ]
   * Remove cron daily backup.
     It was added in 2010 (#554170) as a split off from a previous cron
-    job.  I haven't seen an arguement for why it's useful to keep.
+    job.  I haven't seen an argument for why it's useful to keep.
     Depending on when a mistake occurs in one of the files it backups
     it will provide variable recovery time of 0 to 24hours.
 
   [ Balint Reczey ]
   * Drop Lintian override for su, it is not shipped in login anymore
+  * Stop shipping and honoring /etc/securetty
+    (Closes: #731656, #830255, #879903, #920764, #771675, #917893, #607073)
 
- -- Balint Reczey <rbalint@ubuntu.com>  Wed, 19 Jun 2019 14:52:10 +0200
+ -- Balint Reczey <rbalint@ubuntu.com>  Sun, 23 Jun 2019 15:48:05 +0200
 
 shadow (1:4.5-1.1) unstable; urgency=medium
 
