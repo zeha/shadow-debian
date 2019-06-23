@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.1.5\n"
-"POT-Creation-Date: 2016-09-18 14:03-0500\n"
+"POT-Creation-Date: 2019-06-13 11:47-0500\n"
 "PO-Revision-Date: 2013-08-23 01:38+0200\n"
 "Last-Translator: Giuseppe Sacco <eppesuig@debian.org>\n"
 "Language-Team: Italian <tp@lists.linux.it>\n"
@@ -31,17 +31,17 @@ msgstr ""
 msgid "Creation, 1997"
 msgstr ""
 
-#: vipw.8.xml:46(firstname) usermod.8.xml:50(firstname)
-#: userdel.8.xml:50(firstname) useradd.8.xml:61(firstname)
+#: vipw.8.xml:46(firstname) usermod.8.xml:51(firstname)
+#: userdel.8.xml:50(firstname) useradd.8.xml:62(firstname)
 #: suauth.5.xml:44(firstname) su.1.xml:61(firstname) sg.1.xml:45(firstname)
 #: shadow.5.xml:44(firstname) shadow.3.xml:44(firstname)
 #: pwconv.8.xml:50(firstname) pwck.8.xml:50(firstname)
 #: porttime.5.xml:44(firstname) passwd.5.xml:44(firstname)
 #: passwd.1.xml:51(firstname) newusers.8.xml:59(firstname)
 #: newgrp.1.xml:45(firstname) logoutd.8.xml:44(firstname)
-#: login.defs.5.xml:109(firstname) login.access.5.xml:45(firstname)
+#: login.defs.5.xml:110(firstname) login.access.5.xml:45(firstname)
 #: login.1.xml:77(firstname) limits.5.xml:46(firstname)
-#: lastlog.8.xml:45(firstname) grpck.8.xml:45(firstname)
+#: lastlog.8.xml:46(firstname) grpck.8.xml:45(firstname)
 #: groups.1.xml:44(firstname) groupmod.8.xml:45(firstname)
 #: groupmems.8.xml:48(firstname) groupdel.8.xml:45(firstname)
 #: groupadd.8.xml:47(firstname) gpasswd.1.xml:49(firstname)
@@ -52,14 +52,14 @@ msgstr ""
 msgid "Thomas"
 msgstr ""
 
-#: vipw.8.xml:47(surname) usermod.8.xml:51(surname) userdel.8.xml:51(surname)
-#: useradd.8.xml:62(surname) suauth.5.xml:45(surname) su.1.xml:62(surname)
+#: vipw.8.xml:47(surname) usermod.8.xml:52(surname) userdel.8.xml:51(surname)
+#: useradd.8.xml:63(surname) suauth.5.xml:45(surname) su.1.xml:62(surname)
 #: sg.1.xml:46(surname) shadow.5.xml:45(surname) shadow.3.xml:45(surname)
 #: pwconv.8.xml:51(surname) pwck.8.xml:51(surname) porttime.5.xml:45(surname)
 #: passwd.5.xml:45(surname) passwd.1.xml:52(surname) newusers.8.xml:60(surname)
 #: newgrp.1.xml:46(surname) logoutd.8.xml:45(surname)
-#: login.defs.5.xml:110(surname) login.access.5.xml:46(surname)
-#: login.1.xml:78(surname) limits.5.xml:47(surname) lastlog.8.xml:46(surname)
+#: login.defs.5.xml:111(surname) login.access.5.xml:46(surname)
+#: login.1.xml:78(surname) limits.5.xml:47(surname) lastlog.8.xml:47(surname)
 #: grpck.8.xml:46(surname) groups.1.xml:45(surname) groupmod.8.xml:46(surname)
 #: groupmems.8.xml:49(surname) groupdel.8.xml:46(surname)
 #: groupadd.8.xml:48(surname) gpasswd.1.xml:50(surname)
@@ -69,14 +69,14 @@ msgstr ""
 msgid "Kłoczko"
 msgstr ""
 
-#: vipw.8.xml:48(email) usermod.8.xml:52(email) userdel.8.xml:52(email)
-#: useradd.8.xml:63(email) suauth.5.xml:46(email) su.1.xml:63(email)
+#: vipw.8.xml:48(email) usermod.8.xml:53(email) userdel.8.xml:52(email)
+#: useradd.8.xml:64(email) suauth.5.xml:46(email) su.1.xml:63(email)
 #: sg.1.xml:47(email) shadow.5.xml:46(email) shadow.3.xml:46(email)
 #: pwconv.8.xml:52(email) pwck.8.xml:52(email) porttime.5.xml:46(email)
 #: passwd.5.xml:46(email) passwd.1.xml:53(email) newusers.8.xml:61(email)
-#: newgrp.1.xml:47(email) logoutd.8.xml:46(email) login.defs.5.xml:111(email)
+#: newgrp.1.xml:47(email) logoutd.8.xml:46(email) login.defs.5.xml:112(email)
 #: login.access.5.xml:47(email) login.1.xml:79(email) limits.5.xml:48(email)
-#: lastlog.8.xml:47(email) grpck.8.xml:47(email) groups.1.xml:46(email)
+#: lastlog.8.xml:48(email) grpck.8.xml:47(email) groups.1.xml:46(email)
 #: groupmod.8.xml:47(email) groupmems.8.xml:50(email) groupdel.8.xml:47(email)
 #: groupadd.8.xml:49(email) gpasswd.1.xml:51(email) faillog.8.xml:46(email)
 #: faillog.5.xml:46(email) expiry.1.xml:50(email) chsh.1.xml:49(email)
@@ -85,14 +85,14 @@ msgstr ""
 msgid "kloczek@pld.org.pl"
 msgstr ""
 
-#: vipw.8.xml:49(contrib) usermod.8.xml:53(contrib) userdel.8.xml:53(contrib)
-#: useradd.8.xml:64(contrib) suauth.5.xml:47(contrib) su.1.xml:64(contrib)
+#: vipw.8.xml:49(contrib) usermod.8.xml:54(contrib) userdel.8.xml:53(contrib)
+#: useradd.8.xml:65(contrib) suauth.5.xml:47(contrib) su.1.xml:64(contrib)
 #: sg.1.xml:48(contrib) shadow.5.xml:47(contrib) shadow.3.xml:47(contrib)
 #: pwconv.8.xml:53(contrib) pwck.8.xml:53(contrib) porttime.5.xml:47(contrib)
 #: passwd.5.xml:47(contrib) passwd.1.xml:54(contrib) newusers.8.xml:62(contrib)
 #: newgrp.1.xml:48(contrib) logoutd.8.xml:47(contrib)
-#: login.defs.5.xml:112(contrib) login.access.5.xml:48(contrib)
-#: login.1.xml:80(contrib) limits.5.xml:49(contrib) lastlog.8.xml:48(contrib)
+#: login.defs.5.xml:113(contrib) login.access.5.xml:48(contrib)
+#: login.1.xml:80(contrib) limits.5.xml:49(contrib) lastlog.8.xml:49(contrib)
 #: grpck.8.xml:48(contrib) groups.1.xml:47(contrib) groupmod.8.xml:48(contrib)
 #: groupmems.8.xml:51(contrib) groupdel.8.xml:48(contrib)
 #: groupadd.8.xml:50(contrib) gpasswd.1.xml:52(contrib)
@@ -102,17 +102,17 @@ msgstr ""
 msgid "shadow-utils maintainer, 2000 - 2007"
 msgstr ""
 
-#: vipw.8.xml:52(firstname) usermod.8.xml:56(firstname)
-#: userdel.8.xml:56(firstname) useradd.8.xml:67(firstname)
+#: vipw.8.xml:52(firstname) usermod.8.xml:57(firstname)
+#: userdel.8.xml:56(firstname) useradd.8.xml:68(firstname)
 #: suauth.5.xml:50(firstname) su.1.xml:67(firstname) sg.1.xml:51(firstname)
 #: shadow.5.xml:50(firstname) shadow.3.xml:50(firstname)
 #: pwconv.8.xml:56(firstname) pwck.8.xml:56(firstname)
 #: porttime.5.xml:50(firstname) passwd.5.xml:50(firstname)
 #: passwd.1.xml:57(firstname) nologin.8.xml:39(firstname)
 #: newusers.8.xml:65(firstname) newgrp.1.xml:51(firstname)
-#: logoutd.8.xml:50(firstname) login.defs.5.xml:115(firstname)
+#: logoutd.8.xml:50(firstname) login.defs.5.xml:116(firstname)
 #: login.access.5.xml:51(firstname) login.1.xml:83(firstname)
-#: limits.5.xml:52(firstname) lastlog.8.xml:51(firstname)
+#: limits.5.xml:52(firstname) lastlog.8.xml:52(firstname)
 #: gshadow.5.xml:38(firstname) grpck.8.xml:51(firstname)
 #: groups.1.xml:50(firstname) groupmod.8.xml:51(firstname)
 #: groupmems.8.xml:54(firstname) groupdel.8.xml:51(firstname)
@@ -124,15 +124,15 @@ msgstr ""
 msgid "Nicolas"
 msgstr ""
 
-#: vipw.8.xml:53(surname) usermod.8.xml:57(surname) userdel.8.xml:57(surname)
-#: useradd.8.xml:68(surname) suauth.5.xml:51(surname) su.1.xml:68(surname)
+#: vipw.8.xml:53(surname) usermod.8.xml:58(surname) userdel.8.xml:57(surname)
+#: useradd.8.xml:69(surname) suauth.5.xml:51(surname) su.1.xml:68(surname)
 #: sg.1.xml:52(surname) shadow.5.xml:51(surname) shadow.3.xml:51(surname)
 #: pwconv.8.xml:57(surname) pwck.8.xml:57(surname) porttime.5.xml:51(surname)
 #: passwd.5.xml:51(surname) passwd.1.xml:58(surname) nologin.8.xml:40(surname)
 #: newusers.8.xml:66(surname) newgrp.1.xml:52(surname)
-#: logoutd.8.xml:51(surname) login.defs.5.xml:116(surname)
+#: logoutd.8.xml:51(surname) login.defs.5.xml:117(surname)
 #: login.access.5.xml:52(surname) login.1.xml:84(surname)
-#: limits.5.xml:53(surname) lastlog.8.xml:52(surname) gshadow.5.xml:39(surname)
+#: limits.5.xml:53(surname) lastlog.8.xml:53(surname) gshadow.5.xml:39(surname)
 #: grpck.8.xml:52(surname) groups.1.xml:51(surname) groupmod.8.xml:52(surname)
 #: groupmems.8.xml:55(surname) groupdel.8.xml:52(surname)
 #: groupadd.8.xml:54(surname) gpasswd.1.xml:56(surname)
@@ -142,14 +142,14 @@ msgstr ""
 msgid "François"
 msgstr ""
 
-#: vipw.8.xml:54(email) usermod.8.xml:58(email) userdel.8.xml:58(email)
-#: useradd.8.xml:69(email) suauth.5.xml:52(email) su.1.xml:69(email)
+#: vipw.8.xml:54(email) usermod.8.xml:59(email) userdel.8.xml:58(email)
+#: useradd.8.xml:70(email) suauth.5.xml:52(email) su.1.xml:69(email)
 #: sg.1.xml:53(email) shadow.5.xml:52(email) shadow.3.xml:52(email)
 #: pwconv.8.xml:58(email) pwck.8.xml:58(email) porttime.5.xml:52(email)
 #: passwd.5.xml:52(email) passwd.1.xml:59(email) nologin.8.xml:41(email)
 #: newusers.8.xml:67(email) newgrp.1.xml:53(email) logoutd.8.xml:52(email)
-#: login.defs.5.xml:117(email) login.access.5.xml:53(email)
-#: login.1.xml:85(email) limits.5.xml:54(email) lastlog.8.xml:53(email)
+#: login.defs.5.xml:118(email) login.access.5.xml:53(email)
+#: login.1.xml:85(email) limits.5.xml:54(email) lastlog.8.xml:54(email)
 #: gshadow.5.xml:40(email) grpck.8.xml:53(email) groups.1.xml:52(email)
 #: groupmod.8.xml:53(email) groupmems.8.xml:56(email) groupdel.8.xml:53(email)
 #: groupadd.8.xml:55(email) gpasswd.1.xml:57(email) faillog.8.xml:52(email)
@@ -159,15 +159,15 @@ msgstr ""
 msgid "nicolas.francois@centraliens.net"
 msgstr ""
 
-#: vipw.8.xml:55(contrib) usermod.8.xml:59(contrib) userdel.8.xml:59(contrib)
-#: useradd.8.xml:70(contrib) suauth.5.xml:53(contrib) su.1.xml:70(contrib)
+#: vipw.8.xml:55(contrib) usermod.8.xml:60(contrib) userdel.8.xml:59(contrib)
+#: useradd.8.xml:71(contrib) suauth.5.xml:53(contrib) su.1.xml:70(contrib)
 #: sg.1.xml:54(contrib) shadow.5.xml:53(contrib) shadow.3.xml:53(contrib)
 #: pwconv.8.xml:59(contrib) pwck.8.xml:59(contrib) porttime.5.xml:53(contrib)
 #: passwd.5.xml:53(contrib) passwd.1.xml:60(contrib) nologin.8.xml:42(contrib)
 #: newusers.8.xml:68(contrib) newgrp.1.xml:54(contrib)
-#: logoutd.8.xml:53(contrib) login.defs.5.xml:118(contrib)
+#: logoutd.8.xml:53(contrib) login.defs.5.xml:119(contrib)
 #: login.access.5.xml:54(contrib) login.1.xml:86(contrib)
-#: limits.5.xml:55(contrib) lastlog.8.xml:54(contrib) gshadow.5.xml:42(contrib)
+#: limits.5.xml:55(contrib) lastlog.8.xml:55(contrib) gshadow.5.xml:42(contrib)
 #: grpck.8.xml:54(contrib) groups.1.xml:53(contrib) groupmod.8.xml:54(contrib)
 #: groupmems.8.xml:57(contrib) groupdel.8.xml:54(contrib)
 #: groupadd.8.xml:56(contrib) gpasswd.1.xml:58(contrib)
@@ -178,29 +178,29 @@ msgid "shadow-utils maintainer, 2007 - now"
 msgstr ""
 
 #: vipw.8.xml:59(refentrytitle) vipw.8.xml:66(refname) vipw.8.xml:75(command)
-#: login.defs.5.xml:507(term)
+#: login.defs.5.xml:516(term)
 msgid "vipw"
 msgstr "vipw"
 
-#: vipw.8.xml:60(manvolnum) usermod.8.xml:64(manvolnum)
-#: userdel.8.xml:64(manvolnum) userdel.8.xml:259(replaceable)
-#: useradd.8.xml:75(manvolnum) pwconv.8.xml:64(manvolnum)
+#: vipw.8.xml:60(manvolnum) usermod.8.xml:65(manvolnum)
+#: userdel.8.xml:64(manvolnum) userdel.8.xml:276(replaceable)
+#: useradd.8.xml:76(manvolnum) pwconv.8.xml:64(manvolnum)
 #: pwck.8.xml:64(manvolnum) nologin.8.xml:47(manvolnum)
 #: newusers.8.xml:73(manvolnum) logoutd.8.xml:58(manvolnum)
-#: lastlog.8.xml:59(manvolnum) grpck.8.xml:59(manvolnum)
+#: lastlog.8.xml:60(manvolnum) grpck.8.xml:59(manvolnum)
 #: groupmod.8.xml:59(manvolnum) groupmems.8.xml:62(manvolnum)
-#: groupdel.8.xml:59(manvolnum) groupdel.8.xml:181(replaceable)
+#: groupdel.8.xml:59(manvolnum) groupdel.8.xml:198(replaceable)
 #: groupadd.8.xml:61(manvolnum) faillog.8.xml:58(manvolnum)
 #: faillog.5.xml:111(manvolnum) chpasswd.8.xml:62(manvolnum)
 #: chgpasswd.8.xml:58(manvolnum)
 msgid "8"
 msgstr "8"
 
-#: vipw.8.xml:61(refmiscinfo) usermod.8.xml:65(refmiscinfo)
-#: userdel.8.xml:65(refmiscinfo) useradd.8.xml:76(refmiscinfo)
+#: vipw.8.xml:61(refmiscinfo) usermod.8.xml:66(refmiscinfo)
+#: userdel.8.xml:65(refmiscinfo) useradd.8.xml:77(refmiscinfo)
 #: pwconv.8.xml:65(refmiscinfo) pwck.8.xml:65(refmiscinfo)
 #: nologin.8.xml:48(refmiscinfo) newusers.8.xml:74(refmiscinfo)
-#: logoutd.8.xml:59(refmiscinfo) lastlog.8.xml:60(refmiscinfo)
+#: logoutd.8.xml:59(refmiscinfo) lastlog.8.xml:61(refmiscinfo)
 #: grpck.8.xml:60(refmiscinfo) groupmod.8.xml:60(refmiscinfo)
 #: groupmems.8.xml:63(refmiscinfo) groupdel.8.xml:60(refmiscinfo)
 #: groupadd.8.xml:62(refmiscinfo) faillog.8.xml:59(refmiscinfo)
@@ -208,8 +208,8 @@ msgstr "8"
 msgid "System Management Commands"
 msgstr "Comandi per la gestione del sistema"
 
-#: vipw.8.xml:62(refmiscinfo) usermod.8.xml:66(refmiscinfo)
-#: userdel.8.xml:66(refmiscinfo) useradd.8.xml:77(refmiscinfo)
+#: vipw.8.xml:62(refmiscinfo) usermod.8.xml:67(refmiscinfo)
+#: userdel.8.xml:66(refmiscinfo) useradd.8.xml:78(refmiscinfo)
 #: suauth.5.xml:60(refmiscinfo) su.1.xml:77(refmiscinfo)
 #: sg.1.xml:61(refmiscinfo) shadow.5.xml:60(refmiscinfo)
 #: shadow.3.xml:60(refmiscinfo) pwconv.8.xml:66(refmiscinfo)
@@ -217,9 +217,9 @@ msgstr "Comandi per la gestione del sistema"
 #: passwd.5.xml:60(refmiscinfo) passwd.1.xml:67(refmiscinfo)
 #: nologin.8.xml:49(refmiscinfo) newusers.8.xml:75(refmiscinfo)
 #: newgrp.1.xml:61(refmiscinfo) logoutd.8.xml:60(refmiscinfo)
-#: login.defs.5.xml:125(refmiscinfo) login.access.5.xml:61(refmiscinfo)
+#: login.defs.5.xml:126(refmiscinfo) login.access.5.xml:61(refmiscinfo)
 #: login.1.xml:93(refmiscinfo) limits.5.xml:62(refmiscinfo)
-#: lastlog.8.xml:61(refmiscinfo) gshadow.5.xml:49(refmiscinfo)
+#: lastlog.8.xml:62(refmiscinfo) gshadow.5.xml:49(refmiscinfo)
 #: grpck.8.xml:61(refmiscinfo) groups.1.xml:60(refmiscinfo)
 #: groupmod.8.xml:61(refmiscinfo) groupmems.8.xml:64(refmiscinfo)
 #: groupdel.8.xml:61(refmiscinfo) groupadd.8.xml:63(refmiscinfo)
@@ -243,12 +243,12 @@ msgstr ""
 "gruppi shadow"
 
 #: vipw.8.xml:77(replaceable) vipw.8.xml:83(replaceable)
-#: usermod.8.xml:78(replaceable) userdel.8.xml:76(arg)
-#: useradd.8.xml:88(replaceable) useradd.8.xml:100(replaceable)
+#: usermod.8.xml:79(replaceable) userdel.8.xml:76(arg)
+#: useradd.8.xml:89(replaceable) useradd.8.xml:101(replaceable)
 #: su.1.xml:88(replaceable) pwconv.8.xml:81(replaceable)
 #: pwconv.8.xml:87(replaceable) pwconv.8.xml:93(replaceable)
 #: pwconv.8.xml:99(replaceable) pwck.8.xml:77(arg) passwd.1.xml:79(replaceable)
-#: newusers.8.xml:87(replaceable) lastlog.8.xml:73(replaceable)
+#: newusers.8.xml:87(replaceable) lastlog.8.xml:74(replaceable)
 #: grpck.8.xml:72(arg) groupmod.8.xml:73(replaceable)
 #: groupdel.8.xml:73(replaceable) groupadd.8.xml:75(replaceable)
 #: faillog.8.xml:72(replaceable) chsh.1.xml:75(replaceable)
@@ -258,15 +258,15 @@ msgid "options"
 msgstr "opzioni"
 
 # type: SH
-#: vipw.8.xml:89(title) usermod.8.xml:85(title) userdel.8.xml:84(title)
-#: useradd.8.xml:106(title) suauth.5.xml:75(title) su.1.xml:99(title)
+#: vipw.8.xml:89(title) usermod.8.xml:86(title) userdel.8.xml:84(title)
+#: useradd.8.xml:107(title) suauth.5.xml:75(title) su.1.xml:103(title)
 #: sg.1.xml:81(title) shadow.5.xml:69(title) shadow.3.xml:118(title)
 #: shadow.3.xml:174(title) pwconv.8.xml:105(title) pwck.8.xml:92(title)
 #: porttime.5.xml:69(title) passwd.5.xml:69(title) passwd.1.xml:88(title)
 #: nologin.8.xml:64(title) newusers.8.xml:96(title) newgrp.1.xml:77(title)
-#: logoutd.8.xml:75(title) login.defs.5.xml:134(title)
+#: logoutd.8.xml:75(title) login.defs.5.xml:135(title)
 #: login.access.5.xml:70(title) login.1.xml:125(title) limits.5.xml:72(title)
-#: lastlog.8.xml:79(title) gshadow.5.xml:58(title) grpck.8.xml:83(title)
+#: lastlog.8.xml:80(title) gshadow.5.xml:58(title) grpck.8.xml:83(title)
 #: groups.1.xml:78(title) groupmod.8.xml:80(title) groupmems.8.xml:85(title)
 #: groupdel.8.xml:80(title) groupadd.8.xml:84(title) gpasswd.1.xml:94(title)
 #: faillog.8.xml:78(title) faillog.5.xml:69(title) expiry.1.xml:82(title)
@@ -302,10 +302,10 @@ msgstr ""
 "citerefentry>."
 
 # type: SH
-#: vipw.8.xml:107(title) usermod.8.xml:93(title) userdel.8.xml:93(title)
-#: useradd.8.xml:124(title) su.1.xml:145(title) pwconv.8.xml:187(title)
+#: vipw.8.xml:107(title) usermod.8.xml:94(title) userdel.8.xml:93(title)
+#: useradd.8.xml:125(title) su.1.xml:144(title) pwconv.8.xml:187(title)
 #: pwck.8.xml:176(title) passwd.1.xml:174(title) newusers.8.xml:265(title)
-#: login.1.xml:210(title) lastlog.8.xml:91(title) grpck.8.xml:147(title)
+#: login.1.xml:210(title) lastlog.8.xml:92(title) grpck.8.xml:147(title)
 #: groupmod.8.xml:89(title) groupmems.8.xml:100(title) groupdel.8.xml:88(title)
 #: groupadd.8.xml:93(title) gpasswd.1.xml:134(title) faillog.8.xml:89(title)
 #: expiry.1.xml:91(title) chsh.1.xml:95(title) chpasswd.8.xml:130(title)
@@ -332,9 +332,9 @@ msgid "Edit group database."
 msgstr "Modifica del database «group»."
 
 # type: TP
-#: vipw.8.xml:120(term) userdel.8.xml:123(term) useradd.8.xml:266(term)
+#: vipw.8.xml:120(term) userdel.8.xml:123(term) useradd.8.xml:267(term)
 #: pwconv.8.xml:195(term) pwck.8.xml:186(term) passwd.1.xml:214(term)
-#: newusers.8.xml:283(term) lastlog.8.xml:118(term) grpck.8.xml:157(term)
+#: newusers.8.xml:283(term) lastlog.8.xml:119(term) grpck.8.xml:157(term)
 #: groupmod.8.xml:129(term) groupmems.8.xml:142(term) groupdel.8.xml:95(term)
 #: groupadd.8.xml:131(term) gpasswd.1.xml:173(term) faillog.8.xml:122(term)
 #: expiry.1.xml:112(term) chsh.1.xml:101(term) chpasswd.8.xml:171(term)
@@ -343,9 +343,9 @@ msgid "<option>-h</option>, <option>--help</option>"
 msgstr "<option>-h</option>, <option>--help</option>"
 
 # type: Plain text
-#: vipw.8.xml:122(para) userdel.8.xml:125(para) useradd.8.xml:268(para)
+#: vipw.8.xml:122(para) userdel.8.xml:125(para) useradd.8.xml:269(para)
 #: pwconv.8.xml:197(para) pwck.8.xml:188(para) passwd.1.xml:216(para)
-#: newusers.8.xml:285(para) lastlog.8.xml:122(para) grpck.8.xml:159(para)
+#: newusers.8.xml:285(para) lastlog.8.xml:123(para) grpck.8.xml:159(para)
 #: groupmod.8.xml:131(para) groupmems.8.xml:144(para) groupdel.8.xml:97(para)
 #: groupadd.8.xml:133(para) gpasswd.1.xml:175(para) faillog.8.xml:124(para)
 #: expiry.1.xml:114(para) chsh.1.xml:103(para) chpasswd.8.xml:173(para)
@@ -372,9 +372,9 @@ msgid "Quiet mode."
 msgstr "Modalità silenziosa."
 
 # type: IP
-#: vipw.8.xml:138(term) usermod.8.xml:311(term) userdel.8.xml:146(term)
-#: useradd.8.xml:445(term) pwconv.8.xml:201(term) pwck.8.xml:209(term)
-#: passwd.1.xml:301(term) newusers.8.xml:308(term) lastlog.8.xml:126(term)
+#: vipw.8.xml:138(term) usermod.8.xml:312(term) userdel.8.xml:146(term)
+#: useradd.8.xml:446(term) pwconv.8.xml:201(term) pwck.8.xml:209(term)
+#: passwd.1.xml:301(term) newusers.8.xml:308(term) lastlog.8.xml:127(term)
 #: grpck.8.xml:173(term) groupmod.8.xml:178(term) groupmems.8.xml:165(term)
 #: groupdel.8.xml:101(term) groupadd.8.xml:204(term) faillog.8.xml:180(term)
 #: chsh.1.xml:107(term) chpasswd.8.xml:188(term) chgpasswd.8.xml:146(term)
@@ -387,9 +387,9 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: vipw.8.xml:142(para) usermod.8.xml:315(para) userdel.8.xml:150(para)
-#: useradd.8.xml:449(para) pwconv.8.xml:205(para) pwck.8.xml:213(para)
-#: passwd.1.xml:305(para) newusers.8.xml:312(para) lastlog.8.xml:130(para)
+#: vipw.8.xml:142(para) usermod.8.xml:316(para) userdel.8.xml:150(para)
+#: useradd.8.xml:450(para) pwconv.8.xml:205(para) pwck.8.xml:213(para)
+#: passwd.1.xml:305(para) newusers.8.xml:312(para) lastlog.8.xml:131(para)
 #: grpck.8.xml:177(para) groupmod.8.xml:182(para) groupmems.8.xml:169(para)
 #: groupdel.8.xml:105(para) groupadd.8.xml:208(para) gpasswd.1.xml:185(para)
 #: faillog.8.xml:184(para) chsh.1.xml:111(para) chpasswd.8.xml:192(para)
@@ -421,25 +421,26 @@ msgstr "<option>-u</option>, <option>--user</option>"
 msgid "Indicates which user's tcb shadow file to edit."
 msgstr "Indica di quale utente modificare il file «shadow tcb»."
 
-#: vipw.8.xml:165(title) usermod.8.xml:496(title) userdel.8.xml:171(title)
-#: useradd.8.xml:647(title) su.1.xml:339(title) sg.1.xml:98(title)
-#: pwconv.8.xml:227(title) pwck.8.xml:252(title) passwd.1.xml:390(title)
+#: vipw.8.xml:165(title) usermod.8.xml:514(title) userdel.8.xml:188(title)
+#: useradd.8.xml:665(title) su.1.xml:338(title) sg.1.xml:98(title)
+#: pwconv.8.xml:227(title) pwck.8.xml:252(title) passwd.1.xml:395(title)
 #: newusers.8.xml:362(title) newgrp.1.xml:109(title) login.1.xml:294(title)
-#: grpck.8.xml:209(title) groupmod.8.xml:193(title) groupmems.8.xml:199(title)
-#: groupdel.8.xml:128(title) groupadd.8.xml:219(title) gpasswd.1.xml:264(title)
-#: chsh.1.xml:154(title) chpasswd.8.xml:239(title) chgpasswd.8.xml:198(title)
-#: chfn.1.xml:193(title) chage.1.xml:244(title)
+#: lastlog.8.xml:205(title) grpck.8.xml:209(title) groupmod.8.xml:210(title)
+#: groupmems.8.xml:199(title) groupdel.8.xml:145(title)
+#: groupadd.8.xml:236(title) gpasswd.1.xml:264(title) chsh.1.xml:154(title)
+#: chpasswd.8.xml:239(title) chgpasswd.8.xml:198(title) chfn.1.xml:193(title)
+#: chage.1.xml:244(title)
 msgid "CONFIGURATION"
 msgstr "CONFIGURAZIONE"
 
-#: vipw.8.xml:166(para) usermod.8.xml:497(para) userdel.8.xml:172(para)
-#: useradd.8.xml:648(para) su.1.xml:340(para) sg.1.xml:99(para)
-#: pwck.8.xml:253(para) passwd.1.xml:391(para) newusers.8.xml:363(para)
-#: newgrp.1.xml:110(para) login.1.xml:295(para) grpck.8.xml:210(para)
-#: groupmod.8.xml:194(para) groupmems.8.xml:200(para) groupdel.8.xml:129(para)
-#: groupadd.8.xml:220(para) gpasswd.1.xml:265(para) chsh.1.xml:155(para)
-#: chpasswd.8.xml:240(para) chgpasswd.8.xml:199(para) chfn.1.xml:194(para)
-#: chage.1.xml:245(para)
+#: vipw.8.xml:166(para) usermod.8.xml:515(para) userdel.8.xml:189(para)
+#: useradd.8.xml:666(para) su.1.xml:339(para) sg.1.xml:99(para)
+#: pwck.8.xml:253(para) passwd.1.xml:396(para) newusers.8.xml:363(para)
+#: newgrp.1.xml:110(para) login.1.xml:295(para) lastlog.8.xml:206(para)
+#: grpck.8.xml:210(para) groupmod.8.xml:211(para) groupmems.8.xml:200(para)
+#: groupdel.8.xml:146(para) groupadd.8.xml:237(para) gpasswd.1.xml:265(para)
+#: chsh.1.xml:155(para) chpasswd.8.xml:240(para) chgpasswd.8.xml:199(para)
+#: chfn.1.xml:194(para) chage.1.xml:245(para)
 msgid ""
 "The following configuration variables in <filename>/etc/login.defs</"
 "filename> change the behavior of this tool:"
@@ -488,71 +489,71 @@ msgid "Editor to be used if <option>VISUAL</option> is not set."
 msgstr "Editor da utilizzare se <option>VISUAL</option> non è impostata."
 
 # type: SH
-#: vipw.8.xml:195(title) usermod.8.xml:513(title) userdel.8.xml:188(title)
-#: useradd.8.xml:675(title) suauth.5.xml:193(title) su.1.xml:367(title)
+#: vipw.8.xml:195(title) usermod.8.xml:532(title) userdel.8.xml:205(title)
+#: useradd.8.xml:694(title) suauth.5.xml:193(title) su.1.xml:366(title)
 #: sg.1.xml:110(title) shadow.5.xml:255(title) shadow.3.xml:226(title)
 #: pwconv.8.xml:250(title) pwck.8.xml:269(title) porttime.5.xml:130(title)
-#: passwd.5.xml:141(title) passwd.1.xml:408(title) newusers.8.xml:397(title)
+#: passwd.5.xml:141(title) passwd.1.xml:413(title) newusers.8.xml:397(title)
 #: newgrp.1.xml:121(title) logoutd.8.xml:89(title)
 #: login.access.5.xml:121(title) login.1.xml:338(title) limits.5.xml:196(title)
-#: lastlog.8.xml:204(title) gshadow.5.xml:156(title) grpck.8.xml:221(title)
-#: groups.1.xml:100(title) groupmod.8.xml:205(title) groupmems.8.xml:211(title)
-#: groupdel.8.xml:140(title) groupadd.8.xml:233(title) gpasswd.1.xml:279(title)
+#: lastlog.8.xml:217(title) gshadow.5.xml:156(title) grpck.8.xml:221(title)
+#: groups.1.xml:100(title) groupmod.8.xml:222(title) groupmems.8.xml:211(title)
+#: groupdel.8.xml:157(title) groupadd.8.xml:250(title) gpasswd.1.xml:279(title)
 #: faillog.8.xml:243(title) faillog.5.xml:96(title) expiry.1.xml:121(title)
 #: chsh.1.xml:167(title) chpasswd.8.xml:255(title) chgpasswd.8.xml:213(title)
 #: chfn.1.xml:207(title) chage.1.xml:256(title)
 msgid "FILES"
 msgstr "FILE"
 
-#: vipw.8.xml:198(filename) usermod.8.xml:516(filename)
-#: userdel.8.xml:191(filename) useradd.8.xml:690(filename)
+#: vipw.8.xml:198(filename) usermod.8.xml:535(filename)
+#: userdel.8.xml:208(filename) useradd.8.xml:709(filename)
 #: sg.1.xml:125(filename) pwck.8.xml:272(filename) newusers.8.xml:412(filename)
 #: newgrp.1.xml:136(filename) gshadow.5.xml:159(filename)
 #: grpck.8.xml:224(filename) groups.1.xml:103(filename)
-#: groupmod.8.xml:208(filename) groupmems.8.xml:214(filename)
-#: groupdel.8.xml:143(filename) groupadd.8.xml:236(filename)
+#: groupmod.8.xml:225(filename) groupmems.8.xml:214(filename)
+#: groupdel.8.xml:160(filename) groupadd.8.xml:253(filename)
 #: gpasswd.1.xml:72(filename) gpasswd.1.xml:75(filename)
 #: gpasswd.1.xml:282(filename) chgpasswd.8.xml:216(filename)
 msgid "/etc/group"
 msgstr "/etc/group"
 
 # type: Plain text
-#: vipw.8.xml:200(para) usermod.8.xml:518(para) userdel.8.xml:193(para)
-#: useradd.8.xml:692(para) sg.1.xml:127(para) pwck.8.xml:274(para)
+#: vipw.8.xml:200(para) usermod.8.xml:537(para) userdel.8.xml:210(para)
+#: useradd.8.xml:711(para) sg.1.xml:127(para) pwck.8.xml:274(para)
 #: newusers.8.xml:414(para) newgrp.1.xml:138(para) gshadow.5.xml:161(para)
-#: grpck.8.xml:226(para) groups.1.xml:105(para) groupmod.8.xml:210(para)
-#: groupmems.8.xml:216(para) groupdel.8.xml:145(para) groupadd.8.xml:238(para)
+#: grpck.8.xml:226(para) groups.1.xml:105(para) groupmod.8.xml:227(para)
+#: groupmems.8.xml:216(para) groupdel.8.xml:162(para) groupadd.8.xml:255(para)
 #: gpasswd.1.xml:284(para) chgpasswd.8.xml:218(para)
 msgid "Group account information."
 msgstr "Informazioni sugli account di gruppo."
 
-#: vipw.8.xml:204(filename) usermod.8.xml:522(filename)
-#: useradd.8.xml:696(filename) sg.1.xml:131(filename)
+#: vipw.8.xml:204(filename) usermod.8.xml:541(filename)
+#: useradd.8.xml:715(filename) sg.1.xml:131(filename)
 #: newusers.8.xml:418(filename) newgrp.1.xml:142(filename)
 #: gshadow.5.xml:165(filename) grpck.8.xml:230(filename)
-#: groupmod.8.xml:214(filename) groupmems.8.xml:220(filename)
-#: groupdel.8.xml:149(filename) groupadd.8.xml:242(filename)
+#: groupmod.8.xml:231(filename) groupmems.8.xml:220(filename)
+#: groupdel.8.xml:166(filename) groupadd.8.xml:259(filename)
 #: gpasswd.1.xml:76(filename) gpasswd.1.xml:288(filename)
 #: chgpasswd.8.xml:222(filename)
 msgid "/etc/gshadow"
 msgstr "/etc/gshadow"
 
 # type: Plain text
-#: vipw.8.xml:206(para) usermod.8.xml:524(para) useradd.8.xml:698(para)
+#: vipw.8.xml:206(para) usermod.8.xml:543(para) useradd.8.xml:717(para)
 #: sg.1.xml:133(para) newusers.8.xml:420(para) newgrp.1.xml:144(para)
-#: gshadow.5.xml:167(para) grpck.8.xml:232(para) groupmod.8.xml:216(para)
-#: groupdel.8.xml:151(para) groupadd.8.xml:244(para) gpasswd.1.xml:290(para)
+#: gshadow.5.xml:167(para) grpck.8.xml:232(para) groupmod.8.xml:233(para)
+#: groupdel.8.xml:168(para) groupadd.8.xml:261(para) gpasswd.1.xml:290(para)
 #: chgpasswd.8.xml:224(para)
 msgid "Secure group account information."
 msgstr "Informazioni sicure sugli account di gruppo."
 
-#: vipw.8.xml:210(filename) usermod.8.xml:534(filename)
-#: userdel.8.xml:203(filename) useradd.8.xml:678(filename)
-#: su.1.xml:370(filename) sg.1.xml:113(filename) shadow.5.xml:258(filename)
+#: vipw.8.xml:210(filename) usermod.8.xml:553(filename)
+#: userdel.8.xml:220(filename) useradd.8.xml:697(filename)
+#: su.1.xml:369(filename) sg.1.xml:113(filename) shadow.5.xml:258(filename)
 #: pwck.8.xml:278(filename) passwd.5.xml:144(filename)
-#: passwd.1.xml:411(filename) newusers.8.xml:400(filename)
+#: passwd.1.xml:416(filename) newusers.8.xml:400(filename)
 #: newgrp.1.xml:124(filename) login.1.xml:353(filename)
-#: grpck.8.xml:236(filename) groupmod.8.xml:226(filename)
+#: grpck.8.xml:236(filename) groupmod.8.xml:243(filename)
 #: expiry.1.xml:124(filename) chsh.1.xml:170(filename)
 #: chpasswd.8.xml:258(filename) chfn.1.xml:216(filename)
 #: chage.1.xml:260(filename)
@@ -560,21 +561,21 @@ msgid "/etc/passwd"
 msgstr "/etc/passwd"
 
 # type: Plain text
-#: vipw.8.xml:212(para) usermod.8.xml:536(para) userdel.8.xml:205(para)
-#: useradd.8.xml:680(para) su.1.xml:372(para) sg.1.xml:115(para)
+#: vipw.8.xml:212(para) usermod.8.xml:555(para) userdel.8.xml:222(para)
+#: useradd.8.xml:699(para) su.1.xml:371(para) sg.1.xml:115(para)
 #: shadow.5.xml:260(para) pwck.8.xml:280(para) passwd.5.xml:146(para)
-#: passwd.1.xml:413(para) newusers.8.xml:402(para) newgrp.1.xml:126(para)
-#: login.1.xml:355(para) grpck.8.xml:238(para) groupmod.8.xml:228(para)
+#: passwd.1.xml:418(para) newusers.8.xml:402(para) newgrp.1.xml:126(para)
+#: login.1.xml:355(para) grpck.8.xml:238(para) groupmod.8.xml:245(para)
 #: expiry.1.xml:126(para) chsh.1.xml:172(para) chpasswd.8.xml:260(para)
 #: chfn.1.xml:218(para) chage.1.xml:263(para)
 msgid "User account information."
 msgstr "Informazioni sugli account utente."
 
-#: vipw.8.xml:216(filename) usermod.8.xml:540(filename)
-#: userdel.8.xml:209(filename) useradd.8.xml:684(filename)
-#: su.1.xml:376(filename) sg.1.xml:119(filename) shadow.5.xml:264(filename)
+#: vipw.8.xml:216(filename) usermod.8.xml:559(filename)
+#: userdel.8.xml:226(filename) useradd.8.xml:703(filename)
+#: su.1.xml:375(filename) sg.1.xml:119(filename) shadow.5.xml:264(filename)
 #: shadow.3.xml:229(filename) pwck.8.xml:284(filename)
-#: passwd.5.xml:150(filename) passwd.1.xml:417(filename)
+#: passwd.5.xml:150(filename) passwd.1.xml:422(filename)
 #: newusers.8.xml:406(filename) newgrp.1.xml:130(filename)
 #: login.1.xml:359(filename) expiry.1.xml:130(filename)
 #: chpasswd.8.xml:264(filename) chage.1.xml:268(filename)
@@ -582,27 +583,27 @@ msgid "/etc/shadow"
 msgstr "/etc/shadow"
 
 # type: Plain text
-#: vipw.8.xml:218(para) usermod.8.xml:542(para) userdel.8.xml:211(para)
-#: useradd.8.xml:686(para) su.1.xml:378(para) sg.1.xml:121(para)
+#: vipw.8.xml:218(para) usermod.8.xml:561(para) userdel.8.xml:228(para)
+#: useradd.8.xml:705(para) su.1.xml:377(para) sg.1.xml:121(para)
 #: shadow.5.xml:266(para) shadow.3.xml:231(para) pwck.8.xml:286(para)
-#: passwd.1.xml:419(para) newusers.8.xml:408(para) newgrp.1.xml:132(para)
+#: passwd.1.xml:424(para) newusers.8.xml:408(para) newgrp.1.xml:132(para)
 #: login.1.xml:361(para) expiry.1.xml:132(para) chpasswd.8.xml:266(para)
 #: chage.1.xml:271(para)
 msgid "Secure user account information."
 msgstr "Informazioni sicure sugli account utente."
 
 # type: SH
-#: vipw.8.xml:225(title) usermod.8.xml:561(title) userdel.8.xml:308(title)
-#: useradd.8.xml:804(title) suauth.5.xml:222(title) su.1.xml:438(title)
+#: vipw.8.xml:225(title) usermod.8.xml:580(title) userdel.8.xml:325(title)
+#: useradd.8.xml:823(title) suauth.5.xml:222(title) su.1.xml:437(title)
 #: sg.1.xml:140(title) shadow.5.xml:283(title) shadow.3.xml:238(title)
 #: pwconv.8.xml:262(title) pwck.8.xml:344(title) porttime.5.xml:142(title)
-#: passwd.5.xml:169(title) passwd.1.xml:489(title) nologin.8.xml:78(title)
+#: passwd.5.xml:169(title) passwd.1.xml:494(title) nologin.8.xml:78(title)
 #: newusers.8.xml:451(title) newgrp.1.xml:151(title)
-#: login.defs.5.xml:534(title) login.access.5.xml:133(title)
+#: login.defs.5.xml:543(title) login.access.5.xml:133(title)
 #: login.1.xml:398(title) limits.5.xml:206(title) gshadow.5.xml:174(title)
-#: grpck.8.xml:290(title) groups.1.xml:112(title) groupmod.8.xml:286(title)
-#: groupmems.8.xml:229(title) groupdel.8.xml:197(title)
-#: groupadd.8.xml:324(title) gpasswd.1.xml:297(title) faillog.8.xml:255(title)
+#: grpck.8.xml:290(title) groups.1.xml:112(title) groupmod.8.xml:321(title)
+#: groupmems.8.xml:229(title) groupdel.8.xml:214(title)
+#: groupadd.8.xml:341(title) gpasswd.1.xml:297(title) faillog.8.xml:255(title)
 #: faillog.5.xml:108(title) expiry.1.xml:139(title) chsh.1.xml:191(title)
 #: chpasswd.8.xml:285(title) chgpasswd.8.xml:237(title) chfn.1.xml:225(title)
 #: chage.1.xml:311(title)
@@ -636,14 +637,14 @@ msgstr ""
 "manvolnum></citerefentry>, <citerefentry><refentrytitle>shadow</"
 "refentrytitle><manvolnum>5</manvolnum></citerefentry>"
 
-#: usermod.8.xml:45(firstname) userdel.8.xml:45(firstname)
-#: useradd.8.xml:56(firstname) su.1.xml:56(firstname) sg.1.xml:40(firstname)
+#: usermod.8.xml:46(firstname) userdel.8.xml:45(firstname)
+#: useradd.8.xml:57(firstname) su.1.xml:56(firstname) sg.1.xml:40(firstname)
 #: shadow.5.xml:39(firstname) shadow.3.xml:39(firstname)
 #: pwck.8.xml:45(firstname) porttime.5.xml:39(firstname)
 #: passwd.5.xml:39(firstname) passwd.1.xml:46(firstname)
 #: newusers.8.xml:54(firstname) newgrp.1.xml:40(firstname)
-#: logoutd.8.xml:39(firstname) login.defs.5.xml:104(firstname)
-#: login.1.xml:72(firstname) lastlog.8.xml:40(firstname)
+#: logoutd.8.xml:39(firstname) login.defs.5.xml:105(firstname)
+#: login.1.xml:72(firstname) lastlog.8.xml:41(firstname)
 #: grpck.8.xml:40(firstname) groups.1.xml:39(firstname)
 #: groupmod.8.xml:40(firstname) groupdel.8.xml:40(firstname)
 #: groupadd.8.xml:42(firstname) faillog.8.xml:39(firstname)
@@ -653,13 +654,13 @@ msgstr ""
 msgid "Julianne Frances"
 msgstr ""
 
-#: usermod.8.xml:46(surname) userdel.8.xml:46(surname)
-#: useradd.8.xml:57(surname) su.1.xml:57(surname) sg.1.xml:41(surname)
+#: usermod.8.xml:47(surname) userdel.8.xml:46(surname)
+#: useradd.8.xml:58(surname) su.1.xml:57(surname) sg.1.xml:41(surname)
 #: shadow.5.xml:40(surname) shadow.3.xml:40(surname) pwck.8.xml:46(surname)
 #: porttime.5.xml:40(surname) passwd.5.xml:40(surname) passwd.1.xml:47(surname)
 #: newusers.8.xml:55(surname) newgrp.1.xml:41(surname)
-#: logoutd.8.xml:40(surname) login.defs.5.xml:105(surname)
-#: login.1.xml:73(surname) lastlog.8.xml:41(surname) grpck.8.xml:41(surname)
+#: logoutd.8.xml:40(surname) login.defs.5.xml:106(surname)
+#: login.1.xml:73(surname) lastlog.8.xml:42(surname) grpck.8.xml:41(surname)
 #: groups.1.xml:40(surname) groupmod.8.xml:41(surname)
 #: groupdel.8.xml:41(surname) groupadd.8.xml:43(surname)
 #: faillog.8.xml:40(surname) faillog.5.xml:40(surname) expiry.1.xml:44(surname)
@@ -668,35 +669,35 @@ msgstr ""
 msgid "Haugh"
 msgstr ""
 
-#: usermod.8.xml:47(contrib) userdel.8.xml:47(contrib)
-#: useradd.8.xml:58(contrib) sg.1.xml:42(contrib) newusers.8.xml:56(contrib)
+#: usermod.8.xml:48(contrib) userdel.8.xml:47(contrib)
+#: useradd.8.xml:59(contrib) sg.1.xml:42(contrib) newusers.8.xml:56(contrib)
 #: newgrp.1.xml:42(contrib) logoutd.8.xml:41(contrib)
-#: login.defs.5.xml:106(contrib) groups.1.xml:41(contrib)
+#: login.defs.5.xml:107(contrib) groups.1.xml:41(contrib)
 #: groupmod.8.xml:42(contrib) groupdel.8.xml:42(contrib)
 #: groupadd.8.xml:44(contrib) chpasswd.8.xml:45(contrib)
 msgid "Creation, 1991"
 msgstr ""
 
-#: usermod.8.xml:63(refentrytitle) usermod.8.xml:70(refname)
-#: usermod.8.xml:76(command) login.defs.5.xml:498(term)
+#: usermod.8.xml:64(refentrytitle) usermod.8.xml:71(refname)
+#: usermod.8.xml:77(command) login.defs.5.xml:506(term)
 msgid "usermod"
 msgstr "usermod"
 
 # type: Plain text
-#: usermod.8.xml:71(refpurpose)
+#: usermod.8.xml:72(refpurpose)
 msgid "modify a user account"
 msgstr "modifica l'account di un utente"
 
 # type: TH
-#: usermod.8.xml:80(replaceable) userdel.8.xml:78(replaceable)
-#: useradd.8.xml:90(replaceable) passwd.1.xml:82(replaceable)
+#: usermod.8.xml:81(replaceable) userdel.8.xml:78(replaceable)
+#: useradd.8.xml:91(replaceable) passwd.1.xml:82(replaceable)
 #: chsh.1.xml:78(replaceable) chfn.1.xml:78(replaceable)
 #: chage.1.xml:75(replaceable)
 msgid "LOGIN"
 msgstr "LOGIN"
 
 # type: Plain text
-#: usermod.8.xml:86(para)
+#: usermod.8.xml:87(para)
 msgid ""
 "The <command>usermod</command> command modifies the system account files to "
 "reflect the changes that are specified on the command line."
@@ -706,17 +707,17 @@ msgstr ""
 "comando."
 
 # type: TP
-#: usermod.8.xml:94(para)
+#: usermod.8.xml:95(para)
 msgid "The options which apply to the <command>usermod</command> command are:"
 msgstr "Il comando <command>usermod</command> accetta le seguenti opzioni:"
 
 # type: IP
-#: usermod.8.xml:100(term)
+#: usermod.8.xml:101(term)
 msgid "<option>-a</option>, <option>--append</option>"
 msgstr "<option>-a</option>, <option>--append</option>"
 
 # type: IP
-#: usermod.8.xml:104(para)
+#: usermod.8.xml:105(para)
 msgid ""
 "Add the user to the supplementary group(s). Use only with the <option>-G</"
 "option> option."
@@ -725,7 +726,7 @@ msgstr ""
 "<option>-G</option>."
 
 # type: TP
-#: usermod.8.xml:111(term) useradd.8.xml:150(term)
+#: usermod.8.xml:112(term) useradd.8.xml:151(term)
 msgid ""
 "<option>-c</option>, <option>--comment</option>&nbsp;<replaceable>COMMENT</"
 "replaceable>"
@@ -734,7 +735,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:115(para)
+#: usermod.8.xml:116(para)
 msgid ""
 "The new value of the user's password file comment field. It is normally "
 "modified using the <citerefentry><refentrytitle>chfn</"
@@ -746,7 +747,7 @@ msgstr ""
 "citerefentry>."
 
 # type: TP
-#: usermod.8.xml:124(term)
+#: usermod.8.xml:125(term)
 #, fuzzy
 #| msgid ""
 #| "<option>-d</option>, <option>--home-dir</option>&nbsp;"
@@ -759,12 +760,12 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:128(para)
+#: usermod.8.xml:129(para)
 msgid "The user's new login directory."
 msgstr "La nuova directory home dell'utente."
 
 # type: Plain text
-#: usermod.8.xml:131(para)
+#: usermod.8.xml:132(para)
 msgid ""
 "If the <option>-m</option> option is given, the contents of the current home "
 "directory will be moved to the new home directory, which is created if it "
@@ -775,7 +776,7 @@ msgstr ""
 "esiste già."
 
 # type: TP
-#: usermod.8.xml:140(term) useradd.8.xml:188(term) useradd.8.xml:548(term)
+#: usermod.8.xml:141(term) useradd.8.xml:189(term) useradd.8.xml:566(term)
 msgid ""
 "<option>-e</option>, <option>--expiredate</option>&nbsp;"
 "<replaceable>EXPIRE_DATE</replaceable>"
@@ -784,7 +785,7 @@ msgstr ""
 "<replaceable>DATA_SCADENZA</replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:144(para) useradd.8.xml:192(para)
+#: usermod.8.xml:145(para) useradd.8.xml:193(para)
 msgid ""
 "The date on which the user account will be disabled. The date is specified "
 "in the format <emphasis remap=\"I\">YYYY-MM-DD</emphasis>."
@@ -792,7 +793,7 @@ msgstr ""
 "La data in cui l'account dell'utente verrà disabilitato. La data è "
 "specificata nel formato <emphasis remap=\"I\">AAAA-MM-GG</emphasis>."
 
-#: usermod.8.xml:148(para)
+#: usermod.8.xml:149(para)
 msgid ""
 "An empty <replaceable>EXPIRE_DATE</replaceable> argument will disable the "
 "expiration of the account."
@@ -801,7 +802,7 @@ msgstr ""
 "scadenza dell'account."
 
 # type: Plain text
-#: usermod.8.xml:152(para) usermod.8.xml:173(para)
+#: usermod.8.xml:153(para) usermod.8.xml:174(para)
 msgid ""
 "This option requires a <filename>/etc/shadow</filename> file. A <filename>/"
 "etc/shadow</filename> entry will be created if there were none."
@@ -810,7 +811,7 @@ msgstr ""
 "ancora viene creata una voce nel file <filename>/etc/shadow</filename>."
 
 # type: TP
-#: usermod.8.xml:160(term) useradd.8.xml:205(term) useradd.8.xml:560(term)
+#: usermod.8.xml:161(term) useradd.8.xml:206(term) useradd.8.xml:578(term)
 msgid ""
 "<option>-f</option>, <option>--inactive</option>&nbsp;<replaceable>INACTIVE</"
 "replaceable>"
@@ -819,7 +820,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:164(para)
+#: usermod.8.xml:165(para)
 msgid ""
 "The number of days after a password expires until the account is permanently "
 "disabled."
@@ -828,7 +829,7 @@ msgstr ""
 "venga disabilitato permanentemente."
 
 # type: Plain text
-#: usermod.8.xml:168(para)
+#: usermod.8.xml:169(para)
 msgid ""
 "A value of 0 disables the account as soon as the password has expired, and a "
 "value of -1 disables the feature."
@@ -837,7 +838,7 @@ msgstr ""
 "valore -1 disabilita questa funzionalità."
 
 # type: IP
-#: usermod.8.xml:181(term) useradd.8.xml:224(term) useradd.8.xml:575(term)
+#: usermod.8.xml:182(term) useradd.8.xml:225(term) useradd.8.xml:593(term)
 msgid ""
 "<option>-g</option>, <option>--gid</option>&nbsp;<replaceable>GROUP</"
 "replaceable>"
@@ -846,7 +847,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:185(para)
+#: usermod.8.xml:186(para)
 msgid ""
 "The group name or number of the user's new initial login group. The group "
 "must exist."
@@ -854,7 +855,7 @@ msgstr ""
 "Il nome o numero del gruppo da assegnare alla connessione dell'utente. Il "
 "gruppo deve esistere."
 
-#: usermod.8.xml:189(para)
+#: usermod.8.xml:190(para)
 msgid ""
 "Any file from the user's home directory owned by the previous primary group "
 "of the user will be owned by this new group."
@@ -863,7 +864,7 @@ msgstr ""
 "precedente gruppo primario dell'utente stesso verranno modificati perché "
 "abbiano questo nuovo gruppo."
 
-#: usermod.8.xml:193(para)
+#: usermod.8.xml:194(para)
 msgid ""
 "The group ownership of files outside of the user's home directory must be "
 "fixed manually."
@@ -871,7 +872,7 @@ msgstr ""
 "Il gruppo dei file che si trovano all'esterno della directory home "
 "dell'utente andrà modificato manualmente."
 
-#: usermod.8.xml:200(term) useradd.8.xml:251(term)
+#: usermod.8.xml:201(term) useradd.8.xml:252(term)
 msgid ""
 "<option>-G</option>, <option>--groups</option>&nbsp;<replaceable>GROUP1</"
 "replaceable>[<emphasis remap=\"I\">,GROUP2,...</emphasis>[<emphasis remap=\"I"
@@ -882,7 +883,7 @@ msgstr ""
 "\"I\">,GRUPPON</emphasis>]]]"
 
 # type: Plain text
-#: usermod.8.xml:204(para)
+#: usermod.8.xml:205(para)
 msgid ""
 "A list of supplementary groups which the user is also a member of. Each "
 "group is separated from the next by a comma, with no intervening whitespace. "
@@ -895,7 +896,7 @@ msgstr ""
 "con l'opzione <option>-g</option>."
 
 # type: Plain text
-#: usermod.8.xml:211(para)
+#: usermod.8.xml:212(para)
 msgid ""
 "If the user is currently a member of a group which is not listed, the user "
 "will be removed from the group. This behaviour can be changed via the "
@@ -908,7 +909,7 @@ msgstr ""
 "dei quali fa attualmente parte."
 
 # type: IP
-#: usermod.8.xml:220(term)
+#: usermod.8.xml:221(term)
 msgid ""
 "<option>-l</option>, <option>--login</option>&nbsp;<replaceable>NEW_LOGIN</"
 "replaceable>"
@@ -917,7 +918,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:224(para)
+#: usermod.8.xml:225(para)
 msgid ""
 "The name of the user will be changed from <replaceable>LOGIN</replaceable> "
 "to <replaceable>NEW_LOGIN</replaceable>. Nothing else is changed. In "
@@ -931,11 +932,11 @@ msgstr ""
 "nome di login."
 
 # type: IP
-#: usermod.8.xml:234(term)
+#: usermod.8.xml:235(term)
 msgid "<option>-L</option>, <option>--lock</option>"
 msgstr "<option>-L</option>, <option>--lock</option>"
 
-#: usermod.8.xml:238(para)
+#: usermod.8.xml:239(para)
 msgid ""
 "Lock a user's password. This puts a '!' in front of the encrypted password, "
 "effectively disabling the password. You can't use this option with <option>-"
@@ -945,7 +946,7 @@ msgstr ""
 "password cifrata, disabilitandola. Non si può utilizzare questa opzione con "
 "le opzioni <option>-p</option> e <option>-U</option>."
 
-#: usermod.8.xml:244(para)
+#: usermod.8.xml:245(para)
 msgid ""
 "Note: if you wish to lock the account (not only access with a password), you "
 "should also set the <replaceable>EXPIRE_DATE</replaceable> to "
@@ -956,17 +957,17 @@ msgstr ""
 "<replaceable>1</replaceable>."
 
 # type: IP
-#: usermod.8.xml:253(term)
+#: usermod.8.xml:254(term)
 msgid "<option>-m</option>, <option>--move-home</option>"
 msgstr "<option>-m</option>, <option>--move-home</option>"
 
-#: usermod.8.xml:257(para)
+#: usermod.8.xml:258(para)
 msgid "Move the content of the user's home directory to the new location."
 msgstr ""
 "Sposta il contenuto della directory home di un utente nella nuova posizione."
 
 # type: IP
-#: usermod.8.xml:261(para)
+#: usermod.8.xml:262(para)
 msgid ""
 "This option is only valid in combination with the <option>-d</option> (or "
 "<option>--home</option>) option."
@@ -974,7 +975,7 @@ msgstr ""
 "Questa opzione è valida solo in combinazioone con l'opzione <option>-d</"
 "option> (o <option>--home</option>)."
 
-#: usermod.8.xml:265(para)
+#: usermod.8.xml:266(para)
 msgid ""
 "<command>usermod</command> will try to adapt the ownership of the files and "
 "to copy the modes, ACL and extended attributes, but manual changes might be "
@@ -985,12 +986,12 @@ msgstr ""
 "manuali potrebbe comunque essere necessarie."
 
 # type: TP
-#: usermod.8.xml:273(term) useradd.8.xml:385(term) groupmod.8.xml:146(term)
+#: usermod.8.xml:274(term) useradd.8.xml:386(term) groupmod.8.xml:146(term)
 #: groupadd.8.xml:157(term)
 msgid "<option>-o</option>, <option>--non-unique</option>"
 msgstr "<option>-o</option>, <option>--non-unique</option>"
 
-#: usermod.8.xml:277(para)
+#: usermod.8.xml:278(para)
 msgid ""
 "When used with the <option>-u</option> option, this option allows to change "
 "the user ID to a non-unique value."
@@ -999,7 +1000,7 @@ msgstr ""
 "modificare l'ID utente in un valore non univoco."
 
 # type: TP
-#: usermod.8.xml:284(term) useradd.8.xml:397(term) groupmod.8.xml:157(term)
+#: usermod.8.xml:285(term) useradd.8.xml:398(term) groupmod.8.xml:157(term)
 #: groupadd.8.xml:167(term)
 msgid ""
 "<option>-p</option>, <option>--password</option>&nbsp;<replaceable>PASSWORD</"
@@ -1009,7 +1010,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:288(para) groupmod.8.xml:161(para)
+#: usermod.8.xml:289(para) groupmod.8.xml:161(para)
 msgid ""
 "The encrypted password, as returned by <citerefentry><refentrytitle>crypt</"
 "refentrytitle><manvolnum>3</manvolnum></citerefentry>."
@@ -1018,7 +1019,7 @@ msgstr ""
 "<citerefentry><refentrytitle>crypt</refentrytitle><manvolnum>3</manvolnum></"
 "citerefentry>."
 
-#: usermod.8.xml:293(para) useradd.8.xml:406(para) groupmod.8.xml:166(para)
+#: usermod.8.xml:294(para) useradd.8.xml:407(para) groupmod.8.xml:166(para)
 #: groupadd.8.xml:176(para)
 msgid ""
 "<emphasis role=\"bold\">Note:</emphasis> This option is not recommended "
@@ -1029,7 +1030,7 @@ msgstr ""
 "perché la password (o password cifrata) sarà visibile agli utenti che "
 "elencano i processi."
 
-#: usermod.8.xml:298(para)
+#: usermod.8.xml:299(para)
 msgid ""
 "The password will be written in the local <filename>/etc/passwd</filename> "
 "or <filename>/etc/shadow</filename> file. This might differ from the "
@@ -1039,7 +1040,7 @@ msgstr ""
 "<filename>/etc/shadow</filename>. Questo potrebbe essere diverso dal "
 "database delle password configurato per l'utilizzo da PAM."
 
-#: usermod.8.xml:304(para) useradd.8.xml:411(para) groupmod.8.xml:171(para)
+#: usermod.8.xml:305(para) useradd.8.xml:412(para) groupmod.8.xml:171(para)
 #: groupadd.8.xml:181(para)
 msgid ""
 "You should make sure the password respects the system's password policy."
@@ -1048,8 +1049,32 @@ msgstr ""
 "sistema."
 
 # type: TP
-#: usermod.8.xml:323(term) useradd.8.xml:457(term) useradd.8.xml:595(term)
-#: su.1.xml:187(term) chsh.1.xml:119(term)
+#: usermod.8.xml:324(term) userdel.8.xml:158(term) useradd.8.xml:458(term)
+#: groupmod.8.xml:190(term) groupdel.8.xml:113(term) groupadd.8.xml:216(term)
+#, fuzzy
+#| msgid ""
+#| "<option>-d</option>, <option>--home-dir</option>&nbsp;"
+#| "<replaceable>HOME_DIR</replaceable>"
+msgid ""
+"<option>-P</option>, <option>--prefix</option>&nbsp;<replaceable>PREFIX_DIR</"
+"replaceable>"
+msgstr ""
+"<option>-d</option>, <option>--home-dir</option>&nbsp;<replaceable>HOME_DIR</"
+"replaceable>"
+
+#: usermod.8.xml:328(para) userdel.8.xml:162(para) useradd.8.xml:462(para)
+#: groupmod.8.xml:194(para) groupdel.8.xml:117(para) groupadd.8.xml:220(para)
+msgid ""
+"Apply changes in the <replaceable>PREFIX_DIR</replaceable> directory and use "
+"the configuration files from the <replaceable>PREFIX_DIR</replaceable> "
+"directory. This option does not chroot and is intended for preparing a cross-"
+"compilation target. Some limitations: NIS and LDAP users/groups are not "
+"verified. PAM authentication is using the host files. No SELINUX support."
+msgstr ""
+
+# type: TP
+#: usermod.8.xml:341(term) useradd.8.xml:475(term) useradd.8.xml:613(term)
+#: su.1.xml:186(term) chsh.1.xml:119(term)
 msgid ""
 "<option>-s</option>, <option>--shell</option>&nbsp;<replaceable>SHELL</"
 "replaceable>"
@@ -1058,7 +1083,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: usermod.8.xml:327(para) chsh.1.xml:123(para)
+#: usermod.8.xml:345(para) chsh.1.xml:123(para)
 msgid ""
 "The name of the user's new login shell. Setting this field to blank causes "
 "the system to select the default login shell."
@@ -1067,7 +1092,7 @@ msgstr ""
 "si fa in modo che il sistema selezioni la shell di login predefinita."
 
 # type: TP
-#: usermod.8.xml:334(term) useradd.8.xml:471(term)
+#: usermod.8.xml:352(term) useradd.8.xml:489(term)
 msgid ""
 "<option>-u</option>, <option>--uid</option>&nbsp;<replaceable>UID</"
 "replaceable>"
@@ -1075,12 +1100,12 @@ msgstr ""
 "<option>-u</option>, <option>--uid</option>&nbsp;<replaceable>UID</"
 "replaceable>"
 
-#: usermod.8.xml:338(para)
+#: usermod.8.xml:356(para)
 msgid "The new numerical value of the user's ID."
 msgstr "Il nuovo valore numerico dell'ID utente."
 
 # type: Plain text
-#: usermod.8.xml:341(para)
+#: usermod.8.xml:359(para)
 msgid ""
 "This value must be unique, unless the <option>-o</option> option is used. "
 "The value must be non-negative."
@@ -1089,7 +1114,7 @@ msgstr ""
 "<option>-o</option>. Il valore non può essere negativo."
 
 # type: Plain text
-#: usermod.8.xml:346(para)
+#: usermod.8.xml:364(para)
 msgid ""
 "The user's mailbox, and any files which the user owns and which are located "
 "in the user's home directory will have the file user ID changed "
@@ -1099,7 +1124,7 @@ msgstr ""
 "che si trovi all'interno della directory home avrà l'ID utente cambiato "
 "automaticamente."
 
-#: usermod.8.xml:351(para)
+#: usermod.8.xml:369(para)
 msgid ""
 "The ownership of files outside of the user's home directory must be fixed "
 "manually."
@@ -1107,7 +1132,7 @@ msgstr ""
 "La proprietà dei file esterni alla directory home dell'utente va corretta "
 "manualmente."
 
-#: usermod.8.xml:355(para)
+#: usermod.8.xml:373(para)
 msgid ""
 "No checks will be performed with regard to the <option>UID_MIN</option>, "
 "<option>UID_MAX</option>, <option>SYS_UID_MIN</option>, or "
@@ -1118,11 +1143,11 @@ msgstr ""
 "<option>SYS_UID_MAX</option> dal file <filename>/etc/login.defs</filename>."
 
 # type: IP
-#: usermod.8.xml:364(term)
+#: usermod.8.xml:382(term)
 msgid "<option>-U</option>, <option>--unlock</option>"
 msgstr "<option>-U</option>, <option>--unlock</option>"
 
-#: usermod.8.xml:368(para)
+#: usermod.8.xml:386(para)
 msgid ""
 "Unlock a user's password. This removes the '!' in front of the encrypted "
 "password. You can't use this option with <option>-p</option> or <option>-L</"
@@ -1132,7 +1157,7 @@ msgstr ""
 "password cifrata. Non si può usare questa opzione con l'opzione <option>-p</"
 "option> o <option>-L</option>."
 
-#: usermod.8.xml:373(para)
+#: usermod.8.xml:391(para)
 msgid ""
 "Note: if you wish to unlock the account (not only access with a password), "
 "you should also set the <replaceable>EXPIRE_DATE</replaceable> (for example "
@@ -1145,29 +1170,29 @@ msgstr ""
 "file <filename>/etc/default/useradd</filename>)."
 
 # type: IP
-#: usermod.8.xml:384(term)
+#: usermod.8.xml:402(term)
 #, fuzzy
 #| msgid ""
 #| "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 #| "replaceable>|<replaceable>RANGE</replaceable>"
 msgid ""
-"<option>-v</option>, <option>--add-subuids</option>&nbsp;"
-"<replaceable>FIRST</replaceable>-<replaceable>LAST</replaceable>"
+"<option>-v</option>, <option>--add-subuids</option>&nbsp;<replaceable>FIRST</"
+"replaceable>-<replaceable>LAST</replaceable>"
 msgstr ""
 "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 "replaceable>|<replaceable>INTERVALLO</replaceable>"
 
-#: usermod.8.xml:388(para)
+#: usermod.8.xml:406(para)
 msgid "Add a range of subordinate uids to the user's account."
 msgstr ""
 
-#: usermod.8.xml:391(para) usermod.8.xml:429(para)
+#: usermod.8.xml:409(para) usermod.8.xml:447(para)
 msgid ""
 "This option may be specified multiple times to add multiple ranges to a "
 "users account."
 msgstr ""
 
-#: usermod.8.xml:394(para) usermod.8.xml:414(para)
+#: usermod.8.xml:412(para) usermod.8.xml:432(para)
 #, fuzzy
 #| msgid ""
 #| "No checks will be performed with regard to the <option>UID_MIN</option>, "
@@ -1183,23 +1208,23 @@ msgstr ""
 "<option>SYS_UID_MAX</option> dal file <filename>/etc/login.defs</filename>."
 
 # type: IP
-#: usermod.8.xml:402(term)
+#: usermod.8.xml:420(term)
 #, fuzzy
 #| msgid ""
 #| "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 #| "replaceable>|<replaceable>RANGE</replaceable>"
 msgid ""
-"<option>-V</option>, <option>--del-subuids</option>&nbsp;"
-"<replaceable>FIRST</replaceable>-<replaceable>LAST</replaceable>"
+"<option>-V</option>, <option>--del-subuids</option>&nbsp;<replaceable>FIRST</"
+"replaceable>-<replaceable>LAST</replaceable>"
 msgstr ""
 "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 "replaceable>|<replaceable>INTERVALLO</replaceable>"
 
-#: usermod.8.xml:406(para)
+#: usermod.8.xml:424(para)
 msgid "Remove a range of subordinate uids from the user's account."
 msgstr ""
 
-#: usermod.8.xml:409(para)
+#: usermod.8.xml:427(para)
 msgid ""
 "This option may be specified multiple times to remove multiple ranges to a "
 "users account. When both <option>--del-subuids</option> and <option>--add-"
@@ -1208,23 +1233,23 @@ msgid ""
 msgstr ""
 
 # type: IP
-#: usermod.8.xml:422(term)
+#: usermod.8.xml:440(term)
 #, fuzzy
 #| msgid ""
 #| "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 #| "replaceable>|<replaceable>RANGE</replaceable>"
 msgid ""
-"<option>-w</option>, <option>--add-subgids</option>&nbsp;"
-"<replaceable>FIRST</replaceable>-<replaceable>LAST</replaceable>"
+"<option>-w</option>, <option>--add-subgids</option>&nbsp;<replaceable>FIRST</"
+"replaceable>-<replaceable>LAST</replaceable>"
 msgstr ""
 "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 "replaceable>|<replaceable>INTERVALLO</replaceable>"
 
-#: usermod.8.xml:426(para)
+#: usermod.8.xml:444(para)
 msgid "Add a range of subordinate gids to the user's account."
 msgstr ""
 
-#: usermod.8.xml:432(para) usermod.8.xml:452(para)
+#: usermod.8.xml:450(para) usermod.8.xml:470(para)
 #, fuzzy
 #| msgid ""
 #| "No checks will be performed with regard to the <option>GID_MIN</option>, "
@@ -1241,25 +1266,25 @@ msgstr ""
 "filename>."
 
 # type: IP
-#: usermod.8.xml:440(term)
+#: usermod.8.xml:458(term)
 #, fuzzy
 #| msgid ""
 #| "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 #| "replaceable>|<replaceable>RANGE</replaceable>"
 msgid ""
-"<option>-W</option>, <option>--del-subgids</option>&nbsp;"
-"<replaceable>FIRST</replaceable>-<replaceable>LAST</replaceable>"
+"<option>-W</option>, <option>--del-subgids</option>&nbsp;<replaceable>FIRST</"
+"replaceable>-<replaceable>LAST</replaceable>"
 msgstr ""
 "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 "replaceable>|<replaceable>INTERVALLO</replaceable>"
 
-#: usermod.8.xml:444(para)
+#: usermod.8.xml:462(para)
 #, fuzzy
 #| msgid "Remove any SELinux user mapping for the user's login."
 msgid "Remove a range of subordinate gids from the user's account."
 msgstr "Rimuove tutti gli utenti SELinux assegnati al login utente."
 
-#: usermod.8.xml:447(para)
+#: usermod.8.xml:465(para)
 msgid ""
 "This option may be specified multiple times to remove multiple ranges to a "
 "users account. When both <option>--del-subgids</option> and <option>--add-"
@@ -1268,7 +1293,7 @@ msgid ""
 msgstr ""
 
 # type: IP
-#: usermod.8.xml:460(term) useradd.8.xml:506(term)
+#: usermod.8.xml:478(term) useradd.8.xml:524(term)
 msgid ""
 "<option>-Z</option>, <option>--selinux-user</option>&nbsp;"
 "<replaceable>SEUSER</replaceable>"
@@ -1276,12 +1301,12 @@ msgstr ""
 "<option>-Z</option>, <option>--selinux-user</option>&nbsp;"
 "<replaceable>UTENTESE</replaceable>"
 
-#: usermod.8.xml:464(para)
+#: usermod.8.xml:482(para)
 msgid "The new SELinux user for the user's login."
 msgstr "Il nuovo utente SELinux per il login dell'utente."
 
 # type: Plain text
-#: usermod.8.xml:467(para)
+#: usermod.8.xml:485(para)
 msgid ""
 "A blank <replaceable>SEUSER</replaceable> will remove the SELinux user "
 "mapping for user <replaceable>LOGIN</replaceable> (if any)."
@@ -1290,16 +1315,16 @@ msgstr ""
 "l'utente SELinux da <replaceable>LOGIN</replaceable> (se presente)."
 
 # type: SH
-#: usermod.8.xml:478(title) userdel.8.xml:281(title) useradd.8.xml:623(title)
-#: su.1.xml:331(title) shadow.3.xml:218(title) passwd.1.xml:372(title)
-#: newusers.8.xml:350(title) login.1.xml:260(title) lastlog.8.xml:216(title)
-#: groupdel.8.xml:116(title) groupadd.8.xml:257(title) gpasswd.1.xml:252(title)
+#: usermod.8.xml:496(title) userdel.8.xml:298(title) useradd.8.xml:641(title)
+#: su.1.xml:330(title) shadow.3.xml:218(title) passwd.1.xml:377(title)
+#: newusers.8.xml:350(title) login.1.xml:260(title) lastlog.8.xml:229(title)
+#: groupdel.8.xml:133(title) groupadd.8.xml:274(title) gpasswd.1.xml:252(title)
 #: faillog.8.xml:232(title) chpasswd.8.xml:231(title)
 #: chgpasswd.8.xml:186(title)
 msgid "CAVEATS"
 msgstr "AVVISI/CAVEAT"
 
-#: usermod.8.xml:479(para)
+#: usermod.8.xml:497(para)
 #, fuzzy
 #| msgid ""
 #| "You must make certain that the named user is not executing any processes "
@@ -1320,7 +1345,7 @@ msgstr ""
 "<command>usermod</command> effettua questo controllo in Linux, ma su altri "
 "sistemi controlla solo che non sia registrato come collegato in utmp."
 
-#: usermod.8.xml:486(para)
+#: usermod.8.xml:504(para)
 msgid ""
 "You must change the owner of any <command>crontab</command> files or "
 "<command>at</command> jobs manually."
@@ -1328,10 +1353,34 @@ msgstr ""
 "Si deve cambiare manualmente il proprietario di eventuali file "
 "<command>crontab</command> e compiti <command>at</command>."
 
-#: usermod.8.xml:490(para)
+#: usermod.8.xml:508(para)
 msgid "You must make any changes involving NIS on the NIS server."
 msgstr ""
 "Si devono apportare tutte le modifiche che riguardano NIS sul server NIS."
+
+# type: IP
+#: usermod.8.xml:33(term) useradd.8.xml:33(term) login.defs.5.xml:33(term)
+#: lastlog.8.xml:33(term)
+#, fuzzy
+#| msgid "<option>SYS_UID_MAX</option> (number)"
+msgid "<option>LASTLOG_UID_MAX</option> (number)"
+msgstr "<option>SYS_UID_MAX</option> (numerico)"
+
+#: usermod.8.xml:35(para) useradd.8.xml:35(para) login.defs.5.xml:35(para)
+#: lastlog.8.xml:35(para)
+msgid ""
+"Highest user ID number for which the lastlog entries should be updated. As "
+"higher user IDs are usually tracked by remote user identity and "
+"authentication services there is no need to create a huge sparse lastlog "
+"file for them."
+msgstr ""
+
+#: usermod.8.xml:41(para) useradd.8.xml:41(para) login.defs.5.xml:41(para)
+#: lastlog.8.xml:41(para)
+msgid ""
+"No <option>LASTLOG_UID_MAX</option> option present in the configuration "
+"means that there is no user ID limit for writing lastlog entries."
+msgstr ""
 
 # type: IP
 #: usermod.8.xml:32(term) userdel.8.xml:32(term) useradd.8.xml:32(term)
@@ -1504,7 +1553,7 @@ msgstr ""
 msgid ""
 "The default values for <option>SUB_GID_MIN</option>, <option>SUB_GID_MAX</"
 "option>, <option>SUB_GID_COUNT</option> are respectively 100000, 600100000 "
-"and 10000."
+"and 65536."
 msgstr ""
 "Il valore predefinito per <option>SYS_GID_MIN</option> (rispettivamente "
 "<option>SYS_GID_MAX</option>) è 101 (rispettivamente <option>GID_MIN</"
@@ -1553,7 +1602,7 @@ msgstr ""
 msgid ""
 "The default values for <option>SUB_UID_MIN</option>, <option>SUB_UID_MAX</"
 "option>, <option>SUB_UID_COUNT</option> are respectively 100000, 600100000 "
-"and 10000."
+"and 65536."
 msgstr ""
 "Il valore predefinito per <option>SYS_UID_MIN</option> (rispettivamente "
 "<option>SYS_UID_MAX</option>) è 101 (rispettivamente <option>UID_MIN</"
@@ -1612,51 +1661,51 @@ msgstr ""
 "non verrà creata automaticamente come /etc/tcb/user, ma verrà determinato in "
 "base all'UID dell'utente secondo questo algoritmo: <placeholder-1/>"
 
-#: usermod.8.xml:528(filename) userdel.8.xml:197(filename)
-#: useradd.8.xml:726(filename) su.1.xml:382(filename)
-#: pwconv.8.xml:253(filename) passwd.1.xml:423(filename)
+#: usermod.8.xml:547(filename) userdel.8.xml:214(filename)
+#: useradd.8.xml:745(filename) su.1.xml:381(filename)
+#: pwconv.8.xml:253(filename) passwd.1.xml:428(filename)
 #: newusers.8.xml:424(filename) login.access.5.xml:124(filename)
-#: login.1.xml:389(filename) groupmod.8.xml:220(filename)
-#: groupadd.8.xml:248(filename) chsh.1.xml:182(filename)
+#: login.1.xml:389(filename) groupmod.8.xml:237(filename)
+#: groupadd.8.xml:265(filename) chsh.1.xml:182(filename)
 #: chpasswd.8.xml:270(filename) chgpasswd.8.xml:228(filename)
 #: chfn.1.xml:210(filename)
 msgid "/etc/login.defs"
 msgstr "/etc/login.defs"
 
-#: usermod.8.xml:530(para) userdel.8.xml:199(para) useradd.8.xml:728(para)
-#: su.1.xml:384(para) pwconv.8.xml:255(para) passwd.1.xml:425(para)
+#: usermod.8.xml:549(para) userdel.8.xml:216(para) useradd.8.xml:747(para)
+#: su.1.xml:383(para) pwconv.8.xml:255(para) passwd.1.xml:430(para)
 #: newusers.8.xml:426(para) login.access.5.xml:126(para) login.1.xml:391(para)
-#: groupmod.8.xml:222(para) groupadd.8.xml:250(para) chsh.1.xml:184(para)
+#: groupmod.8.xml:239(para) groupadd.8.xml:267(para) chsh.1.xml:184(para)
 #: chpasswd.8.xml:272(para) chgpasswd.8.xml:230(para) chfn.1.xml:212(para)
 msgid "Shadow password suite configuration."
 msgstr "Configurazione del pacchetto password shadow"
 
-#: usermod.8.xml:546(filename) userdel.8.xml:215(filename)
-#: useradd.8.xml:714(filename) newusers.8.xml:436(filename)
+#: usermod.8.xml:565(filename) userdel.8.xml:232(filename)
+#: useradd.8.xml:733(filename) newusers.8.xml:436(filename)
 #, fuzzy
 #| msgid "/etc/suauth"
 msgid "/etc/subgid"
 msgstr "/etc/suauth"
 
-#: usermod.8.xml:548(para) userdel.8.xml:217(para) useradd.8.xml:716(para)
+#: usermod.8.xml:567(para) userdel.8.xml:234(para) useradd.8.xml:735(para)
 #: newusers.8.xml:438(para)
 msgid "Per user subordinate group IDs."
 msgstr ""
 
-#: usermod.8.xml:552(filename) userdel.8.xml:221(filename)
-#: useradd.8.xml:720(filename) newusers.8.xml:442(filename)
+#: usermod.8.xml:571(filename) userdel.8.xml:238(filename)
+#: useradd.8.xml:739(filename) newusers.8.xml:442(filename)
 #, fuzzy
 #| msgid "/etc/suauth"
 msgid "/etc/subuid"
 msgstr "/etc/suauth"
 
-#: usermod.8.xml:554(para) userdel.8.xml:223(para) useradd.8.xml:722(para)
+#: usermod.8.xml:573(para) userdel.8.xml:240(para) useradd.8.xml:741(para)
 #: newusers.8.xml:444(para)
 msgid "Per user subordinate user IDs."
 msgstr ""
 
 # type: Plain text
-#: usermod.8.xml:562(para)
+#: usermod.8.xml:581(para)
 #, fuzzy
 #| msgid ""
 #| "<citerefentry><refentrytitle>chfn</refentrytitle><manvolnum>1</"
@@ -1717,7 +1766,7 @@ msgstr ""
 "manvolnum></citerefentry>."
 
 #: userdel.8.xml:63(refentrytitle) userdel.8.xml:70(refname)
-#: userdel.8.xml:75(command) login.defs.5.xml:488(term)
+#: userdel.8.xml:75(command) login.defs.5.xml:496(term)
 msgid "userdel"
 msgstr "userdel"
 
@@ -1801,11 +1850,11 @@ msgstr ""
 "<option>MAIL_DIR</option> nel file <filename>login.defs</filename>."
 
 # type: IP
-#: userdel.8.xml:158(term)
+#: userdel.8.xml:175(term)
 msgid "<option>-Z</option>, <option>--selinux-user</option>"
 msgstr "<option>-Z</option>, <option>--selinux-user</option>"
 
-#: userdel.8.xml:162(para)
+#: userdel.8.xml:179(para)
 msgid "Remove any SELinux user mapping for the user's login."
 msgstr "Rimuove tutti gli utenti SELinux assegnati al login utente."
 
@@ -1921,34 +1970,34 @@ msgstr ""
 "nome dell'utente."
 
 # type: SH
-#: userdel.8.xml:230(title) useradd.8.xml:735(title) su.1.xml:391(title)
-#: pwck.8.xml:293(title) passwd.1.xml:438(title) grpck.8.xml:245(title)
-#: groupmod.8.xml:235(title) groupdel.8.xml:158(title)
-#: groupadd.8.xml:279(title) chage.1.xml:278(title)
+#: userdel.8.xml:247(title) useradd.8.xml:754(title) su.1.xml:390(title)
+#: pwck.8.xml:293(title) passwd.1.xml:443(title) grpck.8.xml:245(title)
+#: groupmod.8.xml:252(title) groupdel.8.xml:175(title)
+#: groupadd.8.xml:296(title) chage.1.xml:278(title)
 msgid "EXIT VALUES"
 msgstr "VALORI RESTITUITI"
 
 # type: IP
-#: userdel.8.xml:235(replaceable) useradd.8.xml:740(replaceable)
-#: su.1.xml:410(replaceable) pwck.8.xml:298(replaceable)
-#: passwd.1.xml:443(replaceable) grpck.8.xml:250(replaceable)
-#: groupmod.8.xml:240(replaceable) groupdel.8.xml:163(replaceable)
-#: groupadd.8.xml:284(replaceable) chage.1.xml:283(replaceable)
+#: userdel.8.xml:252(replaceable) useradd.8.xml:759(replaceable)
+#: su.1.xml:409(replaceable) pwck.8.xml:298(replaceable)
+#: passwd.1.xml:448(replaceable) grpck.8.xml:250(replaceable)
+#: groupmod.8.xml:257(replaceable) groupdel.8.xml:180(replaceable)
+#: groupadd.8.xml:301(replaceable) chage.1.xml:283(replaceable)
 msgid "0"
 msgstr "0"
 
 # type: Plain text
-#: userdel.8.xml:237(para) useradd.8.xml:742(para) pwck.8.xml:300(para)
-#: passwd.1.xml:445(para) grpck.8.xml:252(para) groupmod.8.xml:242(para)
-#: groupdel.8.xml:165(para) groupadd.8.xml:286(para) chage.1.xml:285(para)
+#: userdel.8.xml:254(para) useradd.8.xml:761(para) pwck.8.xml:300(para)
+#: passwd.1.xml:450(para) grpck.8.xml:252(para) groupdel.8.xml:182(para)
+#: groupadd.8.xml:303(para) chage.1.xml:285(para)
 msgid "success"
 msgstr "successo"
 
 # type: IP
-#: userdel.8.xml:241(replaceable) useradd.8.xml:746(replaceable)
-#: su.1.xml:75(manvolnum) su.1.xml:416(replaceable) sg.1.xml:59(manvolnum)
+#: userdel.8.xml:258(replaceable) useradd.8.xml:765(replaceable)
+#: su.1.xml:75(manvolnum) su.1.xml:415(replaceable) sg.1.xml:59(manvolnum)
 #: pwck.8.xml:304(replaceable) passwd.1.xml:65(manvolnum)
-#: passwd.1.xml:449(replaceable) newgrp.1.xml:59(manvolnum)
+#: passwd.1.xml:454(replaceable) newgrp.1.xml:59(manvolnum)
 #: login.1.xml:91(manvolnum) grpck.8.xml:256(replaceable)
 #: groups.1.xml:58(manvolnum) gpasswd.1.xml:63(manvolnum)
 #: expiry.1.xml:62(manvolnum) chsh.1.xml:61(manvolnum) chfn.1.xml:61(manvolnum)
@@ -1957,66 +2006,67 @@ msgid "1"
 msgstr "1"
 
 # type: Plain text
-#: userdel.8.xml:243(para) useradd.8.xml:748(para)
+#: userdel.8.xml:260(para) useradd.8.xml:767(para)
 msgid "can't update password file"
 msgstr "impossibile aggiornare il file delle password"
 
 # type: IP
-#: userdel.8.xml:247(replaceable) useradd.8.xml:752(replaceable)
-#: pwck.8.xml:310(replaceable) passwd.1.xml:455(replaceable)
-#: grpck.8.xml:262(replaceable) groupmod.8.xml:246(replaceable)
-#: groupdel.8.xml:169(replaceable) groupadd.8.xml:290(replaceable)
+#: userdel.8.xml:264(replaceable) useradd.8.xml:771(replaceable)
+#: pwck.8.xml:310(replaceable) passwd.1.xml:460(replaceable)
+#: grpck.8.xml:262(replaceable) groupmod.8.xml:263(replaceable)
+#: groupdel.8.xml:186(replaceable) groupadd.8.xml:307(replaceable)
 #: chage.1.xml:295(replaceable)
 msgid "2"
 msgstr "2"
 
 # type: Plain text
-#: userdel.8.xml:249(para) useradd.8.xml:754(para) pwck.8.xml:306(para)
-#: grpck.8.xml:258(para) groupmod.8.xml:248(para) groupdel.8.xml:171(para)
-#: groupadd.8.xml:292(para) chage.1.xml:297(para)
+#: userdel.8.xml:266(para) useradd.8.xml:773(para) pwck.8.xml:306(para)
+#: grpck.8.xml:258(para) groupdel.8.xml:188(para) groupadd.8.xml:309(para)
+#: chage.1.xml:297(para)
 msgid "invalid command syntax"
 msgstr "sintassi del comando errata"
 
-#: userdel.8.xml:253(replaceable) useradd.8.xml:770(replaceable)
-#: pwck.8.xml:334(replaceable) passwd.1.xml:479(replaceable)
-#: groupmod.8.xml:264(replaceable) groupdel.8.xml:175(replaceable)
+#: userdel.8.xml:270(replaceable) useradd.8.xml:789(replaceable)
+#: pwck.8.xml:334(replaceable) passwd.1.xml:484(replaceable)
+#: groupmod.8.xml:281(replaceable) groupdel.8.xml:192(replaceable)
 msgid "6"
 msgstr "6"
 
 # type: Plain text
-#: userdel.8.xml:255(para)
+#: userdel.8.xml:272(para)
 msgid "specified user doesn't exist"
 msgstr "l'utente specificato non esiste"
 
-#: userdel.8.xml:261(para)
+#: userdel.8.xml:278(para)
 msgid "user currently logged in"
 msgstr "utente attualmente connesso al sistema"
 
 # type: IP
-#: userdel.8.xml:265(replaceable) useradd.8.xml:782(replaceable)
-#: groupmod.8.xml:276(replaceable) groupdel.8.xml:187(replaceable)
-#: groupadd.8.xml:314(replaceable)
+#: userdel.8.xml:282(replaceable) useradd.8.xml:801(replaceable)
+#: groupmod.8.xml:293(replaceable) groupdel.8.xml:204(replaceable)
+#: groupadd.8.xml:331(replaceable)
 msgid "10"
 msgstr "10"
 
 # type: Plain text
-#: userdel.8.xml:267(para) useradd.8.xml:784(para) groupmod.8.xml:278(para)
-#: groupdel.8.xml:189(para) groupadd.8.xml:316(para)
+#: userdel.8.xml:284(para) useradd.8.xml:803(para) groupdel.8.xml:206(para)
+#: groupadd.8.xml:333(para)
 msgid "can't update group file"
 msgstr "non è possibile aggiornare il file group"
 
 # type: IP
-#: userdel.8.xml:271(replaceable) useradd.8.xml:788(replaceable)
+#: userdel.8.xml:288(replaceable) useradd.8.xml:807(replaceable)
+#: groupmod.8.xml:305(replaceable)
 msgid "12"
 msgstr "12"
 
 # type: Plain text
-#: userdel.8.xml:273(para)
+#: userdel.8.xml:290(para)
 msgid "can't remove home directory"
 msgstr "non è possibile cancellare la directory home"
 
 # type: TP
-#: userdel.8.xml:231(para)
+#: userdel.8.xml:248(para)
 msgid ""
 "The <command>userdel</command> command exits with the following values: "
 "<placeholder-1/>"
@@ -2024,7 +2074,7 @@ msgstr ""
 "Il comando <command>userdel</command> esce con i seguenti valori: "
 "<placeholder-1/>"
 
-#: userdel.8.xml:282(para)
+#: userdel.8.xml:299(para)
 msgid ""
 "<command>userdel</command> will not allow you to remove an account if there "
 "are running processes which belong to this account. In that case, you may "
@@ -2039,7 +2089,7 @@ msgstr ""
 "cancellazione dell'account."
 
 # type: Plain text
-#: userdel.8.xml:289(para)
+#: userdel.8.xml:306(para)
 msgid ""
 "You should manually check all file systems to ensure that no files remain "
 "owned by this user."
@@ -2048,7 +2098,7 @@ msgstr ""
 "rimanga nessun file di proprietà di questo utente."
 
 # type: Plain text
-#: userdel.8.xml:293(para)
+#: userdel.8.xml:310(para)
 msgid ""
 "You may not remove any NIS attributes on a NIS client. This must be "
 "performed on the NIS server."
@@ -2056,7 +2106,7 @@ msgstr ""
 "Non è possibile rimuovere nessun attributo NIS su un client NIS. Questo deve "
 "essere fatto sul server NIS."
 
-#: userdel.8.xml:296(para)
+#: userdel.8.xml:313(para)
 msgid ""
 "If <option>USERGROUPS_ENAB</option> is defined to <emphasis remap=\"I\">yes</"
 "emphasis> in <filename>/etc/login.defs</filename>, <command>userdel</"
@@ -2075,7 +2125,7 @@ msgstr ""
 "L'opzione <option>-f</option> forza la cancellazione di questo gruppo."
 
 # type: Plain text
-#: userdel.8.xml:309(para)
+#: userdel.8.xml:326(para)
 #, fuzzy
 #| msgid ""
 #| "<citerefentry><refentrytitle>chfn</refentrytitle><manvolnum>1</"
@@ -2133,25 +2183,25 @@ msgstr ""
 "<citerefentry><refentrytitle>userdel</refentrytitle><manvolnum>8</"
 "manvolnum></citerefentry>."
 
-#: useradd.8.xml:74(refentrytitle) useradd.8.xml:81(refname)
-#: useradd.8.xml:86(command) useradd.8.xml:93(command)
-#: useradd.8.xml:97(command) login.defs.5.xml:472(term)
+#: useradd.8.xml:75(refentrytitle) useradd.8.xml:82(refname)
+#: useradd.8.xml:87(command) useradd.8.xml:94(command)
+#: useradd.8.xml:98(command) login.defs.5.xml:479(term)
 msgid "useradd"
 msgstr "useradd"
 
 # type: Plain text
-#: useradd.8.xml:82(refpurpose)
+#: useradd.8.xml:83(refpurpose)
 msgid "create a new user or update default new user information"
 msgstr ""
 "crea un nuovo utente o aggiorna le informazioni predefinite per i nuovi "
 "utenti"
 
-#: useradd.8.xml:94(arg) useradd.8.xml:98(arg)
+#: useradd.8.xml:95(arg) useradd.8.xml:99(arg)
 msgid "-D"
 msgstr "-D"
 
 # type: Plain text
-#: useradd.8.xml:107(para)
+#: useradd.8.xml:108(para)
 msgid ""
 "When invoked without the <option>-D</option> option, the <command>useradd</"
 "command> command creates a new user account using the values specified on "
@@ -2167,7 +2217,7 @@ msgstr ""
 "command> aggiornerà i file di sistema che lo necessitano, creerà la home "
 "directory, e lì verranno copiati i file iniziali."
 
-#: useradd.8.xml:116(para)
+#: useradd.8.xml:117(para)
 msgid ""
 "By default, a group will also be created for the new user (see <option>-g</"
 "option>, <option>-N</option>, <option>-U</option>, and "
@@ -2178,12 +2228,12 @@ msgstr ""
 "<option>USERGROUPS_ENAB</option>).\""
 
 # type: Plain text
-#: useradd.8.xml:125(para)
+#: useradd.8.xml:126(para)
 msgid "The options which apply to the <command>useradd</command> command are:"
 msgstr "Il comando <command>useradd</command> accetta le seguenti opzioni:"
 
 # type: TP
-#: useradd.8.xml:129(term) useradd.8.xml:530(term)
+#: useradd.8.xml:130(term) useradd.8.xml:548(term)
 msgid ""
 "<option>-b</option>, <option>--base-dir</option>&nbsp;<replaceable>BASE_DIR</"
 "replaceable>"
@@ -2191,7 +2241,7 @@ msgstr ""
 "<option>-b</option>, <option>--base-dir</option>&nbsp;<replaceable>BASE_DIR</"
 "replaceable>"
 
-#: useradd.8.xml:133(para)
+#: useradd.8.xml:134(para)
 msgid ""
 "The default base directory for the system if <option>-d</option>&nbsp;"
 "<replaceable>HOME_DIR</replaceable> is not specified. <replaceable>BASE_DIR</"
@@ -2205,7 +2255,7 @@ msgstr ""
 "dell'account per definire la directory home. Se l'opzione <option>-m</"
 "option> non è usata, <replaceable>BASE_DIR</replaceable> deve esistere."
 
-#: useradd.8.xml:140(para)
+#: useradd.8.xml:141(para)
 msgid ""
 "If this option is not specified, <command>useradd</command> will use the "
 "base directory specified by the <option>HOME</option> variable in <filename>/"
@@ -2216,7 +2266,7 @@ msgstr ""
 "<filename>/etc/default/useradd</filename> oppure la costante <filename>/"
 "home</filename>."
 
-#: useradd.8.xml:154(para)
+#: useradd.8.xml:155(para)
 msgid ""
 "Any text string. It is generally a short description of the login, and is "
 "currently used as the field for the user's full name."
@@ -2225,7 +2275,7 @@ msgstr ""
 "attualmente usato come nome completo dell'utente."
 
 # type: TP
-#: useradd.8.xml:162(term)
+#: useradd.8.xml:163(term)
 msgid ""
 "<option>-d</option>, <option>--home-dir</option>&nbsp;<replaceable>HOME_DIR</"
 "replaceable>"
@@ -2234,7 +2284,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: useradd.8.xml:166(para)
+#: useradd.8.xml:167(para)
 msgid ""
 "The new user will be created using <replaceable>HOME_DIR</replaceable> as "
 "the value for the user's login directory. The default is to append the "
@@ -2251,16 +2301,16 @@ msgstr ""
 "replaceable> esista, ma se non ci fosse non verrà creata."
 
 # type: IP
-#: useradd.8.xml:178(term)
+#: useradd.8.xml:179(term)
 msgid "<option>-D</option>, <option>--defaults</option>"
 msgstr "<option>-D</option>, <option>--defaults</option>"
 
 # type: SS
-#: useradd.8.xml:182(para)
+#: useradd.8.xml:183(para)
 msgid "See below, the subsection \"Changing the default values\"."
 msgstr "Vedere oltre, la sezione «Cambiare i valori predefiniti»."
 
-#: useradd.8.xml:196(para)
+#: useradd.8.xml:197(para)
 msgid ""
 "If not specified, <command>useradd</command> will use the default expiry "
 "date specified by the <option>EXPIRE</option> variable in <filename>/etc/"
@@ -2272,7 +2322,7 @@ msgstr ""
 "scadenza)."
 
 # type: Plain text
-#: useradd.8.xml:209(para)
+#: useradd.8.xml:210(para)
 msgid ""
 "The number of days after a password expires until the account is permanently "
 "disabled. A value of 0 disables the account as soon as the password has "
@@ -2284,7 +2334,7 @@ msgstr ""
 "funzionalità."
 
 # type: Plain text
-#: useradd.8.xml:215(para)
+#: useradd.8.xml:216(para)
 msgid ""
 "If not specified, <command>useradd</command> will use the default inactivity "
 "period specified by the <option>INACTIVE</option> variable in <filename>/etc/"
@@ -2296,7 +2346,7 @@ msgstr ""
 "assente)."
 
 # type: Plain text
-#: useradd.8.xml:228(para)
+#: useradd.8.xml:229(para)
 msgid ""
 "The group name or number of the user's initial login group. The group name "
 "must exist. A group number must refer to an already existing group."
@@ -2305,7 +2355,7 @@ msgstr ""
 "del gruppo deve esistere. Un numero di gruppo deve riferirsi ad un gruppo "
 "già esistente."
 
-#: useradd.8.xml:233(para)
+#: useradd.8.xml:234(para)
 msgid ""
 "If not specified, the behavior of <command>useradd</command> will depend on "
 "the <option>USERGROUPS_ENAB</option> variable in <filename>/etc/login.defs</"
@@ -2331,7 +2381,7 @@ msgstr ""
 "specificato."
 
 # type: Plain text
-#: useradd.8.xml:255(para)
+#: useradd.8.xml:256(para)
 msgid ""
 "A list of supplementary groups which the user is also a member of. Each "
 "group is separated from the next by a comma, with no intervening whitespace. "
@@ -2346,7 +2396,7 @@ msgstr ""
 "l'utente appartenga solo al gruppo iniziale."
 
 # type: IP
-#: useradd.8.xml:272(term)
+#: useradd.8.xml:273(term)
 msgid ""
 "<option>-k</option>, <option>--skel</option>&nbsp;<replaceable>SKEL_DIR</"
 "replaceable>"
@@ -2354,7 +2404,7 @@ msgstr ""
 "<option>-k</option>, <option>--skel</option>&nbsp;<replaceable>SKEL_DIR</"
 "replaceable>"
 
-#: useradd.8.xml:276(para)
+#: useradd.8.xml:277(para)
 msgid ""
 "The skeleton directory, which contains files and directories to be copied in "
 "the user's home directory, when the home directory is created by "
@@ -2364,7 +2414,7 @@ msgstr ""
 "directory home dell'utente quando viene creata da <command>useradd</command>."
 
 # type: IP
-#: useradd.8.xml:281(para)
+#: useradd.8.xml:282(para)
 msgid ""
 "This option is only valid if the <option>-m</option> (or <option>--create-"
 "home</option>) option is specified."
@@ -2372,7 +2422,7 @@ msgstr ""
 "Questa opzione è valida solo se anche l'opzione <option>-m</option> (o "
 "<option>--create-home</option>) è stata specificata."
 
-#: useradd.8.xml:285(para)
+#: useradd.8.xml:286(para)
 msgid ""
 "If this option is not set, the skeleton directory is defined by the "
 "<option>SKEL</option> variable in <filename>/etc/default/useradd</filename> "
@@ -2382,11 +2432,11 @@ msgstr ""
 "variabile <option>SKEL</option> nel file <filename>/etc/default/useradd</"
 "filename> o, altrimenti, vale <filename>/etc/skel</filename>."
 
-#: useradd.8.xml:291(para)
+#: useradd.8.xml:292(para)
 msgid "If possible, the ACLs and extended attributes are copied."
 msgstr "Se possibile vengono copiate le ACL e gli attributi estesi."
 
-#: useradd.8.xml:297(term) groupadd.8.xml:137(term)
+#: useradd.8.xml:298(term) groupadd.8.xml:137(term)
 msgid ""
 "<option>-K</option>, <option>--key</option>&nbsp;<replaceable>KEY</"
 "replaceable>=<replaceable>VALUE</replaceable>"
@@ -2394,7 +2444,7 @@ msgstr ""
 "<option>-K</option>, <option>--key</option>&nbsp;<replaceable>KEY</"
 "replaceable>=<replaceable>VALUE</replaceable>."
 
-#: useradd.8.xml:301(para)
+#: useradd.8.xml:302(para)
 #, fuzzy
 #| msgid ""
 #| "Overrides <filename>/etc/login.defs</filename> defaults (<option>UID_MIN</"
@@ -2432,15 +2482,15 @@ msgstr ""
 "<replaceable>UID_MAX</replaceable>=<replaceable>499</replaceable>"
 
 # type: IP
-#: useradd.8.xml:322(term)
+#: useradd.8.xml:323(term)
 msgid "<option>-l</option>, <option>--no-log-init</option>"
 msgstr "<option>-l</option>, <option>--no-log-init</option>"
 
-#: useradd.8.xml:324(para)
+#: useradd.8.xml:325(para)
 msgid "Do not add the user to the lastlog and faillog databases."
 msgstr "Non aggiunge l'utente ai database «lastlog» e «faillog»."
 
-#: useradd.8.xml:327(para)
+#: useradd.8.xml:328(para)
 #, fuzzy
 #| msgid ""
 #| "By default, the user's entries in the lastlog and faillog databases are "
@@ -2454,11 +2504,11 @@ msgstr ""
 "precedenza."
 
 # type: IP
-#: useradd.8.xml:335(term)
+#: useradd.8.xml:336(term)
 msgid "<option>-m</option>, <option>--create-home</option>"
 msgstr "<option>-m</option>, <option>--create-home</option>"
 
-#: useradd.8.xml:339(para)
+#: useradd.8.xml:340(para)
 msgid ""
 "Create the user's home directory if it does not exist. The files and "
 "directories contained in the skeleton directory (which can be defined with "
@@ -2468,7 +2518,7 @@ msgstr ""
 "directory contenuti nella directory «skeleton» (che può essere definita con "
 "l'opzione <option>-k</option>) vengono copiati nella directory home."
 
-#: useradd.8.xml:345(para)
+#: useradd.8.xml:346(para)
 msgid ""
 "By default, if this option is not specified and <option>CREATE_HOME</option> "
 "is not enabled, no home directories are created."
@@ -2477,13 +2527,13 @@ msgstr ""
 "<option>CREATE_HOME</option>, la directory non viene creata."
 
 # type: IP
-#: useradd.8.xml:353(term)
+#: useradd.8.xml:354(term)
 #, fuzzy
 #| msgid "<option>-m</option>, <option>--create-home</option>"
 msgid "<option>-M</option>, <option>--no-create-home</option>"
 msgstr "<option>-m</option>, <option>--create-home</option>"
 
-#: useradd.8.xml:357(para)
+#: useradd.8.xml:358(para)
 msgid ""
 "Do no create the user's home directory, even if the system wide setting from "
 "<filename>/etc/login.defs</filename> (<option>CREATE_HOME</option>) is set "
@@ -2494,11 +2544,11 @@ msgstr ""
 "option>) sia impostata a <replaceable>yes</replaceable>."
 
 # type: TP
-#: useradd.8.xml:366(term)
+#: useradd.8.xml:367(term)
 msgid "<option>-N</option>, <option>--no-user-group</option>"
 msgstr "<option>-N</option>, <option>--no-user-group</option>"
 
-#: useradd.8.xml:370(para)
+#: useradd.8.xml:371(para)
 msgid ""
 "Do not create a group with the same name as the user, but add the user to "
 "the group specified by the <option>-g</option> option or by the "
@@ -2508,7 +2558,7 @@ msgstr ""
 "gruppo specificato con l'opzione <option>-g</option> o tramite la variabile "
 "<option>GROUP</option> nel file <filename>/etc/default/useradd</filename>."
 
-#: useradd.8.xml:376(para) useradd.8.xml:497(para)
+#: useradd.8.xml:377(para) useradd.8.xml:515(para)
 msgid ""
 "The default behavior (if the <option>-g</option>, <option>-N</option>, and "
 "<option>-U</option> options are not specified) is defined by the "
@@ -2520,19 +2570,19 @@ msgstr ""
 "variabile <option>USERGROUPS_ENAB</option> nel file <filename>/etc/login."
 "defs</filename>."
 
-#: useradd.8.xml:389(para)
+#: useradd.8.xml:390(para)
 msgid "Allow the creation of a user account with a duplicate (non-unique) UID."
 msgstr "Permette la creazione di un utente con un UID duplicato (non unico)."
 
 # type: IP
-#: useradd.8.xml:390(para)
+#: useradd.8.xml:391(para)
 msgid ""
 "This option is only valid in combination with the <option>-u</option> option."
 msgstr ""
 "Questa opzione è valida solo congiuntamente all'opzione <option>-u</option>."
 
 # type: Plain text
-#: useradd.8.xml:401(para) groupadd.8.xml:171(para)
+#: useradd.8.xml:402(para) groupadd.8.xml:171(para)
 msgid ""
 "The encrypted password, as returned by <citerefentry><refentrytitle>crypt</"
 "refentrytitle><manvolnum>3</manvolnum></citerefentry>. The default is to "
@@ -2543,15 +2593,15 @@ msgstr ""
 "predefinito è di disabilitare la password."
 
 # type: IP
-#: useradd.8.xml:418(term) newusers.8.xml:289(term) groupadd.8.xml:188(term)
+#: useradd.8.xml:419(term) newusers.8.xml:289(term) groupadd.8.xml:188(term)
 msgid "<option>-r</option>, <option>--system</option>"
 msgstr "<option>-r</option>, <option>--system</option>"
 
-#: useradd.8.xml:422(para) newusers.8.xml:293(para)
+#: useradd.8.xml:423(para) newusers.8.xml:293(para)
 msgid "Create a system account."
 msgstr "Crea un account di sistema."
 
-#: useradd.8.xml:425(para)
+#: useradd.8.xml:426(para)
 msgid ""
 "System users will be created with no aging information in <filename>/etc/"
 "shadow</filename>, and their numeric identifiers are chosen in the "
@@ -2567,7 +2617,7 @@ msgstr ""
 "<option>UID_MAX</option> (e le loro controparti <option>GID</option> per la "
 "creazione dei gruppi)."
 
-#: useradd.8.xml:434(para)
+#: useradd.8.xml:435(para)
 #, fuzzy
 #| msgid ""
 #| "Note that <command>useradd</command> will not create a home directory for "
@@ -2589,7 +2639,7 @@ msgstr ""
 "account di sistema."
 
 # type: Plain text
-#: useradd.8.xml:461(para)
+#: useradd.8.xml:479(para)
 msgid ""
 "The name of the user's login shell. The default is to leave this field "
 "blank, which causes the system to select the default login shell specified "
@@ -2602,7 +2652,7 @@ msgstr ""
 "<filename>/etc/default/useradd</filename>, oppure un testo vuoto."
 
 # type: Plain text
-#: useradd.8.xml:475(para)
+#: useradd.8.xml:493(para)
 msgid ""
 "The numerical value of the user's ID. This value must be unique, unless the "
 "<option>-o</option> option is used. The value must be non-negative. The "
@@ -2616,7 +2666,7 @@ msgstr ""
 "a qualunque altro utente."
 
 # type: Plain text
-#: useradd.8.xml:482(para)
+#: useradd.8.xml:500(para)
 msgid ""
 "See also the <option>-r</option> option and the <option>UID_MAX</option> "
 "description."
@@ -2625,11 +2675,11 @@ msgstr ""
 "<option>UID_MAX</option>"
 
 # type: TP
-#: useradd.8.xml:489(term)
+#: useradd.8.xml:507(term)
 msgid "<option>-U</option>, <option>--user-group</option>"
 msgstr "<option>-U</option>, <option>--user-group</option>"
 
-#: useradd.8.xml:493(para)
+#: useradd.8.xml:511(para)
 msgid ""
 "Create a group with the same name as the user, and add the user to this "
 "group."
@@ -2638,7 +2688,7 @@ msgstr ""
 "stesso."
 
 # type: Plain text
-#: useradd.8.xml:510(para)
+#: useradd.8.xml:528(para)
 msgid ""
 "The SELinux user for the user's login. The default is to leave this field "
 "blank, which causes the system to select the default SELinux user."
@@ -2647,12 +2697,12 @@ msgstr ""
 "in modo che il sistema selezioni automaticamente l'utente SELinux."
 
 # type: SS
-#: useradd.8.xml:520(title)
+#: useradd.8.xml:538(title)
 msgid "Changing the default values"
 msgstr "Cambiare i valori predefiniti"
 
 # type: Plain text
-#: useradd.8.xml:521(para)
+#: useradd.8.xml:539(para)
 msgid ""
 "When invoked with only the <option>-D</option> option, <command>useradd</"
 "command> will display the current default values. When invoked with <option>-"
@@ -2666,7 +2716,7 @@ msgstr ""
 "valide sono:"
 
 # type: Plain text
-#: useradd.8.xml:534(para)
+#: useradd.8.xml:552(para)
 msgid ""
 "The path prefix for a new user's home directory. The user's name will be "
 "affixed to the end of <replaceable>BASE_DIR</replaceable> to form the new "
@@ -2678,7 +2728,7 @@ msgstr ""
 "per creare il nome della nuova directory home, a meno che non venga usata "
 "l'opzione <option>-d</option> quando si crea un nuovo account."
 
-#: useradd.8.xml:541(para)
+#: useradd.8.xml:559(para)
 msgid ""
 "This option sets the <option>HOME</option> variable in <filename>/etc/"
 "default/useradd</filename>."
@@ -2687,11 +2737,11 @@ msgstr ""
 "<filename>/etc/default/useradd</filename>."
 
 # type: Plain text
-#: useradd.8.xml:552(para)
+#: useradd.8.xml:570(para)
 msgid "The date on which the user account is disabled."
 msgstr "La data in cui l'account dell'utente verrà disabilitato."
 
-#: useradd.8.xml:553(para)
+#: useradd.8.xml:571(para)
 msgid ""
 "This option sets the <option>EXPIRE</option> variable in <filename>/etc/"
 "default/useradd</filename>."
@@ -2700,7 +2750,7 @@ msgstr ""
 "<filename>/etc/default/useradd</filename>."
 
 # type: Plain text
-#: useradd.8.xml:564(para)
+#: useradd.8.xml:582(para)
 msgid ""
 "The number of days after a password has expired before the account will be "
 "disabled."
@@ -2708,7 +2758,7 @@ msgstr ""
 "Il numero di giorni dopo la scadenza di una password prima che l'account "
 "venga disabilitato."
 
-#: useradd.8.xml:568(para)
+#: useradd.8.xml:586(para)
 msgid ""
 "This option sets the <option>INACTIVE</option> variable in <filename>/etc/"
 "default/useradd</filename>."
@@ -2716,7 +2766,7 @@ msgstr ""
 "Questa opzione imposta la variabile <option>INACTIVE</option> del file "
 "<filename>/etc/default/useradd</filename>."
 
-#: useradd.8.xml:579(para)
+#: useradd.8.xml:597(para)
 #, fuzzy
 #| msgid ""
 #| "The group name or ID for a new user's initial group (when the <option>-"
@@ -2737,7 +2787,7 @@ msgstr ""
 "replaceable> nel file <filename>/etc/login.defs</filename>). Il gruppo "
 "indicato deve esistere, anche se viene utilizzato l'ID numerico."
 
-#: useradd.8.xml:588(para)
+#: useradd.8.xml:606(para)
 msgid ""
 "This option sets the <option>GROUP</option> variable in <filename>/etc/"
 "default/useradd</filename>."
@@ -2745,11 +2795,11 @@ msgstr ""
 "Questa opzione imposta la variabile <option>GROUP</option> nel file "
 "<filename>/etc/default/useradd</filename>."
 
-#: useradd.8.xml:599(para)
+#: useradd.8.xml:617(para)
 msgid "The name of a new user's login shell."
 msgstr "Il nome della shell di login per il nuovo utente."
 
-#: useradd.8.xml:602(para)
+#: useradd.8.xml:620(para)
 msgid ""
 "This option sets the <option>SHELL</option> variable in <filename>/etc/"
 "default/useradd</filename>."
@@ -2758,12 +2808,12 @@ msgstr ""
 "<filename>/etc/default/useradd</filename>."
 
 # type: SH
-#: useradd.8.xml:614(title)
+#: useradd.8.xml:632(title)
 msgid "NOTES"
 msgstr "NOTE"
 
 # type: Plain text
-#: useradd.8.xml:615(para)
+#: useradd.8.xml:633(para)
 msgid ""
 "The system administrator is responsible for placing the default user files "
 "in the <filename>/etc/skel/</filename> directory (or any other skeleton "
@@ -2776,7 +2826,7 @@ msgstr ""
 "filename> o nella riga di comando)."
 
 # type: Plain text
-#: useradd.8.xml:624(para)
+#: useradd.8.xml:642(para)
 msgid ""
 "You may not add a user to a NIS or LDAP group. This must be performed on the "
 "corresponding server."
@@ -2784,7 +2834,7 @@ msgstr ""
 "Non è possibile aggiungere un utente ad un gruppo NIS o LDAP. Questo deve "
 "essere fatto sul server corrispondente."
 
-#: useradd.8.xml:629(para)
+#: useradd.8.xml:647(para)
 msgid ""
 "Similarly, if the username already exists in an external user database such "
 "as NIS or LDAP, <command>useradd</command> will deny the user account "
@@ -2793,7 +2843,7 @@ msgstr ""
 "Analogamente, se il nome utente esiste già in un database esterno come NIS o "
 "LDAP, <command>useradd</command> bloccherà la creazione dell'account."
 
-#: useradd.8.xml:635(para)
+#: useradd.8.xml:653(para)
 msgid ""
 "Usernames must start with a lower case letter or an underscore, followed by "
 "lower case letters, digits, underscores, or dashes. They can end with a "
@@ -2804,7 +2854,7 @@ msgstr ""
 "Possono terminare con il simbolo del dollaro. In termini di espressioni "
 "regolari: [a-z_][a-z0-9_-]*[$]?"
 
-#: useradd.8.xml:641(para)
+#: useradd.8.xml:659(para)
 msgid "Usernames may only be up to 32 characters long."
 msgstr "I nomi utente non possono eccedere i 32 caratteri di lunghezza."
 
@@ -3059,87 +3109,85 @@ msgstr ""
 "predefinito."
 
 # type: Plain text
-#: useradd.8.xml:702(filename)
+#: useradd.8.xml:721(filename)
 msgid "/etc/default/useradd"
 msgstr "/etc/default/useradd"
 
-#: useradd.8.xml:704(para)
+#: useradd.8.xml:723(para)
 msgid "Default values for account creation."
 msgstr "Valori predefiniti per la creazione dell'account."
 
-#: useradd.8.xml:708(filename)
+#: useradd.8.xml:727(filename)
 msgid "/etc/skel/"
 msgstr "/etc/skel/"
 
 # type: Plain text
-#: useradd.8.xml:710(para)
+#: useradd.8.xml:729(para)
 msgid "Directory containing default files."
 msgstr "Directory contenente i file predefiniti."
 
 # type: IP
-#: useradd.8.xml:758(replaceable) shadow.3.xml:58(manvolnum)
-#: pwck.8.xml:316(replaceable) passwd.1.xml:461(replaceable)
-#: grpck.8.xml:268(replaceable) groupmod.8.xml:252(replaceable)
-#: groupadd.8.xml:296(replaceable)
+#: useradd.8.xml:777(replaceable) shadow.3.xml:58(manvolnum)
+#: pwck.8.xml:316(replaceable) passwd.1.xml:466(replaceable)
+#: grpck.8.xml:268(replaceable) groupmod.8.xml:269(replaceable)
+#: groupadd.8.xml:313(replaceable)
 msgid "3"
 msgstr "3"
 
-#: useradd.8.xml:760(para) passwd.1.xml:481(para) groupmod.8.xml:254(para)
-#: groupadd.8.xml:298(para)
+#: useradd.8.xml:779(para) passwd.1.xml:486(para) groupadd.8.xml:315(para)
 msgid "invalid argument to option"
 msgstr "argomento non valido per l'opzione"
 
 # type: IP
-#: useradd.8.xml:764(replaceable) pwck.8.xml:322(replaceable)
-#: passwd.1.xml:467(replaceable) grpck.8.xml:274(replaceable)
-#: groupmod.8.xml:258(replaceable) groupadd.8.xml:302(replaceable)
+#: useradd.8.xml:783(replaceable) pwck.8.xml:322(replaceable)
+#: passwd.1.xml:472(replaceable) grpck.8.xml:274(replaceable)
+#: groupmod.8.xml:275(replaceable) groupadd.8.xml:319(replaceable)
 msgid "4"
 msgstr "4"
 
-#: useradd.8.xml:766(para)
+#: useradd.8.xml:785(para)
 msgid "UID already in use (and no <option>-o</option>)"
 msgstr "UID già in uso (e <option>-o</option> assente)"
 
 # type: Plain text
-#: useradd.8.xml:772(para) groupmod.8.xml:260(para) groupmod.8.xml:266(para)
-#: groupdel.8.xml:177(para)
+#: useradd.8.xml:791(para) groupdel.8.xml:194(para)
 msgid "specified group doesn't exist"
 msgstr "il gruppo specificato non esiste"
 
-#: useradd.8.xml:776(replaceable) groupmod.8.xml:270(replaceable)
-#: groupadd.8.xml:308(replaceable)
+#: useradd.8.xml:795(replaceable) groupmod.8.xml:287(replaceable)
+#: groupadd.8.xml:325(replaceable)
 msgid "9"
 msgstr "9"
 
-#: useradd.8.xml:778(para)
+#: useradd.8.xml:797(para)
 msgid "username already in use"
 msgstr "nome utente già in uso"
 
 # type: Plain text
-#: useradd.8.xml:790(para)
+#: useradd.8.xml:809(para)
 msgid "can't create home directory"
 msgstr "non è possibile creare la directory home"
 
 # type: IP
-#: useradd.8.xml:794(replaceable)
+#: useradd.8.xml:813(replaceable)
 #, fuzzy
 #| msgid "1"
 msgid "14"
 msgstr "1"
 
-#: useradd.8.xml:796(para)
+#: useradd.8.xml:815(para)
 msgid "can't update SELinux user mapping"
 msgstr ""
 
 # type: TP
-#: useradd.8.xml:736(para)
+#: useradd.8.xml:755(para)
 msgid ""
 "The <command>useradd</command> command exits with the following values: "
 "<placeholder-1/>"
 msgstr "Il comando <command>useradd</command> restituisce i seguenti valori:"
 
 # type: Plain text
-#: useradd.8.xml:805(para)
+#: useradd.8.xml:824(para)
 #, fuzzy
 #| msgid ""
 #| "<citerefentry><refentrytitle>chfn</refentrytitle><manvolnum>1</"
@@ -3211,8 +3259,8 @@ msgstr "suauth"
 # type: IP
 #: suauth.5.xml:58(manvolnum) shadow.5.xml:58(manvolnum)
 #: pwck.8.xml:328(replaceable) porttime.5.xml:58(manvolnum)
-#: passwd.5.xml:58(manvolnum) passwd.1.xml:473(replaceable)
-#: login.defs.5.xml:123(manvolnum) login.access.5.xml:59(manvolnum)
+#: passwd.5.xml:58(manvolnum) passwd.1.xml:478(replaceable)
+#: login.defs.5.xml:124(manvolnum) login.access.5.xml:59(manvolnum)
 #: limits.5.xml:60(manvolnum) gshadow.5.xml:47(manvolnum)
 #: grpck.8.xml:280(replaceable) faillog.5.xml:58(manvolnum)
 msgid "5"
@@ -3220,7 +3268,7 @@ msgstr "5"
 
 #: suauth.5.xml:59(refmiscinfo) shadow.5.xml:59(refmiscinfo)
 #: porttime.5.xml:59(refmiscinfo) passwd.5.xml:59(refmiscinfo)
-#: login.defs.5.xml:124(refmiscinfo) login.access.5.xml:60(refmiscinfo)
+#: login.defs.5.xml:125(refmiscinfo) login.access.5.xml:60(refmiscinfo)
 #: limits.5.xml:61(refmiscinfo) gshadow.5.xml:48(refmiscinfo)
 #: faillog.5.xml:59(refmiscinfo)
 msgid "File Formats and Conversions"
@@ -3429,7 +3477,7 @@ msgstr ""
 "    "
 
 # type: SH
-#: suauth.5.xml:203(title) pwconv.8.xml:216(title) login.defs.5.xml:518(title)
+#: suauth.5.xml:203(title) pwconv.8.xml:216(title) login.defs.5.xml:527(title)
 msgid "BUGS"
 msgstr "ERRORI"
 
@@ -3476,7 +3524,7 @@ msgid "Creation, 1989"
 msgstr ""
 
 #: su.1.xml:74(refentrytitle) su.1.xml:81(refname) su.1.xml:86(command)
-#: login.defs.5.xml:446(term)
+#: login.defs.5.xml:453(term)
 msgid "su"
 msgstr "su"
 
@@ -3494,19 +3542,35 @@ msgstr "Comandi utente"
 msgid "change user ID or become superuser"
 msgstr "cambia ID utente o diventa amministratore"
 
-#: su.1.xml:92(replaceable) login.1.xml:107(replaceable)
+#: su.1.xml:91(replaceable) sg.1.xml:72(arg) newgrp.1.xml:71(arg)
+msgid "-"
+msgstr "-"
+
+#: su.1.xml:94(replaceable) login.1.xml:107(replaceable)
 #: login.1.xml:115(replaceable)
 msgid "username"
 msgstr "nome"
 
+#: su.1.xml:96(replaceable)
+msgid "args"
+msgstr ""
+
 # type: Plain text
-#: su.1.xml:100(para)
+#: su.1.xml:104(para)
+#, fuzzy
+#| msgid ""
+#| "The <command>su</command> command is used to become another user during a "
+#| "login session. Invoked without a <option>username</option>, <command>su</"
+#| "command> defaults to becoming the superuser. The optional argument "
+#| "<option>-</option> may be used to provide an environment similar to what "
+#| "the user would expect had the user logged in directly."
 msgid ""
 "The <command>su</command> command is used to become another user during a "
 "login session. Invoked without a <option>username</option>, <command>su</"
-"command> defaults to becoming the superuser. The optional argument <option>-"
-"</option> may be used to provide an environment similar to what the user "
-"would expect had the user logged in directly."
+"command> defaults to becoming the superuser. The <option>-</option> option "
+"may be used to provide an environment similar to what the user would expect "
+"had the user logged in directly. The <option>-c</option> option may be used "
+"to treat the next argument as a command by most shells."
 msgstr ""
 "<command>su</command> permette di diventare un altro utente durante una "
 "sessione di login. Se nessun <option>nome</option> utente viene specificato, "
@@ -3514,32 +3578,16 @@ msgstr ""
 "<option>-</option> può essere usata per fornire un ambiente simile a quello "
 "che l'utente troverebbe se effettuasse il login direttamente."
 
-# type: Plain text
-#: su.1.xml:109(para)
+#: su.1.xml:114(para)
 msgid ""
-"Additional arguments may be provided after the username, in which case they "
-"are supplied to the user's login shell. In particular, an argument of "
-"<option>-c</option> will cause the next argument to be treated as a command "
-"by most command interpreters. The command will be executed by the shell "
-"specified in <filename>/etc/passwd</filename> for the target user."
+"Options are recognized everywhere in the argument list. You can use the "
+"<option>--</option> argument to stop option parsing. The <option>-</option> "
+"option is special: it is also recognized after <option>--</option>, but has "
+"to be placed before <option>username</option>."
 msgstr ""
-"Dopo il nome utente, è possibile specificare argomenti aggiuntivi da passare "
-"alla shell di login dell'utente. In particolare, molti interpreti di comando "
-"adottano la convenzione per cui l'opzione <option>-c</option> seguita da un "
-"argomento fa sì che quest'ultimo sia considerato un comando. Il comando "
-"viene eseguito dalla shell specificata in <filename>/etc/passwd</filename> "
-"per l'utente di destinazione."
-
-#: su.1.xml:118(para)
-msgid ""
-"You can use the <option>--</option> argument to separate <command>su</"
-"command> options from the arguments supplied to the shell."
-msgstr ""
-"Si può utilizzare <option>--</option> per separare le opzioni di "
-"<command>su</command> dagli argomenti passati alla shell."
 
 # type: Plain text
-#: su.1.xml:123(para)
+#: su.1.xml:122(para)
 msgid ""
 "The user will be prompted for a password, if appropriate. Invalid passwords "
 "will produce an error message. All attempts, both valid and invalid, are "
@@ -3551,7 +3599,7 @@ msgstr ""
 "abuso del sistema."
 
 # type: Plain text
-#: su.1.xml:128(para)
+#: su.1.xml:127(para)
 msgid ""
 "The current environment is passed to the new shell. The value of <envar>"
 "$PATH</envar> is reset to <filename>/bin:/usr/bin</filename> for normal "
@@ -3568,7 +3616,7 @@ msgstr ""
 "emphasis> in <filename>/etc/login.defs</filename>."
 
 # type: Plain text
-#: su.1.xml:137(para) login.1.xml:188(para)
+#: su.1.xml:136(para) login.1.xml:188(para)
 msgid ""
 "A subsystem login is indicated by the presence of a \"*\" as the first "
 "character of the login shell. The given home directory will be used as the "
@@ -3579,12 +3627,12 @@ msgstr ""
 "come root di un nuovo file system al quale l'utente accede."
 
 # type: TP
-#: su.1.xml:146(para)
+#: su.1.xml:145(para)
 msgid "The options which apply to the <command>su</command> command are:"
 msgstr "Il comando <command>su</command> accetta le seguenti opzioni:"
 
 # type: IP
-#: su.1.xml:150(term)
+#: su.1.xml:149(term)
 msgid ""
 "<option>-c</option>, <option>--command</option>&nbsp;<replaceable>COMMAND</"
 "replaceable>"
@@ -3592,7 +3640,7 @@ msgstr ""
 "<option>-c</option>, <option>--command</option>&nbsp;<replaceable>COMANDO</"
 "replaceable>"
 
-#: su.1.xml:154(para)
+#: su.1.xml:153(para)
 msgid ""
 "Specify a command that will be invoked by the shell using its <option>-c</"
 "option>."
@@ -3600,7 +3648,7 @@ msgstr ""
 "Specifica un comando che verrà invocato dalla shell tramite la sua opzione "
 "<option>-c</option>."
 
-#: su.1.xml:158(para)
+#: su.1.xml:157(para)
 #, fuzzy
 #| msgid ""
 #| "The executed command will have no controlling terminal. This option "
@@ -3615,11 +3663,11 @@ msgstr ""
 "TTY di controllo."
 
 # type: TP
-#: su.1.xml:168(term)
+#: su.1.xml:167(term)
 msgid "<option>-</option>, <option>-l</option>, <option>--login</option>"
 msgstr "<option>-</option>, <option>-l</option>, <option>--login</option>"
 
-#: su.1.xml:172(para)
+#: su.1.xml:171(para)
 msgid ""
 "Provide an environment similar to what the user would expect had the user "
 "logged in directly."
@@ -3627,7 +3675,7 @@ msgstr ""
 "Fornisce un ambiente simile a quello che un utente si attende quando "
 "effettua direttamente il login."
 
-#: su.1.xml:176(para)
+#: su.1.xml:175(para)
 #, fuzzy
 #| msgid ""
 #| "When <option>-</option> is used, it must be specified as the last "
@@ -3643,15 +3691,15 @@ msgstr ""
 "<command>su</command>. Le altre forme (<option>-l</option> e <option>--"
 "login</option>) non hanno questo vincolo."
 
-#: su.1.xml:191(para)
+#: su.1.xml:190(para)
 msgid "The shell that will be invoked."
 msgstr "La shell che verrà invocata."
 
-#: su.1.xml:199(para)
+#: su.1.xml:198(para)
 msgid "The shell specified with --shell."
 msgstr "La shell specificata con --shell."
 
-#: su.1.xml:202(para)
+#: su.1.xml:201(para)
 msgid ""
 "If <option>--preserve-environment</option> is used, the shell specified by "
 "the <envar>$SHELL</envar> environment variable."
@@ -3659,7 +3707,7 @@ msgstr ""
 "Se viene usato <option>--preserve-environment</option>, la shell specificata "
 "dalla variabile d'ambiente <envar>$SHELL</envar>."
 
-#: su.1.xml:209(para)
+#: su.1.xml:208(para)
 msgid ""
 "The shell indicated in the <filename>/etc/passwd</filename> entry for the "
 "target user."
@@ -3667,19 +3715,19 @@ msgstr ""
 "La shell indicata nel file <filename>/etc/passwd</filename> per l'utente "
 "target."
 
-#: su.1.xml:215(para)
+#: su.1.xml:214(para)
 msgid ""
 "<filename>/bin/sh</filename> if a shell could not be found by any above "
 "method."
 msgstr "<filename>/bin/sh</filename> se gli altri metodi falliscono."
 
-#: su.1.xml:192(para)
+#: su.1.xml:191(para)
 msgid ""
 "The invoked shell is chosen from (highest priority first): <placeholder-1/>"
 msgstr ""
 "La shell invocata viene scelta da (in ordine di priorità): <placeholder-1/>"
 
-#: su.1.xml:220(para)
+#: su.1.xml:219(para)
 msgid ""
 "If the target user has a restricted shell (i.e. the shell field of this "
 "user's entry in <filename>/etc/passwd</filename> is not listed in <filename>/"
@@ -3694,7 +3742,7 @@ msgstr ""
 "considerazione a meno che <command>su</command> sia invocato da root."
 
 # type: IP
-#: su.1.xml:231(term)
+#: su.1.xml:230(term)
 msgid ""
 "<option>-m</option>, <option>-p</option>, <option>--preserve-environment</"
 "option>"
@@ -3702,11 +3750,11 @@ msgstr ""
 "<option>-m</option>, <option>-p</option>, <option>--preserve-environment</"
 "option>"
 
-#: su.1.xml:240(envar)
+#: su.1.xml:239(envar)
 msgid "$PATH"
 msgstr "$PATH"
 
-#: su.1.xml:242(para)
+#: su.1.xml:241(para)
 msgid ""
 "reset according to the <filename>/etc/login.defs</filename> options "
 "<option>ENV_PATH</option> or <option>ENV_SUPATH</option> (see below);"
@@ -3715,11 +3763,11 @@ msgstr ""
 "<option>ENV_SUPATH</option> del file <filename>/etc/login.defs</filename> "
 "(vedi sotto);"
 
-#: su.1.xml:251(envar)
+#: su.1.xml:250(envar)
 msgid "$IFS"
 msgstr "$IFS"
 
-#: su.1.xml:253(para)
+#: su.1.xml:252(para)
 msgid ""
 "reset to <quote>&lt;space&gt;&lt;tab&gt;&lt;newline&gt;</quote>, if it was "
 "set."
@@ -3728,11 +3776,11 @@ msgstr ""
 "impostato."
 
 # type: Plain text
-#: su.1.xml:236(para)
+#: su.1.xml:235(para)
 msgid "Preserve the current environment, except for: <placeholder-1/>"
 msgstr "Mantiene l'ambiente attuale, fatta eccezione per: <placeholder-1/>"
 
-#: su.1.xml:262(para)
+#: su.1.xml:261(para)
 msgid ""
 "If the target user has a restricted shell, this option has no effect (unless "
 "<command>su</command> is called by root)."
@@ -3740,7 +3788,7 @@ msgstr ""
 "Se l'utente target ha una shell con restrizioni, questa opzione non ha "
 "effetto (a meno che <command>su</command> sia invocato da root)."
 
-#: su.1.xml:271(para)
+#: su.1.xml:270(para)
 msgid ""
 "The <envar>$HOME</envar>, <envar>$SHELL</envar>, <envar>$USER</envar>, "
 "<envar>$LOGNAME</envar>, <envar>$PATH</envar>, and <envar>$IFS</envar> "
@@ -3750,7 +3798,7 @@ msgstr ""
 "$USER</envar>, <envar>$LOGNAME</envar>, <envar>$PATH</envar> e <envar>$IFS</"
 "envar> sono reimpostate."
 
-#: su.1.xml:280(para)
+#: su.1.xml:279(para)
 msgid ""
 "If <option>--login</option> is not used, the environment is copied, except "
 "for the variables above."
@@ -3758,7 +3806,7 @@ msgstr ""
 "Se l'opzione <option>--login</option> non è usata, l'ambiente è copiato con "
 "l'eccezione delle variabili elencate sopra."
 
-#: su.1.xml:287(para)
+#: su.1.xml:286(para)
 msgid ""
 "If <option>--login</option> is used, the <envar>$TERM</envar>, <envar>"
 "$COLORTERM</envar>, <envar>$DISPLAY</envar>, and <envar>$XAUTHORITY</envar> "
@@ -3768,7 +3816,7 @@ msgstr ""
 "$TERM</envar>, <envar>$COLORTERM</envar>, <envar>$DISPLAY</envar> e <envar>"
 "$XAUTHORITY</envar> sono copiate se risultano impostate."
 
-#: su.1.xml:297(para)
+#: su.1.xml:296(para)
 msgid ""
 "If <option>--login</option> is used, the <envar>$TZ</envar>, <envar>$HZ</"
 "envar>, and <envar>$MAIL</envar> environment variables are set according to "
@@ -3782,7 +3830,7 @@ msgstr ""
 "<option>MAIL_DIR</option> e <option>MAIL_FILE</option> specificate nel file "
 "<filename>/etc/login.defs</filename> (vedi sotto)."
 
-#: su.1.xml:310(para)
+#: su.1.xml:309(para)
 msgid ""
 "If <option>--login</option> is used, other environment variables might be "
 "set by the <option>ENVIRON_FILE</option> file (see below)."
@@ -3791,11 +3839,11 @@ msgstr ""
 "d'ambiente potrebbero essere impostate dal file <option>ENVIRON_FILE</"
 "option> (vedi sotto)."
 
-#: su.1.xml:318(para)
+#: su.1.xml:317(para)
 msgid "Other environments might be set by PAM modules."
 msgstr "Altre variabili d'ambiente potrebbero essere impostate da moduli PAM."
 
-#: su.1.xml:266(para)
+#: su.1.xml:265(para)
 msgid ""
 "Note that the default behavior for the environment is the following: "
 "<placeholder-1/>"
@@ -3804,7 +3852,7 @@ msgstr ""
 "<placeholder-1/>"
 
 # type: Plain text
-#: su.1.xml:332(para)
+#: su.1.xml:331(para)
 msgid ""
 "This version of <command>su</command> has many compilation options, only "
 "some of which may be in use at any particular site."
@@ -4129,7 +4177,7 @@ msgstr ""
 "Abilita la tracciatura su «syslog» dell'attività di <command>su</command>, "
 "oltre a quella sul file «sulog»."
 
-#: su.1.xml:392(para)
+#: su.1.xml:391(para)
 msgid ""
 "On success, <command>su</command> returns the exit value of the command it "
 "executed."
@@ -4137,7 +4185,7 @@ msgstr ""
 "In caso di successo, il valore restituito da <command>su</command> è quello "
 "del comando da esso eseguito."
 
-#: su.1.xml:396(para)
+#: su.1.xml:395(para)
 msgid ""
 "If this command was terminated by a signal, <command>su</command> returns "
 "the number of this signal plus 128."
@@ -4145,7 +4193,7 @@ msgstr ""
 "Se questo comando è terminato da un segnale, <command>su</command> "
 "restituisce il numero del segnale più 128."
 
-#: su.1.xml:400(para)
+#: su.1.xml:399(para)
 msgid ""
 "If su has to kill the command (because it was asked to terminate, and the "
 "command did not terminate in time), <command>su</command> returns 255."
@@ -4155,34 +4203,34 @@ msgstr ""
 "255."
 
 # type: IP
-#: su.1.xml:412(para)
+#: su.1.xml:411(para)
 msgid "success (<option>--help</option> only)"
 msgstr "successo (solo <option>--help</option>)"
 
-#: su.1.xml:418(para)
+#: su.1.xml:417(para)
 msgid "System or authentication failure"
 msgstr "Errore di sistema o di autenticazione"
 
 # type: IP
-#: su.1.xml:422(replaceable)
+#: su.1.xml:421(replaceable)
 msgid "126"
 msgstr "126"
 
 # type: Plain text
-#: su.1.xml:424(para)
+#: su.1.xml:423(para)
 msgid "The requested command was not found"
 msgstr "Il comando richiesto non è stato trovato"
 
 # type: IP
-#: su.1.xml:428(replaceable)
+#: su.1.xml:427(replaceable)
 msgid "127"
 msgstr "127"
 
-#: su.1.xml:430(para)
+#: su.1.xml:429(para)
 msgid "The requested command could not be executed"
 msgstr "Il comando richiesto non può essere eseguito"
 
-#: su.1.xml:405(para)
+#: su.1.xml:404(para)
 msgid ""
 "Some exit values from <command>su</command> are independent from the "
 "executed command: <placeholder-1/>"
@@ -4191,7 +4239,7 @@ msgstr ""
 "comando eseguito: <placeholder-1/>\""
 
 # type: Plain text
-#: su.1.xml:439(para)
+#: su.1.xml:438(para)
 msgid ""
 "<citerefentry><refentrytitle>login</refentrytitle><manvolnum>1</manvolnum></"
 "citerefentry>, <citerefentry><refentrytitle>login.defs</"
@@ -4215,10 +4263,6 @@ msgstr "sg"
 #: sg.1.xml:66(refpurpose)
 msgid "execute command as different group ID"
 msgstr "esegue un comando con un diverso ID di gruppo"
-
-#: sg.1.xml:72(arg) newgrp.1.xml:71(arg)
-msgid "-"
-msgstr "-"
 
 #: sg.1.xml:74(arg)
 msgid "-c"
@@ -4911,19 +4955,19 @@ msgstr ""
 "refentrytitle><manvolnum>5</manvolnum></citerefentry>."
 
 #: pwconv.8.xml:63(refentrytitle) pwconv.8.xml:70(refname)
-#: pwconv.8.xml:79(command) login.defs.5.xml:429(term)
+#: pwconv.8.xml:79(command) login.defs.5.xml:436(term)
 msgid "pwconv"
 msgstr "pwconv"
 
-#: pwconv.8.xml:71(refname) pwconv.8.xml:85(command) login.defs.5.xml:438(term)
+#: pwconv.8.xml:71(refname) pwconv.8.xml:85(command) login.defs.5.xml:445(term)
 msgid "pwunconv"
 msgstr "pwunconv"
 
-#: pwconv.8.xml:72(refname) pwconv.8.xml:91(command) login.defs.5.xml:340(term)
+#: pwconv.8.xml:72(refname) pwconv.8.xml:91(command) login.defs.5.xml:342(term)
 msgid "grpconv"
 msgstr "grpconv"
 
-#: pwconv.8.xml:73(refname) pwconv.8.xml:97(command) login.defs.5.xml:346(term)
+#: pwconv.8.xml:73(refname) pwconv.8.xml:97(command) login.defs.5.xml:348(term)
 msgid "grpunconv"
 msgstr "grpunconv"
 
@@ -5131,12 +5175,12 @@ msgstr ""
 "manvolnum></citerefentry>, <citerefentry><refentrytitle>tcb_unconvert</"
 "refentrytitle><manvolnum>8</manvolnum></citerefentry></phrase>."
 
-#: pwck.8.xml:47(contrib) lastlog.8.xml:42(contrib) grpck.8.xml:42(contrib)
+#: pwck.8.xml:47(contrib) lastlog.8.xml:43(contrib) grpck.8.xml:42(contrib)
 msgid "Creation, 1992"
 msgstr ""
 
 #: pwck.8.xml:63(refentrytitle) pwck.8.xml:70(refname) pwck.8.xml:76(command)
-#: login.defs.5.xml:420(term)
+#: login.defs.5.xml:427(term)
 msgid "pwck"
 msgstr "pwck"
 
@@ -5147,7 +5191,7 @@ msgstr "verifica l'integrità dei file delle password"
 
 #: pwck.8.xml:80(replaceable) passwd.5.xml:57(refentrytitle)
 #: passwd.5.xml:64(refname) passwd.1.xml:64(refentrytitle)
-#: passwd.1.xml:71(refname) passwd.1.xml:77(command) login.defs.5.xml:409(term)
+#: passwd.1.xml:71(refname) passwd.1.xml:77(command) login.defs.5.xml:416(term)
 msgid "passwd"
 msgstr "passwd"
 
@@ -6076,8 +6120,18 @@ msgstr ""
 "<replaceable>MAX_GIORNI</replaceable> viene richiesto di cambiare la "
 "password."
 
+#: passwd.1.xml:366(para) chage.1.xml:189(para)
+msgid ""
+"Passing the number <emphasis remap=\"I\">-1</emphasis> as "
+"<replaceable>MAX_DAYS</replaceable> will remove checking a password's "
+"validity."
+msgstr ""
+"Usare il valore <emphasis remap=\"I\">-1</emphasis> come "
+"<replaceable>MAX_GIORNI</replaceable> rimuove il controllo sulla validità "
+"della password."
+
 # type: Plain text
-#: passwd.1.xml:373(para)
+#: passwd.1.xml:378(para)
 msgid ""
 "Password complexity checking may vary from site to site. The user is urged "
 "to select a password as complex as he or she feels comfortable with."
@@ -6086,7 +6140,7 @@ msgstr ""
 "All'utente è caldamente consigliato si utilizzare una password che ritenga "
 "sufficientemente complessa."
 
-#: passwd.1.xml:378(para)
+#: passwd.1.xml:383(para)
 msgid ""
 "Users may not be able to change their password on a system if NIS is enabled "
 "and they are not logged into the NIS server."
@@ -6094,7 +6148,7 @@ msgstr ""
 "Gli utenti possono non essere in grado di cambiare la propria password se "
 "NIS è abilitato ed essi non sono collegati al server NIS."
 
-#: passwd.1.xml:383(para)
+#: passwd.1.xml:388(para)
 msgid ""
 "<command>passwd</command> uses PAM to authenticate users and to change their "
 "passwords."
@@ -6312,45 +6366,45 @@ msgstr ""
 "Se <option>SHA_CRYPT_MIN_ROUNDS</option> &gt; <option>SHA_CRYPT_MAX_ROUNDS</"
 "option>, allora viene utilizzato il maggiore."
 
-#: passwd.1.xml:429(filename)
+#: passwd.1.xml:434(filename)
 msgid "/etc/pam.d/passwd"
 msgstr "/etc/pam.d/passwd"
 
 # type: Plain text
-#: passwd.1.xml:431(para)
+#: passwd.1.xml:436(para)
 msgid "PAM configuration for <command>passwd</command>."
 msgstr "configurazione PAM per <command>passwd</command>."
 
-#: passwd.1.xml:451(para) chage.1.xml:291(para)
+#: passwd.1.xml:456(para) chage.1.xml:291(para)
 msgid "permission denied"
 msgstr "permesso negato"
 
-#: passwd.1.xml:457(para)
+#: passwd.1.xml:462(para)
 msgid "invalid combination of options"
 msgstr "combinazione di opzioni non valida"
 
-#: passwd.1.xml:463(para)
+#: passwd.1.xml:468(para)
 msgid "unexpected failure, nothing done"
 msgstr "errore non previsto, nulla di fatto"
 
-#: passwd.1.xml:469(para)
+#: passwd.1.xml:474(para)
 msgid "unexpected failure, <filename>passwd</filename> file missing"
 msgstr "errore non previsto, file <filename>passwd</filename> mancante"
 
 # type: TP
-#: passwd.1.xml:475(para)
+#: passwd.1.xml:480(para)
 msgid "<filename>passwd</filename> file busy, try again"
 msgstr "file <filename>passwd</filename> occupato, provare di nuovo"
 
 # type: TP
-#: passwd.1.xml:439(para)
+#: passwd.1.xml:444(para)
 msgid ""
 "The <command>passwd</command> command exits with the following values: "
 "<placeholder-1/>"
 msgstr "Il comando <command>passwd</command> restituisce i seguenti valori:"
 
 # type: Plain text
-#: passwd.1.xml:490(para)
+#: passwd.1.xml:495(para)
 msgid ""
 "<citerefentry><refentrytitle>chpasswd</refentrytitle><manvolnum>8</"
 "manvolnum></citerefentry>, <citerefentry><refentrytitle>passwd</"
@@ -6423,7 +6477,7 @@ msgid "The <command>nologin</command> command appeared in BSD 4.4."
 msgstr "Il comando <command>nologin</command> è apparso in BSD 4.4."
 
 #: newusers.8.xml:72(refentrytitle) newusers.8.xml:79(refname)
-#: newusers.8.xml:85(command) login.defs.5.xml:391(term)
+#: newusers.8.xml:85(command) login.defs.5.xml:398(term)
 msgid "newusers"
 msgstr "newusers"
 
@@ -6938,16 +6992,16 @@ msgstr "/var/run/utmp"
 msgid "List of current login sessions."
 msgstr "Elenco delle sessioni attive."
 
-#: login.defs.5.xml:122(refentrytitle) login.defs.5.xml:129(refname)
+#: login.defs.5.xml:123(refentrytitle) login.defs.5.xml:130(refname)
 msgid "login.defs"
 msgstr "login.defs"
 
 # type: Plain text
-#: login.defs.5.xml:130(refpurpose)
+#: login.defs.5.xml:131(refpurpose)
 msgid "shadow password suite configuration"
 msgstr "configurazione del pacchetto password shadow"
 
-#: login.defs.5.xml:135(para)
+#: login.defs.5.xml:136(para)
 msgid ""
 "The <filename>/etc/login.defs</filename> file defines the site-specific "
 "configuration for the shadow password suite. This file is required. Absence "
@@ -6959,7 +7013,7 @@ msgstr ""
 "file è obbligatorio. La sua assenza non bloccerà l'utilizzo del sistema, ma "
 "probabilmente sarà causa di risultati non desiderati."
 
-#: login.defs.5.xml:142(para)
+#: login.defs.5.xml:143(para)
 msgid ""
 "This file is a readable text file, each line of the file describing one "
 "configuration parameter. The lines consist of a configuration name and "
@@ -6973,7 +7027,7 @@ msgstr ""
 "iniziano con con il simbolo \"#\" che deve essere il primo carattere diverso "
 "da spazio della riga."
 
-#: login.defs.5.xml:150(para)
+#: login.defs.5.xml:151(para)
 msgid ""
 "Parameter values may be of four types: strings, booleans, numbers, and long "
 "numbers. A string is comprised of any printable characters. A boolean should "
@@ -6996,7 +7050,7 @@ msgstr ""
 "replaceable>). Il valore massimo dei numerici normali e lunghi è dipendente "
 "dalla macchina."
 
-#: login.defs.5.xml:165(para)
+#: login.defs.5.xml:166(para)
 msgid "The following configuration items are provided:"
 msgstr "Sono forniti i seguenti parametri di configurazione:"
 
@@ -7271,7 +7325,7 @@ msgstr ""
 "root. Il suo contenuto dovrebbe essere un messaggio che indica il motivo per "
 "il quale l'accesso è impedito."
 
-#: login.defs.5.xml:208(para)
+#: login.defs.5.xml:210(para)
 msgid ""
 "<option>PASS_MAX_DAYS</option>, <option>PASS_MIN_DAYS</option> and "
 "<option>PASS_WARN_AGE</option> are only used at the time of account "
@@ -7368,11 +7422,11 @@ msgstr "<option>ULIMIT</option> (numerico)"
 msgid "Default <command>ulimit</command> value."
 msgstr "Valore <command>ulimit</command> predefinito."
 
-#: login.defs.5.xml:241(title)
+#: login.defs.5.xml:243(title)
 msgid "CROSS REFERENCES"
 msgstr "RIFERIMENTI INCROCIATI"
 
-#: login.defs.5.xml:242(para)
+#: login.defs.5.xml:244(para)
 msgid ""
 "The following cross references show which programs in the shadow password "
 "suite use which parameters."
@@ -7380,22 +7434,22 @@ msgstr ""
 "I seguenti riferimenti incrociati mostrano quali programmi del pacchetto "
 "shadow password utilizzano quali parametri."
 
-#: login.defs.5.xml:249(term) chage.1.xml:58(refentrytitle)
+#: login.defs.5.xml:251(term) chage.1.xml:58(refentrytitle)
 #: chage.1.xml:65(refname) chage.1.xml:70(command)
 msgid "chage"
 msgstr "chage"
 
-#: login.defs.5.xml:251(para) login.defs.5.xml:441(phrase)
-#: login.defs.5.xml:510(phrase)
+#: login.defs.5.xml:253(para) login.defs.5.xml:448(phrase)
+#: login.defs.5.xml:519(phrase)
 msgid "USE_TCB"
 msgstr "USE_TCB"
 
-#: login.defs.5.xml:255(term) chfn.1.xml:60(refentrytitle)
+#: login.defs.5.xml:257(term) chfn.1.xml:60(refentrytitle)
 #: chfn.1.xml:67(refname) chfn.1.xml:73(command)
 msgid "chfn"
 msgstr "chfn"
 
-#: login.defs.5.xml:257(para)
+#: login.defs.5.xml:259(para)
 msgid ""
 "<phrase condition=\"no_pam\">CHFN_AUTH</phrase> CHFN_RESTRICT <phrase "
 "condition=\"no_pam\">LOGIN_STRING</phrase>"
@@ -7403,12 +7457,12 @@ msgstr ""
 "<phrase condition=\"no_pam\">CHFN_AUTH</phrase> CHFN_RESTRICT <phrase "
 "condition=\"no_pam\">LOGIN_STRING</phrase>"
 
-#: login.defs.5.xml:265(term) chgpasswd.8.xml:57(refentrytitle)
+#: login.defs.5.xml:267(term) chgpasswd.8.xml:57(refentrytitle)
 #: chgpasswd.8.xml:64(refname) chgpasswd.8.xml:70(command)
 msgid "chgpasswd"
 msgstr "chgpasswd"
 
-#: login.defs.5.xml:267(para) login.defs.5.xml:298(para)
+#: login.defs.5.xml:269(para) login.defs.5.xml:300(para)
 msgid ""
 "ENCRYPT_METHOD MAX_MEMBERS_PER_GROUP MD5_CRYPT_ENAB <phrase condition="
 "\"sha_crypt\">SHA_CRYPT_MAX_ROUNDS SHA_CRYPT_MIN_ROUNDS</phrase>"
@@ -7416,87 +7470,110 @@ msgstr ""
 "ENCRYPT_METHOD MAX_MEMBERS_PER_GROUP MD5_CRYPT_ENAB <phrase condition="
 "\"sha_crypt\">SHA_CRYPT_MAX_ROUNDS SHA_CRYPT_MIN_ROUNDS</phrase>"
 
-#: login.defs.5.xml:275(term) chpasswd.8.xml:61(refentrytitle)
+#: login.defs.5.xml:277(term) chpasswd.8.xml:61(refentrytitle)
 #: chpasswd.8.xml:68(refname) chpasswd.8.xml:74(command)
 msgid "chpasswd"
 msgstr "chpasswd"
 
-#: login.defs.5.xml:278(phrase)
+#: login.defs.5.xml:280(phrase)
 msgid "ENCRYPT_METHOD MD5_CRYPT_ENAB"
 msgstr "ENCRYPT_METHOD MD5_CRYPT_ENAB"
 
-#: login.defs.5.xml:280(phrase)
+#: login.defs.5.xml:282(phrase)
 msgid "SHA_CRYPT_MAX_ROUNDS SHA_CRYPT_MIN_ROUNDS"
 msgstr "SHA_CRYPT_MAX_ROUNDS SHA_CRYPT_MIN_ROUNDS"
 
-#: login.defs.5.xml:286(term) chsh.1.xml:60(refentrytitle)
+#: login.defs.5.xml:288(term) chsh.1.xml:60(refentrytitle)
 #: chsh.1.xml:67(refname) chsh.1.xml:73(command)
 msgid "chsh"
 msgstr "chsh"
 
-#: login.defs.5.xml:288(para)
+#: login.defs.5.xml:290(para)
 msgid "CHSH_AUTH LOGIN_STRING"
 msgstr "CHSH_AUTH LOGIN_STRING"
 
-#: login.defs.5.xml:296(term) gpasswd.1.xml:62(refentrytitle)
+#: login.defs.5.xml:298(term) gpasswd.1.xml:62(refentrytitle)
 #: gpasswd.1.xml:69(refname) gpasswd.1.xml:83(command)
 msgid "gpasswd"
 msgstr "gpasswd"
 
-#: login.defs.5.xml:306(term) groupadd.8.xml:60(refentrytitle)
+#: login.defs.5.xml:308(term) groupadd.8.xml:60(refentrytitle)
 #: groupadd.8.xml:67(refname) groupadd.8.xml:73(command)
 msgid "groupadd"
 msgstr "groupadd"
 
-#: login.defs.5.xml:308(para)
+#: login.defs.5.xml:310(para)
 msgid "GID_MAX GID_MIN MAX_MEMBERS_PER_GROUP SYS_GID_MAX SYS_GID_MIN"
 msgstr "GID_MAX GID_MIN MAX_MEMBERS_PER_GROUP SYS_GID_MAX SYS_GID_MIN"
 
-#: login.defs.5.xml:315(term) groupdel.8.xml:58(refentrytitle)
+#: login.defs.5.xml:317(term) groupdel.8.xml:58(refentrytitle)
 #: groupdel.8.xml:65(refname) groupdel.8.xml:71(command)
 msgid "groupdel"
 msgstr "groupdel"
 
-#: login.defs.5.xml:317(para) login.defs.5.xml:323(para)
-#: login.defs.5.xml:329(para) login.defs.5.xml:336(para)
-#: login.defs.5.xml:342(para) login.defs.5.xml:348(para)
+#: login.defs.5.xml:319(para) login.defs.5.xml:325(para)
+#: login.defs.5.xml:331(para) login.defs.5.xml:338(para)
+#: login.defs.5.xml:344(para) login.defs.5.xml:350(para)
 msgid "MAX_MEMBERS_PER_GROUP"
 msgstr "MAX_MEMBERS_PER_GROUP"
 
-#: login.defs.5.xml:321(term) groupmems.8.xml:61(refentrytitle)
+#: login.defs.5.xml:323(term) groupmems.8.xml:61(refentrytitle)
 #: groupmems.8.xml:68(refname) groupmems.8.xml:74(command)
 msgid "groupmems"
 msgstr "groupmems"
 
-#: login.defs.5.xml:327(term) groupmod.8.xml:58(refentrytitle)
+#: login.defs.5.xml:329(term) groupmod.8.xml:58(refentrytitle)
 #: groupmod.8.xml:65(refname) groupmod.8.xml:71(command)
 msgid "groupmod"
 msgstr "groupmod"
 
-#: login.defs.5.xml:334(term) grpck.8.xml:58(refentrytitle)
+#: login.defs.5.xml:336(term) grpck.8.xml:58(refentrytitle)
 #: grpck.8.xml:65(refname) grpck.8.xml:71(command)
 msgid "grpck"
 msgstr "grpck"
 
-#: login.defs.5.xml:354(term) login.1.xml:90(refentrytitle)
+#: login.defs.5.xml:355(term) lastlog.8.xml:59(refentrytitle)
+#: lastlog.8.xml:66(refname) lastlog.8.xml:72(command)
+msgid "lastlog"
+msgstr "lastlog"
+
+#: login.defs.5.xml:357(para)
+msgid "LASTLOG_UID_MAX"
+msgstr ""
+
+#: login.defs.5.xml:361(term) login.1.xml:90(refentrytitle)
 #: login.1.xml:97(refname) login.1.xml:103(command) login.1.xml:111(command)
 #: login.1.xml:118(command)
 msgid "login"
 msgstr "login"
 
-#: login.defs.5.xml:356(para)
+#: login.defs.5.xml:363(para)
+#, fuzzy
+#| msgid ""
+#| "<phrase condition=\"no_pam\">CONSOLE</phrase> CONSOLE_GROUPS DEFAULT_HOME "
+#| "<phrase condition=\"no_pam\">ENV_HZ ENV_PATH ENV_SUPATH ENV_TZ "
+#| "ENVIRON_FILE</phrase> ERASECHAR FAIL_DELAY <phrase condition=\"no_pam"
+#| "\">FAILLOG_ENAB</phrase> FAKE_SHELL <phrase condition=\"no_pam"
+#| "\">FTMP_FILE</phrase> HUSHLOGIN_FILE <phrase condition=\"no_pam"
+#| "\">ISSUE_FILE</phrase> KILLCHAR <phrase condition=\"no_pam"
+#| "\">LASTLOG_ENAB</phrase> LOGIN_RETRIES <phrase condition=\"no_pam"
+#| "\">LOGIN_STRING</phrase> LOGIN_TIMEOUT LOG_OK_LOGINS LOG_UNKFAIL_ENAB "
+#| "<phrase condition=\"no_pam\">MAIL_CHECK_ENAB MAIL_DIR MAIL_FILE MOTD_FILE "
+#| "NOLOGINS_FILE PORTTIME_CHECKS_ENAB QUOTAS_ENAB</phrase> TTYGROUP TTYPERM "
+#| "TTYTYPE_FILE <phrase condition=\"no_pam\">ULIMIT UMASK</phrase> "
+#| "USERGROUPS_ENAB"
 msgid ""
 "<phrase condition=\"no_pam\">CONSOLE</phrase> CONSOLE_GROUPS DEFAULT_HOME "
 "<phrase condition=\"no_pam\">ENV_HZ ENV_PATH ENV_SUPATH ENV_TZ ENVIRON_FILE</"
 "phrase> ERASECHAR FAIL_DELAY <phrase condition=\"no_pam\">FAILLOG_ENAB</"
 "phrase> FAKE_SHELL <phrase condition=\"no_pam\">FTMP_FILE</phrase> "
 "HUSHLOGIN_FILE <phrase condition=\"no_pam\">ISSUE_FILE</phrase> KILLCHAR "
-"<phrase condition=\"no_pam\">LASTLOG_ENAB</phrase> LOGIN_RETRIES <phrase "
-"condition=\"no_pam\">LOGIN_STRING</phrase> LOGIN_TIMEOUT LOG_OK_LOGINS "
-"LOG_UNKFAIL_ENAB <phrase condition=\"no_pam\">MAIL_CHECK_ENAB MAIL_DIR "
-"MAIL_FILE MOTD_FILE NOLOGINS_FILE PORTTIME_CHECKS_ENAB QUOTAS_ENAB</phrase> "
-"TTYGROUP TTYPERM TTYTYPE_FILE <phrase condition=\"no_pam\">ULIMIT UMASK</"
-"phrase> USERGROUPS_ENAB"
+"<phrase condition=\"no_pam\">LASTLOG_ENAB LASTLOG_UID_MAX</phrase> "
+"LOGIN_RETRIES <phrase condition=\"no_pam\">LOGIN_STRING</phrase> "
+"LOGIN_TIMEOUT LOG_OK_LOGINS LOG_UNKFAIL_ENAB <phrase condition=\"no_pam"
+"\">MAIL_CHECK_ENAB MAIL_DIR MAIL_FILE MOTD_FILE NOLOGINS_FILE "
+"PORTTIME_CHECKS_ENAB QUOTAS_ENAB</phrase> TTYGROUP TTYPERM TTYTYPE_FILE "
+"<phrase condition=\"no_pam\">ULIMIT UMASK</phrase> USERGROUPS_ENAB"
 msgstr ""
 "<phrase condition=\"no_pam\">CONSOLE</phrase> CONSOLE_GROUPS DEFAULT_HOME "
 "<phrase condition=\"no_pam\">ENV_HZ ENV_PATH ENV_SUPATH ENV_TZ ENVIRON_FILE</"
@@ -7510,15 +7587,15 @@ msgstr ""
 "TTYGROUP TTYPERM TTYTYPE_FILE <phrase condition=\"no_pam\">ULIMIT UMASK</"
 "phrase> USERGROUPS_ENAB"
 
-#: login.defs.5.xml:383(term)
+#: login.defs.5.xml:390(term)
 msgid "newgrp / sg"
 msgstr "newgrp / sg"
 
-#: login.defs.5.xml:385(para)
+#: login.defs.5.xml:392(para)
 msgid "SYSLOG_SG_ENAB"
 msgstr "SYSLOG_SG_ENAB"
 
-#: login.defs.5.xml:393(para)
+#: login.defs.5.xml:400(para)
 #, fuzzy
 #| msgid ""
 #| "ENCRYPT_METHOD GID_MAX GID_MIN MAX_MEMBERS_PER_GROUP MD5_CRYPT_ENAB "
@@ -7537,7 +7614,7 @@ msgstr ""
 "\">SHA_CRYPT_MAX_ROUNDS SHA_CRYPT_MIN_ROUNDS</phrase> SYS_GID_MAX "
 "SYS_GID_MIN SYS_UID_MAX SYS_UID_MIN UID_MAX UID_MIN UMASK"
 
-#: login.defs.5.xml:411(para)
+#: login.defs.5.xml:418(para)
 msgid ""
 "ENCRYPT_METHOD MD5_CRYPT_ENAB OBSCURE_CHECKS_ENAB PASS_ALWAYS_WARN "
 "PASS_CHANGE_TRIES PASS_MAX_LEN PASS_MIN_LEN <phrase condition=\"sha_crypt"
@@ -7547,7 +7624,7 @@ msgstr ""
 "PASS_CHANGE_TRIES PASS_MAX_LEN PASS_MIN_LEN <phrase condition=\"sha_crypt"
 "\">SHA_CRYPT_MAX_ROUNDS SHA_CRYPT_MIN_ROUNDS</phrase>"
 
-#: login.defs.5.xml:422(para)
+#: login.defs.5.xml:429(para)
 msgid ""
 "PASS_MAX_DAYS PASS_MIN_DAYS PASS_WARN_AGE <phrase condition=\"tcb"
 "\">TCB_AUTH_GROUP TCB_SYMLINKS USE_TCB</phrase>"
@@ -7555,7 +7632,7 @@ msgstr ""
 "PASS_MAX_DAYS PASS_MIN_DAYS PASS_WARN_AGE <phrase condition=\"tcb"
 "\">TCB_AUTH_GROUP TCB_SYMLINKS USE_TCB</phrase>"
 
-#: login.defs.5.xml:431(para)
+#: login.defs.5.xml:438(para)
 msgid ""
 "PASS_MAX_DAYS PASS_MIN_DAYS PASS_WARN_AGE <phrase condition=\"tcb\">USE_TCB</"
 "phrase>"
@@ -7563,7 +7640,7 @@ msgstr ""
 "PASS_MAX_DAYS PASS_MIN_DAYS PASS_WARN_AGE <phrase condition=\"tcb\">USE_TCB</"
 "phrase>"
 
-#: login.defs.5.xml:448(para)
+#: login.defs.5.xml:455(para)
 msgid ""
 "<phrase condition=\"no_pam\">CONSOLE</phrase> CONSOLE_GROUPS DEFAULT_HOME "
 "<phrase condition=\"no_pam\">ENV_HZ ENVIRON_FILE</phrase> ENV_PATH "
@@ -7579,15 +7656,15 @@ msgstr ""
 "\"no_pam\">SU_WHEEL_ONLY</phrase> SYSLOG_SU_ENAB <phrase condition=\"no_pam"
 "\">USERGROUPS_ENAB</phrase>"
 
-#: login.defs.5.xml:463(term)
+#: login.defs.5.xml:470(term)
 msgid "sulogin"
 msgstr "sulogin"
 
-#: login.defs.5.xml:465(para)
+#: login.defs.5.xml:472(para)
 msgid "ENV_HZ <phrase condition=\"no_pam\">ENV_TZ</phrase>"
 msgstr "ENV_HZ <phrase condition=\"no_pam\">ENV_TZ</phrase>"
 
-#: login.defs.5.xml:474(para)
+#: login.defs.5.xml:481(para)
 #, fuzzy
 #| msgid ""
 #| "CREATE_HOME GID_MAX GID_MIN MAIL_DIR MAX_MEMBERS_PER_GROUP PASS_MAX_DAYS "
@@ -7595,18 +7672,18 @@ msgstr "ENV_HZ <phrase condition=\"no_pam\">ENV_TZ</phrase>"
 #| "SYS_UID_MIN UID_MAX UID_MIN UMASK <phrase condition=\"tcb"
 #| "\">TCB_AUTH_GROUP TCB_SYMLINK USE_TCB</phrase>"
 msgid ""
-"CREATE_HOME GID_MAX GID_MIN MAIL_DIR MAX_MEMBERS_PER_GROUP PASS_MAX_DAYS "
-"PASS_MIN_DAYS PASS_WARN_AGE SUB_GID_COUNT SUB_GID_MAX SUB_GID_MIN "
-"SUB_UID_COUNT SUB_UID_MAX SUB_UID_MIN SYS_GID_MAX SYS_GID_MIN SYS_UID_MAX "
-"SYS_UID_MIN UID_MAX UID_MIN UMASK <phrase condition=\"tcb\">TCB_AUTH_GROUP "
-"TCB_SYMLINK USE_TCB</phrase>"
+"CREATE_HOME GID_MAX GID_MIN LASTLOG_UID_MAX MAIL_DIR MAX_MEMBERS_PER_GROUP "
+"PASS_MAX_DAYS PASS_MIN_DAYS PASS_WARN_AGE SUB_GID_COUNT SUB_GID_MAX "
+"SUB_GID_MIN SUB_UID_COUNT SUB_UID_MAX SUB_UID_MIN SYS_GID_MAX SYS_GID_MIN "
+"SYS_UID_MAX SYS_UID_MIN UID_MAX UID_MIN UMASK <phrase condition=\"tcb"
+"\">TCB_AUTH_GROUP TCB_SYMLINK USE_TCB</phrase>"
 msgstr ""
 "CREATE_HOME GID_MAX GID_MIN MAIL_DIR MAX_MEMBERS_PER_GROUP PASS_MAX_DAYS "
 "PASS_MIN_DAYS PASS_WARN_AGE SYS_GID_MAX SYS_GID_MIN SYS_UID_MAX SYS_UID_MIN "
 "UID_MAX UID_MIN UMASK <phrase condition=\"tcb\">TCB_AUTH_GROUP TCB_SYMLINK "
 "USE_TCB</phrase>"
 
-#: login.defs.5.xml:490(para)
+#: login.defs.5.xml:498(para)
 msgid ""
 "MAIL_DIR MAIL_FILE MAX_MEMBERS_PER_GROUP USERDEL_CMD USERGROUPS_ENAB <phrase "
 "condition=\"tcb\">TCB_SYMLINKS USE_TCB</phrase>"
@@ -7614,16 +7691,20 @@ msgstr ""
 "\"MAIL_DIR MAIL_FILE MAX_MEMBERS_PER_GROUP USERDEL_CMD USERGROUPS_ENAB "
 "<phrase condition=\"tcb\">TCB_SYMLINKS USE_TCB</phrase>"
 
-#: login.defs.5.xml:500(para)
+#: login.defs.5.xml:508(para)
+#, fuzzy
+#| msgid ""
+#| "MAIL_DIR MAIL_FILE MAX_MEMBERS_PER_GROUP <phrase condition=\"tcb"
+#| "\">TCB_SYMLINKS USE_TCB</phrase>"
 msgid ""
-"MAIL_DIR MAIL_FILE MAX_MEMBERS_PER_GROUP <phrase condition=\"tcb"
-"\">TCB_SYMLINKS USE_TCB</phrase>"
+"LASTLOG_UID_MAX MAIL_DIR MAIL_FILE MAX_MEMBERS_PER_GROUP <phrase condition="
+"\"tcb\">TCB_SYMLINKS USE_TCB</phrase>"
 msgstr ""
 "MAIL_DIR MAIL_FILE MAX_MEMBERS_PER_GROUP <phrase condition=\"tcb"
 "\">TCB_SYMLINKS USE_TCB</phrase>"
 
 # type: Plain text
-#: login.defs.5.xml:519(para)
+#: login.defs.5.xml:528(para)
 msgid ""
 "Much of the functionality that used to be provided by the shadow password "
 "suite is now handled by PAM. Thus, <filename>/etc/login.defs</filename> is "
@@ -7643,7 +7724,7 @@ msgstr ""
 "manvolnum></citerefentry>. Vedere la corrispondente configurazione di PAM."
 
 # type: Plain text
-#: login.defs.5.xml:535(para)
+#: login.defs.5.xml:544(para)
 msgid ""
 "<citerefentry><refentrytitle>login</refentrytitle><manvolnum>1</manvolnum></"
 "citerefentry>, <citerefentry><refentrytitle>passwd</"
@@ -8356,18 +8437,13 @@ msgstr ""
 "<citerefentry><refentrytitle>setrlimit</refentrytitle><manvolnum>2</"
 "manvolnum></citerefentry>."
 
-#: lastlog.8.xml:58(refentrytitle) lastlog.8.xml:65(refname)
-#: lastlog.8.xml:71(command)
-msgid "lastlog"
-msgstr "lastlog"
-
-#: lastlog.8.xml:66(refpurpose)
+#: lastlog.8.xml:67(refpurpose)
 msgid "reports the most recent login of all users or of a given user"
 msgstr ""
 "riepiloga gli accessi più recenti di tutti gli utenti o dell'utente dato"
 
 # type: Plain text
-#: lastlog.8.xml:80(para)
+#: lastlog.8.xml:81(para)
 msgid ""
 "<command>lastlog</command> formats and prints the contents of the last login "
 "log <filename>/var/log/lastlog</filename> file. The <emphasis>login-name</"
@@ -8384,12 +8460,12 @@ msgstr ""
 "in <filename>/etc/passwd</filename>."
 
 # type: TP
-#: lastlog.8.xml:92(para)
+#: lastlog.8.xml:93(para)
 msgid "The options which apply to the <command>lastlog</command> command are:"
 msgstr "Il comando <command>lastlog</command> accetta le seguenti opzioni:"
 
 # type: IP
-#: lastlog.8.xml:97(term)
+#: lastlog.8.xml:98(term)
 msgid ""
 "<option>-b</option>, <option>--before</option>&nbsp;<replaceable>DAYS</"
 "replaceable>"
@@ -8398,7 +8474,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: lastlog.8.xml:101(para)
+#: lastlog.8.xml:102(para)
 msgid ""
 "Print only lastlog records older than <emphasis remap=\"I\">DAYS</emphasis>."
 msgstr ""
@@ -8406,14 +8482,14 @@ msgstr ""
 "\">GIORNI</emphasis> giorni."
 
 # type: IP
-#: lastlog.8.xml:107(term)
+#: lastlog.8.xml:108(term)
 #, fuzzy
 #| msgid "<option>-u</option>, <option>--user</option>"
 msgid "<option>-C</option>, <option>--clear</option>"
 msgstr "<option>-u</option>, <option>--user</option>"
 
 # type: IP
-#: lastlog.8.xml:111(para)
+#: lastlog.8.xml:112(para)
 #, fuzzy
 #| msgid ""
 #| "This option is only valid in combination with the <option>-d</option> (or "
@@ -8426,20 +8502,20 @@ msgstr ""
 "option> (o <option>--home</option>)."
 
 # type: IP
-#: lastlog.8.xml:138(term)
+#: lastlog.8.xml:139(term)
 #, fuzzy
 #| msgid "<option>-r</option>, <option>--reset</option>"
 msgid "<option>-S</option>, <option>--set</option>"
 msgstr "<option>-r</option>, <option>--reset</option>"
 
-#: lastlog.8.xml:142(para)
+#: lastlog.8.xml:143(para)
 msgid ""
 "Set lastlog record of a user to the current time. This option can be used "
 "only together with <option>-u</option> (<option>--user</option>))."
 msgstr ""
 
 # type: IP
-#: lastlog.8.xml:149(term) faillog.8.xml:192(term)
+#: lastlog.8.xml:150(term) faillog.8.xml:192(term)
 msgid ""
 "<option>-t</option>, <option>--time</option>&nbsp;<replaceable>DAYS</"
 "replaceable>"
@@ -8448,7 +8524,7 @@ msgstr ""
 "replaceable>"
 
 # type: Plain text
-#: lastlog.8.xml:153(para)
+#: lastlog.8.xml:154(para)
 msgid ""
 "Print the lastlog records more recent than <emphasis remap=\"I\">DAYS</"
 "emphasis>."
@@ -8457,7 +8533,7 @@ msgstr ""
 "\">GIORNI</emphasis>."
 
 # type: IP
-#: lastlog.8.xml:160(term) faillog.8.xml:202(term)
+#: lastlog.8.xml:161(term) faillog.8.xml:202(term)
 msgid ""
 "<option>-u</option>, <option>--user</option>&nbsp;<replaceable>LOGIN</"
 "replaceable>|<replaceable>RANGE</replaceable>"
@@ -8466,13 +8542,13 @@ msgstr ""
 "replaceable>|<replaceable>INTERVALLO</replaceable>"
 
 # type: Plain text
-#: lastlog.8.xml:164(para)
+#: lastlog.8.xml:165(para)
 msgid "Print the lastlog record of the specified user(s)."
 msgstr ""
 "Mostra il record di ultimo accesso per l'utente o gli utenti specificati da "
 "<emphasis remap=\"I\">LOGIN</emphasis>."
 
-#: lastlog.8.xml:167(para) faillog.8.xml:211(para)
+#: lastlog.8.xml:168(para) faillog.8.xml:211(para)
 msgid ""
 "The users can be specified by a login name, a numerical user ID, or a "
 "<replaceable>RANGE</replaceable> of users. This <replaceable>RANGE</"
@@ -8488,7 +8564,7 @@ msgstr ""
 "(<replaceable>UID_MIN-</replaceable>)."
 
 # type: Plain text
-#: lastlog.8.xml:179(para)
+#: lastlog.8.xml:180(para)
 msgid ""
 "If the user has never logged in the message <emphasis>** Never logged in**</"
 "emphasis> will be displayed instead of the port and time."
@@ -8497,7 +8573,7 @@ msgstr ""
 "posto della porta e della data, il messaggio «<emphasis>**Nessun accesso "
 "effettuato**</emphasis>»."
 
-#: lastlog.8.xml:184(para)
+#: lastlog.8.xml:185(para)
 msgid ""
 "Only the entries for the current users of the system will be displayed. "
 "Other entries may exist for users that were deleted previously."
@@ -8506,12 +8582,12 @@ msgstr ""
 "Ci potrebbero essere altre registrazioni per utenti cancellati in precedenza."
 
 # type: SH
-#: lastlog.8.xml:192(title) groups.1.xml:90(title) chsh.1.xml:140(title)
+#: lastlog.8.xml:193(title) groups.1.xml:90(title) chsh.1.xml:140(title)
 #: chage.1.xml:231(title)
 msgid "NOTE"
 msgstr "NOTA"
 
-#: lastlog.8.xml:193(para)
+#: lastlog.8.xml:194(para)
 msgid ""
 "The <filename>lastlog</filename> file is a database which contains info on "
 "the last login of each user. You should not rotate it. It is a sparse file, "
@@ -8528,16 +8604,16 @@ msgstr ""
 "filename>). Si può vedere la dimensione effettiva con «<command>ls -s</"
 "command>»."
 
-#: lastlog.8.xml:207(filename)
+#: lastlog.8.xml:220(filename)
 msgid "/var/log/lastlog"
 msgstr "/var/log/lastlog"
 
-#: lastlog.8.xml:209(para)
+#: lastlog.8.xml:222(para)
 msgid "Database times of previous user logins."
 msgstr "Database degli orari dei precedenti accessi utente."
 
 # type: Plain text
-#: lastlog.8.xml:217(para)
+#: lastlog.8.xml:230(para)
 msgid ""
 "Large gaps in UID numbers will cause the lastlog program to run longer with "
 "no output to the screen (i.e. if in lastlog database there is no entries for "
@@ -9051,19 +9127,85 @@ msgstr ""
 "Quando è usato con l'opzione <option>-g</option>, permette di cambiare il "
 "<replaceable>GID</replaceable> in un valore non univoco."
 
-#: groupmod.8.xml:272(para)
-msgid "group name already in use"
+#: groupmod.8.xml:259(para)
+msgid "E_SUCCESS: success"
+msgstr ""
+
+# type: Plain text
+#: groupmod.8.xml:265(para)
+#, fuzzy
+#| msgid "invalid command syntax"
+msgid "E_USAGE: invalid command syntax"
+msgstr "sintassi del comando errata"
+
+#: groupmod.8.xml:271(para)
+#, fuzzy
+#| msgid "invalid argument to option"
+msgid "E_BAD_ARG: invalid argument to option"
+msgstr "argomento non valido per l'opzione"
+
+# type: Plain text
+#: groupmod.8.xml:277(para)
+#, fuzzy
+#| msgid "specified group doesn't exist"
+msgid "E_GID_IN_USE: specified group doesn't exist"
+msgstr "il gruppo specificato non esiste"
+
+# type: Plain text
+#: groupmod.8.xml:283(para)
+#, fuzzy
+#| msgid "specified group doesn't exist"
+msgid "E_NOTFOUND: specified group doesn't exist"
+msgstr "il gruppo specificato non esiste"
+
+#: groupmod.8.xml:289(para)
+#, fuzzy
+#| msgid "group name already in use"
+msgid "E_NAME_IN_USE: group name already in use"
 msgstr "nome di gruppo già in uso"
 
+# type: Plain text
+#: groupmod.8.xml:295(para)
+#, fuzzy
+#| msgid "can't update group file"
+msgid "E_GRP_UPDATE: can't update group file"
+msgstr "non è possibile aggiornare il file group"
+
+# type: IP
+#: groupmod.8.xml:299(replaceable)
+#, fuzzy
+#| msgid "1"
+msgid "11"
+msgstr "1"
+
+#: groupmod.8.xml:301(para)
+msgid "E_CLEANUP_SERVICE: can't setup cleanup service"
+msgstr ""
+
+#: groupmod.8.xml:307(para)
+msgid "E_PAM_USERNAME: can't determine your username for use with pam"
+msgstr ""
+
+# type: IP
+#: groupmod.8.xml:311(replaceable)
+msgid "13"
+msgstr "13"
+
+#: groupmod.8.xml:313(para)
+msgid ""
+"E_PAM_ERROR: pam returned an error, see syslog facility id groupmod for the "
+"PAM error message"
+msgstr ""
+
 # type: TP
-#: groupmod.8.xml:236(para)
+#: groupmod.8.xml:253(para)
 msgid ""
 "The <command>groupmod</command> command exits with the following values: "
 "<placeholder-1/>"
 msgstr "Il comando <command>groupmod</command> esce con i seguenti valori:"
 
 # type: Plain text
-#: groupmod.8.xml:287(para)
+#: groupmod.8.xml:322(para)
 msgid ""
 "<citerefentry><refentrytitle>chfn</refentrytitle><manvolnum>1</manvolnum></"
 "citerefentry>, <citerefentry><refentrytitle>chsh</"
@@ -9340,7 +9482,7 @@ msgid "The options which apply to the <command>groupdel</command> command are:"
 msgstr "Il comando <command>groupdel</command> accetta le seguenti opzioni:"
 
 # type: Plain text
-#: groupdel.8.xml:117(para)
+#: groupdel.8.xml:134(para)
 msgid ""
 "You may not remove the primary group of any existing user. You must remove "
 "the user before you remove the group."
@@ -9349,7 +9491,7 @@ msgstr ""
 "rimuovere l'utente prima di rimuovere il gruppo."
 
 # type: Plain text
-#: groupdel.8.xml:121(para)
+#: groupdel.8.xml:138(para)
 msgid ""
 "You should manually check all file systems to ensure that no files remain "
 "owned by this group."
@@ -9358,12 +9500,12 @@ msgstr ""
 "rimanga alcun file avente questo ID di gruppo."
 
 # type: Plain text
-#: groupdel.8.xml:183(para)
+#: groupdel.8.xml:200(para)
 msgid "can't remove user's primary group"
 msgstr "operazione impossibile perché il gruppo è primario per un utente"
 
 # type: TP
-#: groupdel.8.xml:159(para)
+#: groupdel.8.xml:176(para)
 msgid ""
 "The <command>groupdel</command> command exits with the following values: "
 "<placeholder-1/>"
@@ -9372,7 +9514,7 @@ msgstr ""
 "<placeholder-1/>"
 
 # type: Plain text
-#: groupdel.8.xml:198(para)
+#: groupdel.8.xml:215(para)
 msgid ""
 "<citerefentry><refentrytitle>chfn</refentrytitle><manvolnum>1</manvolnum></"
 "citerefentry>, <citerefentry><refentrytitle>chsh</"
@@ -9513,7 +9655,7 @@ msgstr ""
 "definito in <filename>login.defs</filename>, al posto di <option>GID_MIN</"
 "option>-<option>GID_MAX</option>."
 
-#: groupadd.8.xml:258(para)
+#: groupadd.8.xml:275(para)
 msgid ""
 "Groupnames must start with a lower case letter or an underscore, followed by "
 "lower case letters, digits, underscores, or dashes. They can end with a "
@@ -9524,14 +9666,14 @@ msgstr ""
 "Possono terminare con il simbolo del dollaro. In termini di espressioni "
 "regolari: [a-z_][a-z0-9_-]*[$]?"
 
-#: groupadd.8.xml:264(para)
+#: groupadd.8.xml:281(para)
 msgid "Groupnames may only be up to &GROUP_NAME_MAX_LENGTH; characters long."
 msgstr ""
 "I nomi di gruppo possono essere al massimo di &GROUP_NAME_MAX_LENGTH; "
 "caratteri."
 
 # type: Plain text
-#: groupadd.8.xml:267(para)
+#: groupadd.8.xml:284(para)
 msgid ""
 "You may not add a NIS or LDAP group. This must be performed on the "
 "corresponding server."
@@ -9539,7 +9681,7 @@ msgstr ""
 "Non è possibile aggiungere un gruppo NIS o LDAP. Questo deve essere fatto "
 "sul server corrispondente."
 
-#: groupadd.8.xml:271(para)
+#: groupadd.8.xml:288(para)
 msgid ""
 "If the groupname already exists in an external group database such as NIS or "
 "LDAP, <command>groupadd</command> will deny the group creation request."
@@ -9548,23 +9690,23 @@ msgstr ""
 "LDAP, <command>groupadd</command> negherà la richiesta di creazione del "
 "gruppo."
 
-#: groupadd.8.xml:304(para)
+#: groupadd.8.xml:321(para)
 msgid "GID not unique (when <option>-o</option> not used)"
 msgstr "GID non univoco (quando <option>-o</option> non è usata)"
 
-#: groupadd.8.xml:310(para)
+#: groupadd.8.xml:327(para)
 msgid "group name not unique"
 msgstr "nome di gruppo non univoco"
 
 # type: TP
-#: groupadd.8.xml:280(para)
+#: groupadd.8.xml:297(para)
 msgid ""
 "The <command>groupadd</command> command exits with the following values: "
 "<placeholder-1/>"
 msgstr "Il comando <command>groupadd</command> restituisce i seguenti valori:"
 
 # type: Plain text
-#: groupadd.8.xml:325(para)
+#: groupadd.8.xml:342(para)
 msgid ""
 "<citerefentry><refentrytitle>chfn</refentrytitle><manvolnum>1</manvolnum></"
 "citerefentry>, <citerefentry><refentrytitle>chsh</"
@@ -10844,16 +10986,6 @@ msgstr ""
 "può essere reso noto in anticipo usando l'opzione <option>-W</option>, che "
 "fornisce un preavviso all'utente."
 
-#: chage.1.xml:189(para)
-msgid ""
-"Passing the number <emphasis remap=\"I\">-1</emphasis> as "
-"<replaceable>MAX_DAYS</replaceable> will remove checking a password's "
-"validity."
-msgstr ""
-"Usare il valore <emphasis remap=\"I\">-1</emphasis> come "
-"<replaceable>MAX_GIORNI</replaceable> rimuove il controllo sulla validità "
-"della password."
-
 # type: IP
 #: chage.1.xml:209(term)
 msgid ""
@@ -10868,8 +11000,8 @@ msgstr ""
 msgid ""
 "Set the number of days of warning before a password change is required. The "
 "<replaceable>WARN_DAYS</replaceable> option is the number of days prior to "
-"the password expiring that a user will be warned their password is about "
-"to expire."
+"the password expiring that a user will be warned their password is about to "
+"expire."
 msgstr ""
 "Imposta il numero di giorni di preavviso prima che sia obbligatorio cambiare "
 "la password. L'opzione <replaceable>AVVISO_GIORNI</replaceable> indica il "
@@ -10938,6 +11070,28 @@ msgstr ""
 "Giuseppe Sacco <eppesuig@debian.org>, 2005, 2012.\n"
 "Danilo Piazzalunga <danilopiazza@libero.it>, 2005."
 
+# type: Plain text
+#~ msgid ""
+#~ "Additional arguments may be provided after the username, in which case "
+#~ "they are supplied to the user's login shell. In particular, an argument "
+#~ "of <option>-c</option> will cause the next argument to be treated as a "
+#~ "command by most command interpreters. The command will be executed by the "
+#~ "shell specified in <filename>/etc/passwd</filename> for the target user."
+#~ msgstr ""
+#~ "Dopo il nome utente, è possibile specificare argomenti aggiuntivi da "
+#~ "passare alla shell di login dell'utente. In particolare, molti interpreti "
+#~ "di comando adottano la convenzione per cui l'opzione <option>-c</option> "
+#~ "seguita da un argomento fa sì che quest'ultimo sia considerato un "
+#~ "comando. Il comando viene eseguito dalla shell specificata in <filename>/"
+#~ "etc/passwd</filename> per l'utente di destinazione."
+
+#~ msgid ""
+#~ "You can use the <option>--</option> argument to separate <command>su</"
+#~ "command> options from the arguments supplied to the shell."
+#~ msgstr ""
+#~ "Si può utilizzare <option>--</option> per separare le opzioni di "
+#~ "<command>su</command> dagli argomenti passati alla shell."
+
 #~ msgid "-M"
 #~ msgstr "-M"
 
@@ -10988,10 +11142,6 @@ msgstr ""
 #~ "refentrytitle><manvolnum>1</manvolnum></citerefentry>, "
 #~ "<citerefentry><refentrytitle>useradd</refentrytitle><manvolnum>8</"
 #~ "manvolnum></citerefentry>."
-
-# type: IP
-#~ msgid "13"
-#~ msgstr "13"
 
 #~ msgid "can't create mail spool"
 #~ msgstr "non è possibile creare la casella di posta"
