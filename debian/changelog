@@ -1,3 +1,12 @@
+shadow (1:4.7-2) unstable; urgency=medium
+
+  * Remove obsolete /etc/cron.daily/passwd in maintainer scripts
+    (Closes: #932017)
+  * Remove Christian Perrier from Uploaders according to his request.
+    Thank you for maintaining shadow for long years! (Closes: #893944, #927576)
+
+ -- Balint Reczey <rbalint@ubuntu.com>  Mon, 15 Jul 2019 23:44:09 +0200
+
 shadow (1:4.7-1) unstable; urgency=medium
 
   [ Ondřej Nový ]
