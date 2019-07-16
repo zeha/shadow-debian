@@ -1,7 +1,8 @@
 shadow (1:4.7-1) unstable; urgency=medium
 
-  * /etc/securetty is not shipped and it is honored in login's PAM
-    configuration anymore by default. Please see #731656 for details.
+  * /etc/securetty is no longer shipped by this package and it is no longer
+    honored in login's PAM configuration by default. Please see #731656 for the
+    details.
 
  -- Balint Reczey <rbalint@ubuntu.com>  Thu, 20 Jun 2019 13:46:52 +0200
 
