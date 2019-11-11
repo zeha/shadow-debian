@@ -40,6 +40,7 @@ Description: change and administer password and group data
 
 Package: login
 Architecture: any
+Multi-Arch: foreign
 Essential: yes
 Pre-Depends: ${shlibs:Depends},
              ${misc:Depends},
@@ -69,6 +70,7 @@ Description: system login tools
 
 Package: uidmap
 Architecture: any
+Multi-Arch: foreign
 Priority: optional
 Depends: ${shlibs:Depends},
          ${misc:Depends}
