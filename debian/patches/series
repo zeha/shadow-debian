@@ -14,3 +14,4 @@
 508_nologin_in_usr_sbin
 505_useradd_recommend_adduser
 501_commonio_group_shadow
+git_revert_bindir.patch
