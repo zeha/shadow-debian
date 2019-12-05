@@ -26,6 +26,7 @@ DEB_CONFIGURE_EXTRA_FLAGS := --disable-shared \
 	--with-group-name-max-length=32 \
 	--without-acl \
 	--without-attr \
+	--without-su \
 	--without-tcb \
 	 SHELL=/bin/sh
 
