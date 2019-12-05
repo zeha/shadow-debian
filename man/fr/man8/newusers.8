@@ -2,12 +2,12 @@
 .\"     Title: newusers
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes de gestion du syst\(`eme
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "NEWUSERS" "8" "13/06/2019" "shadow\-utils 4\&.7" "Commandes de gestion du syst\(`em"
+.TH "NEWUSERS" "8" "01/12/2019" "shadow\-utils 4\&.8" "Commandes de gestion du syst\(`em"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,10 +34,12 @@ newusers \- Mettre \(`a jour, ou cr\('eer de nouveaux utilisateurs par lots
 \fBnewusers\fR [\fIoptions\fR] [\fIfichier\fR]
 .SH "DESCRIPTION"
 .PP
-La commande
+The
 \fBnewusers\fR
-lit un
-\fIfichier\fR\fI\fI (ou l\*(Aqentr\('ee standard par d\('efaut) et utilise ces informations pour mettre \(`a jour un groupe d\*(Aqutilisateurs existants ou pour cr\('eer de nouveaux utilisateurs\&. Chaque ligne est au m\(^eme format que le fichier des mots de passe (consultez \fR\fI\fBpasswd\fR(5)\fR\fI) avec les exceptions suivantes\ \&:\fR\fR
+command reads a
+\fIfile\fR
+(or the standard input by default) and uses this information to update a set of existing users or to create new users\&. Each line is in the same format as the standard password file (see
+\fBpasswd\fR(5)) with the exceptions explained below:
 .PP
 pw_name:pw_passwd:pw_uid:pw_gid:pw_gecos:pw_dir:pw_shell
 .PP
@@ -45,8 +47,8 @@ pw_name:pw_passwd:pw_uid:pw_gid:pw_gecos:pw_dir:pw_shell
 .RS 4
 C\*(Aqest le nom de l\*(Aqutilisateur\&.
 .sp
-Il peut s\*(Aqagir du nom d\*(Aqun nouvel utilisateur ou du nom d\*(Aqun utilisateur existant (ou d\*(Aqun utilisateur cr\('e\('e pr\('ec\('edemment par
-\fBnewusers\fR)\&. Dans le cas d\*(Aqun utilisateur existant, les informations de l\*(Aqutilisateur seront modifi\('ees, sinon un nouvel utilisateur sera cr\('e\('e\&.
+It can be the name of a new user or the name of an existing user (or a user created before by
+\fBnewusers\fR)\&. In case of an existing user, the user\*(Aqs information will be changed, otherwise a new user will be created\&.
 .RE
 .PP
 \fIpw_passwd\fR
@@ -58,13 +60,13 @@ Ce champ sera chiffr\('e et utilis\('e comme nouvelle valeur du mot de passe chi
 .RS 4
 Ce champ est utilis\('e pour d\('efinir l\*(AqUID de l\*(Aqutilisateur\&.
 .sp
-Si ce champ est vide, un nouvel UID (non utilis\('e) sera d\('efini automatiquement par
+If the field is empty, a new (unused) UID will be defined automatically by
 \fBnewusers\fR\&.
 .sp
 Si ce champ contient un nombre, ce nombre sera utilis\('e comme UID\&.
 .sp
-Si ce champ contient le nom d\*(Aqun utilisateur existant (ou le nom d\*(Aqun utilisateur cr\('e\('e pr\('ec\('edemment par
-\fBnewusers\fR), l\*(AqUID de l\*(Aqutilisateur indiqu\('e sera utilis\('e\&.
+If this field contains the name of an existing user (or the name of a user created before by
+\fBnewusers\fR), the UID of the specified user will be used\&.
 .sp
 Si l\*(AqUID d\*(Aqun utilisateur existant est modifi\('e, vous devrez configurer vous\-m\(^eme le propri\('etaire des fichiers de l\*(Aqutilisateur\&.
 .RE
@@ -73,19 +75,19 @@ Si l\*(AqUID d\*(Aqun utilisateur existant est modifi\('e, vous devrez configure
 .RS 4
 Ce champ est utilis\('e pour d\('efinir l\*(Aqidentifiant du groupe primaire de l\*(Aqutilisateur\&.
 .sp
-Si ce champ contient le nom d\*(Aqun groupe existant (ou d\*(Aqun groupe cr\('e\('e pr\('ec\('edemment par
-\fBnewusers\fR), le GID de ce groupe sera utilis\('e comme identifiant de groupe primaire pour l\*(Aqutilisateur\&.
+If this field contains the name of an existing group (or a group created before by
+\fBnewusers\fR), the GID of this group will be used as the primary group ID for the user\&.
 .sp
 Si ce champ est un nombre, ce nombre sera utilis\('e comme identifiant de groupe primaire de cet utilisateur\&. Si aucun groupe n\*(Aqexiste avec ce GID, un nouveau groupe sera cr\('e\('e avec ce GID et le nom de l\*(Aqutilisateur\&.
 .sp
-Si ce champ est vide, un nouveau groupe sera cr\('e\('e avec le nom de l\*(Aqutilisateur et un GID sera automatiquement d\('efini par
+If this field is empty, a new group will be created with the name of the user and a GID will be automatically defined by
 \fBnewusers\fR
-pour \(^etre utilis\('e comme identifiant de groupe primaire pour l\*(Aqutilisateur et comme GID pour le nouveau groupe\&.
+to be used as the primary group ID for the user and as the GID for the new group\&.
 .sp
-Si le champ contient le nom d\*(Aqun groupe qui n\*(Aqexiste pas (et qui n\*(Aqa pas \('et\('e cr\('e\('e pr\('ec\('edemment par
-\fBnewusers\fR), un nouveau groupe sera cr\('e\('e avec le nom indiqu\('e et un GID sera automatiquement d\('efini par
+If this field contains the name of a group which does not exist (and was not created before by
+\fBnewusers\fR), a new group will be created with the specified name and a GID will be automatically defined by
 \fBnewusers\fR
-pour \(^etre utilis\('e comme identifiant de groupe primaire pour l\*(Aqutilisateur et comme identifiant pour le nouveau groupe\&.
+to be used as the primary group ID for the user and GID for the new group\&.
 .RE
 .PP
 \fIpw_gecos\fR
@@ -99,9 +101,9 @@ Ce champ est utilis\('e pour d\('efinir le r\('epertoire personnel de l\*(Aqutil
 .sp
 Si ce champ n\*(Aqindique pas de r\('epertoire existant, le r\('epertoire indiqu\('e est cr\('e\('e, avec comme propri\('etaire l\*(Aqutilisateur en cours de cr\('eation ou mis \(`a jour et son groupe primaire\&.
 .sp
-Si le r\('epertoire personnel d\*(Aqun utilisateur existant est modifi\('e,
+If the home directory of an existing user is changed,
 \fBnewusers\fR
-ne d\('eplace ni ne copie le contenu de l\*(Aqancien r\('epertoire personnel \(`a la nouvelle place\&. Vous devrez effectuer cela vous\-m\(^eme\&.
+does not move or copy the content of the old directory to the new location\&. This should be done manually\&.
 .RE
 .PP
 \fIpw_shell\fR
@@ -110,14 +112,19 @@ Ce champ d\('efinit l\*(Aqinterpr\('eteur de commande de l\*(Aqutilisateur\&. Au
 .RE
 .PP
 \fBnewusers\fR
-essayera d\*(Aqabord de cr\('eer ou de modifier tous les utilisateurs indiqu\('es puis \('ecrira ces modifications dans les bases de donn\('ees d\*(Aqutilisateurs et de groupes\&. Si une erreur survient (en dehors de l\*(Aq\('ecriture finale des bases de donn\('ees), aucune modification ne sera propag\('ee dans les bases de donn\('ees\&.
+first tries to create or change all the specified users, and then write these changes to the user or group databases\&. If an error occurs (except in the final writes to the databases), no changes are committed to the databases\&.
 .PP
 Cette commande a \('et\('e con\(,cue pour les gros syst\(`emes pour lesquels un grand nombre de comptes sont mis \(`a jour en m\(^eme temps\&.
 .SH "OPTIONS"
 .PP
-Les options disponibles pour la commande
+The options which apply to the
 \fBnewusers\fR
-sont\ \&:
+command are:
+.PP
+\fB\-\-badname\fR\ \&
+.RS 4
+Allow names that do not conform to standards\&.
+.RE
 .PP
 \fB\-c\fR, \fB\-\-crypt\-method\fR
 .RS 4
@@ -135,23 +142,24 @@ Afficher un message d\*(Aqaide et quitter\&.
 .RS 4
 Cr\('eer un compte syst\(`eme\&.
 .sp
-Les utilisateurs syst\(`eme seront cr\('e\('es sans information d\*(Aq\(^age dans
-/etc/shadow
-et leurs identifiants num\('eriques sont choisis dans l\*(Aqintervalle
-\fBSYS_UID_MIN\fR\-\fBSYS_UID_MAX\fR, d\('efini dans
-login\&.defs, au lieu de
+System users will be created with no aging information in
+/etc/shadow, and their numeric identifiers are chosen in the
+\fBSYS_UID_MIN\fR\-\fBSYS_UID_MAX\fR
+range, defined in
+login\&.defs, instead of
 \fBUID_MIN\fR\-\fBUID_MAX\fR
-(et leur
+(and their
 \fBGID\fR
-correspondant pour la cr\('eation de groupes)\&.
+counterparts for the creation of groups)\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIR\('EP_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Appliquer les changements dans le r\('epertoire
-\fIR\('EP_CHROOT\fR
-et utiliser les fichiers de configuration du r\('epertoire
-\fIR\('EP_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-sha\-rounds\fR
@@ -164,7 +172,7 @@ Une valeur minimale de 1\ \&000 et une valeur maximale de 999\ \&999\ \&999 sero
 .sp
 Vous ne pouvez utiliser cette m\('ethode qu\*(Aqavec les m\('ethodes de chiffrement SHA256 ou SHA512\&.
 .sp
-Par d\('efaut, le nombre de rounds est d\('efini par les variables SHA_CRYPT_MIN_ROUNDS et SHA_CRYPT_MAX_ROUNDS dans
+By default, the number of rounds is defined by the SHA_CRYPT_MIN_ROUNDS and SHA_CRYPT_MAX_ROUNDS variables in
 /etc/login\&.defs\&.
 .RE
 .SH "AVERTISSEMENTS"
@@ -174,43 +182,42 @@ Le fichier d\*(Aqentr\('ee doit \(^etre correctement prot\('eg\('e puisqu\*(Aqil
 Vous devez vous assurer que les mots de passe et la m\('ethode de chiffrement respectent la politique de mot de passe du syst\(`eme\&.
 .SH "CONFIGURATION"
 .PP
-Les variables de configuration suivantes dans
+The following configuration variables in
 /etc/login\&.defs
-modifient le comportement de cet outil\ \&:
+change the behavior of this tool:
 .PP
-\fBENCRYPT_METHOD\fR (cha\(^ine de caract\(`eres)
+\fBENCRYPT_METHOD\fR (string)
 .RS 4
 D\('efinir les algorithmes de chiffrement par d\('efaut du syst\(`eme pour coder les mots de passes (si aucun algorithme n\*(Aqa \('et\('e indiqu\('e sur la ligne de commandes)\&.
 .sp
-Les valeurs suivantes sont accept\('ees\ \&:
+It can take one of these values:
 \fIDES\fR
-(par d\('efaut),
+(default),
 \fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
 .sp
-Remarque\ \&: ce param\(`etre remplace la variable
-\fBMD5_CRYPT_ENAB\fR\&.
+Note: this parameter overrides the
+\fBMD5_CRYPT_ENAB\fR
+variable\&.
 .RE
 .PP
-\fBGID_MAX\fR (nombre), \fBGID_MIN\fR (nombre)
+\fBGID_MAX\fR (number), \fBGID_MIN\fR (number)
 .RS 4
-Plage d\*(Aqidentifiants num\('eriques de groupes que les commandes
+Range of group IDs used for the creation of regular groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-ou
-\fBnewusers\fR
-peuvent utiliser pour la cr\('eation des groupes normaux\&.
+\fBgroupadd\fR, or
+\fBnewusers\fR\&.
 .sp
-La valeur par d\('efaut pour
+The default value for
 \fBGID_MIN\fR
-(respectivement
-\fBGID_MAX\fR) est 1000 (respectivement 60000)\&.
+(resp\&.
+\fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (nombre)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Nombre maximum de membres par entr\('ee de groupe\&. Lorsque le maximum est atteint, une nouvelle entr\('ee de groupe (ligne) est d\('emarr\('ee dans
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(avec le m\(^eme nom, m\(^eme mot de passe, et m\(^eme GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 La valeur par d\('efaut est 0, ce qui signifie qu\*(Aqil n\*(Aqy a pas de limites pour le nombre de membres dans un groupe\&.
 .sp
@@ -221,45 +228,45 @@ Si vous avez besoin de configurer cette limite, vous pouvez utiliser 25\&.
 Remarque\ \&: les groupes d\('ecoup\('es ne sont peut\-\(^etre pas pris en charge par tous les outils (m\(^eme dans la suite d\*(Aqoutils Shadow)\&. Vous ne devriez pas utiliser cette variable, sauf si vous en avez vraiment besoin\&.
 .RE
 .PP
-\fBMD5_CRYPT_ENAB\fR (bool\('een)
+\fBMD5_CRYPT_ENAB\fR (boolean)
 .RS 4
-Indiquer si un mot de passe doit \(^etre chiffr\('e en utilisant l\*(Aqalgorithme bas\('e sur MD5\&. Si configur\('ee \(`a
-\fIyes\fR, les nouveaux mots de passe seront chiffr\('es en utilisant l\*(Aqalgorithme bas\('e sur MD5 compatible avec celui utilis\('e par les versions r\('ecentes de FreeBSD\&. Il g\(`ere des mots de passe de longueur illimit\('ee et des cha\(^ines de salage plus longues\&. Configurez\-la \(`a
+Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
+\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
 \fIno\fR
-pour copier les mots de passe chiffr\('es sur d\*(Aqautres syst\(`emes qui ne comprennent pas le nouvel algorithme\&. la valeur par d\('efaut est
+if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
 \fIno\fR\&.
 .sp
-Cette variable est \('ecras\('ee par la variable
+This variable is superseded by the
 \fBENCRYPT_METHOD\fR
-ou par toute option de la ligne de commande utilis\('ee pour configurer l\*(Aqalgorithme de chiffrement\&.
+variable or by any command line option used to configure the encryption algorithm\&.
 .sp
-Cette variable est obsol\(`ete\&. Vous devriez utiliser
+This variable is deprecated\&. You should use
 \fBENCRYPT_METHOD\fR\&.
 .RE
 .PP
-\fBPASS_MAX_DAYS\fR (nombre)
+\fBPASS_MAX_DAYS\fR (number)
 .RS 4
 Nombre maximum de jours de validit\('e d\*(Aqun mot de passe\&. Apr\(`es cette dur\('ee, une modification du mot de passe est obligatoire\&. S\*(Aqil n\*(Aqest pas pr\('ecis\('e, la valeur de \-1 est utilis\('ee (ce qui enl\(`eve toute restriction)\&.
 .RE
 .PP
-\fBPASS_MIN_DAYS\fR (nombre)
+\fBPASS_MIN_DAYS\fR (number)
 .RS 4
 Nombre minimum de jours autoris\('e avant la modification d\*(Aqun mot de passe\&. Toute tentative de modification du mot de passe avant cette dur\('ee est rejet\('ee\&. S\*(Aqil n\*(Aqest pas pr\('ecis\('e, la valeur de \-1 est utilis\('ee (ce qui enl\(`eve toute restriction)\&.
 .RE
 .PP
-\fBPASS_WARN_AGE\fR (nombre)
+\fBPASS_WARN_AGE\fR (number)
 .RS 4
 Nombre de jours durant lesquels l\*(Aqutilisateur recevra un avertissement avant que son mot de passe n\*(Aqarrive en fin de validit\('e\&. Une valeur n\('egative signifie qu\*(Aqaucun avertissement n\*(Aqest donn\('e\&. S\*(Aqil n\*(Aqest pas pr\('ecis\('e, aucun avertissement n\*(Aqest donn\('e\&.
 .RE
 .PP
-\fBSHA_CRYPT_MIN_ROUNDS\fR (nombre), \fBSHA_CRYPT_MAX_ROUNDS\fR (nombre)
+\fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)
 .RS 4
-Quand
+When
 \fBENCRYPT_METHOD\fR
-est configur\('ee \(`a
+is set to
 \fISHA256\fR
-ou
-\fISHA512\fR, cela d\('efinit le nombre de rounds de SHA utilis\('es par l\*(Aqalgorithme de chiffrement par d\('efaut (quand le nombre de rounds n\*(Aqest pas pr\('ecis\('e sur la ligne de commande)\&.
+or
+\fISHA512\fR, this defines the number of SHA rounds used by the encryption algorithm by default (when the number of rounds is not specified on the command line)\&.
 .sp
 Avec beaucoup de rounds, il est plus difficile de trouver le mot de passe avec une attaque par force brute\&. Veuillez remarquer que plus de ressources processeur seront n\('ecessaires pour authentifier les utilisateurs\&.
 .sp
@@ -267,125 +274,121 @@ Si non pr\('ecis\('ee, la libc utilisera le nombre de rounds par d\('efaut (5000
 .sp
 Les valeurs doivent \(^etre comprises dans l\*(Aqintervalle 1\ \&000\ \&\-\ \&999\ \&999\ \&999\&.
 .sp
-Si une seule des variables
+If only one of the
 \fBSHA_CRYPT_MIN_ROUNDS\fR
-ou
+or
 \fBSHA_CRYPT_MAX_ROUNDS\fR
-est configur\('ee, alors cette valeur sera utilis\('ee\&.
+values is set, then this value will be used\&.
 .sp
-Si
+If
 \fBSHA_CRYPT_MIN_ROUNDS\fR
 >
-\fBSHA_CRYPT_MAX_ROUNDS\fR, la valeur la plus \('elev\('ee sera utilis\('ee\&.
+\fBSHA_CRYPT_MAX_ROUNDS\fR, the highest value will be used\&.
 .RE
 .PP
-\fBSUB_GID_MIN\fR (nombre), \fBSUB_GID_MAX\fR (nombre), \fBSUB_GID_COUNT\fR (nombre)
+\fBSUB_GID_MIN\fR (number), \fBSUB_GID_MAX\fR (number), \fBSUB_GID_COUNT\fR (number)
 .RS 4
-Si
+If
 /etc/subuid
-existe, les commandes
+exists, the commands
 \fBuseradd\fR
-et
+and
 \fBnewusers\fR
-affectent \(`a
+(unless the user already have subordinate group IDs) allocate
 \fBSUB_GID_COUNT\fR
-les GIDs non utilis\('es compris entre
+unused group IDs from the range
 \fBSUB_GID_MIN\fR
-et
+to
 \fBSUB_GID_MAX\fR
-pour chaque utilisateur (sauf si l\*(Aqutilisateur a d\('ej\(`a indiqu\('e des IDs de groupes subalternes)\&.
+for each new user\&.
 .sp
-Les valeurs par d\('efaut pour
+The default values for
 \fBSUB_GID_MIN\fR,
-\fBSUB_GID_MAX\fR
-et
+\fBSUB_GID_MAX\fR,
 \fBSUB_GID_COUNT\fR
-sont respectivement 100000, 600100000 et 65536\&.
+are respectively 100000, 600100000 and 65536\&.
 .RE
 .PP
-\fBSUB_UID_MIN\fR (nombre), \fBSUB_UID_MAX\fR (nombre), \fBSUB_UID_COUNT\fR (nombre)
+\fBSUB_UID_MIN\fR (number), \fBSUB_UID_MAX\fR (number), \fBSUB_UID_COUNT\fR (number)
 .RS 4
-Si
+If
 /etc/subuid
-existe, les commandes
+exists, the commands
 \fBuseradd\fR
-et
+and
 \fBnewusers\fR
-affectent \(`a
+(unless the user already have subordinate user IDs) allocate
 \fBSUB_UID_COUNT\fR
-les UIDs non utilis\('es compris entre
+unused user IDs from the range
 \fBSUB_UID_MIN\fR
-et
+to
 \fBSUB_UID_MAX\fR
-pour chaque utilisateur (sauf si l\*(Aqutilisateur a d\('ej\(`a indiqu\('e des IDs de utilisateurs subalternes)\&.
+for each new user\&.
 .sp
-Les valeurs par d\('efaut pour
+The default values for
 \fBSUB_UID_MIN\fR,
 \fBSUB_UID_MAX\fR,
-\fBSUB_UID_COUNT\fR, sont respectivement 100000, 600100000 et 65536\&.
+\fBSUB_UID_COUNT\fR
+are respectively 100000, 600100000 and 65536\&.
 .RE
 .PP
-\fBSYS_GID_MAX\fR (nombre), \fBSYS_GID_MIN\fR (nombre)
+\fBSYS_GID_MAX\fR (number), \fBSYS_GID_MIN\fR (number)
 .RS 4
-Plage d\*(Aqidentifiants num\('eriques de groupes que les commandes
+Range of group IDs used for the creation of system groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-ou
-\fBnewusers\fR
-peuvent utiliser pour la cr\('eation de groupes syst\(`eme\&.
+\fBgroupadd\fR, or
+\fBnewusers\fR\&.
 .sp
-La valeur par d\('efaut pour
+The default value for
 \fBSYS_GID_MIN\fR
-(respectivement
-\fBSYS_GID_MAX\fR) est 101 (respectivement
+(resp\&.
+\fBSYS_GID_MAX\fR) is 101 (resp\&.
 \fBGID_MIN\fR\-1)\&.
 .RE
 .PP
-\fBSYS_UID_MAX\fR (nombre), \fBSYS_UID_MIN\fR (nombre)
+\fBSYS_UID_MAX\fR (number), \fBSYS_UID_MIN\fR (number)
 .RS 4
-Plage d\*(Aqidentifiants num\('eriques d\*(Aqutilisateurs que les commandes
+Range of user IDs used for the creation of system users by
 \fBuseradd\fR
-ou
-\fBnewusers\fR
-peuvent utiliser pour la cr\('eation d\*(Aqutilisateurs syst\(`eme\&.
+or
+\fBnewusers\fR\&.
 .sp
-La valeur par d\('efaut pour
+The default value for
 \fBSYS_UID_MIN\fR
-(respectivement
-\fBSYS_UID_MAX\fR) est 101 (respectivement
+(resp\&.
+\fBSYS_UID_MAX\fR) is 101 (resp\&.
 \fBUID_MIN\fR\-1)\&.
 .RE
 .PP
-\fBUID_MAX\fR (nombre), \fBUID_MIN\fR (nombre)
+\fBUID_MAX\fR (number), \fBUID_MIN\fR (number)
 .RS 4
-Plage d\*(Aqidentifiants num\('eriques d\*(Aqutilisateurs que les commandes
+Range of user IDs used for the creation of regular users by
 \fBuseradd\fR
-ou
-\fBnewusers\fR
-peuvent utiliser pour la cr\('eation d\*(Aqutilisateurs normaux\&.
+or
+\fBnewusers\fR\&.
 .sp
-La valeur par d\('efaut de
+The default value for
 \fBUID_MIN\fR
-(respectivement
-\fBUID_MAX\fR) est 1000 (respectivement 60000)\&.
+(resp\&.
+\fBUID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
-\fBUMASK\fR (nombre)
+\fBUMASK\fR (number)
 .RS 4
 Valeur d\*(Aqinitialisation du masque de permissions\&. S\*(Aqil n\*(Aqest pas pr\('ecis\('e, le masque des permissions sera initialis\('e \(`a 022\&.
 .sp
 \fBuseradd\fR
-et
+and
 \fBnewusers\fR
-utilisent ce masque pour d\('efinir les permissions d\*(Aqacc\(`es des r\('epertoires personnels qu\*(Aqils cr\('eent\&.
+use this mask to set the mode of the home directory they create
 .sp
-Il est \('egalement utilis\('e par
+It is also used by
 \fBlogin\fR
-pour d\('efinir l\*(Aqumask initial de l\*(Aqutilisateur\&. Veuillez noter que cet umask peut \(^etre red\('efini par les GECOS de l\*(Aqutilisateur (si
+to define users\*(Aq initial umask\&. Note that this mask can be overridden by the user\*(Aqs GECOS line (if
 \fBQUOTAS_ENAB\fR
-est activ\('e) ou en pr\('ecisant une limite avec l\*(Aqidentifiant
+is set) or by the specification of a limit with the
 \fIK\fR
-dans
+identifier in
 \fBlimits\fR(5)\&.
 .RE
 .SH "FICHIERS"
@@ -428,4 +431,5 @@ IDs de utilisateurs subalternes d\*(Aqun utilisateur\&.
 .PP
 \fBlogin.defs\fR(5),
 \fBpasswd\fR(1),
-\fBsubgid\fR(5), \fBsubuid\fR(5),\fBuseradd\fR(8)\&.
+\fBsubgid\fR(5), \fBsubuid\fR(5),
+\fBuseradd\fR(8)\&.

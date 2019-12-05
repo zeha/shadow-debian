@@ -2,12 +2,12 @@
 .\"     Title: chpasswd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes de gestion du syst\(`eme
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "CHPASSWD" "8" "13/06/2019" "shadow\-utils 4\&.7" "Commandes de gestion du syst\(`em"
+.TH "CHPASSWD" "8" "01/12/2019" "shadow\-utils 4\&.8" "Commandes de gestion du syst\(`em"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,52 +34,51 @@ chpasswd \- Mettre \(`a jour des mots de passe par lot
 \fBchpasswd\fR [\fIoptions\fR]
 .SH "DESCRIPTION"
 .PP
-La commande
+The
 \fBchpasswd\fR
-lit une liste de paires de noms d\*(Aqutilisateurs et de mots de passe depuis l\*(Aqentr\('ee standard et utilise ces informations pour mettre \(`a jour un groupe d\*(Aqutilisateurs existants\&. Chaque ligne est au format suivant\ \&:
+command reads a list of user name and password pairs from standard input and uses this information to update a group of existing users\&. Each line is of the format:
 .PP
-\fInom_utilisateur\fR:\fImot_de_passe\fR
+\fIuser_name\fR:\fIpassword\fR
 .PP
-Par d\('efaut, les mots de passe doivent \(^etre fournis en clair, et sont chiffr\('es par
-\fBchpasswd\fR\&. L\*(Aq\(^age du mot de passe sera \('egalement mis \(`a jour, s\*(Aqil est pr\('esent\&.
+By default the passwords must be supplied in clear\-text, and are encrypted by
+\fBchpasswd\fR\&. Also the password age will be updated, if present\&.
 .PP
-L\*(Aqalgorithme de chiffrement par d\('efaut peut \(^etre d\('efini pour le syst\(`eme \(`a l\*(Aqaide des variables
+The default encryption algorithm can be defined for the system with the
 \fBENCRYPT_METHOD\fR
-ou
+or
 \fBMD5_CRYPT_ENAB\fR
-de
-/etc/login\&.defs, et peut \(^etre surcharg\('e par les options
+variables of
+/etc/login\&.defs, and can be overwritten with the
 \fB\-e\fR,
-\fB\-m\fR
-ou
+\fB\-m\fR, or
 \fB\-c\fR
+options\&.
 .PP
 \fBchpasswd\fR
-modifie d\*(Aqabord tous les mots de passe en m\('emoire, puis propage toutes les modifications sur le disque si aucune erreur n\*(Aqa eu lieu pour aucun utilisateur\&.
+first updates all the passwords in memory, and then commits all the changes to disk if no errors occurred for any user\&.
 .PP
 Cette commande est destin\('ee aux gros syst\(`emes pour lesquels un nombre importants de comptes sont cr\('e\('es en une seule fois\&.
 .SH "OPTIONS"
 .PP
-Les options disponibles pour la commande
+The options which apply to the
 \fBchpasswd\fR
-sont\ \&:
+command are:
 .PP
-\fB\-c\fR, \fB\-\-crypt\-method\fR\ \&\fIM\('ETHODE\fR
+\fB\-c\fR, \fB\-\-crypt\-method\fR\ \&\fIMETHOD\fR
 .RS 4
 Utiliser la m\('ethode pr\('ecis\('ee pour chiffrer les mots de passe\&.
 .sp
 Les m\('ethodes disponibles sont DES, MD5, NONE et SHA256 ou SHA512 si votre libc prend en charge ces m\('ethodes\&.
 .sp
-Par d\('efaut (si aucune des options
+By default (if none of the
 \fB\-c\fR,
-\fB\-m\fR
-ou
+\fB\-m\fR, or
 \fB\-e\fR
-n\*(Aqest pr\('ecis\('ee), la m\('ethode de chiffrement est d\('efinie par les variables
+options are specified), the encryption method is defined by the
 \fBENCRYPT_METHOD\fR
-ou
+or
 \fBMD5_CRYPT_ENAB\fR
-de
+variables of
 /etc/login\&.defs\&.
 .RE
 .PP
@@ -98,12 +97,13 @@ Afficher un message d\*(Aqaide et quitter\&.
 Permettre d\*(Aqutiliser le chiffrement MD5, plut\(^ot que DES, lorsque les mots de passe fournis ne sont pas chiffr\('es\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIR\('EP_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Appliquer les changements dans le r\('epertoire
-\fIR\('EP_CHROOT\fR
-et utiliser les fichiers de configuration du r\('epertoire
-\fIR\('EP_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-sha\-rounds\fR\ \&\fIROUNDS\fR
@@ -116,11 +116,11 @@ Une valeur minimale de 1\ \&000 et une valeur maximale de 999\ \&999\ \&999 sero
 .sp
 Vous ne pouvez utiliser cette m\('ethode qu\*(Aqavec les m\('ethodes de chiffrement SHA256 ou SHA512\&.
 .sp
-Par d\('efaut, le nombre de rounds est d\('efini par les variables
+By default, the number of rounds is defined by the
 \fBSHA_CRYPT_MIN_ROUNDS\fR
-et
+and
 \fBSHA_CRYPT_MAX_ROUNDS\fR
-dans
+variables in
 /etc/login\&.defs\&.
 .RE
 .SH "AVERTISSEMENTS"
@@ -128,47 +128,48 @@ dans
 Pensez \(`a configurer les permissions ou umask afin d\*(Aqemp\(^echer la lecture des fichiers non chiffr\('es par les d\*(Aqautres utilisateurs\&.
 .SH "CONFIGURATION"
 .PP
-Les variables de configuration suivantes dans
+The following configuration variables in
 /etc/login\&.defs
-modifient le comportement de cet outil\ \&:
+change the behavior of this tool:
 .PP
-\fBENCRYPT_METHOD\fR (cha\(^ine de caract\(`eres)
+\fBENCRYPT_METHOD\fR (string)
 .RS 4
 D\('efinir les algorithmes de chiffrement par d\('efaut du syst\(`eme pour coder les mots de passes (si aucun algorithme n\*(Aqa \('et\('e indiqu\('e sur la ligne de commandes)\&.
 .sp
-Les valeurs suivantes sont accept\('ees\ \&:
+It can take one of these values:
 \fIDES\fR
-(par d\('efaut),
+(default),
 \fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
 .sp
-Remarque\ \&: ce param\(`etre remplace la variable
-\fBMD5_CRYPT_ENAB\fR\&.
+Note: this parameter overrides the
+\fBMD5_CRYPT_ENAB\fR
+variable\&.
 .RE
 .PP
-\fBMD5_CRYPT_ENAB\fR (bool\('een)
+\fBMD5_CRYPT_ENAB\fR (boolean)
 .RS 4
-Indiquer si un mot de passe doit \(^etre chiffr\('e en utilisant l\*(Aqalgorithme bas\('e sur MD5\&. Si configur\('ee \(`a
-\fIyes\fR, les nouveaux mots de passe seront chiffr\('es en utilisant l\*(Aqalgorithme bas\('e sur MD5 compatible avec celui utilis\('e par les versions r\('ecentes de FreeBSD\&. Il g\(`ere des mots de passe de longueur illimit\('ee et des cha\(^ines de salage plus longues\&. Configurez\-la \(`a
+Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
+\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
 \fIno\fR
-pour copier les mots de passe chiffr\('es sur d\*(Aqautres syst\(`emes qui ne comprennent pas le nouvel algorithme\&. la valeur par d\('efaut est
+if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
 \fIno\fR\&.
 .sp
-Cette variable est \('ecras\('ee par la variable
+This variable is superseded by the
 \fBENCRYPT_METHOD\fR
-ou par toute option de la ligne de commande utilis\('ee pour configurer l\*(Aqalgorithme de chiffrement\&.
+variable or by any command line option used to configure the encryption algorithm\&.
 .sp
-Cette variable est obsol\(`ete\&. Vous devriez utiliser
+This variable is deprecated\&. You should use
 \fBENCRYPT_METHOD\fR\&.
 .RE
 .PP
-\fBSHA_CRYPT_MIN_ROUNDS\fR (nombre), \fBSHA_CRYPT_MAX_ROUNDS\fR (nombre)
+\fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)
 .RS 4
-Quand
+When
 \fBENCRYPT_METHOD\fR
-est configur\('ee \(`a
+is set to
 \fISHA256\fR
-ou
-\fISHA512\fR, cela d\('efinit le nombre de rounds de SHA utilis\('es par l\*(Aqalgorithme de chiffrement par d\('efaut (quand le nombre de rounds n\*(Aqest pas pr\('ecis\('e sur la ligne de commande)\&.
+or
+\fISHA512\fR, this defines the number of SHA rounds used by the encryption algorithm by default (when the number of rounds is not specified on the command line)\&.
 .sp
 Avec beaucoup de rounds, il est plus difficile de trouver le mot de passe avec une attaque par force brute\&. Veuillez remarquer que plus de ressources processeur seront n\('ecessaires pour authentifier les utilisateurs\&.
 .sp
@@ -176,16 +177,16 @@ Si non pr\('ecis\('ee, la libc utilisera le nombre de rounds par d\('efaut (5000
 .sp
 Les valeurs doivent \(^etre comprises dans l\*(Aqintervalle 1\ \&000\ \&\-\ \&999\ \&999\ \&999\&.
 .sp
-Si une seule des variables
+If only one of the
 \fBSHA_CRYPT_MIN_ROUNDS\fR
-ou
+or
 \fBSHA_CRYPT_MAX_ROUNDS\fR
-est configur\('ee, alors cette valeur sera utilis\('ee\&.
+values is set, then this value will be used\&.
 .sp
-Si
+If
 \fBSHA_CRYPT_MIN_ROUNDS\fR
 >
-\fBSHA_CRYPT_MAX_ROUNDS\fR, la valeur la plus \('elev\('ee sera utilis\('ee\&.
+\fBSHA_CRYPT_MAX_ROUNDS\fR, the highest value will be used\&.
 .RE
 .SH "FICHIERS"
 .PP
@@ -207,4 +208,5 @@ Configuration de la suite des mots de passe cach\('es \(Fo\ \&shadow password\ \
 .PP
 \fBpasswd\fR(1),
 \fBnewusers\fR(8),
-\fBlogin.defs\fR(5),\fBuseradd\fR(8)\&.
+\fBlogin.defs\fR(5),
+\fBuseradd\fR(8)\&.

@@ -2,12 +2,12 @@
 .\"     Title: vipw
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Kommandoer for systemh\(oandtering
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Danish
 .\"
-.TH "VIPW" "8" "13/06/2019" "shadow\-utils 4\&.7" "Kommandoer for systemh\(oandterin"
+.TH "VIPW" "8" "01/12/2019" "shadow\-utils 4\&.8" "Kommandoer for systemh\(oandterin"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -36,29 +36,29 @@ vipw, vigr \- rediger adgangskoden, gruppe, shadow\-adgangskode\- eller shadow\-
 \fBvigr\fR [\fItilvalg\fR]
 .SH "BESKRIVELSE"
 .PP
-Kommandoerne
+The
 \fBvipw\fR
-og
+and
 \fBvigr\fR
-redigerer filerne
+commands edits the files
 /etc/passwd
-og
-/etc/group, respektivt\&. Med flaget
+and
+/etc/group, respectively\&. With the
 \fB\-s\fR
-vil de redigere versionerne for Shadow for disse filer,
+flag, they will edit the shadow versions of those files,
 /etc/shadow
-og
-/etc/gshadow, respektivt\&. Programmerne vil s\(aette de passende l\(oase for at forhindre fil\(/odel\(aeggelse\&. N\(oar der kigges efter et redigerngsprogram, s\(oa vil programmet \(/ofrst fors\(/oge med milj\(/ovariablen
-\fB$VISUAL\fR, derefter milj\(/ovariablen
-\fB$EDITOR\fR, og endelig standardredigeringsprogrammet,
+and
+/etc/gshadow, respectively\&. The programs will set the appropriate locks to prevent file corruption\&. When looking for an editor, the programs will first try the environment variable
+\fB$VISUAL\fR, then the environment variable
+\fB$EDITOR\fR, and finally the default editor,
 \fBvi\fR(1)\&.
 .SH "TILVALG"
 .PP
-Tilvalgene som g\(aelder for kommandoerne
+The options which apply to the
 \fBvipw\fR
-og
+and
 \fBvigr\fR
-er:
+commands are:
 .PP
 \fB\-g\fR, \fB\-\-group\fR
 .RS 4
@@ -82,10 +82,11 @@ Stille tilstand\&.
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Brug \(aendringer i mappen
+Apply changes in the
 \fICHROOT_DIR\fR
-og brug konfigurationsfilerne fra mappen
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-shadow\fR
@@ -101,9 +102,9 @@ Redigeringsprogram der skal bruges\&.
 .PP
 \fBREDIGERINGSPROGRAM\fR
 .RS 4
-Redigeringsprogram der skal bruges hvis
+Editor to be used if
 \fBVISUAL\fR
-ikke er angivet\&.
+is not set\&.
 .RE
 .SH "FILER"
 .PP
@@ -129,7 +130,8 @@ Information om sikret brugerkonto\&.
 .SH "SE OGS\(oA"
 .PP
 \fBvi\fR(1),
-\fBgruppe\fR(5),
-\fBgshadow\fR(5),
+\fBgroup\fR(5),
+\fBgshadow\fR(5)
+,
 \fBpasswd\fR(5), ,
 \fBshadow\fR(5)\&.

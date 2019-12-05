@@ -2,12 +2,12 @@
 .\"     Title: faillog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Команды управления системой
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "faillog" "8" "06/13/2019" "shadow\-utils 4\&.7" "Команды управления системой"
+.TH "faillog" "8" "12/01/2019" "shadow\-utils 4\&.8" "Команды управления системой"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,33 +34,34 @@ faillog \- показывает записи из файла faillog или за
 \fBfaillog\fR [\fIпараметры\fR]
 .SH "ОПИСАНИЕ"
 .PP
-Программа
 \fBfaillog\fR
-показывает содержимое журнала неудачных попыток (файл
-/var/log/faillog)\&. Также она может быть использована для управления счётчиком неудачных попыток и их ограничением\&. При запуске
+displays the contents of the failure log database (/var/log/faillog)\&. It can also set the failure counters and limits\&. When
 \fBfaillog\fR
-без параметров выводятся записи faillog только тех пользователей, у которых имеется хотя бы одна неудачная попытка входа\&.
+is run without arguments, it only displays the faillog records of the users who had a login failure\&.
 .SH "ПАРАМЕТРЫ"
 .PP
-Параметры команды
-\fBfaillog\fR:
+The options which apply to the
+\fBfaillog\fR
+command are:
 .PP
 \fB\-a\fR, \fB\-\-all\fR
 .RS 4
-Показать записи faillog для всех пользователей из базы данных
-faillog\&.
+Display (or act on) faillog records for all users having an entry in the
+faillog
+database\&.
 .sp
-Список пользователей можно ограничить с помощью параметра
-\fB\-u\fR\&.
+The range of users can be restricted with the
+\fB\-u\fR
+option\&.
 .sp
 В режиме вывода это ограничивает вывод списком существующих пользователей, но при этом для них выводятся даже пустые записи faillog\&.
 .sp
-Параметры
+With the
 \fB\-l\fR,
 \fB\-m\fR,
 \fB\-r\fR,
 \fB\-t\fR
-изменяют записи пользователей, даже если они не существует в системе\&. Это полезно для сброса записей пользователей, которые были удалены или для предварительной установки политики для диапазона пользователей\&.
+options, the users\*(Aq records are changed, even if the user does not exist on the system\&. This is useful to reset records of users that have been deleted or to set a policy in advance for a range of users\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -68,85 +69,90 @@ faillog\&.
 Показать краткую справку и закончить работу\&.
 .RE
 .PP
-\fB\-l\fR, \fB\-\-lock\-secs\fR\ \&\fIСЕКУНД\fR
+\fB\-l\fR, \fB\-\-lock\-secs\fR\ \&\fISEC\fR
 .RS 4
-Блокировать учётную запись на указанное количество
-\fIСЕКУНД\fR
-после неудачной попытки входа\&.
+Lock account for
+\fISEC\fR
+seconds after failed login\&.
 .sp
-Для этого параметра требуется право на запись в
-/var/log/faillog\&.
+Write access to
+/var/log/faillog
+is required for this option\&.
 .RE
 .PP
-\fB\-m\fR, \fB\-\-maximum\fR\ \&\fIМАКС_ЧИСЛО\fR
+\fB\-m\fR, \fB\-\-maximum\fR\ \&\fIMAX\fR
 .RS 4
-Установить максимальное количество неудачных попыток входа перед блокировкой учётной записи равным
-\fIМАКС_ЧИСЛО\fR\&.
+Set the maximum number of login failures after the account is disabled to
+\fIMAX\fR\&.
 .sp
-Если значение
-\fIМАКС_ЧИСЛО\fR
-равно 0, то количество неудачных попыток входа не ограничивается\&.
+Selecting a
+\fIMAX\fR
+value of 0 has the effect of not placing a limit on the number of failed logins\&.
 .sp
-Для предотвращения атаки отказа в обслуживании максимальное количество неудачных попыток входа у
+The maximum failure count should always be 0 for
 \fIroot\fR
-всегда должно быть равно 0\&.
+to prevent a denial of services attack against the system\&.
 .sp
-Для этого параметра требуется право на запись в
-/var/log/faillog\&.
+Write access to
+/var/log/faillog
+is required for this option\&.
 .RE
 .PP
 \fB\-r\fR, \fB\-\-reset\fR
 .RS 4
 Сбросить счётчик неудачных попыток входа\&.
 .sp
-Для этого параметра требуется право на запись в
-/var/log/faillog\&.
+Write access to
+/var/log/faillog
+is required for this option\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIКАТ_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Выполнить изменения в каталоге
-\fIКАТ_CHROOT\fR
-и использовать файлы настройки из каталога
-\fIКАТ_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
-\fB\-t\fR, \fB\-\-time\fR\ \&\fIДНЕЙ\fR
+\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAYS\fR
 .RS 4
-Показать записи faillog новее чем
-\fIДНЕЙ\fR\&.
+Display faillog records more recent than
+\fIDAYS\fR\&.
 .RE
 .PP
-\fB\-u\fR, \fB\-\-user\fR\ \&\fIУЧЁТНАЯ ЗАПИСЬ\fR|\fIДИАПАЗОН\fR
+\fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIRANGE\fR
 .RS 4
-Показать запись faillog или изменить счётчики неудачных попыток и ограничения (если задан параметр
+Display faillog record or maintains failure counters and limits (if used with
 \fB\-l\fR,
 \fB\-m\fR
-или
-\fB\-r\fR) только для указанных учётных записей\&.
-.sp
-Пользователя можно указать по отдельному имени, числовому идентификатору или в виде
-\fIДИАПАЗОНА\fR
-пользователей\&. Такой
-\fIДИАПАЗОН\fR
-можно задавать в виде максимального и минимального значений(\fIUID_МИН\-UID_МАКС\fR), максимального (\fI\-UID_МАКС\fR) или минимального (\fIUID_МИН\-\fR) значения\&.
-.RE
-.PP
-Если параметры
-\fB\-l\fR,
-\fB\-m\fR
-или
+or
 \fB\-r\fR
-не заданы, то
+options) only for the specified user(s)\&.
+.sp
+The users can be specified by a login name, a numerical user ID, or a
+\fIRANGE\fR
+of users\&. This
+\fIRANGE\fR
+of users can be specified with a min and max values (\fIUID_MIN\-UID_MAX\fR), a max value (\fI\-UID_MAX\fR), or a min value (\fIUID_MIN\-\fR)\&.
+.RE
+.PP
+When none of the
+\fB\-l\fR,
+\fB\-m\fR, or
+\fB\-r\fR
+options are used,
 \fBfaillog\fR
-показывает записи faillog указанных пользователей\&.
+displays the faillog record of the specified user(s)\&.
 .SH "ПРЕДОСТЕРЕЖЕНИЯ"
 .PP
-Программа
 \fBfaillog\fR
-выводит только записи о пользователях, последняя попытка входа которых была неудачной\&. Чтобы увидеть запись о пользователе, последняя попытка входа которого была удачной, вы должны специально указать имя пользователя с помощью параметра
-\fB\-u\fR, или для показа всех пользователей указать параметр
-\fB\-a\fR\&.
+only prints out users with no successful login since the last failure\&. To print out a user who has had a successful login since their last failure, you must explicitly request the user with the
+\fB\-u\fR
+flag, or print out all users with the
+\fB\-a\fR
+flag\&.
 .SH "ФАЙЛЫ"
 .PP
 /var/log/faillog

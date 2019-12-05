@@ -2,12 +2,12 @@
 .\"     Title: chage
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Polecenia użytkownik\('ow
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Polish
 .\"
-.TH "CHAGE" "1" "06/13/2019" "shadow\-utils 4\&.7" "Polecenia użytkownik\('ow"
+.TH "CHAGE" "1" "12/01/2019" "shadow\-utils 4\&.8" "Polecenia użytkownik\('ow"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,31 +34,31 @@ chage \- zmiana informacji o terminie ważności has\(/la użytkownika
 \fBchage\fR [\fIopcje\fR] \fILOGIN\fR
 .SH "OPIS"
 .PP
-Polecenie
+The
 \fBchage\fR
-zmienia liczbę dni pomiędzy zmianami has\(/la i datę ostatniej zmiany has\(/la\&. Informację tę system wykorzystuje do ustalenia, kiedy użytkownik musi zmienić has\(/lo\&.
+command changes the number of days between password changes and the date of the last password change\&. This information is used by the system to determine when a user must change their password\&.
 .SH "OPCJE"
 .PP
-Polecenie
+The options which apply to the
 \fBchage\fR
-posiada następujące opcje:
+command are:
 .PP
-\fB\-d\fR, \fB\-\-lastday\fR\ \&\fIOSTATNI\fR
+\fB\-d\fR, \fB\-\-lastday\fR\ \&\fILAST_DAY\fR
 .RS 4
 Ustawia ilość dni od 1 stycznia 1970 kiedy ha\(/lo by\(/lo ostani raz zmieniane\&. Data ważności może być takze prezekazana w formacie RRRR\-MM\-DD (lub formacie używanym lokalnie)\&.
 .RE
 .PP
-\fB\-E\fR, \fB\-\-expiredate\fR\ \&\fIDATA_WAŻN\fR
+\fB\-E\fR, \fB\-\-expiredate\fR\ \&\fIEXPIRE_DATE\fR
 .RS 4
 Ustawia datę, począwszy od kt\('orej konto użytkownika nie będzie już dostępne\&.
 \fIDATA_WAŻN\fR
 jest liczbą dni od 1 stycznia 1970, od kt\('orej konto jest blokowane\&. Data może być też wyrażona w formacie RRRR\-MM\-DD (lub innej, powszechniej używanej w danym regionie)\&. Użytkownik, kt\('orego konto jest zablokowane musi skontaktować się z administratorem systemu zanim będzie m\('og\(/l z niego ponownie skorzystać\&.
 .sp
-Przekazanie
+Passing the number
 \fI\-1\fR
-jako
-\fIDATA_WAŻN\fR
-usuwa ograniczenie ważności konta użytkownika\&.
+as the
+\fIEXPIRE_DATE\fR
+will remove an account expiration date\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -66,17 +66,22 @@ usuwa ograniczenie ważności konta użytkownika\&.
 Wyświetlenie komunikatu pomocy i zakończenie dzia\(/lania\&.
 .RE
 .PP
-\fB\-I\fR, \fB\-\-inactive\fR\ \&\fINIEAKTYWNE\fR
+\fB\-i\fR, \fB\-\-iso8601\fR
 .RS 4
-Opcja ta s\(/luży do ustawiania czasu nieaktywności konta po wygaśnięciu ważności has\(/la, po kt\('orym to czasie konto jest blokowane\&. Parametr
-\fINIEAKTYWNE\fR
-jest liczbą dni nieaktywności\&. Użytkownik, kt\('orego konto jest zablokowane musi skontaktować się z administratorem systemu zanim będzie m\('og\(/l z niego ponownie skorzystać\&.
+When printing dates, use YYYY\-MM\-DD format\&.
+.RE
+.PP
+\fB\-I\fR, \fB\-\-inactive\fR\ \&\fIINACTIVE\fR
+.RS 4
+Set the number of days of inactivity after a password has expired before the account is locked\&. The
+\fIINACTIVE\fR
+option is the number of days of inactivity\&. A user whose account is locked must contact the system administrator before being able to use the system again\&.
 .sp
-Przekazanie
+Passing the number
 \fI\-1\fR
-jako
-\fINIEAKTYWNE\fR
-usuwa ograniczenie nieaktywniści konta użytkownika\&.
+as the
+\fIINACTIVE\fR
+will remove an account\*(Aqs inactivity\&.
 .RE
 .PP
 \fB\-l\fR, \fB\-\-list\fR
@@ -84,26 +89,27 @@ usuwa ograniczenie nieaktywniści konta użytkownika\&.
 Wyświetlenie informacji o terminach ważności konta i has\(/la\&.
 .RE
 .PP
-\fB\-m\fR, \fB\-\-mindays\fR\ \&\fIMIN_DNI\fR
+\fB\-m\fR, \fB\-\-mindays\fR\ \&\fIMIN_DAYS\fR
 .RS 4
-Utawia minimalną liczbę dni pomiędzy zmianami has\(/la na
-\fIMIN_DAYS\fR\&. Wartość zerowa oznacza, że użytkownik może je zmieniać w dowolnym czasie\&.
+Set the minimum number of days between password changes to
+\fIMIN_DAYS\fR\&. A value of zero for this field indicates that the user may change their password at any time\&.
 .RE
 .PP
-\fB\-M\fR, \fB\-\-maxdays\fR\ \&\fIMAX_DNI\fR
+\fB\-M\fR, \fB\-\-maxdays\fR\ \&\fIMAX_DAYS\fR
 .RS 4
-Ustawia maksymalną liczbę dni, przez jakie has\(/lo jest ważne\&. Gdy
-\fIMAX_DNI\fR
-plus
-\fIOSTATNI\fR
-jest mniejsze niż bieżący dzień, użytkownik musi zmienić swoje has\(/la, zanim będzie m\('og\(/l skorzystać z konta\&. Zdarzenie to może być zaplanowane z wyprzedzeniem przez wykorzystanie opcji
-\fB\-W\fR, ostrzegającej zawczasu użytkownika o zbliżającym się terminie zmiany\&.
-.sp
-Przekazanie
-\fI\-1\fR
-jako
+Set the maximum number of days during which a password is valid\&. When
 \fIMAX_DAYS\fR
-usuwa sprawdzanie wazności has\(/la\&.
+plus
+\fILAST_DAY\fR
+is less than the current day, the user will be required to change their password before being able to use their account\&. This occurrence can be planned for in advance by use of the
+\fB\-W\fR
+option, which provides the user with advance warning\&.
+.sp
+Passing the number
+\fI\-1\fR
+as
+\fIMAX_DAYS\fR
+will remove checking a password\*(Aqs validity\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
@@ -115,25 +121,29 @@ directory and use the configuration files from the
 directory\&.
 .RE
 .PP
-\fB\-W\fR, \fB\-\-warndays\fR\ \&\fIDNI_OSTRZ\fR
+\fB\-W\fR, \fB\-\-warndays\fR\ \&\fIWARN_DAYS\fR
 .RS 4
-Ustawia na
-\fIDNI_OSTRZ\fR
-liczbę dni przed up\(/lywem ważności has\(/la\&. Od tego dnia użytkownik będzie ostrzegany o nadchodzącym terminie zmiany has\(/la\&.
+Set the number of days of warning before a password change is required\&. The
+\fIWARN_DAYS\fR
+option is the number of days prior to the password expiring that a user will be warned their password is about to expire\&.
 .RE
 .PP
-Jeśli nie podano żadnej opcji, to
+If none of the options are selected,
 \fBchage\fR
-dzia\(/la w trybie interaktywnym, proponując użytkownikowi wartości bieżące dla każdego z p\('ol\&. Wprowadzenie nowej wartości powoduje zmianę wartości pola, a podanie wartości pustej pozostawia wartość bieżącą\&. Bieżąca wartość pola wyświetlana jest w nawiasach
-\fI[ ]\fR\&.
+operates in an interactive fashion, prompting the user with the current values for all of the fields\&. Enter the new value to change the field, or leave the line blank to use the current value\&. The current value is displayed between a pair of
+\fI[ ]\fR
+marks\&.
 .SH "UWAGI"
 .PP
-Program
+The
 \fBchage\fR
-wymaga do dzia\(/lania chronionego pliku hase\(/l użytkownik\('ow (shadow)\&.
+program requires a shadow password file to be available\&.
 .PP
-Polecenia chage może użyć tylko użytkownik root, za wyjątkiem opcji
-\fB\-l\fR\&. Może się nią pos\(/lużyć się użytkownik nieuprzywilejowany do stwierdzenia, kiedy wygasa jego w\(/lasne has\(/lo lub konto\&.
+The
+\fBchage\fR
+command is restricted to the root user, except for the
+\fB\-l\fR
+option, which may be used by an unprivileged user to determine when their password or account is due to expire\&.
 .SH "CONFIGURATION"
 .PP
 The following configuration variables in
@@ -152,28 +162,28 @@ Informacje chronione o użytkownikach\&.
 .RE
 .SH "KOD ZAKOŃCZENIA"
 .PP
-Polecenie
+The
 \fBchage\fR
-kończy dzia\(/lanie z następującymi wartościami kod\('ow zakończenia:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-poprawne zakończenie dzia\(/lania programu
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-brak dostępu
+permission denied
 .RE
 .PP
 \fI2\fR
 .RS 4
-niepoprawna sk\(/ladnia polecenia
+invalid command syntax
 .RE
 .PP
 \fI15\fR
 .RS 4
-nie można znaleźć pliku shadow
+can\*(Aqt find the shadow password file
 .RE
 .SH "ZOBACZ TAKŻE"
 .PP

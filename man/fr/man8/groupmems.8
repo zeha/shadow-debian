@@ -2,12 +2,12 @@
 .\"     Title: groupmems
 .\"    Author: George Kraft, IV
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes de gestion du syst\(`eme
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "GROUPMEMS" "8" "13/06/2019" "shadow\-utils 4\&.7" "Commandes de gestion du syst\(`em"
+.TH "GROUPMEMS" "8" "01/12/2019" "shadow\-utils 4\&.8" "Commandes de gestion du syst\(`em"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,47 +31,51 @@
 groupmems \- Administrer les membres du groupe primaire d\*(Aqun utilisateur
 .SH "SYNOPSIS"
 .HP \w'\fBgroupmems\fR\ 'u
-\fBgroupmems\fR \-a\ \fInom_utilisateur\fR | \-d\ \fInom_utilisateur\fR | [\-g\ \fInom_groupe\fR] | \-l | \-p 
+\fBgroupmems\fR \-a\ \fIuser_name\fR | \-d\ \fIuser_name\fR | [\-g\ \fIgroup_name\fR] | \-l | \-p 
 .SH "DESCRIPTION"
 .PP
-La commande
+The
 \fBgroupmems\fR
-permet \(`a un utilisateur d\*(Aqadministrer la liste des membres de son propre groupe sans avoir les privil\(`eges du superutilisateur\&. L\*(Aqutilitaire
+command allows a user to administer their own group membership list without the requirement of superuser privileges\&. The
 \fBgroupmems\fR
-a \('et\('e con\(,cu pour les syst\(`emes qui mettent les utilisateurs dans des groupes primaires du m\(^eme nom qu\*(Aqil doivent pouvoir g\('erer (par exemple guest/guest)\&.
+utility is for systems that configure its users to be in their own name sake primary group (i\&.e\&., guest / guest)\&.
 .PP
-Seul le superutilisateur, en tant qu\*(Aqadministrateur, peut utiliser
+Only the superuser, as administrator, can use
 \fBgroupmems\fR
-pour modifier la liste des membres d\*(Aqun autre groupe\&.
+to alter the memberships of other groups\&.
 .SH "OPTIONS"
 .PP
-Les options disponibles pour la commande
+The options which apply to the
 \fBgroupmems\fR
-sont\ \&:
+command are:
 .PP
-\fB\-a\fR, \fB\-\-add\fR\ \&\fInom_utilisateur\fR
+\fB\-a\fR, \fB\-\-add\fR\ \&\fIuser_name\fR
 .RS 4
 Ajouter un utilisateur \(`a la liste des membres du groupe\&.
 .sp
-Si le fichier
+If the
 /etc/gshadow
-existe, et que le groupe n\*(Aqy a pas d\*(Aqentr\('ee, une nouvelle entr\('ee sera cr\('e\('ee\&.
+file exist, and the group has no entry in the
+/etc/gshadow
+file, a new entry will be created\&.
 .RE
 .PP
-\fB\-d\fR, \fB\-\-delete\fR\ \&\fInom_utilisateur\fR
+\fB\-d\fR, \fB\-\-delete\fR\ \&\fIuser_name\fR
 .RS 4
 Supprimer un utilisateur de la liste des membres du groupe\&.
 .sp
-Si le fichier
+If the
 /etc/gshadow
-existe, l\*(Aqutilisateur sera retir\('e de la liste des membres et des administrateurs du groupe\&.
+file exist, the user will be removed from the list of members and administrators of the group\&.
 .sp
-Si le fichier
+If the
 /etc/gshadow
-existe, et que le groupe n\*(Aqy a pas d\*(Aqentr\('ee, une nouvelle entr\('ee sera cr\('e\('ee\&.
+file exist, and the group has no entry in the
+/etc/gshadow
+file, a new entry will be created\&.
 .RE
 .PP
-\fB\-g\fR, \fB\-\-group\fR\ \&\fInom_groupe\fR
+\fB\-g\fR, \fB\-\-group\fR\ \&\fIgroup_name\fR
 .RS 4
 Le superutilisateur peut pr\('eciser la liste des membres du groupe \(`a modifier\&.
 .RE
@@ -90,32 +94,35 @@ Afficher la liste des membres du groupe\&.
 .RS 4
 Supprimer tous les utilisateurs de la liste des membres du groupe\&.
 .sp
-Si le fichier
+If the
 /etc/gshadow
-existe, et que le groupe n\*(Aqy a pas d\*(Aqentr\('ee, une nouvelle entr\('ee sera cr\('e\('ee\&.
+file exist, and the group has no entry in the
+/etc/gshadow
+file, a new entry will be created\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIR\('EP_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Appliquer les changements dans le r\('epertoire
-\fIR\('EP_CHROOT\fR
-et utiliser les fichiers de configuration du r\('epertoire
-\fIR\('EP_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .SH "CONFIGURATION"
 .PP
-L\*(Aqex\('ecutable
+The
 \fBgroupmems\fR
-doit \(^etre install\('e en mode
+executable should be in mode
 2770
-avec pour utilisateur
+as user
 \fIroot\fR
-et pour groupe
-\fIgroups\fR\&. L\*(Aqadministrateur syst\(`eme peut ajouter des utilisateurs au groupe
+and in group
+\fIgroups\fR\&. The system administrator can add users to group
 \fIgroups\fR
-pour leur permettre ou leur interdire d\*(Aqutiliser
+to allow or disallow them using the
 \fBgroupmems\fR
-pour g\('erer leur propre liste de membres du groupe\&.
+utility to manage their own group membership list\&.
 .sp
 .if n \{\
 .RS 4
@@ -132,15 +139,15 @@ pour g\('erer leur propre liste de membres du groupe\&.
 .\}
 .SH "CONFIGURATION"
 .PP
-Les variables de configuration suivantes dans
+The following configuration variables in
 /etc/login\&.defs
-modifient le comportement de cet outil\ \&:
+change the behavior of this tool:
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (nombre)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Nombre maximum de membres par entr\('ee de groupe\&. Lorsque le maximum est atteint, une nouvelle entr\('ee de groupe (ligne) est d\('emarr\('ee dans
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(avec le m\(^eme nom, m\(^eme mot de passe, et m\(^eme GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 La valeur par d\('efaut est 0, ce qui signifie qu\*(Aqil n\*(Aqy a pas de limites pour le nombre de membres dans un groupe\&.
 .sp

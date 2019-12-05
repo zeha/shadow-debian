@@ -2,12 +2,12 @@
 .\"     Title: vipw
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Команды управления системой
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "vipw" "8" "06/13/2019" "shadow\-utils 4\&.7" "Команды управления системой"
+.TH "vipw" "8" "12/01/2019" "shadow\-utils 4\&.8" "Команды управления системой"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -36,27 +36,29 @@ vipw, vigr \- позволяют редактировать файлы паро�
 \fBvigr\fR [\fIпараметры\fR]
 .SH "ОПИСАНИЕ"
 .PP
-С помощью программ
+The
 \fBvipw\fR
-и
+and
 \fBvigr\fR
-можно изменять файлы
+commands edits the files
 /etc/passwd
-и
-/etc/group, соответственно\&. Если указан параметр
-\fB\-s\fR, то будут редактироваться теневые версии этих файлов,
+and
+/etc/group, respectively\&. With the
+\fB\-s\fR
+flag, they will edit the shadow versions of those files,
 /etc/shadow
-и
-/etc/gshadow, соответственно\&. На время работы программы устанавливают блокировку для предотвращения повреждения файла\&. При выборе редактора программы сначала проверяют переменную окружения
-\fB$VISUAL\fR, затем
-\fB$EDITOR\fR, и если ничего не найдено, запускают стандартный редактор
+and
+/etc/gshadow, respectively\&. The programs will set the appropriate locks to prevent file corruption\&. When looking for an editor, the programs will first try the environment variable
+\fB$VISUAL\fR, then the environment variable
+\fB$EDITOR\fR, and finally the default editor,
 \fBvi\fR(1)\&.
 .SH "ПАРАМЕТРЫ"
 .PP
-Параметры команд
+The options which apply to the
 \fBvipw\fR
-и
-\fBvigr\fR:
+and
+\fBvigr\fR
+commands are:
 .PP
 \fB\-g\fR, \fB\-\-group\fR
 .RS 4
@@ -78,12 +80,13 @@ vipw, vigr \- позволяют редактировать файлы паро�
 Не выводить сообщений при работе\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIКАТ_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Выполнить изменения в каталоге
-\fIКАТ_CHROOT\fR
-и использовать файлы настройки из каталога
-\fIКАТ_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-shadow\fR
@@ -99,8 +102,9 @@ vipw, vigr \- позволяют редактировать файлы паро�
 .PP
 \fBEDITOR\fR
 .RS 4
-Редактор, который будет вызван, если не задана переменная
-\fBVISUAL\fR\&.
+Editor to be used if
+\fBVISUAL\fR
+is not set\&.
 .RE
 .SH "ФАЙЛЫ"
 .PP
@@ -127,6 +131,7 @@ vipw, vigr \- позволяют редактировать файлы паро�
 .PP
 \fBvi\fR(1),
 \fBgroup\fR(5),
-\fBgshadow\fR(5),
+\fBgshadow\fR(5)
+,
 \fBpasswd\fR(5), ,
 \fBshadow\fR(5)\&.

@@ -2,12 +2,12 @@
 .\"     Title: chpasswd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 系统管理命令
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "CHPASSWD" "8" "2019-06-13" "shadow\-utils 4\&.7" "系统管理命令"
+.TH "CHPASSWD" "8" "2019-12-01" "shadow\-utils 4\&.8" "系统管理命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -40,9 +40,8 @@ command reads a list of user name and password pairs from standard input and use
 .PP
 \fIuser_name\fR:\fIpassword\fR
 .PP
-默认必须明文提供密码，然后由
-\fBchpasswd\fR
-加密。如果存在密码年龄信息，也会更新之。
+By default the passwords must be supplied in clear\-text, and are encrypted by
+\fBchpasswd\fR\&. Also the password age will be updated, if present\&.
 .PP
 The default encryption algorithm can be defined for the system with the
 \fBENCRYPT_METHOD\fR
@@ -61,8 +60,9 @@ first updates all the passwords in memory, and then commits all the changes to d
 此命令一般用于需要一次创建很多用户的大型系统。
 .SH "选项"
 .PP
+The options which apply to the
 \fBchpasswd\fR
-可以接受的选项有：
+command are:
 .PP
 \fB\-c\fR, \fB\-\-crypt\-method\fR\ \&\fIMETHOD\fR
 .RS 4
@@ -128,46 +128,48 @@ variables in
 记住要设置权限或者掩码来阻止其它用户对未加密文件的读取。
 .SH "配置文件"
 .PP
-在
+The following configuration variables in
 /etc/login\&.defs
-中有如下配置变量，可以用来更改此工具的行为：
+change the behavior of this tool:
 .PP
 \fBENCRYPT_METHOD\fR (string)
 .RS 4
 这定义了系统加密密码的默认算法(如果没有在命令行上指定算法)。
 .sp
-可以使用如下值：\fIDES\fR
+It can take one of these values:
+\fIDES\fR
 (default),
 \fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
 .sp
-注意，此参数会覆盖
+Note: this parameter overrides the
 \fBMD5_CRYPT_ENAB\fR
-变量。
+variable\&.
 .RE
 .PP
 \fBMD5_CRYPT_ENAB\fR (boolean)
 .RS 4
-表示密码是否必须使用基于 MD5 的算法加密。如果设为
-\fIyes\fR，新密码将使用可以和新版 FreeBSD 兼容的基于 MD5 的算法加密。它支持无限长度的密码以及更长的盐字符串。如果您需要将加密的密码复制到其它不理解新算法的系统，设置为
-\fIno\fR。默认值是
-\fIno\fR。
+Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
+\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
+\fIno\fR
+if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
+\fIno\fR\&.
 .sp
 This variable is superseded by the
 \fBENCRYPT_METHOD\fR
 variable or by any command line option used to configure the encryption algorithm\&.
 .sp
-此变量已经废弃。您应该使用
-\fBENCRYPT_METHOD\fR。
+This variable is deprecated\&. You should use
+\fBENCRYPT_METHOD\fR\&.
 .RE
 .PP
 \fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)
 .RS 4
+When
 \fBENCRYPT_METHOD\fR
-设为
+is set to
 \fISHA256\fR
-或
-\fISHA512\fR
-时，此项确定加密算法默认使用 SHA 轮转数目(当轮转数没有通过命令行指定时)。
+or
+\fISHA512\fR, this defines the number of SHA rounds used by the encryption algorithm by default (when the number of rounds is not specified on the command line)\&.
 .sp
 使用很多轮转，会让暴力破解更加困难。但是需要注意，认证用户时也会需要更多的 CPU 资源。
 .sp
@@ -175,16 +177,16 @@ variable or by any command line option used to configure the encryption algorith
 .sp
 值必须在 1000 \- 999,999,999 之间。
 .sp
-如果只设置了一个
+If only one of the
 \fBSHA_CRYPT_MIN_ROUNDS\fR
-或
+or
 \fBSHA_CRYPT_MAX_ROUNDS\fR
-值，就会使用这个值。
+values is set, then this value will be used\&.
 .sp
-如果
+If
 \fBSHA_CRYPT_MIN_ROUNDS\fR
 >
-\fBSHA_CRYPT_MAX_ROUNDS\fR，将会使用大的那个。
+\fBSHA_CRYPT_MAX_ROUNDS\fR, the highest value will be used\&.
 .RE
 .SH "文件"
 .PP
@@ -206,4 +208,5 @@ Shadow 密码套件配置。
 .PP
 \fBpasswd\fR(1),
 \fBnewusers\fR(8),
-\fBlogin.defs\fR(5),\fBuseradd\fR(8)\&.
+\fBlogin.defs\fR(5),
+\fBuseradd\fR(8)\&.

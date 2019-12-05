@@ -2,12 +2,12 @@
 .\"     Title: suauth
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Форматы файлов
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "suauth" "5" "06/13/2019" "shadow\-utils 4\&.7" "Форматы файлов"
+.TH "suauth" "5" "12/01/2019" "shadow\-utils 4\&.8" "Форматы файлов"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,9 +34,9 @@ suauth \- файл управления командой su
 \fB/etc/suauth\fR
 .SH "ОПИСАНИЕ"
 .PP
-Файл
+The file
 /etc/suauth
-проверяется каждый раз при запуске команды su\&. Он влияет на поведение команды su, в зависимости от:
+is referenced whenever the su command is called\&. It can change the behaviour of the su command, based upon:
 .sp
 .if n \{\
 .RS 4
@@ -57,16 +57,17 @@ suauth \- файл управления командой su
 .RS 4
 .\}
 .nf
-      желаемый\-id:желающий\-id:ДЕЙСТВИЕ
+      to\-id:from\-id:ACTION
     
 .fi
 .if n \{\
 .RE
 .\}
 .PP
-Где желаемый\-id может быть словом
-\fIALL\fR, списком имён пользователей, перечисленных через запятую (\(Fo,\(Fc) или фразы
-\fIALL EXCEPT\fR, после которой идёт список имён пользователей перечисленных через \(Fo,\(Fc\&.
+Where to\-id is either the word
+\fIALL\fR, a list of usernames delimited by "," or the words
+\fIALL EXCEPT\fR
+followed by a list of usernames delimited by ","\&.
 .PP
 from\-id is formatted the same as to\-id except the extra word
 \fIGROUP\fR
@@ -102,22 +103,22 @@ is necessary\&.
 .RS 4
 .\}
 .nf
-      # пример файла /etc/suauth
+      # sample /etc/suauth file
       #
-      # Пара привилегированных имён пользователей
-      # могут выполнить su, чтобы получить права суперпользователя введя свой пароль\&.
+      # A couple of privileged usernames may
+      # su to root with their own password\&.
       #
       root:chris,birddog:OWNPASS
       #
-      # Все остальные не могут выполнить su для получения root, если они 
-      # не члены группы wheel\&. Так настроено в BSD\&.
+      # Anyone else may not su to root unless in
+      # group wheel\&. This is how BSD does things\&.
       #
       root:ALL EXCEPT GROUP wheel:DENY
       #
-      # Возможно учётными записями terry и birddog
-      # владеет один человек\&.
-      # Переход из одной записи в другую
-      # можно сделать без запроса пароля\&.
+      # Perhaps terry and birddog are accounts
+      # owned by the same person\&.
+      # Access can be arranged between them
+      # with no password\&.
       #
       terry:birddog:NOPASS
       birddog:terry:NOPASS
@@ -137,9 +138,9 @@ is necessary\&.
 Может быть несколько угроз\&. Анализатор файла, в частности, не прощает синтаксических ошибок, ожидая, что не будет недопустимых пробелов (кроме как в начале и конце строк) и специальных слов, разделяющих различные вещи\&.
 .SH "ДИАГНОСТИКА"
 .PP
-Ошибки при анализе файла выводятся с помощью
+An error parsing the file is reported using
 \fBsyslogd\fR(8)
-с уровнем ERR средства AUTH\&.
+as level ERR on facility AUTH\&.
 .SH "СМОТРИТЕ ТАКЖЕ"
 .PP
 \fBsu\fR(1)\&.

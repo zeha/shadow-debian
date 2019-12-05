@@ -2,12 +2,12 @@
 .\"     Title: newusers
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "NEWUSERS" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "NEWUSERS" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,12 +34,12 @@ newusers \- aggiorna e crea nuovi utenti in blocco
 \fBnewusers\fR [\fIopzioni\fR] [\fIfile\fR]
 .SH "DESCRIZIONE"
 .PP
-Il comando
+The
 \fBnewusers\fR
-legge un
+command reads a
 \fIfile\fR
-(o il proprio standard input) e utilizza queste informazioni per aggiornare l\*(Aqinsieme di utenti gi\(`a esistenti oppure per crearne di nuovi\&. Ogni riga \(`e nello stesso formato del file standard passwd (vedere
-\fBpasswd\fR(5)) con le seguenti eccezioni:
+(or the standard input by default) and uses this information to update a set of existing users or to create new users\&. Each line is in the same format as the standard password file (see
+\fBpasswd\fR(5)) with the exceptions explained below:
 .PP
 pw_name:pw_passwd:pw_uid:pw_gid:pw_gecos:pw_dir:pw_shell
 .PP
@@ -75,19 +75,19 @@ Se viene cambiato l\*(AqUID di un utente esistente, la propriet\(`a dei file di 
 .RS 4
 Definisce il l\*(AqID del gruppo primario dell\*(Aqutente\&.
 .sp
-Se questo campo contiene il nome di un gruppo esistente (o un gruppo creato in precedenza da
-\fBnewusers\fR), verr\(`a utilizzato come ID del gruppo primario di questo utente il GID del gruppo stesso\&.
+If this field contains the name of an existing group (or a group created before by
+\fBnewusers\fR), the GID of this group will be used as the primary group ID for the user\&.
 .sp
 Se questo campo \(`e numerico, questo numero verr\(`a utilizzato come ID del gruppo primario dell\*(Aqutente\&. Se non esiste nessun gruppo con quel GID, ne viene creato uno con il nome dell\*(Aqutente e il GID specificato\&.
 .sp
-Se questo campo \(`e vuoto verr\(`a creato un nuovo gruppo con lo stesso nome dell\*(Aqutente e con un GID determinato automaticamente da
+If this field is empty, a new group will be created with the name of the user and a GID will be automatically defined by
 \fBnewusers\fR
-da utilizzare come ID del gruppo primario dell\*(Aqutente e come GID del nuovo gruppo\&.
+to be used as the primary group ID for the user and as the GID for the new group\&.
 .sp
-Se questo campo contiene il nome di un gruppo che non esiste (e non \(`e stato creato precedentemente da
-\fBnewusers\fR), verr\(`a creato un nuovo gruppo con il nome specificato e un GID determinato automaticamente da
+If this field contains the name of a group which does not exist (and was not created before by
+\fBnewusers\fR), a new group will be created with the specified name and a GID will be automatically defined by
 \fBnewusers\fR
-perch\('e sia utilizzato come ID del gruppo primario dell\*(Aqutente e come GID per il nuovo gruppo\&.
+to be used as the primary group ID for the user and GID for the new group\&.
 .RE
 .PP
 \fIpw_gecos\fR
@@ -101,9 +101,9 @@ Questo campo \(`e utilizzato per impostare la directory home dell\*(Aqutente\&.
 .sp
 Se questo campo non contiene il nome di una directory esistente la directory viene creata, assegnandone la propriet\(`a all\*(Aqutente che si sta definendo o aggiornando e al suo gruppo primario\&.
 .sp
-Se si modifica la directory home di un utente esistente,
+If the home directory of an existing user is changed,
 \fBnewusers\fR
-non sposta o copia il contenuto della vecchia directory nella nuova\&. Questo va fatto manualmente\&.
+does not move or copy the content of the old directory to the new location\&. This should be done manually\&.
 .RE
 .PP
 \fIpw_shell\fR
@@ -112,14 +112,19 @@ Questo campo definisce la shell dell\*(Aqutente\&. Su questo campo non viene fat
 .RE
 .PP
 \fBnewusers\fR
-prova prima a creare o modificare tutti gli utenti specificati e poi scrive tutte le modifiche sui database utente e gruppi\&. Se c\*(Aq\(`e un errore (eccetto sulla scrittura finale dei database) nessuna modifica viene scritta sui database\&.
+first tries to create or change all the specified users, and then write these changes to the user or group databases\&. If an error occurs (except in the final writes to the databases), no changes are committed to the databases\&.
 .PP
 Questo comando \(`e appositamente pensato per grossi sistemi nei quali molti account sono aggiornati allo stesso tempo\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBnewusers\fR
-accetta le seguenti opzioni:
+command are:
+.PP
+\fB\-\-badname\fR\ \&
+.RS 4
+Allow names that do not conform to standards\&.
+.RE
 .PP
 \fB\-c\fR, \fB\-\-crypt\-method\fR
 .RS 4
@@ -137,24 +142,24 @@ Mostra un messaggio di aiuto ed esce\&.
 .RS 4
 Crea un account di sistema\&.
 .sp
-Gli utenti di sistema sono creati senza informazioni riguardo la scadenza della password in
-/etc/shadow
-e il loro identificativo numerico \(`e scelto nell\*(Aqintervallo
+System users will be created with no aging information in
+/etc/shadow, and their numeric identifiers are chosen in the
 \fBSYS_UID_MIN\fR\-\fBSYS_UID_MAX\fR
-definito nel file
-login\&.defs, anzich\('e dell\*(Aqintervallo
+range, defined in
+login\&.defs, instead of
 \fBUID_MIN\fR\-\fBUID_MAX\fR
-(e la loro controparte
+(and their
 \fBGID\fR
-per la creazione dei gruppi)\&.
+counterparts for the creation of groups)\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-sha\-rounds\fR
@@ -167,7 +172,7 @@ I valori minimo di 1\&.000 e massimo di 999\&.999\&.999 sono forzati\&.
 .sp
 Si pu\(`o utilizzare questa opzione solo con i metodi di cifratura SHA256 o SHA512\&.
 .sp
-Il numero di cicli predefinito \(`e impostato con le variabili SHA_CRYPT_MIN_ROUNDS e SHA_CRYPT_MAX_ROUNDS nel file
+By default, the number of rounds is defined by the SHA_CRYPT_MIN_ROUNDS and SHA_CRYPT_MAX_ROUNDS variables in
 /etc/login\&.defs\&.
 .RE
 .SH "AVVISI/CAVEAT"
@@ -177,42 +182,42 @@ Il file di input deve essere protetto poich\('e contiene password non cifrate\&.
 Ci si deve accertare che le password e il metodo di cifratura rispettino le norme delle password del sistema\&.
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
-\fBENCRYPT_METHOD\fR (testo)
+\fBENCRYPT_METHOD\fR (string)
 .RS 4
 Definisce l\*(Aqalgoritmo di cifratura predefinito per le password (se non ne viene specificato uno a riga di comando)\&.
 .sp
-Pu\(`o avere uno dei seguenti valori:
+It can take one of these values:
 \fIDES\fR
-(predefinito),
+(default),
 \fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
 .sp
-Nota: questo parametro ha la precedenza sulla variabile
-\fBMD5_CRYPT_ENAB\fR\&.
+Note: this parameter overrides the
+\fBMD5_CRYPT_ENAB\fR
+variable\&.
 .RE
 .PP
-\fBGID_MAX\fR (numerico), \fBGID_MIN\fR (numerico)
+\fBGID_MAX\fR (number), \fBGID_MIN\fR (number)
 .RS 4
-Intervallo di ID di gruppo per la creazione di gruppi normali tramite
+Range of group IDs used for the creation of regular groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-o
+\fBgroupadd\fR, or
 \fBnewusers\fR\&.
 .sp
-Il valore predefinito per
+The default value for
 \fBGID_MIN\fR
-(rispettivamente
-\fBGID_MAX\fR) \(`e 1000 (rispettivmente 60000)\&.
+(resp\&.
+\fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (numero)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Numero massimo di membri per gruppo\&. Quando viene raggiunto il massimo, viene creata una nuova riga per il gruppo nel file
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(con lo stesso nome, stessa password e stesso GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Il valore predefinito \(`e 0, che non pone nessun limite al numero di membri per gruppo\&.
 .sp
@@ -223,46 +228,45 @@ Se si deve impostare questo limite, si pu\(`o usare 25\&.
 Nota: la divisione dei gruppi potrebbe non essere supportata da ogni strumento (anche all\*(Aqinterno del pacchetto Shadow)\&. Non si dovrebbe utilizzare questa variabile a meno di esserci forzati\&.
 .RE
 .PP
-\fBMD5_CRYPT_ENAB\fR (booleano)
+\fBMD5_CRYPT_ENAB\fR (boolean)
 .RS 4
-Indica se le password vanno cifrate usando l\*(Aqalgoritmo basato su MD5\&. Se impostato a
-\fIyes\fR
-le nuove password saranno cifrate usando un algoritmo basato su MD5 e compatibile con quello delle versioni pi\(`u recenti di FreeBSD\&. Supporta password di lunghezza qualsiasi e testi \(Fosalt\(Fc pi\(`u lunghi\&. Impostare a
+Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
+\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
 \fIno\fR
-se si devono copiare password su altri sistemi che non gestiscono l\*(Aqalgoritmo\&. Il valore predefinito \(`e
+if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
 \fIno\fR\&.
 .sp
-Questa variabile ha meno priorit\(`a della variabile
+This variable is superseded by the
 \fBENCRYPT_METHOD\fR
-e di qualsiasi opzione a riga di comando che imposta un algoritmo di cifratura\&.
+variable or by any command line option used to configure the encryption algorithm\&.
 .sp
-Questa variabile non \(`e pi\(`u usata\&. Si dovrebbe utilizzare
+This variable is deprecated\&. You should use
 \fBENCRYPT_METHOD\fR\&.
 .RE
 .PP
-\fBPASS_MAX_DAYS\fR (numerico)
+\fBPASS_MAX_DAYS\fR (number)
 .RS 4
 Il numero massimo di giorni che una password pu\(`o essere utilizzata\&. Se la password \(`e pi\(`u vecchia verr\(`a imposto il suo cambiamento\&. Se non specificato viene assunto \-1 (che disabilita questo controllo)\&.
 .RE
 .PP
-\fBPASS_MIN_DAYS\fR (numerico)
+\fBPASS_MIN_DAYS\fR (number)
 .RS 4
 Il numero minimo di giorni tra due cambiamenti di password\&. Ogni tentativo di cambiare la password prima di questo periodo verr\(`a rifiutato\&. Se non specificato viene assunto \-1 (che disabilita questo controllo)\&.
 .RE
 .PP
-\fBPASS_WARN_AGE\fR (numerico)
+\fBPASS_WARN_AGE\fR (number)
 .RS 4
 Il numero di giorni per i quali un utente va avvisato che la sua password sta per scadere\&. Se zero l\*(Aqutente viene avvisato solo alla scadenza\&. Un valore negativo indica che non si deve avvisare mai\&. Se non specificato allora non c\*(Aq\(`e nessun avviso\&.
 .RE
 .PP
-\fBSHA_CRYPT_MIN_ROUNDS\fR (numerico), \fBSHA_CRYPT_MAX_ROUNDS\fR (numerico)
+\fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)
 .RS 4
-Quando
+When
 \fBENCRYPT_METHOD\fR
-vale
+is set to
 \fISHA256\fR
-o
-\fISHA512\fR, questo definisce il numero di cicli SHA usati per l\*(Aqalgoritmo di cifratura (quando il numero di cicli non \(`e impostato a riga di comando)\&.
+or
+\fISHA512\fR, this defines the number of SHA rounds used by the encryption algorithm by default (when the number of rounds is not specified on the command line)\&.
 .sp
 Con molti cicli \(`e pi\(`u difficile trovare una password usando la forza bruta\&. Ma va notato che \(`e richiesta maggiore potenza di calcolo per autenticare gli utenti\&.
 .sp
@@ -270,15 +274,16 @@ Se non specificato sar\(`a la libc a scegliere il numero di cicli (5000)\&.
 .sp
 Il valore deve essere compreso tra 1\&.000 e 999\&.999\&.999\&.
 .sp
-Se viene impostato solo uno tra
+If only one of the
 \fBSHA_CRYPT_MIN_ROUNDS\fR
-e
-\fBSHA_CRYPT_MAX_ROUNDS\fR, allora l\*(Aqunico valore viene utilizzato\&.
+or
+\fBSHA_CRYPT_MAX_ROUNDS\fR
+values is set, then this value will be used\&.
 .sp
-Se
+If
 \fBSHA_CRYPT_MIN_ROUNDS\fR
 >
-\fBSHA_CRYPT_MAX_ROUNDS\fR, allora viene utilizzato il maggiore\&.
+\fBSHA_CRYPT_MAX_ROUNDS\fR, the highest value will be used\&.
 .RE
 .PP
 \fBSUB_GID_MIN\fR (number), \fBSUB_GID_MAX\fR (number), \fBSUB_GID_COUNT\fR (number)
@@ -327,64 +332,63 @@ The default values for
 are respectively 100000, 600100000 and 65536\&.
 .RE
 .PP
-\fBSYS_GID_MAX\fR (numerico), \fBSYS_GID_MIN\fR (numerico)
+\fBSYS_GID_MAX\fR (number), \fBSYS_GID_MIN\fR (number)
 .RS 4
-Intervallo di ID di gruppo utilizzato per la creazione di un gruppo di sistema da
+Range of group IDs used for the creation of system groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-o
+\fBgroupadd\fR, or
 \fBnewusers\fR\&.
 .sp
-Il valore predefinito per
+The default value for
 \fBSYS_GID_MIN\fR
-(rispettivamente
-\fBSYS_GID_MAX\fR) \(`e 101 (rispettivamente
+(resp\&.
+\fBSYS_GID_MAX\fR) is 101 (resp\&.
 \fBGID_MIN\fR\-1)\&.
 .RE
 .PP
-\fBSYS_UID_MAX\fR (numerico), \fBSYS_UID_MIN\fR (numerico)
+\fBSYS_UID_MAX\fR (number), \fBSYS_UID_MIN\fR (number)
 .RS 4
-Intervallo di ID utente per la creazione degli utenti di sistema con
+Range of user IDs used for the creation of system users by
 \fBuseradd\fR
-o
+or
 \fBnewusers\fR\&.
 .sp
-Il valore predefinito per
+The default value for
 \fBSYS_UID_MIN\fR
-(rispettivamente
-\fBSYS_UID_MAX\fR) \(`e 101 (rispettivamente
+(resp\&.
+\fBSYS_UID_MAX\fR) is 101 (resp\&.
 \fBUID_MIN\fR\-1)\&.
 .RE
 .PP
-\fBUID_MAX\fR (numerico), \fBUID_MIN\fR (numerico)
+\fBUID_MAX\fR (number), \fBUID_MIN\fR (number)
 .RS 4
-Intervallo di ID utente da utilizzare nella creazione degli utenti normali tramite
+Range of user IDs used for the creation of regular users by
 \fBuseradd\fR
-o
+or
 \fBnewusers\fR\&.
 .sp
-Il valore predefinito per
+The default value for
 \fBUID_MIN\fR
-(rispettivamente
-\fBUID_MAX\fR) \(`e 1000 (rispettivamente 60000)\&.
+(resp\&.
+\fBUID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
-\fBUMASK\fR (numerico)
+\fBUMASK\fR (number)
 .RS 4
 La maschera di permessi alla creazione dei file \(`e inizializzata con questo valore\&. Se non specificato la maschera viene impostata a 022\&.
 .sp
 \fBuseradd\fR
-e
+and
 \fBnewusers\fR
-usano questa maschera per impostare i permessi della directory home che creano\&.
+use this mask to set the mode of the home directory they create
 .sp
-Viene anche utilizzata da
+It is also used by
 \fBlogin\fR
-per definire la maschera iniziale dell\*(Aqutente\&. Notare che questa maschera pu\(`o essere modificata dalla riga GECOS dell\*(Aqutente (se
+to define users\*(Aq initial umask\&. Note that this mask can be overridden by the user\*(Aqs GECOS line (if
 \fBQUOTAS_ENAB\fR
-\(`e impostato) o specificando un limite con l\*(Aqidentificativo
+is set) or by the specification of a limit with the
 \fIK\fR
-in
+identifier in
 \fBlimits\fR(5)\&.
 .RE
 .SH "FILE"

@@ -2,12 +2,12 @@
 .\"     Title: faillog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "FAILLOG" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "FAILLOG" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -35,31 +35,33 @@ faillog \- mostra le registrazioni e imposta i limiti degli accessi falliti
 .SH "DESCRIZIONE"
 .PP
 \fBfaillog\fR
-mostra il contentuto del database degli accessi falliti (/var/log/faillog); pu\(`o anche essere usato per impostare i conteggi e i limiti dei tentativi falliti\&. Eseguire
+displays the contents of the failure log database (/var/log/faillog)\&. It can also set the failure counters and limits\&. When
 \fBfaillog\fR
-senza argomenti per ottenere un elenco degli utenti che hanno fallito almeno un tentativo di accesso\&.
+is run without arguments, it only displays the faillog records of the users who had a login failure\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBfaillog\fR
-accetta le seguenti opzioni:
+command are:
 .PP
 \fB\-a\fR, \fB\-\-all\fR
 .RS 4
-Mostra (o opera su) registrazioni faillog per tutti gli utenti presenti nel database
-faillog\&.
+Display (or act on) faillog records for all users having an entry in the
+faillog
+database\&.
 .sp
-L\*(Aqintervallo di utenti pu\(`o essere ristretto con l\*(Aqopzione
-\fB\-u\fR\&.
+The range of users can be restricted with the
+\fB\-u\fR
+option\&.
 .sp
 Nella modalit\(`a di visualizzazione, questo \(`e gi\(`a ristretto ai soli utenti esistenti, ma vengono mostrate anche eventuali registrazioni vuote\&.
 .sp
-Con le opzioni
+With the
 \fB\-l\fR,
 \fB\-m\fR,
-\fB\-r\fR
-e
-\fB\-t\fR, le registrazioni degli utenti sono modificate anche se l\*(Aqutente non esiste nel sistema\&. Questo \(`e utile quando si vogliono azzerare le registrazioni degli utenti cancellati, o per definire in anticipo delle norme per intervalli di utenti\&.
+\fB\-r\fR,
+\fB\-t\fR
+options, the users\*(Aq records are changed, even if the user does not exist on the system\&. This is useful to reset records of users that have been deleted or to set a policy in advance for a range of users\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -69,85 +71,88 @@ Mostra un messaggio di aiuto ed esce\&.
 .PP
 \fB\-l\fR, \fB\-\-lock\-secs\fR\ \&\fISEC\fR
 .RS 4
-Blocca l\*(Aqaccount per
+Lock account for
 \fISEC\fR
-secondi dopo un tentativo di accesso fallito\&.
+seconds after failed login\&.
 .sp
-Per questa opzione \(`e necessario l\*(Aqaccesso in scrittura a
-/var/log/faillog\&.
+Write access to
+/var/log/faillog
+is required for this option\&.
 .RE
 .PP
 \fB\-m\fR, \fB\-\-maximum\fR\ \&\fIMAX\fR
 .RS 4
-Imposta a
-\fIMAX\fR
-il massimo numero di accessi falliti prima che l\*(Aqaccount sia disabilitato\&.
+Set the maximum number of login failures after the account is disabled to
+\fIMAX\fR\&.
 .sp
-Impostare
+Selecting a
 \fIMAX\fR
-al valore 0 ha l\*(Aqeffetto di non porre nessun limite al numero di accessi falliti\&.
+value of 0 has the effect of not placing a limit on the number of failed logins\&.
 .sp
-Il numero massimo di fallimenti dovrebbe sempre essere 0 per
+The maximum failure count should always be 0 for
 \fIroot\fR
-in modo da evitare attacchi al sistema di tipo \(Fodenial of service\(Fc\&.
+to prevent a denial of services attack against the system\&.
 .sp
-Per questa opzione \(`e necessario l\*(Aqaccesso in scrittura a
-/var/log/faillog\&.
+Write access to
+/var/log/faillog
+is required for this option\&.
 .RE
 .PP
 \fB\-r\fR, \fB\-\-reset\fR
 .RS 4
 Azzera i contatori degli accessi falliti\&.
 .sp
-Per questa opzione \(`e necessario l\*(Aqaccesso in scrittura a
-/var/log/faillog\&.
+Write access to
+/var/log/faillog
+is required for this option\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
-\fB\-t\fR, \fB\-\-time\fR\ \&\fIGIORNI\fR
+\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAYS\fR
 .RS 4
-Visualizza le registrazioni faillog pi\(`u recenti di
-\fIGIORNI\fR
-giorni\&.
+Display faillog records more recent than
+\fIDAYS\fR\&.
 .RE
 .PP
-\fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIINTERVALLO\fR
+\fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIRANGE\fR
 .RS 4
-Mostra la registrazione degli accessi falliti o, se sono state usate le opzioni
-\fB\-r\fR,
-\fB\-m\fR
-o
-\fB\-l\fR, imposta contatori e limiti solo gli utenti specificati\&.
-.sp
-Gli utenti possono essere specificati utilizzando il loro nome oppure l\*(AqID numerico o tramite un
-\fIINTERVALLO\fR
-di utenti\&. Questo
-\fIINTERVALLO\fR
-di utenti ha tre forme: tra minimo e massimo (\fIUID_MIN\-UID_MAX\fR), fino ad un valore massimo (\fI\-UID_MAX\fR) o da un valore minimo (\fIUID_MIN\-\fR)\&.
-.RE
-.PP
-Quando nessuna tra le opzioni
+Display faillog record or maintains failure counters and limits (if used with
 \fB\-l\fR,
 \fB\-m\fR
-o
+or
 \fB\-r\fR
-\(`e utilizzata,
+options) only for the specified user(s)\&.
+.sp
+The users can be specified by a login name, a numerical user ID, or a
+\fIRANGE\fR
+of users\&. This
+\fIRANGE\fR
+of users can be specified with a min and max values (\fIUID_MIN\-UID_MAX\fR), a max value (\fI\-UID_MAX\fR), or a min value (\fIUID_MIN\-\fR)\&.
+.RE
+.PP
+When none of the
+\fB\-l\fR,
+\fB\-m\fR, or
+\fB\-r\fR
+options are used,
 \fBfaillog\fR
-mostra le voci dei fallimenti degli utenti specificati\&.
+displays the faillog record of the specified user(s)\&.
 .SH "AVVISI/CAVEAT"
 .PP
 \fBfaillog\fR
-mostra solo gli utenti che non hanno effettuato nessun accesso corretto dopo l\*(Aqultimo tentativo fallito\&. Un utente che abbia completato correttamente un accesso dopo l\*(Aqultimo tentativo fallito \(`e mostrato solo se viene richiesto esplicitamente con l\*(Aqopzione
+only prints out users with no successful login since the last failure\&. To print out a user who has had a successful login since their last failure, you must explicitly request the user with the
 \fB\-u\fR
-o se viene richiesto di mostrare tutti gli utenti con l\*(Aqopzione
-\fB\-a\fR\&.
+flag, or print out all users with the
+\fB\-a\fR
+flag\&.
 .SH "FILE"
 .PP
 /var/log/faillog

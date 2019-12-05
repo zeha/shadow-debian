@@ -2,12 +2,12 @@
 .\"     Title: faillog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13-06-2019
+.\"      Date: 01-12-2019
 .\"    Manual: Systemhanteringskommandon
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Swedish
 .\"
-.TH "FAILLOG" "8" "13-06-2019" "shadow\-utils 4\&.7" "Systemhanteringskommandon"
+.TH "FAILLOG" "8" "01-12-2019" "shadow\-utils 4\&.8" "Systemhanteringskommandon"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -40,9 +40,9 @@ displays the contents of the failure log database (/var/log/faillog)\&. It can a
 is run without arguments, it only displays the faillog records of the users who had a login failure\&.
 .SH "FLAGGOR"
 .PP
-Flaggorna som g\(:aller f\(:or kommandot
+The options which apply to the
 \fBfaillog\fR
-\(:ar:
+command are:
 .PP
 \fB\-a\fR, \fB\-\-all\fR
 .RS 4
@@ -116,7 +116,7 @@ directory and use the configuration files from the
 directory\&.
 .RE
 .PP
-\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAGAR\fR
+\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAYS\fR
 .RS 4
 Display faillog records more recent than
 \fIDAYS\fR\&.

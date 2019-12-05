@@ -2,12 +2,12 @@
 .\"     Title: logoutd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Polecenia Zarządzania Systemem
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Polish
 .\"
-.TH "LOGOUTD" "8" "06/13/2019" "shadow\-utils 4\&.7" "Polecenia Zarządzania Systemem"
+.TH "LOGOUTD" "8" "12/01/2019" "shadow\-utils 4\&.8" "Polecenia Zarządzania Systemem"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -35,14 +35,15 @@ logoutd \- wymuszenie ograniczeń czasu logowania
 .SH "OPIS"
 .PP
 \fBlogoutd\fR
-wymusza ograniczenia port\('ow i czas\('ow logowania podane w
+enforces the login time and port restrictions specified in
 /etc/porttime\&.
 \fBlogoutd\fR
-powinno być uruchamiane z
-/etc/rc\&. Okresowo przeglądany jest plik
-/var/run/utmp\&. Sprawdzana jest każda nazwa użytkownika, aby stwierdzić, czy użytkownik ma zezwolenie na pracę w bieżącym czasie na danym porcie\&. Każda sesja pracy (logowania) naruszająca ograniczenia zawarte w
+should be started from
+/etc/rc\&. The
+/var/run/utmp
+file is scanned periodically and each user name is checked to see if the named user is permitted on the named port at the current time\&. Any login session which is violating the restrictions in
 /etc/porttime
-jest kończona\&.
+is terminated\&.
 .SH "PLIKI"
 .PP
 /etc/porttime

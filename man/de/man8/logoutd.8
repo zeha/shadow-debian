@@ -2,12 +2,12 @@
 .\"     Title: logoutd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Befehle zur Systemverwaltung
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "LOGOUTD" "8" "13.06.2019" "shadow\-utils 4\&.7" "Befehle zur Systemverwaltung"
+.TH "LOGOUTD" "8" "01.12.2019" "shadow\-utils 4\&.8" "Befehle zur Systemverwaltung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -35,17 +35,15 @@ logoutd \- richtet Beschr\(:ankung von Anmeldezeiten ein
 .SH "BESCHREIBUNG"
 .PP
 \fBlogoutd\fR
-setzt die Anmeldezeiten und Portbeschr\(:ankungen aus
-/etc/porttime
-um\&.
+enforces the login time and port restrictions specified in
+/etc/porttime\&.
 \fBlogoutd\fR
-sollte aus
-/etc/rc
-gestartet werden\&. Die Datei
+should be started from
+/etc/rc\&. The
 /var/run/utmp
-wird regelm\(:a\(ssig abgerufen, wobei jeder Benutzername darauf \(:uberpr\(:uft wird, ob er f\(:ur den jeweiligen Port zur jeweiligen Zeit zugelassen ist\&. Alle angemeldeten Sitzungen, die gegen die Beschr\(:ankungen in
+file is scanned periodically and each user name is checked to see if the named user is permitted on the named port at the current time\&. Any login session which is violating the restrictions in
 /etc/porttime
-versto\(ssen, werden beendet\&.
+is terminated\&.
 .SH "DATEIEN"
 .PP
 /etc/porttime

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2019-06-13 11:45-0500\n"
+"POT-Creation-Date: 2019-12-01 11:37-0600\n"
 "PO-Revision-Date: 2004-05-09 12:03+0100\n"
 "Last-Translator: Safir Šećerović <sapphire@linux.org.ba>\n"
 "Language-Team: Bosnian <lokal@lugbih.org>\n"
@@ -51,6 +51,13 @@ msgstr "Šifra:"
 #, c-format
 msgid "%s's Password: "
 msgstr "%s's Šifra: "
+
+msgid "Cannot open audit interface.\n"
+msgstr ""
+
+#, c-format
+msgid "%s: can not get previous SELinux process context: %s\n"
+msgstr ""
 
 #, c-format
 msgid "[libsemanage]: %s\n"
@@ -325,6 +332,26 @@ msgstr ""
 
 #, c-format
 msgid ""
+"%s: Invalid configuration: SUB_GID_MIN (%lu), SUB_GID_MAX (%lu), "
+"SUB_GID_COUNT (%lu)\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: Can't get unique subordinate GID range\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, c-format
+msgid ""
+"%s: Invalid configuration: SUB_UID_MIN (%lu), SUB_UID_MAX (%lu), "
+"SUB_UID_COUNT (%lu)\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: Can't get unique subordinate UID range\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, c-format
+msgid ""
 "%s: Invalid configuration: SYS_UID_MIN (%lu), UID_MIN (%lu), SYS_UID_MAX "
 "(%lu)\n"
 msgstr ""
@@ -349,6 +376,47 @@ msgstr ""
 #, c-format
 msgid "%s: Can't get unique UID (no more available UIDs)\n"
 msgstr ""
+
+#, c-format
+msgid "%s: Not enough arguments to form %u mappings\n"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "%s: Try again later\n"
+msgid "%s: Memory allocation failure\n"
+msgstr "%s: Pokušajte ponovo kasnije\n"
+
+#, c-format
+msgid "%s: subuid overflow detected.\n"
+msgstr ""
+
+#, c-format
+msgid "%s: Invalid map file %s specified\n"
+msgstr ""
+
+#, c-format
+msgid "%s: Could not prctl(PR_SET_KEEPCAPS)\n"
+msgstr ""
+
+#, c-format
+msgid "%s: Could not seteuid to %d\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: Could not set caps\n"
+msgstr "%s: nepoznat član %s\n"
+
+#, c-format
+msgid "%s: snprintf failed!\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: open of %s failed: %s\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, fuzzy, c-format
+msgid "%s: write to %s failed: %s\n"
+msgstr "nepoznata grupa: %s\n"
 
 msgid "Too many logins.\n"
 msgstr "Previše prijavljivanja.\n"
@@ -400,6 +468,24 @@ msgid "passwd: password unchanged\n"
 msgstr "Šifra:"
 
 msgid "passwd: password updated successfully\n"
+msgstr ""
+
+#, c-format
+msgid "%s: PAM modules requesting echoing are not supported.\n"
+msgstr ""
+
+#, c-format
+msgid "%s: conversation type %d not supported.\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: (user %s) pam_start failure %d\n"
+msgstr "%s: grupa %s postoji\n"
+
+#, c-format
+msgid ""
+"%s: (user %s) pam_chauthtok() failed, error:\n"
+"%s\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -459,6 +545,14 @@ msgstr ""
 msgid "Can't change root directory to '%s'\n"
 msgstr ""
 
+#, fuzzy, c-format
+msgid "%s: user %s is currently logged in\n"
+msgstr "%s: grupa %s postoji\n"
+
+#, fuzzy, c-format
+msgid "%s: user %s is currently used by process %d\n"
+msgstr "%s: grupa %s postoji\n"
+
 msgid "Unable to determine your tty name."
 msgstr ""
 
@@ -482,6 +576,9 @@ msgid ""
 msgstr ""
 
 msgid "  -h, --help                    display this help message and exit\n"
+msgstr ""
+
+msgid "  -i, --iso8601                 use YYYY-MM-DD when printing dates\n"
 msgstr ""
 
 msgid ""
@@ -738,7 +835,7 @@ msgid ""
 msgstr ""
 
 msgid ""
-"  -s, --sha-rounds              number of SHA rounds for the SHA*\n"
+"  -s, --sha-rounds              number of rounds for the SHA or BCRYPT\n"
 "                                crypt algorithms\n"
 msgstr ""
 
@@ -1415,6 +1512,49 @@ msgstr ""
 msgid "Usage: logoutd\n"
 msgstr ""
 
+#, c-format
+msgid "%s: gid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"usage: %s <pid> <gid> <lowergid> <count> [ <gid> <lowergid> <count> ] ... \n"
+msgstr ""
+
+#, c-format
+msgid "%s: kernel doesn't support setgroups restrictions\n"
+msgstr ""
+
+#, c-format
+msgid "%s: couldn't open process setgroups: %s\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: failed to read setgroups: %s\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to seek setgroups: %s\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to setgroups %s policy: %s\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, fuzzy, c-format
+msgid "%s: Could not open proc directory for target %u\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, fuzzy, c-format
+msgid "%s: Could not stat directory for target %u\n"
+msgstr "nepoznata grupa: %s\n"
+
+#, c-format
+msgid ""
+"%s: Target %u is owned by a different user: uid:%lu pw_uid:%lu st_uid:%lu, "
+"gid:%lu pw_gid:%lu st_gid:%lu\n"
+msgstr ""
+
 msgid "Usage: newgrp [-] [group]\n"
 msgstr ""
 
@@ -1438,6 +1578,24 @@ msgid "%s: GID '%lu' does not exist\n"
 msgstr "%s: grupa %s postoji\n"
 
 msgid "too many groups\n"
+msgstr ""
+
+#, c-format
+msgid "%s: uid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"usage: %s <pid> <uid> <loweruid> <count> [ <uid> <loweruid> <count> ] ... \n"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s: Target process %u is owned by a different user: uid:%lu pw_uid:%lu "
+"st_uid:%lu, gid:%lu pw_gid:%lu st_gid:%lu\n"
+msgstr ""
+
+msgid "  -b, --badnames                allow bad names\n"
 msgstr ""
 
 msgid "  -r, --system                  create system accounts\n"
@@ -1608,7 +1766,7 @@ msgid "%s: repository %s not supported\n"
 msgstr ""
 
 #, c-format
-msgid "%s: %s is not authorized to change the password of %s\n"
+msgid "%s: root is not authorized by SELinux to change the password of %s\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -1894,6 +2052,9 @@ msgid ""
 "Options:\n"
 msgstr ""
 
+msgid "      --badnames                do not check for bad names\n"
+msgstr ""
+
 msgid ""
 "  -b, --base-dir BASE_DIR       base directory for the home directory of "
 "the\n"
@@ -2111,8 +2272,8 @@ msgstr "nepoznata grupa: %s\n"
 
 #, c-format
 msgid ""
-"%s: warning: the home directory already exists.\n"
-"Not copying any file from skel directory into it.\n"
+"%s: warning: the home directory %s already exists.\n"
+"%s: Not copying any file from skel directory into it.\n"
 msgstr ""
 
 #, c-format

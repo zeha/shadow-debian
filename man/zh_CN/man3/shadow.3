@@ -2,12 +2,12 @@
 .\"     Title: shadow
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 库函数调用
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "SHADOW" "3" "2019-06-13" "shadow\-utils 4\&.7" "库函数调用"
+.TH "SHADOW" "3" "2019-12-01" "shadow\-utils 4\&.8" "库函数调用"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -59,10 +59,10 @@ shadow, getspnam \- 加密密码文件工具函数
 .SH "描述"
 .PP
 \fIshadow\fR
-处理 shadow 密码文件
-/etc/shadow
-的内容。\fI#include\fR
-文件中的结构是：
+manipulates the contents of the shadow password file,
+/etc/shadow\&. The structure in the
+\fI#include\fR
+file is:
 .sp
 .if n \{\
 .RS 4
@@ -206,28 +206,30 @@ searches from the current position in the file for an entry matching
 \fIname\fR\&.
 .PP
 \fIsetspent\fR
-和
+and
 \fIendspent\fR
-分别用来开始和结束对影子密码文件的访问。
+may be used to begin and end, respectively, access to the shadow password file\&.
 .PP
-需要使用
+The
 \fIlckpwdf\fR
-和
+and
 \fIulckpwdf\fR
-函数来确保对
+routines should be used to insure exclusive access to the
 /etc/shadow
-文件的互斥访问。\fIlckpwdf\fR
-使用
+file\&.
+\fIlckpwdf\fR
+attempts to acquire a lock using
 \fIpw_lock\fR
-来获取一个最长为 15 秒的锁，然后继续使用
+for up to 15 seconds\&. It continues by attempting to acquire a second lock using
 \fIspw_lock\fR
-来获取长度为开始的 15 秒时间的剩余量的第二把锁。总计 15 秒之后，无论哪个失败，\fIlckpwdf\fR
-都返回 \-1。两把锁都获取成功时，返回 0。
+for the remainder of the initial 15 seconds\&. Should either attempt fail after a total of 15 seconds,
+\fIlckpwdf\fR
+returns \-1\&. When both locks are acquired 0 is returned\&.
 .SH "DIAGNOSTICS"
 .PP
-如果没有更多条目了或者处理时出错，此函数返回 NULL。使用
+Routines return NULL if no more entries are available or if an error occurs during processing\&. Routines which have
 \fIint\fR
-类型返回值的函数返回 0 表示成功，\-1 表示失败。
+as the return value return 0 for success and \-1 for failure\&.
 .SH "CAVEATS"
 .PP
 这些函数只能由超级用户使用，因为对影子密码文件的访问是受限的。

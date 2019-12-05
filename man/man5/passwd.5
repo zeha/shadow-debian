@@ -2,12 +2,12 @@
 .\"     Title: passwd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: File Formats and Conversions
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: English
 .\"
-.TH "PASSWD" "5" "06/13/2019" "shadow\-utils 4\&.7" "File Formats and Conversions"
+.TH "PASSWD" "5" "12/01/2019" "shadow\-utils 4\&.8" "File Formats and Conversions"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -111,13 +111,7 @@ user home directory
 optional user command interpreter
 .RE
 .PP
-The encrypted password field may be blank, in which case no password is required to authenticate as the specified login name\&. However, some applications which read the
-/etc/passwd
-file may decide not to permit
-\fIany\fR
-access at all if the
-\fIpassword\fR
-field is blank\&. If the
+If the
 \fIpassword\fR
 field is a lower\-case
 \(lqx\(rq, then the encrypted password is actually stored in the
@@ -126,10 +120,30 @@ file instead; there
 \fImust\fR
 be a corresponding line in the
 /etc/shadow
-file, or else the user account is invalid\&. If the
+file, or else the user account is invalid\&.
+.PP
+The encrypted
 \fIpassword\fR
-field is any other string, then it will be treated as an encrypted password, as specified by
-\fBcrypt\fR(3)\&.
+field may be empty, in which case no password is required to authenticate as the specified login name\&. However, some applications which read the
+/etc/passwd
+file may decide not to permit
+\fIany\fR
+access at all if the
+\fIpassword\fR
+field is blank\&.
+.PP
+A
+\fIpassword\fR
+field which starts with an exclamation mark means that the password is locked\&. The remaining characters on the line represent the
+\fIpassword\fR
+field before the password was locked\&.
+.PP
+Refer to
+\fBcrypt\fR(3)
+for details on how this string is interpreted\&.
+.PP
+If the password field contains some string that is not a valid result of
+\fBcrypt\fR(3), for instance ! or *, the user will not be able to use a unix password to log in (but the user may log in the system by other means)\&.
 .PP
 The comment field is used by various system utilities, such as
 \fBfinger\fR(1)\&.

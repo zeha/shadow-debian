@@ -2,12 +2,12 @@
 .\"     Title: faillog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes de gestion du syst\(`eme
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "FAILLOG" "8" "13/06/2019" "shadow\-utils 4\&.7" "Commandes de gestion du syst\(`em"
+.TH "FAILLOG" "8" "01/12/2019" "shadow\-utils 4\&.8" "Commandes de gestion du syst\(`em"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -35,32 +35,33 @@ faillog \- Examiner le fichier faillog, et configurer les limites d\*(Aq\('echec
 .SH "DESCRIPTION"
 .PP
 \fBfaillog\fR
-affiche le contenu du journal des \('echecs de connexion (/var/log/faillog)\&. Il peut aussi configurer le d\('ecompte et les limitations de ces \('echecs\&. Ex\('ecuter
+displays the contents of the failure log database (/var/log/faillog)\&. It can also set the failure counters and limits\&. When
 \fBfaillog\fR
-sans argument n\*(Aqaffiche que la liste des \('echecs des utilisateurs qui ont d\('ej\(`a eu un \('echec de connexion\&.
+is run without arguments, it only displays the faillog records of the users who had a login failure\&.
 .SH "OPTIONS"
 .PP
-Les options disponibles pour la commande
+The options which apply to the
 \fBfaillog\fR
-sont\ \&:
+command are:
 .PP
 \fB\-a\fR, \fB\-\-all\fR
 .RS 4
-Afficher (ou agir sur) les enregistrements d\*(Aqerreurs de connexion pour tous les utilisateurs ayant une entr\('ee dans la base de donn\('ees
-faillog\&.
+Display (or act on) faillog records for all users having an entry in the
+faillog
+database\&.
 .sp
-La liste des utilisateurs peut \(^etre limit\('ee avec l\*(Aqoption
-\fB\-u\fR\&.
+The range of users can be restricted with the
+\fB\-u\fR
+option\&.
 .sp
 En mode affichage, toujours limit\('ee aux utilisateurs existants, mais l\*(Aqaffichage des entr\('ees d\*(Aqerreur de connexion est impos\('e m\(^eme si elles sont vides\&.
 .sp
-Avec les options
+With the
 \fB\-l\fR,
 \fB\-m\fR,
-\fB\-r\fR
-ou
+\fB\-r\fR,
 \fB\-t\fR
-les enregistrements des utilisateurs sont modifi\('es, m\(^eme si l\*(Aqutilisateur n\*(Aqexiste pas sur le syst\(`eme\&. C\*(Aqest utile pour remettre \(`a z\('ero les enregistrements des utilisateurs qui ont \('et\('e supprim\('es ou pour mettre en place une politique pr\('eventive pour un ensemble d\*(Aqutilisateurs\&.
+options, the users\*(Aq records are changed, even if the user does not exist on the system\&. This is useful to reset records of users that have been deleted or to set a policy in advance for a range of users\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -70,86 +71,88 @@ Afficher un message d\*(Aqaide et quitter\&.
 .PP
 \fB\-l\fR, \fB\-\-lock\-secs\fR\ \&\fISEC\fR
 .RS 4
-Verrouiller le compte pendant
+Lock account for
 \fISEC\fR
-secondes apr\(`es un \('echec de connexion\&.
+seconds after failed login\&.
 .sp
-L\*(Aqacc\(`es en \('ecriture sur
+Write access to
 /var/log/faillog
-est n\('ecessaire pour cette option\&.
+is required for this option\&.
 .RE
 .PP
 \fB\-m\fR, \fB\-\-maximum\fR\ \&\fIMAX\fR
 .RS 4
-Configurer le nombre maximum d\*(Aq\('echecs de connexion apr\(`es lequel le compte sera d\('esactiv\('e \(`a
+Set the maximum number of login failures after the account is disabled to
 \fIMAX\fR\&.
 .sp
-S\('electionner une valeur
+Selecting a
 \fIMAX\fR
-de 0 a pour effet de ne placer aucune limite sur le nombre d\*(Aq\('echecs de connexion\&.
+value of 0 has the effect of not placing a limit on the number of failed logins\&.
 .sp
-Le compteur d\*(Aqerreurs maximum doit toujours \(^etre 0 pour
+The maximum failure count should always be 0 for
 \fIroot\fR
-afin d\*(Aq\('eviter les attaques de type d\('eni de service sur le syst\(`eme\&.
+to prevent a denial of services attack against the system\&.
 .sp
-L\*(Aqacc\(`es en \('ecriture sur
+Write access to
 /var/log/faillog
-est n\('ecessaire pour cette option\&.
+is required for this option\&.
 .RE
 .PP
 \fB\-r\fR, \fB\-\-reset\fR
 .RS 4
 Remettre \(`a z\('ero le compteur d\*(Aq\('echecs de connexion\&.
 .sp
-L\*(Aqacc\(`es en \('ecriture sur
+Write access to
 /var/log/faillog
-est n\('ecessaire pour cette option\&.
+is required for this option\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIR\('EP_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Appliquer les changements dans le r\('epertoire
-\fIR\('EP_CHROOT\fR
-et utiliser les fichiers de configuration du r\('epertoire
-\fIR\('EP_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
-\fB\-t\fR, \fB\-\-time\fR\ \&\fIJOURS\fR
+\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAYS\fR
 .RS 4
-Afficher les entr\('ees de faillog plus r\('ecentes que
-\fIJOURS\fR\&.
+Display faillog records more recent than
+\fIDAYS\fR\&.
 .RE
 .PP
-\fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIINTERVALLE\fR
+\fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIRANGE\fR
 .RS 4
-Afficher l\*(Aqentr\('ee de faillog ou maintient le d\('ecompte et les limitations (suivant que l\*(Aqoption
+Display faillog record or maintains failure counters and limits (if used with
 \fB\-l\fR,
 \fB\-m\fR
-ou
+or
 \fB\-r\fR
-est utilis\('ee) seulement pour les utilisateurs indiqu\('es\&.
+options) only for the specified user(s)\&.
 .sp
-Les utilisateurs peuvent \(^etre pr\('ecis\('es par un nom de connexion, un identifiant num\('erique d\*(Aqutilisateur ou un
-\fIINTERVALLE\fR
-d\*(Aqutilisateurs\&. Cet
-\fIINTERVALLE\fR
-d\*(Aqutilisateurs peut \(^etre pr\('ecis\('e avec des valeurs minimale et maximale (\fIUID_MIN\-UID_MAX\fR), seulement une valeur maximale (\fI\-UID_MAX\fR) ou une valeur minimale (\fIUID_MIN\-\fR)\&.
+The users can be specified by a login name, a numerical user ID, or a
+\fIRANGE\fR
+of users\&. This
+\fIRANGE\fR
+of users can be specified with a min and max values (\fIUID_MIN\-UID_MAX\fR), a max value (\fI\-UID_MAX\fR), or a min value (\fIUID_MIN\-\fR)\&.
 .RE
 .PP
-Quand aucune des options
+When none of the
 \fB\-l\fR,
-\fB\-m\fR
-ou
+\fB\-m\fR, or
 \fB\-r\fR
-n\*(Aqest utilis\('ee,
+options are used,
 \fBfaillog\fR
-affiche l\*(Aqenregistrement des \('echecs de connexion des utilisateurs pr\('ecis\('es\&.
+displays the faillog record of the specified user(s)\&.
 .SH "AVERTISSEMENTS"
 .PP
 \fBfaillog\fR
-n\*(Aqaffiche que les utilisateurs n\*(Aqayant pas eu de connexion r\('eussie depuis leur dernier \('echec\&. Pour afficher un utilisateur ayant eu une connexion r\('eussie depuis son dernier \('echec, vous devez explicitement demander cet utilisateur avec l\*(Aqoption
-\fB\-u\fR, ou demander l\*(Aqaffichage de tous les utilisateurs avec l\*(Aqoption
-\fB\-a\fR\&.
+only prints out users with no successful login since the last failure\&. To print out a user who has had a successful login since their last failure, you must explicitly request the user with the
+\fB\-u\fR
+flag, or print out all users with the
+\fB\-a\fR
+flag\&.
 .SH "FICHIERS"
 .PP
 /var/log/faillog

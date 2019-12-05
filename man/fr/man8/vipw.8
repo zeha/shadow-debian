@@ -2,12 +2,12 @@
 .\"     Title: vipw
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes de gestion du syst\(`eme
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "VIPW" "8" "13/06/2019" "shadow\-utils 4\&.7" "Commandes de gestion du syst\(`em"
+.TH "VIPW" "8" "01/12/2019" "shadow\-utils 4\&.8" "Commandes de gestion du syst\(`em"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -36,28 +36,29 @@ vipw, vigr \- \('Editer les fichiers passwd, group, shadow ou gshadow
 \fBvigr\fR [\fIoptions\fR]
 .SH "DESCRIPTION"
 .PP
+The
 \fBvipw\fR
-et
+and
 \fBvigr\fR
-permettent de modifier les fichiers
+commands edits the files
 /etc/passwd
-et
-/etc/group, respectivement\&. Avec l\*(Aqoption
-\fB\-s\fR, ils permettent d\*(Aq\('editer les versions cach\('ees de ces fichiers\ \&:
+and
+/etc/group, respectively\&. With the
+\fB\-s\fR
+flag, they will edit the shadow versions of those files,
 /etc/shadow
-et
-/etc/gshadow, respectivement\&. Ces programmes placent les verrous n\('ecessaires afin d\*(Aq\('eviter toute corruption des fichiers\&. L\*(Aq\('editeur utilis\('e est choisi d\*(Aqabord en fonction de la variable d\*(Aqenvironnement
-\fB$VISUAL\fR, puis de la variable d\*(Aqenvironnement
-\fB$EDITOR\fR\&. \(`A d\('efaut, l\*(Aq\('editeur,
-\fBvi\fR(1)
-est utilis\('e quand ces variables ne sont pas d\('efinies\&.
+and
+/etc/gshadow, respectively\&. The programs will set the appropriate locks to prevent file corruption\&. When looking for an editor, the programs will first try the environment variable
+\fB$VISUAL\fR, then the environment variable
+\fB$EDITOR\fR, and finally the default editor,
+\fBvi\fR(1)\&.
 .SH "OPTIONS"
 .PP
-Les options applicables aux commandes
+The options which apply to the
 \fBvipw\fR
-et
+and
 \fBvigr\fR
-sont\ \&:
+commands are:
 .PP
 \fB\-g\fR, \fB\-\-group\fR
 .RS 4
@@ -79,12 +80,13 @@ Afficher un message d\*(Aqaide et quitter\&.
 Mode silencieux\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIR\('EP_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Appliquer les changements dans le r\('epertoire
-\fIR\('EP_CHROOT\fR
-et utiliser les fichiers de configuration du r\('epertoire
-\fIR\('EP_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-shadow\fR
@@ -100,9 +102,9 @@ L\*(Aq\('editeur \(`a utiliser
 .PP
 \fBEDITOR\fR
 .RS 4
-L\*(Aq\('editeur \(`a utiliser si
+Editor to be used if
 \fBVISUAL\fR
-n\*(Aqest pas d\('efinie\&.
+is not set\&.
 .RE
 .SH "FICHIERS"
 .PP
@@ -129,6 +131,7 @@ Informations s\('ecuris\('ees sur les comptes utilisateurs\&.
 .PP
 \fBvi\fR(1),
 \fBgroup\fR(5),
-\fBgshadow\fR(5),
+\fBgshadow\fR(5)
+,
 \fBpasswd\fR(5), ,
 \fBshadow\fR(5)\&.

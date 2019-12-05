@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Пользовательские команды
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "login" "1" "06/13/2019" "shadow\-utils 4\&.7" "Пользовательские команды"
+.TH "login" "1" "12/01/2019" "shadow\-utils 4\&.8" "Пользовательские команды"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,75 +31,78 @@
 login \- начинает сеанс в системе
 .SH "СИНТАКСИС"
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] [\-h\ \fIузел\fR] [\fIимя_пользователя\fR] [\fIПЕРЕМЕННАЯ_ОКРУЖЕНИЯ=ЗНАЧЕНИЕ\fR...]
+\fBlogin\fR [\-p] [\-h\ \fIhost\fR] [\fIимя_пользователя\fR] [\fIПЕРЕМЕННАЯ_ОКРУЖЕНИЯ=ЗНАЧЕНИЕ\fR...]
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] [\-h\ \fIузел\fR] \-f \fIимя_пользователя\fR
+\fBlogin\fR [\-p] [\-h\ \fIhost\fR] \-f \fIимя_пользователя\fR
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] \-r\ \fIузел\fR
+\fBlogin\fR [\-p] \-r\ \fIhost\fR
 .SH "ОПИСАНИЕ"
 .PP
-Программа
+The
 \fBlogin\fR
-используется для запуска нового сеанса в системе\&. Как правило, эта программа вызывается автоматически и выводит приглашение
+program is used to establish a new session with the system\&. It is normally invoked automatically by responding to the
 \fIlogin:\fR
-на терминал пользователя\&. Программа
+prompt on the user\*(Aqs terminal\&.
 \fBlogin\fR
-может восприниматься оболочкой командной строки не как простая программа и вызываться не как подпроцесс\&. При вызове из оболочки
+may be special to the shell and may not be invoked as a sub\-process\&. When called from a shell,
 \fBlogin\fR
-должна запускаться посредством вызова
-\fBexec login\fR, что приводит к завершению работы пользователя в текущей оболочке (и, таким образом, вновь входящий в систему пользователь не попадёт в сеанс вызвавшего)\&. Попытка запустить
+should be executed as
+\fBexec login\fR
+which will cause the user to exit from the current shell (and thus will prevent the new logged in user to return to the session of the caller)\&. Attempting to execute
 \fBlogin\fR
-из любой оболочки, отличной от регистрационной, приводит к сообщению об ошибке\&.
+from any shell but the login shell will produce an error message\&.
 .PP
-В какой\-то момент пользователя попросят ввести свой пароль\&. Чтобы не допустить раскрытия, символы при вводе пароля не отображаются\&. Разрешено очень маленькое количество попыток ввода неправильного пароля, перед тем как
+The user is then prompted for a password, where appropriate\&. Echoing is disabled to prevent revealing the password\&. Only a small number of password failures are permitted before
 \fBlogin\fR
-закончит работу и прервёт подключение\&.
+exits and the communications link is severed\&.
 .PP
-Если включён механизм устаревания пароля учётной записи, то перед входом в систему может потребоваться смена пароля\&. Для этого нужно ввести старый пароль и новый пароль\&. Подробней об этом написано в
-\fBpasswd\fR(1)\&.
+If password aging has been enabled for your account, you may be prompted for a new password before proceeding\&. You will be forced to provide your old password and the new password before continuing\&. Please refer to
+\fBpasswd\fR(1)
+for more information\&.
 .PP
-После успешного входа в систему, будут показаны сообщения от системы и о наличии почты\&. Можно отключить вывод файла системных сообщений из файла
-/etc/motd, создав в домашнем каталоге файл нулевой длины с именем
-\&.hushlogin\&. Сообщение о наличии почты может быть одним из: \(Fo\fIУ вас есть новая почта\&.\fR\(Fc, \(Fo\fIУ вас есть почта\&.\fR\(Fc или \(Fo\fIУ вас нет почты\&.\fR\(Fc, в зависимости от наполненности почтового ящика\&.
+After a successful login, you will be informed of any system messages and the presence of mail\&. You may turn off the printing of the system message file,
+/etc/motd, by creating a zero\-length file
+\&.hushlogin
+in your login directory\&. The mail message will be one of "\fIYou have new mail\&.\fR", "\fIYou have mail\&.\fR", or "\fINo Mail\&.\fR" according to the condition of your mailbox\&.
 .PP
-Значение идентификатора учётной записи и группы будет взято из файла
-/etc/passwd\&. Значения переменных
+Your user and group ID will be set according to their values in the
+/etc/passwd
+file\&. The value for
 \fB$HOME\fR,
 \fB$SHELL\fR,
 \fB$PATH\fR,
-\fB$LOGNAME\fR
-и
+\fB$LOGNAME\fR, and
 \fB$MAIL\fR
-устанавливаются согласно соответствующим полям учётной записи пользователя\&. Также могут быть установлены значения ulimit, umask и nice из поля GECOS\&.
+are set according to the appropriate fields in the password entry\&. Ulimit, umask and nice values may also be set according to entries in the GECOS field\&.
 .PP
-В некоторых системах переменной окружения
+On some installations, the environmental variable
 \fB$TERM\fR
-будет присвоен тип терминала линии tty, согласно данным из файла
+will be initialized to the terminal type on your tty line, as specified in
 /etc/ttytype\&.
 .PP
 Также может быть выполнен сценарий инициализации пользовательского интерпретатора команд\&. Подробней об этой функции смотрите соответствующую справочную страницу\&.
 .PP
 Субсистемный вход в систему можно распознать по наличию символа \(Fo*\(Fc в начале регистрационной оболочки\&. Заданный домашний каталог будет использован как корень новой файловой системы, в которой регистрируется пользователь\&.
 .PP
-Программа
+The
 \fBlogin\fR
-НЕ удаляет записи о пользователях из файла utmp\&. Эта задача программ
+program is NOT responsible for removing users from the utmp file\&. It is the responsibility of
 \fBgetty\fR(8)
-и
+and
 \fBinit\fR(8)
-\(em удалять записи о владельце терминального сеанса\&. Если
+to clean up apparent ownership of a terminal session\&. If you use
 \fBlogin\fR
-запускается из командной строки без
-\fBexec\fR, то пользователь продолжает находиться в системе даже после завершения работы в \(Foпорождённом сеансе\(Fc\&.
+from the shell prompt without
+\fBexec\fR, the user you use will continue to appear to be logged in even after you log out of the "subsession"\&.
 .SH "ПАРАМЕТРЫ"
 .PP
 \fB\-f\fR
 .RS 4
 Не выполнять аутентификацию, пользователь уже прошёл проверку\&.
 .sp
-Замечание: в этом случае
-\fIимя_пользователя\fR
-обязательно\&.
+Note: In that case,
+\fIusername\fR
+is mandatory\&.
 .RE
 .PP
 \fB\-h\fR
@@ -117,42 +120,42 @@ login \- начинает сеанс в системе
 Выполнить протокол autologin для rlogin\&.
 .RE
 .PP
-Параметры
+The
 \fB\-r\fR,
 \fB\-h\fR
-и
+and
 \fB\-f\fR
-используются только если
+options are only used when
 \fBlogin\fR
-запускается суперпользователем\&.
+is invoked by root\&.
 .SH "ПРЕДОСТЕРЕЖЕНИЯ"
 .PP
-Данная версия
+This version of
 \fBlogin\fR
-может быть собрана с разными параметрами и только некоторые из них смогут быть использованы на любой машине\&.
+has many compilation options, only some of which may be in use at any particular site\&.
 .PP
 Расположение файлов может отличаться на разных системах\&.
 .PP
-Программа
+The
 \fBlogin\fR
-НЕ удаляет записи о пользователях из файла utmp\&. Эта задача программ
+program is NOT responsible for removing users from the utmp file\&. It is the responsibility of
 \fBgetty\fR(8)
-и
+and
 \fBinit\fR(8)
-\(em удалять записи о владельце терминального сеанса\&. Если
+to clean up apparent ownership of a terminal session\&. If you use
 \fBlogin\fR
-запускается из командной строки без
-\fBexec\fR, то пользователь продолжает находиться в системе даже после завершения работы в \(Foпорождённом сеансе\(Fc\&.
+from the shell prompt without
+\fBexec\fR, the user you use will continue to appear to be logged in even after you log out of the "subsession"\&.
 .PP
-Как и для любой программы, запуск
-\fBlogin\fR
-может быть подделан\&. Если неуполномоченные пользователи имеют физический доступ к машине, то атакующий может использовать это для получения пароля следующего человека, который будет работать за машиной\&. Под Linux пользователи могут использовать механизм SAK для установления достоверного пути и таким образом предотвращения атаки\&.
+As with any program,
+\fBlogin\fR\*(Aqs appearance can be faked\&. If non\-trusted users have physical access to a machine, an attacker could use this to obtain the password of the next person coming to sit in front of the machine\&. Under Linux, the SAK mechanism can be used by users to initiate a trusted path and prevent this kind of attack\&.
 .SH "НАСТРОЙКА"
 .PP
-На работу этого инструмента влияют следующие переменные настройки из
-/etc/login\&.defs:
+The following configuration variables in
+/etc/login\&.defs
+change the behavior of this tool:
 .PP
-\fBCONSOLE\fR (строка)
+\fBCONSOLE\fR (string)
 .RS 4
 Если определена, то значение равно или полному пути к файлу с именами устройств (одно на строку), или списку имён устройств, перечисленных через \(Fo:\(Fc\&. Вход суперпользователя будет разрешён только с этих устройств\&.
 .sp
@@ -161,29 +164,29 @@ login \- начинает сеанс в системе
 Устройства должны указываться без начального префикса /dev/\&.
 .RE
 .PP
-\fBCONSOLE_GROUPS\fR (строка)
+\fBCONSOLE_GROUPS\fR (string)
 .RS 4
-Список групп для добавления к набору пользовательских дополнительных групп при входе с консоли (определяемой переменной CONSOLE)\&. По умолчанию не указана\&.
+List of groups to add to the user\*(Aqs supplementary groups set when logging in on the console (as determined by the CONSOLE setting)\&. Default is none\&.
 
-Используйте осторожно \(em может дать пользователям постоянный доступ к этим группам, даже если они не входили с консоли\&.
+Use with caution \- it is possible for users to gain permanent access to these groups, even when not logged in on the console\&.
 .RE
 .PP
-\fBDEFAULT_HOME\fR (логический)
+\fBDEFAULT_HOME\fR (boolean)
 .RS 4
 Определяет, можно ли войти в систему, если нельзя выполнить cd в домашний каталог\&. По умолчанию \(Fono\(Fc\&.
 .sp
-Если равно
-\fIyes\fR, то пользователь будет попадать в корневой каталог (/), если невозможно выполнить cd в его домашний каталог\&.
+If set to
+\fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
 .RE
 .PP
-\fBENV_HZ\fR (строка)
+\fBENV_HZ\fR (string)
 .RS 4
-Если установлена, то будет использоваться для определения переменной окружения HZ при входе пользователя в систему\&. Значение должно начинаться с
-\fIHZ=\fR\&. Обычное значение для Linux \(em
+If set, it will be used to define the HZ environment variable when a user login\&. The value must be preceded by
+\fIHZ=\fR\&. A common value on Linux is
 \fIHZ=100\fR\&.
 .RE
 .PP
-\fBENV_PATH\fR (строка)
+\fBENV_PATH\fR (string)
 .RS 4
 If set, it will be used to define the PATH environment variable when a regular user login\&. The value is a colon separated list of paths (for example
 \fI/bin:/usr/bin\fR) and can be preceded by
@@ -191,7 +194,7 @@ If set, it will be used to define the PATH environment variable when a regular u
 \fIPATH=/bin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_SUPATH\fR (строка)
+\fBENV_SUPATH\fR (string)
 .RS 4
 If set, it will be used to define the PATH environment variable when the superuser login\&. The value is a colon separated list of paths (for example
 \fI/sbin:/bin:/usr/sbin:/usr/bin\fR) and can be preceded by
@@ -199,28 +202,28 @@ If set, it will be used to define the PATH environment variable when the superus
 \fIPATH=/sbin:/bin:/usr/sbin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_TZ\fR (строка)
+\fBENV_TZ\fR (string)
 .RS 4
-Если установлена, то будет использоваться для определения переменной окружения TZ при входе пользователя\&. Значение может быть равно имени часового пояса, начинающегося
+If set, it will be used to define the TZ environment variable when a user login\&. The value can be the name of a timezone preceded by
 \fITZ=\fR
-(например,
-\fITZ=CST6CDT\fR), или полному пути к файлу с параметрами часового пояса (например,
+(for example
+\fITZ=CST6CDT\fR), or the full path to the file containing the timezone specification (for example
 /etc/tzname)\&.
 .sp
-Если указан полный путь, но файл не существует или недоступен для чтения, то используется значение по умолчанию:
+If a full path is specified but the file does not exist or cannot be read, the default is to use
 \fITZ=CST6CDT\fR\&.
 .RE
 .PP
-\fBENVIRON_FILE\fR (строка)
+\fBENVIRON_FILE\fR (string)
 .RS 4
 Если этот файл существует и доступ для чтения, то из него читает регистрационное окружение\&. Каждая строка должна иметь формат: имя=значение\&.
 .sp
 Строки, начинающиеся с #, считаются комментарием и игнорируются\&.
 .RE
 .PP
-\fBERASECHAR\fR (число)
+\fBERASECHAR\fR (number)
 .RS 4
-Символ ERASE у терминала (\fI010\fR
+Terminal ERASE character (\fI010\fR
 = backspace,
 \fI0177\fR
 = DEL)\&.
@@ -228,198 +231,200 @@ If set, it will be used to define the PATH environment variable when the superus
 Значение может начинаться с \(Fo0\(Fc при указании значения в восьмеричной системе счисления или \(Fo0x\(Fc при указании значения в шестнадцатеричной системе счисления\&.
 .RE
 .PP
-\fBFAIL_DELAY\fR (число)
+\fBFAIL_DELAY\fR (number)
 .RS 4
 Задержка в секундах перед повторной попыткой после неудачного входа\&.
 .RE
 .PP
-\fBFAILLOG_ENAB\fR (логический)
+\fBFAILLOG_ENAB\fR (boolean)
 .RS 4
-Включить протоколирование и показ информации о неудачных входах из
-/var/log/faillog\&.
+Enable logging and display of
+/var/log/faillog
+login failure info\&.
 .RE
 .PP
-\fBFAKE_SHELL\fR (строка)
+\fBFAKE_SHELL\fR (string)
 .RS 4
-Если установлена, то программа
+If set,
 \fBlogin\fR
-запустит указанную оболочку вместо пользовательской оболочки заданной в
+will execute this shell instead of the users\*(Aq shell specified in
 /etc/passwd\&.
 .RE
 .PP
-\fBFTMP_FILE\fR (строка)
+\fBFTMP_FILE\fR (string)
 .RS 4
 Если определена, то неудачные попытки входа будут протоколироваться в этот файл в формате utmp\&.
 .RE
 .PP
-\fBHUSHLOGIN_FILE\fR (строка)
+\fBHUSHLOGIN_FILE\fR (string)
 .RS 4
 Если определена, то этот файл может заблокировать все обычные переговоры (chatter) при входе\&. Если указан полный путь к файлу, то будет включён сокращённый (hushed) режим, если в этом файле указано имя пользователя или оболочка\&. Если указан не полный путь, то будет включён сокращённый (hushed) режим, если файл находится в домашнем каталоге пользователя\&.
 .RE
 .PP
-\fBISSUE_FILE\fR (строка)
+\fBISSUE_FILE\fR (string)
 .RS 4
 Если определена, то этот файл будет показан перед каждым появлением приглашения на вход\&.
 .RE
 .PP
-\fBKILLCHAR\fR (число)
+\fBKILLCHAR\fR (number)
 .RS 4
-Символ KILL у терминала (\fI025\fR
+Terminal KILL character (\fI025\fR
 = CTRL/U)\&.
 .sp
 Значение может начинаться с \(Fo0\(Fc при указании значения в восьмеричной системе счисления или \(Fo0x\(Fc при указании значения в шестнадцатеричной системе счисления\&.
 .RE
 .PP
-\fBLASTLOG_ENAB\fR (логический)
+\fBLASTLOG_ENAB\fR (boolean)
 .RS 4
 Включить протоколирование и показ информации о времени входа из /var/log/lastlog\&.
 .RE
 .PP
-\fBLOGIN_RETRIES\fR (число)
+\fBLOGIN_RETRIES\fR (number)
 .RS 4
 Максимальное количество попыток входа при вводе неверного пароля\&.
 .RE
 .PP
-\fBLOGIN_STRING\fR (строка)
+\fBLOGIN_STRING\fR (string)
 .RS 4
 Строка\-приглашение к вводу пароля\&. Значение по умолчанию: \(FoPassword:\(Fc или перевод этой строки на разные языки\&. Если вы измените эту переменную, то перевод будет отсутствовать\&.
 .sp
-Если в строке содержится подстрока
-\fI%s\fR, то она будет заменена на имя пользователя\&.
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .PP
-\fBLOGIN_TIMEOUT\fR (число)
+\fBLOGIN_TIMEOUT\fR (number)
 .RS 4
 Максимальное время в секундах, отведённое на вход\&.
 .RE
 .PP
-\fBLOG_OK_LOGINS\fR (логический)
+\fBLOG_OK_LOGINS\fR (boolean)
 .RS 4
 Включить протоколирование успешных входов\&.
 .RE
 .PP
-\fBLOG_UNKFAIL_ENAB\fR (логический)
+\fBLOG_UNKFAIL_ENAB\fR (boolean)
 .RS 4
 Включить показ неизвестных имён пользователей при записи неудачных попыток входа\&.
 .sp
 Замечание: протоколирование неизвестных имён пользователя может привести к проблемам с безопасностью, если пользователь введёт свой пароль вместо своего имени\&.
 .RE
 .PP
-\fBMAIL_CHECK_ENAB\fR (логический)
+\fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
 Включает проверку и показ состояния почтового ящика при входе\&.
 .sp
 Вы должны выключить это, если почтовый ящик проверяется из файлов автозапуска оболочки (\(Fomailx \-e\(Fc или похожей командой)\&.
 .RE
 .PP
-\fBMAIL_DIR\fR (строка)
+\fBMAIL_DIR\fR (string)
 .RS 4
 Почтовый каталог\&. Данный параметр нужен для управления почтовым ящиком при изменении или удалении учётной записи пользователя\&. Если параметр не задан, то используется значение указанное при сборке\&.
 .RE
 .PP
-\fBMAIL_FILE\fR (строка)
+\fBMAIL_FILE\fR (string)
 .RS 4
 Определяет расположение почтовых файлов пользователя относительно домашнего каталога\&.
 .RE
 .PP
-Переменные
+The
 \fBMAIL_DIR\fR
-и
+and
 \fBMAIL_FILE\fR
-используются командами
+variables are used by
 \fBuseradd\fR,
-\fBusermod\fR
-и
+\fBusermod\fR, and
 \fBuserdel\fR
-для создания, перемещения или удаления почты пользователя\&.
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-Если значение
+If
 \fBMAIL_CHECK_ENAB\fR
-равно
-\fIyes\fR, то они также используются для определения переменной окружения
-\fBMAIL\fR\&.
+is set to
+\fIyes\fR, they are also used to define the
+\fBMAIL\fR
+environment variable\&.
 .PP
-\fBMOTD_FILE\fR (строка)
+\fBMOTD_FILE\fR (string)
 .RS 4
 Если определена, то при входе будет показано \(Foсообщение дня\(Fc из файла со списком значений, разделённых \(Fo:\(Fc\&.
 .RE
 .PP
-\fBNOLOGINS_FILE\fR (строка)
+\fBNOLOGINS_FILE\fR (string)
 .RS 4
 Если определена, значение равно имени файла, чьё существование запретит вход для не суперпользователей\&. В файле должно содержаться сообщение, описывающее почему запрещён вход\&.
 .RE
 .PP
-\fBPORTTIME_CHECKS_ENAB\fR (логический)
+\fBPORTTIME_CHECKS_ENAB\fR (boolean)
 .RS 4
-Включить проверку временных ограничений, заданных в
+Enable checking of time restrictions specified in
 /etc/porttime\&.
 .RE
 .PP
-\fBQUOTAS_ENAB\fR (логический)
+\fBQUOTAS_ENAB\fR (boolean)
 .RS 4
-Включает установку ограничений ресурсов из
+Enable setting of resource limits from
 /etc/limits
-и ulimit, umask и niceness из поля gecos файла passwd\&.
+and ulimit, umask, and niceness from the user\*(Aqs passwd gecos field\&.
 .RE
 .PP
-\fBTTYGROUP\fR (строка), \fBTTYPERM\fR (строка)
+\fBTTYGROUP\fR (string), \fBTTYPERM\fR (string)
 .RS 4
-Права терминала: tty входа будет принадлежать группе
-\fBTTYGROUP\fR, а права будут назначены в соответствии с
+The terminal permissions: the login tty will be owned by the
+\fBTTYGROUP\fR
+group, and the permissions will be set to
 \fBTTYPERM\fR\&.
 .sp
-По умолчанию, терминалом владеет первичная группа пользователя, а права устанавливаются в
+By default, the ownership of the terminal is set to the user\*(Aqs primary group and the permissions are set to
 \fI0600\fR\&.
 .sp
-В
 \fBTTYGROUP\fR
-может задаваться или имя группы, или числовой идентификатор группы\&.
+can be either the name of a group or a numeric group identifier\&.
 .sp
-Если ваша программа
+If you have a
 \fBwrite\fR
-имеет \(Fosetgid\(Fc со специальной группой, которой принадлежат терминалы, то присвойте TTYGROUP номер этой группы, а TTYPERM значение 0620\&. В противном случае оставьте TTYGROUP закомментированной и назначьте TTYPERM значение 622 или 600\&.
+program which is "setgid" to a special group which owns the terminals, define TTYGROUP to the group number and TTYPERM to 0620\&. Otherwise leave TTYGROUP commented out and assign TTYPERM to either 622 or 600\&.
 .RE
 .PP
-\fBTTYTYPE_FILE\fR (строка)
+\fBTTYTYPE_FILE\fR (string)
 .RS 4
 Если определена, то в ней указывается имя файла, в котором описано соответствие между линией tty и параметром окружения TERM\&. Каждая строка файла имеет формат вида \(Fovt100 tty01\(Fc\&.
 .RE
 .PP
-\fBULIMIT\fR (число)
+\fBULIMIT\fR (number)
 .RS 4
-Значение
+Default
 \fBulimit\fR
-по умолчанию\&.
+value\&.
 .RE
 .PP
-\fBUMASK\fR (число)
+\fBUMASK\fR (number)
 .RS 4
 Задаёт начальное значение маски доступа для создаваемых файлов\&. Если не указано, то маска устанавливается в 022\&.
 .sp
-Команды
 \fBuseradd\fR
-и
+and
 \fBnewusers\fR
-используют эту маску для установки прав доступа к домашнему каталогу, который они создают\&.
+use this mask to set the mode of the home directory they create
 .sp
-Также она используется программой
+It is also used by
 \fBlogin\fR
-для задания начального значения umask пользователя\&. Заметим, что эта маска может быть переопределена из пользовательской строки GECOS (если установлена переменная
-\fBQUOTAS_ENAB\fR) или указанием ограничения с идентификатором
-\fIK\fR, в
+to define users\*(Aq initial umask\&. Note that this mask can be overridden by the user\*(Aqs GECOS line (if
+\fBQUOTAS_ENAB\fR
+is set) or by the specification of a limit with the
+\fIK\fR
+identifier in
 \fBlimits\fR(5)\&.
 .RE
 .PP
-\fBUSERGROUPS_ENAB\fR (логический)
+\fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
 Включает установку группы битов umask равной битам владельца (пример: 022 \-> 002, 077 \-> 007) для не суперпользователей, если uid равен gid и имя пользователя совпадает с именем первичной группы\&.
 .sp
-Если значение равно
-\fIyes\fR, то
+If set to
+\fIyes\fR,
 \fBuserdel\fR
-удаляет пользовательскую группу, если в ней нет больше членов, а
+will remove the user\*(Aqs group if it contains no more members, and
 \fBuseradd\fR
-по умолчанию создаёт группу с именем пользователя\&.
+will create by default a group with the name of the user\&.
 .RE
 .SH "ФАЙЛЫ"
 .PP

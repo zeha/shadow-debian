@@ -2,12 +2,12 @@
 .\"     Title: groupmod
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Polecenia Zarządzania Systemem
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Polish
 .\"
-.TH "GROUPMOD" "8" "06/13/2019" "shadow\-utils 4\&.7" "Polecenia Zarządzania Systemem"
+.TH "GROUPMOD" "8" "12/01/2019" "shadow\-utils 4\&.8" "Polecenia Zarządzania Systemem"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,16 +34,16 @@ groupmod \- modyfikuj definicję grupy systemowej
 \fBgroupmod\fR [\fIopcje\fR] \fIGRUPA\fR
 .SH "OPIS"
 .PP
-Polcenie
+The
 \fBgroupmod\fR
-modifikuje definicję grupy
-\fIGRUPA\fR
-poprzez modifikację stosownego wpisu w bazie grup\&.
+command modifies the definition of the specified
+\fIGROUP\fR
+by modifying the appropriate entry in the group database\&.
 .SH "OPCJE"
 .PP
-Polecenie
+The options which apply to the
 \fBgroupmod\fR
-posiada następujące opcje:
+command are:
 .PP
 \fB\-g\fR, \fB\-\-gid\fR\ \&\fIGID\fR
 .RS 4
@@ -77,12 +77,13 @@ from
 Wyświetlenie komunikatu pomocy i zakończenie dzia\(/lania\&.
 .RE
 .PP
-\fB\-a\fR, \fB\-\-append\fR\ \&\fINOWA_GRUPA\fR
+\fB\-n\fR, \fB\-\-new\-name\fR\ \&\fINEW_GROUP\fR
 .RS 4
-Nazwa grupy zostanie zmieniona z
-\fIGRUPA\fR
-na nazwę
-\fINOWA_GRUPA\fR\&.
+The name of the group will be changed from
+\fIGROUP\fR
+to
+\fINEW_GROUP\fR
+name\&.
 .RE
 .PP
 \fB\-o\fR, \fB\-\-non\-unique\fR
@@ -94,7 +95,7 @@ option, allow to change the group
 to a non\-unique value\&.
 .RE
 .PP
-\fB\-p\fR, \fB\-\-password\fR\ \&\fIHAS\(/LO\fR
+\fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORD\fR
 .RS 4
 The encrypted password, as returned by
 \fBcrypt\fR(3)\&.
@@ -165,9 +166,9 @@ Informacja o kontach użytkownik\('ow\&.
 .RE
 .SH "KOD ZAKOŃCZENIA"
 .PP
-Polecenie
+The
 \fBgroupmod\fR
-kończy dzia\(/lanie z następującymi wartościami kod\('ow zakończenia:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4

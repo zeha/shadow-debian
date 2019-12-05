@@ -2,12 +2,12 @@
 .\"     Title: lastlog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Polecenia Zarządzania Systemem
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Polish
 .\"
-.TH "LASTLOG" "8" "06/13/2019" "shadow\-utils 4\&.7" "Polecenia Zarządzania Systemem"
+.TH "LASTLOG" "8" "12/01/2019" "shadow\-utils 4\&.8" "Polecenia Zarządzania Systemem"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,26 +34,25 @@ lastlog \- wyświetla informacje o ostanim logowaniu dla wybranego lub wszystkic
 \fBlastlog\fR [\fIopcje\fR]
 .SH "OPIS"
 .PP
-Polecenie
 \fBlastlog\fR
-formatuje i wyświetla zawartość bazy ostatnich logowań zapisanych w pliku
-/var/log/lastlog\&. Wyświetlone zostaną
-\fInazwa użytkownika\fR,
-\fIport\fR
-i
-\fIczas\fR
-ostatniego logowania\&. Domyślnie (bez flag) pozycje wyświetlane są w kolejności w jakiej są w pliku
+formats and prints the contents of the last login log
+/var/log/lastlog
+file\&. The
+\fIlogin\-name\fR,
+\fIport\fR, and
+\fIlast login time\fR
+will be printed\&. The default (no flags) causes lastlog entries to be printed, sorted by their order in
 /etc/passwd\&.
 .SH "OPCJE"
 .PP
-Polecenie
+The options which apply to the
 \fBlastlog\fR
-posiada następujące opcje:
+command are:
 .PP
-\fB\-b\fR, \fB\-\-before\fR\ \&\fIDNI\fR
+\fB\-b\fR, \fB\-\-before\fR\ \&\fIDAYS\fR
 .RS 4
-Wyświetlenie rekord\('ow lastlog starszych niż zadana
-\fIDNI\fR\&.
+Print only lastlog records older than
+\fIDAYS\fR\&.
 .RE
 .PP
 \fB\-C\fR, \fB\-\-clear\fR
@@ -84,10 +83,10 @@ Set lastlog record of a user to the current time\&. This option can be used only
 (\fB\-\-user\fR))\&.
 .RE
 .PP
-\fB\-t\fR, \fB\-\-time\fR\ \&\fIDNI\fR
+\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAYS\fR
 .RS 4
-Wyświetlenie rekord\('ow lastlog nie starszych niż zadana ilość
-\fIDNI\fR\&.
+Print the lastlog records more recent than
+\fIDAYS\fR\&.
 .RE
 .PP
 \fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIRANGE\fR
@@ -101,18 +100,18 @@ of users\&. This
 of users can be specified with a min and max values (\fIUID_MIN\-UID_MAX\fR), a max value (\fI\-UID_MAX\fR), or a min value (\fIUID_MIN\-\fR)\&.
 .RE
 .PP
-Jeżeli użytkownik nigdy się nie logowa\(/l to zamiast portu i czasu logowania wyświetlany jest komunikat
-\fI**Nigdy nie zalogowany**\fR
-(użytkownik nigdy się nie logowa\(/l)\&.
+If the user has never logged in the message
+\fI** Never logged in**\fR
+will be displayed instead of the port and time\&.
 .PP
 Only the entries for the current users of the system will be displayed\&. Other entries may exist for users that were deleted previously\&.
 .SH "UWAGI"
 .PP
-Baza danych
+The
 lastlog
-jest plikiem zawierajacym informacje o ostanim logowaniu każdego użytkowanika\&. Pliku tego nie powinnoa się okresowo kasować i zaką\(/ldać od nowa (rotacja)\&. Plik ten jest plikiem z dziurami tak więc jego rozmiar jest zwykle znacznie mniejszy pokazywany przez polecenie "\fBls \-l\fR" (pokazujące że jest on dużych rozmiar\('ow jeżeli masz w
+file is a database which contains info on the last login of each user\&. You should not rotate it\&. It is a sparse file, so its size on the disk is usually much smaller than the one shown by "\fBls \-l\fR" (which can indicate a really big file if you have in
 passwd
-użytkowanik\('ow z wysokimi wartościami UID)\&. Mozesz wyświetlić rzeczywisty rozmiar tego pliku używając polecenia "\fBls \-s\fR"\&.
+users with a high UID)\&. You can display its real size with "\fBls \-s\fR"\&.
 .SH "CONFIGURATION"
 .PP
 The following configuration variables in

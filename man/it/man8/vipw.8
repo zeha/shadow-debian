@@ -2,12 +2,12 @@
 .\"     Title: vipw
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "VIPW" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "VIPW" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -36,29 +36,29 @@ vipw, vigr \- modifica i file delle password, dei gruppi, delle password shadow 
 \fBvigr\fR [\fIopzioni\fR]
 .SH "DESCRIZIONE"
 .PP
-I comandi
+The
 \fBvipw\fR
-e
+and
 \fBvigr\fR
-permettono di modificare rispettivamente i file
+commands edits the files
 /etc/passwd
-e
-/etc/group\&. Con l\*(Aqopzione
-\fB\-s\fR, vengono aperte le versioni shadow di quei file, rispettivamente
+and
+/etc/group, respectively\&. With the
+\fB\-s\fR
+flag, they will edit the shadow versions of those files,
 /etc/shadow
-e
-/etc/gshadow\&. I programmi si occupano di impostare i lock necessari per evitare la corruzione dei file\&. Per determinare l\*(Aqeditor da usare, i programmi prima provano con la variabile d\*(Aqambiente
-\fB$VISUAL\fR, poi con la variabile d\*(Aqambiente
-\fB$EDITOR\fR
-e infine con l\*(Aqeditor predefinito,
+and
+/etc/gshadow, respectively\&. The programs will set the appropriate locks to prevent file corruption\&. When looking for an editor, the programs will first try the environment variable
+\fB$VISUAL\fR, then the environment variable
+\fB$EDITOR\fR, and finally the default editor,
 \fBvi\fR(1)\&.
 .SH "OPZIONI"
 .PP
-Le opzioni per i comandi
+The options which apply to the
 \fBvipw\fR
-e
+and
 \fBvigr\fR
-sono:
+commands are:
 .PP
 \fB\-g\fR, \fB\-\-group\fR
 .RS 4
@@ -82,10 +82,11 @@ Modalit\(`a silenziosa\&.
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-shadow\fR
@@ -101,9 +102,9 @@ Editor da utilizzare\&.
 .PP
 \fBEDITOR\fR
 .RS 4
-Editor da utilizzare se
+Editor to be used if
 \fBVISUAL\fR
-non \(`e impostata\&.
+is not set\&.
 .RE
 .SH "FILE"
 .PP
@@ -130,6 +131,7 @@ Informazioni sicure sugli account utente\&.
 .PP
 \fBvi\fR(1),
 \fBgroup\fR(5),
-\fBgshadow\fR(5), ,
+\fBgshadow\fR(5)
+,
 \fBpasswd\fR(5), ,
-\fBshadow\fR(5)
+\fBshadow\fR(5)\&.

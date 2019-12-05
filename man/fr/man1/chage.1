@@ -2,12 +2,12 @@
 .\"     Title: chage
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes utilisateur
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "CHAGE" "1" "13/06/2019" "shadow\-utils 4\&.7" "Commandes utilisateur"
+.TH "CHAGE" "1" "01/12/2019" "shadow\-utils 4\&.8" "Commandes utilisateur"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,29 +34,29 @@ chage \- Modifier les informations de validit\('e d\*(Aqun mot de passe
 \fBchage\fR [\fIoptions\fR] \fILOGIN\fR
 .SH "DESCRIPTION"
 .PP
-La commande
+The
 \fBchage\fR
-modifie le nombre de jours entre les changements de mot de passe et la date du dernier changement\&. Ces informations sont utilis\('ees par le syst\(`eme pour d\('eterminer le moment o\(`u un utilisateur doit changer son mot de passe\&.
+command changes the number of days between password changes and the date of the last password change\&. This information is used by the system to determine when a user must change their password\&.
 .SH "OPTIONS"
 .PP
-Les options disponibles pour la commande
+The options which apply to the
 \fBchage\fR
-sont\ \&:
+command are:
 .PP
-\fB\-d\fR, \fB\-\-lastday\fR\ \&\fIDERNIER_JOUR\fR
+\fB\-d\fR, \fB\-\-lastday\fR\ \&\fILAST_DAY\fR
 .RS 4
 Configurer le nombre du jour, \(`a compter du 1er\ \&janvier\ \&1970, o\(`u le mot de passe a \('et\('e chang\('e la derni\(`ere fois\&. La date peut aussi \(^etre exprim\('ee dans le format AAAA\-MM\-JJ (ou le format utilis\('e plus commun\('ement dans votre r\('egion)\&.
 .RE
 .PP
-\fB\-E\fR, \fB\-\-expiredate\fR\ \&\fIDATE_FIN_VALIDIT\('E\fR
+\fB\-E\fR, \fB\-\-expiredate\fR\ \&\fIEXPIRE_DATE\fR
 .RS 4
 Configurer la date, ou le nombre de jours \(`a compter du 1er\ \&janvier\ \&1970, \(`a partir de laquelle le compte de l\*(Aqutilisateur ne sera plus accessible\&. La date peut aussi \(^etre exprim\('ee dans le format AAAA\-MM\-JJ (ou le format plus commun\('ement utilis\('e dans votre r\('egion)\&. Un utilisateur dont le compte est bloqu\('e doit contacter l\*(Aqadministrateur syst\(`eme pour pouvoir utiliser \(`a nouveau le syst\(`eme\&.
 .sp
-Une valeur de
+Passing the number
 \fI\-1\fR
-pour
-\fIDATE_FIN_VALIDIT\('E\fR
-aura pour effet de supprimer la date de fin de validit\('e\&.
+as the
+\fIEXPIRE_DATE\fR
+will remove an account expiration date\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -64,17 +64,22 @@ aura pour effet de supprimer la date de fin de validit\('e\&.
 Afficher un message d\*(Aqaide et quitter\&.
 .RE
 .PP
-\fB\-I\fR, \fB\-\-inactive\fR\ \&\fIDUR\('EE_INACTIVIT\('E\fR
+\fB\-i\fR, \fB\-\-iso8601\fR
 .RS 4
-Configurer le nombre de jours d\*(Aqinactivit\('e, apr\(`es qu\*(Aqun mot de passe ait d\('epass\('e la date de fin de validit\('e, avant que le compte ne soit bloqu\('e\&. La valeur
-\fIDUR\('EE_INACTIVIT\('E\fR
-est le nombre de jours d\*(Aqinactivit\('e\&. Un utilisateur dont le compte est bloqu\('e doit contacter l\*(Aqadministrateur syst\(`eme avant de pouvoir utiliser de nouveau le syst\(`eme\&.
+When printing dates, use YYYY\-MM\-DD format\&.
+.RE
+.PP
+\fB\-I\fR, \fB\-\-inactive\fR\ \&\fIINACTIVE\fR
+.RS 4
+Set the number of days of inactivity after a password has expired before the account is locked\&. The
+\fIINACTIVE\fR
+option is the number of days of inactivity\&. A user whose account is locked must contact the system administrator before being able to use the system again\&.
 .sp
-Une valeur de
+Passing the number
 \fI\-1\fR
-pour
-\fIDUR\('EE_INACTIVIT\('E\fR
-supprime la dur\('ee d\*(Aqinactivit\('e pour un compte\&.
+as the
+\fIINACTIVE\fR
+will remove an account\*(Aqs inactivity\&.
 .RE
 .PP
 \fB\-l\fR, \fB\-\-list\fR
@@ -82,62 +87,66 @@ supprime la dur\('ee d\*(Aqinactivit\('e pour un compte\&.
 Afficher les informations sur l\*(Aq\(^age des comptes\&.
 .RE
 .PP
-\fB\-m\fR, \fB\-\-mindays\fR\ \&\fIJOURS_MIN\fR
+\fB\-m\fR, \fB\-\-mindays\fR\ \&\fIMIN_DAYS\fR
 .RS 4
-D\('efinir le nombre minimum de jours entre chaque changement de mot de passe \(`a
-\fIMIN_JOURS\fR\&. Une valeur de z\('ero pour ce champ indique que l\*(Aqutilisateur peut changer son mot de passe quand il le souhaite\&.
+Set the minimum number of days between password changes to
+\fIMIN_DAYS\fR\&. A value of zero for this field indicates that the user may change their password at any time\&.
 .RE
 .PP
-\fB\-M\fR, \fB\-\-maxdays\fR\ \&\fIJOURS_MAX\fR
+\fB\-M\fR, \fB\-\-maxdays\fR\ \&\fIMAX_DAYS\fR
 .RS 4
-Configurer le nombre maximum de jours pendant lesquels un mot de passe est valable\&. Quand
-\fIJOURS_MAX\fR
+Set the maximum number of days during which a password is valid\&. When
+\fIMAX_DAYS\fR
 plus
-\fIDERNIER_JOUR\fR
-est inf\('erieur \(`a la date actuelle, l\*(Aqutilisateur est oblig\('e de changer son mot de passe avant de pouvoir utiliser son compte\&. Cet \('ev\('enement peut \(^etre d\('eclench\('e plus t\(^ot gr\(^ace \(`a l\*(Aqoption
+\fILAST_DAY\fR
+is less than the current day, the user will be required to change their password before being able to use their account\&. This occurrence can be planned for in advance by use of the
 \fB\-W\fR
-qui pr\('evient l\*(Aqutilisateur \(`a l\*(Aqavance par un message d\*(Aqalerte\&.
+option, which provides the user with advance warning\&.
 .sp
-Une valeur de
+Passing the number
 \fI\-1\fR
-pour
-\fIJOURS_MAX\fR
-supprime la v\('erification de validit\('e\&.
+as
+\fIMAX_DAYS\fR
+will remove checking a password\*(Aqs validity\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIR\('EP_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Appliquer les changements dans le r\('epertoire
-\fIR\('EP_CHROOT\fR
-et utiliser les fichiers de configuration du r\('epertoire
-\fIR\('EP_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
-\fB\-W\fR, \fB\-\-warndays\fR\ \&\fIDUR\('EE_AVERTISSEMENT\fR
+\fB\-W\fR, \fB\-\-warndays\fR\ \&\fIWARN_DAYS\fR
 .RS 4
-Configurer le nombre de jours d\*(Aqavertissement avant que le changement de mot de passe ne soit obligatoire\&. La valeur
-\fIJOUORS_AVERTISSEMENT\fR
-est le nombre de jours pr\('ec\('edant l\*(Aqexpiration et durant lesquels un utilisateur sera pr\('evenu que son mot de passe est sur le point d\*(Aqarriver en fin de validit\('e\&.
+Set the number of days of warning before a password change is required\&. The
+\fIWARN_DAYS\fR
+option is the number of days prior to the password expiring that a user will be warned their password is about to expire\&.
 .RE
 .PP
-Si aucune de ces options n\*(Aqest donn\('ee,
+If none of the options are selected,
 \fBchage\fR
-utilise un mode interactif, demandant confirmation \(`a l\*(Aqutilisateur pour les valeurs de tous les champs\&. Entrez la nouvelle valeur pour modifier la valeur du champ, ou laissez la ligne vide pour conserver la valeur actuelle\&. La valeur actuelle est affich\('ee entre crochets\&.
+operates in an interactive fashion, prompting the user with the current values for all of the fields\&. Enter the new value to change the field, or leave the line blank to use the current value\&. The current value is displayed between a pair of
+\fI[ ]\fR
+marks\&.
 .SH "NOTE"
 .PP
-Le programme
+The
 \fBchage\fR
-n\('ecessite l\*(Aqutilisation d\*(Aqun fichier de mots de passe cach\('es (\(Fo\ \&shadow password file\ \&\(Fc)\&.
+program requires a shadow password file to be available\&.
 .PP
-La commande
+The
 \fBchage\fR
-est r\('eserv\('ee \(`a l\*(Aqutilisateur root, sauf pour l\*(Aqoption
-\fB\-l\fR, qui peut \(^etre utilis\('ee par un utilisateur non privil\('egi\('e pour lui permettre de savoir quand son mot de passe ou son compte arrivera en fin de validit\('e\&.
+command is restricted to the root user, except for the
+\fB\-l\fR
+option, which may be used by an unprivileged user to determine when their password or account is due to expire\&.
 .SH "CONFIGURATION"
 .PP
-Les variables de configuration suivantes dans
+The following configuration variables in
 /etc/login\&.defs
-modifient le comportement de cet outil\ \&:
+change the behavior of this tool:
 .SH "FICHIERS"
 .PP
 /etc/passwd
@@ -151,28 +160,28 @@ Informations s\('ecuris\('ees sur les comptes utilisateurs\&.
 .RE
 .SH "VALEURS DE RETOUR"
 .PP
-La commande
+The
 \fBchage\fR
-retourne les valeurs suivantes en quittant\ \&:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-succ\(`es
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-permission refus\('ee
+permission denied
 .RE
 .PP
 \fI2\fR
 .RS 4
-erreur de syntaxe
+invalid command syntax
 .RE
 .PP
 \fI15\fR
 .RS 4
-impossible de trouver le fichier des mots de passe cach\('es
+can\*(Aqt find the shadow password file
 .RE
 .SH "VOIR AUSSI"
 .PP

@@ -2,12 +2,12 @@
 .\"     Title: passwd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Dienstprogramme f\(:ur Benutzer
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "PASSWD" "1" "13.06.2019" "shadow\-utils 4\&.7" "Dienstprogramme f\(:ur Benutzer"
+.TH "PASSWD" "1" "01.12.2019" "shadow\-utils 4\&.8" "Dienstprogramme f\(:ur Benutzer"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,18 +34,18 @@ passwd \- \(:andert das Passwort eines Benutzers
 \fBpasswd\fR [\fIOptionen\fR] [\fIANMELDENAME\fR]
 .SH "BESCHREIBUNG"
 .PP
-Der Befehl
+The
 \fBpasswd\fR
-\(:andert die Passw\(:orter von Benutzerkonten\&. Ein normaler Benutzer kann nur das Passwort seines Kontos ver\(:andern, der Superuser dagegen kann die Passw\(:orter aller Konten \(:andern\&. Mit
+command changes passwords for user accounts\&. A normal user may only change the password for their own account, while the superuser may change the password for any account\&.
 \fBpasswd\fR
-k\(:onnen auch die Informationen \(:uber das Konto und die G\(:ultigkeitsdauer des Passworts ver\(:andert werden\&.
+also changes the account or associated password validity period\&.
 .SS "Ver\(:andern des Passworts"
 .PP
 Der Benutzer wird zuerst nach seinem alten Passwort gefragt, falls eines vorhanden ist\&. Dieses Passwort wird dann verschl\(:usselt und mit dem gespeicherten Passwort verglichen\&. Der Benutzer hat nur eine Gelegenheit, das richtige Passwort einzugeben\&. Der Superuser kann diesen Schritt \(:uberspringen, um so vergessene Passw\(:orter zu \(:andern\&.
 .PP
-Nachdem das Passwort eingegeben wurde, werden Informationen \(:uber die G\(:ultigkeitsdauer des Passworts abgefragt, um festzustellen, ob der Benutzer das Passwort zu dieser Zeit ver\(:andern darf\&. Wenn nicht, lehnt
+After the password has been entered, password aging information is checked to see if the user is permitted to change the password at this time\&. If not,
 \fBpasswd\fR
-die \(:Anderung des Passworts ab und beendet sich\&.
+refuses to change the password and exits\&.
 .PP
 Der Benutzer wird dann aufgefordert, zweimal ein neues Passwort einzugeben\&. Beide Eingaben werden miteinander verglichen\&. Sie m\(:ussen \(:ubereinstimmen, damit das Passwort ge\(:andert wird\&.
 .PP
@@ -84,29 +84,30 @@ Ziffern 0 bis 9
 Satzzeichen
 .RE
 .PP
-Seien Sie vorsichtig, dass Sie nicht die standardm\(:a\(ssigen L\(:osch\- und Kill\-Zeichen des Systems eingeben\&.
+Care must be taken not to include the system default erase or kill characters\&.
 \fBpasswd\fR
-weist Passw\(:orter zur\(:uck, die nicht hinreichend komplex sind\&.
+will reject any password which is not suitably complex\&.
 .SS "Hinweise zu Benutzerpassw\(:ortern"
 .PP
-Die Sicherheit eines Passworts h\(:angt von der St\(:arke des Verschl\(:usselungsalgorithmus und von der Gr\(:o\(sse des Schl\(:usselraums ab\&. Die hergebrachte Verschl\(:usselung auf
-\fIUNIX\fR\-Systemen basiert auf dem NBS\-DES\-Algorithmus\&. Heutzutage sind neuere Verschl\(:usselungsmethoden zu empfehlen (vergleiche
-\fBENCRYPT_METHOD\fR)\&. Die Gr\(:o\(sse des Schl\(:usselraums h\(:angt von der Zuf\(:alligkeit des gew\(:ahlten Passworts ab\&.
+The security of a password depends upon the strength of the encryption algorithm and the size of the key space\&. The legacy
+\fIUNIX\fR
+System encryption method is based on the NBS DES algorithm\&. More recent methods are now recommended (see
+\fBENCRYPT_METHOD\fR)\&. The size of the key space depends upon the randomness of the password which is selected\&.
 .PP
 Gefahren f\(:ur die Sicherheit von Passw\(:ortern kommen gew\(:ohnlich von sorgloser Wahl oder Handhabung des Passworts\&. Daher sollten Sie kein Passwort w\(:ahlen, das in einem W\(:orterbuch auftaucht oder das aufgeschrieben werden muss\&. Das Passwort sollte somit kein echter Name, Ihr Autokennzeichen, Geburtstag oder Ihre Adresse sein\&. All das kann dazu verwendet werden, das Passwort zu erraten, und stellt daher eine Gefahr f\(:ur die Sicherheit Ihres Systems dar\&.
 .PP
 You can find advice on how to choose a strong password on http://en\&.wikipedia\&.org/wiki/Password_strength
 .SH "OPTIONEN"
 .PP
-Die Optionen, die vom Befehl
+The options which apply to the
 \fBpasswd\fR
-unterst\(:utzt werden, sind:
+command are:
 .PP
 \fB\-a\fR, \fB\-\-all\fR
 .RS 4
-Diese Option kann nur in Verbindung mit
+This option can be used only with
 \fB\-S\fR
-verwendet werden und f\(:uhrt dazu, dass der Status aller Benutzer angezeigt wird\&.
+and causes show status for all users\&.
 .RE
 .PP
 \fB\-d\fR, \fB\-\-delete\fR
@@ -124,11 +125,11 @@ L\(:asst das Passwort eines Kontos sofort verfallen\&. Im Ergebnis kann damit er
 zeigt die Hilfe an und beendet das Programm
 .RE
 .PP
-\fB\-i\fR, \fB\-\-inactive\fR\ \&\fIINAKTIV\fR
+\fB\-i\fR, \fB\-\-inactive\fR\ \&\fIINACTIVE\fR
 .RS 4
-Mit dieser Option wird ein Konto deaktiviert, nachdem das Passwort f\(:ur eine bestimmte Anzahl von Tagen abgelaufen ist\&. Wenn ein Benutzerkonto ein abgelaufenes Passwort f\(:ur l\(:anger als
-\fIINAKTIV\fR
-Tage hatte, kann sich der Benutzer nicht mehr auf diesem Konto anmelden\&.
+This option is used to disable an account after the password has been expired for a number of days\&. After a user account has had an expired password for
+\fIINACTIVE\fR
+days, the user may no longer sign on to the account\&.
 .RE
 .PP
 \fB\-k\fR, \fB\-\-keep\-tokens\fR
@@ -140,17 +141,17 @@ Zeigt an, dass nur abgelaufene Passw\(:orter ge\(:andert werden sollen\&. Der Be
 .RS 4
 Sperrt das Passwort des bezeichneten Kontos\&. Die Option schaltet ein Passwort ab, indem es ihm einen Wert zuweist, der mit keinem m\(:oglichen verschl\(:usselten Wert \(:ubereinstimmen kann\&. Dies geschieht, indem ein \(Fc!\(Fo dem Passwort vorangestellt wird\&.
 .sp
-Beachten Sie, dass damit nicht das Konto deaktiviert wird\&. Der Benutzer kann sich immer noch mit einer anderen Authentifizierungsmethode (etwa einem SSH\-Schl\(:ussel) anmelden\&. Um ein Konto abzuschalten, sollte der Administrator
+Note that this does not disable the account\&. The user may still be able to login using another authentication token (e\&.g\&. an SSH key)\&. To disable the account, administrators should use
 \fBusermod \-\-expiredate 1\fR
-verwenden; dies setzt das Verfallsdatum des Kontos auf den 2\&. Januar 1970\&.
+(this set the account\*(Aqs expire date to Jan 2, 1970)\&.
 .sp
 Benutzer mit einem gesperrten Passwort k\(:onnen dieses nicht \(:andern\&.
 .RE
 .PP
-\fB\-n\fR, \fB\-\-mindays\fR\ \&\fIMIN_TAGE\fR
+\fB\-n\fR, \fB\-\-mindays\fR\ \&\fIMIN_DAYS\fR
 .RS 4
-Setzt die Anzahl von Tagen, die mindestens zwischen zwei \(:Anderungen eines Passworts vergehen m\(:ussen, auf
-\fIMIN_TAGE\fR\&. Ein Wert von Null in diesem Feld bedeutet, dass der Benutzer sein Passwort jederzeit \(:andern darf\&.
+Set the minimum number of days between password changes to
+\fIMIN_DAYS\fR\&. A value of zero for this field indicates that the user may change their password at any time\&.
 .RE
 .PP
 \fB\-q\fR, \fB\-\-quiet\fR
@@ -158,18 +159,20 @@ Setzt die Anzahl von Tagen, die mindestens zwischen zwei \(:Anderungen eines Pas
 stiller Modus
 .RE
 .PP
-\fB\-r\fR, \fB\-\-repository\fR\ \&\fIDEPOT\fR
+\fB\-r\fR, \fB\-\-repository\fR\ \&\fIREPOSITORY\fR
 .RS 4
-\(:andert das Passwort im Depot
-\fIDEPOT\fR
+change password in
+\fIREPOSITORY\fR
+repository
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_VERZ\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-f\(:uhrt die Ver\(:anderungen in dem Verzeichnis
-\fICHROOT_VERZ\fR
-durch und verwendet die Konfigurationsdateien aus dem Verzeichnis
-\fICHROOT_VERZ\fR
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-S\fR, \fB\-\-status\fR
@@ -179,29 +182,28 @@ Zeigt Informationen \(:uber den Kontostatus an\&. Die Statusinformation besteht 
 .PP
 \fB\-u\fR, \fB\-\-unlock\fR
 .RS 4
-Entsperrt das bezeichnete Konto\&. Diese Option reaktiviert ein Konto wieder, indem das Passwort auf seinen alten Wert zur\(:uckgesetzt wird, den es hatte, bevor die Option
+Unlock the password of the named account\&. This option re\-enables a password by changing the password back to its previous value (to the value before using the
 \fB\-l\fR
-verwendet wurde\&.
+option)\&.
 .RE
 .PP
-\fB\-w\fR, \fB\-\-warndays\fR\ \&\fIWARN_TAGE\fR
+\fB\-w\fR, \fB\-\-warndays\fR\ \&\fIWARN_DAYS\fR
 .RS 4
-Legt die Anzahl der Tage fest, an denen der Benutzer eine Warnung erh\(:alt, bevor sein Passwort ung\(:ultig wird\&. Die Option
-\fIWARN_TAGE\fR
-bezeichnet die Anzahl der Tage, f\(:ur die ein Benutzer vor Verfall seines Passworts gewarnt wird\&.
+Set the number of days of warning before a password change is required\&. The
+\fIWARN_DAYS\fR
+option is the number of days prior to the password expiring that a user will be warned that their password is about to expire\&.
 .RE
 .PP
-\fB\-x\fR, \fB\-\-maxdays\fR\ \&\fIMAX_TAGE\fR
+\fB\-x\fR, \fB\-\-maxdays\fR\ \&\fIMAX_DAYS\fR
 .RS 4
-Bestimmt die maximale Anzahl von Tagen, die das Passwort g\(:ultig bleibt\&. Nach
-\fIMAX_TAGE\fR
-Tagen muss das Passwort ge\(:andert werden\&.
+Set the maximum number of days a password remains valid\&. After
+\fIMAX_DAYS\fR, the password is required to be changed\&.
 .sp
-Wenn
+Passing the number
 \fI\-1\fR
-als
-\fIMAX_TAGE\fR
-angegeben wird, wird der Passwortverfall entfernt\&.
+as
+\fIMAX_DAYS\fR
+will remove checking a password\*(Aqs validity\&.
 .RE
 .SH "WARNUNGEN"
 .PP
@@ -210,75 +212,73 @@ Die Komplexit\(:at der Passwortpr\(:ufung kann sich auf verschiedenen Systemen u
 Benutzer k\(:onnen unter Umst\(:anden ihr Passwort nicht \(:andern, wenn auf dem System NIS aktiviert ist, sie aber nicht am NIS\-Server angemeldet sind\&.
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
-\fBENCRYPT_METHOD\fR (Zeichenkette)
+\fBENCRYPT_METHOD\fR (string)
 .RS 4
 Damit wird der standardm\(:a\(ssige Verschl\(:usselungsalgorithmus, mit dem Passw\(:orter verschl\(:usselt werden, bestimmt (soweit nicht in der Befehlszeile ein Algorithmus angegeben wird)\&.
 .sp
-Ihm kann einer der folgenden Wert zugewiesen werden:
+It can take one of these values:
 \fIDES\fR
 (default),
 \fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
 .sp
-Hinweis: Dieser Parameter \(:uberschreibt die Variable
-\fBMD5_CRYPT_ENAB\fR\&.
+Note: this parameter overrides the
+\fBMD5_CRYPT_ENAB\fR
+variable\&.
 .RE
 .PP
-\fBMD5_CRYPT_ENAB\fR (boolesch)
+\fBMD5_CRYPT_ENAB\fR (boolean)
 .RS 4
-Legt fest, ob Passw\(:orter mit dem auf MD5 beruhenden Algorithmus verschl\(:usselt werden\&. Falls diesem Wert
-\fIyes\fR
-zugewiesen ist, werden neue Passw\(:orter mit dem auf MD5 beruhenden Algorithmus verschl\(:usselt, der zu dem in der aktuellen Ver\(:offentlichung von FreeBSD eingesetzten Algorithmus kompatibel ist\&. Passw\(:orter k\(:onnen dann beliebig lang sein, auch die Salt\-Zeichenketten sind l\(:anger\&. Setzen Sie diesen Wert auf
-\fIno\fR, wenn Sie verschl\(:usselte Passw\(:orter auf ein anderes System kopieren m\(:ochten, das den neuen Algorithmus nicht versteht\&. Der Standardwert ist
+Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
+\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
+\fIno\fR
+if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
 \fIno\fR\&.
 .sp
-Dieser Variable geht die Variable
+This variable is superseded by the
 \fBENCRYPT_METHOD\fR
-und eine Option auf der Befehlszeile, mit der der Verschl\(:usselungsalgorithmus bestimmt wird, vor\&.
+variable or by any command line option used to configure the encryption algorithm\&.
 .sp
-Der Einsatz dieser Variable ist veraltet\&. Sie sollten
-\fBENCRYPT_METHOD\fR
-verwenden\&.
+This variable is deprecated\&. You should use
+\fBENCRYPT_METHOD\fR\&.
 .RE
 .PP
-\fBOBSCURE_CHECKS_ENAB\fR (boolesch)
+\fBOBSCURE_CHECKS_ENAB\fR (boolean)
 .RS 4
 Aktiviert zus\(:atzliche Tests bei der Ver\(:anderung eines Passworts\&.
 .RE
 .PP
-\fBPASS_ALWAYS_WARN\fR (boolesch)
+\fBPASS_ALWAYS_WARN\fR (boolean)
 .RS 4
 weist auf schwache Passw\(:orter hin (aber l\(:asst sie zu), falls Sie root sind
 .RE
 .PP
-\fBPASS_CHANGE_TRIES\fR (Zahl)
+\fBPASS_CHANGE_TRIES\fR (number)
 .RS 4
 maximale Anzahl von Versuchen, ein Passwort zu \(:andern, wenn dies wegen zu geringer St\(:arke des gew\(:ahlten Passworts abgelehnt wurde
 .RE
 .PP
-\fBPASS_MAX_LEN\fR (Zahl), \fBPASS_MIN_LEN\fR (Zahl)
+\fBPASS_MAX_LEN\fR (number), \fBPASS_MIN_LEN\fR (number)
 .RS 4
-Anzahl der von crypt() ber\(:ucksichtigten Zeichen des Passworts\&. Standardm\(:a\(ssig ist
+Number of significant characters in the password for crypt()\&.
 \fBPASS_MAX_LEN\fR
-8\&. Diese Option wird ignoriert, wenn
+is 8 by default\&. Don\*(Aqt change unless your crypt() is better\&. This is ignored if
 \fBMD5_CRYPT_ENAB\fR
-auf
-\fIyes\fR
-gesetzt ist\&.
+set to
+\fIyes\fR\&.
 .RE
 .PP
-\fBSHA_CRYPT_MIN_ROUNDS\fR (Zahl), \fBSHA_CRYPT_MAX_ROUNDS\fR (Zahl)
+\fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)
 .RS 4
-Wenn
+When
 \fBENCRYPT_METHOD\fR
-auf
+is set to
 \fISHA256\fR
-oder
-\fISHA512\fR
-gesetzt ist, legt dies die Anzahl der Runden von SHA fest, die standardm\(:a\(ssig vom Verschl\(:usselungsalgorithmus verwendet werden (falls die Anzahl der Runden nicht auf der Befehlszeile angegeben wird)\&.
+or
+\fISHA512\fR, this defines the number of SHA rounds used by the encryption algorithm by default (when the number of rounds is not specified on the command line)\&.
 .sp
 Je mehr Runden Sie definieren, umso schwieriger ist es, das Passwort mit sturem Durchprobieren (brute force) zu knacken; umso mehr Rechenleistung wird jedoch auch f\(:ur die Anmeldung eines Benutzers ben\(:otigt\&.
 .sp
@@ -286,16 +286,16 @@ Falls Sie nichts angeben, wird libc die Standardanzahl der Runden festlegen (500
 .sp
 Die Werte m\(:ussen zwischen 1000\-999\&.999\&.999 liegen\&.
 .sp
-Falls nur der Wert f\(:ur
+If only one of the
 \fBSHA_CRYPT_MIN_ROUNDS\fR
-oder
+or
 \fBSHA_CRYPT_MAX_ROUNDS\fR
-festgelegt wird, wird dieser Wert verwendet\&.
+values is set, then this value will be used\&.
 .sp
-Falls
+If
 \fBSHA_CRYPT_MIN_ROUNDS\fR
 >
-\fBSHA_CRYPT_MAX_ROUNDS\fR, wird der h\(:ohere Wert verwendet\&.
+\fBSHA_CRYPT_MAX_ROUNDS\fR, the highest value will be used\&.
 .RE
 .SH "DATEIEN"
 .PP
@@ -315,51 +315,51 @@ Konfiguration der Shadow\-Passwort\-Werkzeugsammlung
 .RE
 .SH "R\(:UCKGABEWERTE"
 .PP
-Der Befehl
+The
 \fBpasswd\fR
-gibt beim Beenden folgende Werte zur\(:uck:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-Erfolg
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-Berechtigung verweigert
+permission denied
 .RE
 .PP
 \fI2\fR
 .RS 4
-ung\(:ultige Kombination von Optionen
+invalid combination of options
 .RE
 .PP
 \fI3\fR
 .RS 4
-unerwarteter Fehler, nichts wurde ver\(:andert
+unexpected failure, nothing done
 .RE
 .PP
 \fI4\fR
 .RS 4
-unerwarteter Fehler, die Datei
+unexpected failure,
 passwd
-fehlt
+file missing
 .RE
 .PP
 \fI5\fR
 .RS 4
-Datei
 passwd
-wird benutzt, bitte nochmal versuchen
+file busy, try again
 .RE
 .PP
 \fI6\fR
 .RS 4
-ung\(:ultiges Argument f\(:ur Option
+invalid argument to option
 .RE
 .SH "SIEHE AUCH"
 .PP
 \fBchpasswd\fR(8),
 \fBpasswd\fR(5),
 \fBshadow\fR(5),
-\fBlogin.defs\fR(5),\fBusermod\fR(8)\&.
+\fBlogin.defs\fR(5),
+\fBusermod\fR(8)\&.

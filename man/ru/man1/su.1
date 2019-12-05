@@ -2,12 +2,12 @@
 .\"     Title: su
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Пользовательские команды
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "su" "1" "06/13/2019" "shadow\-utils 4\&.7" "Пользовательские команды"
+.TH "su" "1" "12/01/2019" "shadow\-utils 4\&.8" "Пользовательские команды"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -55,28 +55,29 @@ option is special: it is also recognized after
 .PP
 Пользователю предложат ввести пароль, если он задан\&. При неверном пароле возникает сообщение об ошибке\&. Все попытки, удачные и неудачные, протоколируются системой с целью обнаружения злоупотреблений\&.
 .PP
-Текущее окружение передаётся новой оболочке\&. Значение
+The current environment is passed to the new shell\&. The value of
 \fB$PATH\fR
-сбрасывается в значение
+is reset to
 /bin:/usr/bin
-для обычных пользователей или в
+for normal users, or
 /sbin:/bin:/usr/sbin:/usr/bin
-для суперпользователя\&. Эти значения можно изменить в переменных
+for the superuser\&. This may be changed with the
 \fBENV_PATH\fR
-и
+and
 \fBENV_SUPATH\fR
-в файле
+definitions in
 /etc/login\&.defs\&.
 .PP
 Субсистемный вход в систему можно распознать по наличию символа \(Fo*\(Fc в начале регистрационной оболочки\&. Заданный домашний каталог будет использован как корень новой файловой системы, в которой регистрируется пользователь\&.
 .SH "ПАРАМЕТРЫ"
 .PP
-Параметры команды
-\fBsu\fR:
+The options which apply to the
+\fBsu\fR
+command are:
 .PP
-\fB\-c\fR, \fB\-\-command\fR\ \&\fIКОМАНДА\fR
+\fB\-c\fR, \fB\-\-command\fR\ \&\fICOMMAND\fR
 .RS 4
-Указать команду, которая будет запущена оболочкой в виде параметра для
+Specify a command that will be invoked by the shell using its
 \fB\-c\fR\&.
 .sp
 The executed command will have no controlling terminal\&. This option cannot be used to execute interactive programs which need a controlling TTY\&.
@@ -95,137 +96,140 @@ and
 \fB\-\-login\fR) do not have this restriction\&.
 .RE
 .PP
-\fB\-s\fR, \fB\-\-shell\fR\ \&\fIОБОЛОЧКА\fR
+\fB\-s\fR, \fB\-\-shell\fR\ \&\fISHELL\fR
 .RS 4
 Оболочка, которая будет запущена\&.
 .sp
-Запущенная оболочка выбирается из (в порядке убывания приоритета):
+The invoked shell is chosen from (highest priority first):
 .PP
 .RS 4
-Оболочка указанная в параметре \-\-shell\&.
+The shell specified with \-\-shell\&.
 .RE
 .PP
 .RS 4
-Если используется
-\fB\-\-preserve\-environment\fR, то оболочка задаётся переменной окружения
-\fB$SHELL\fR\&.
+If
+\fB\-\-preserve\-environment\fR
+is used, the shell specified by the
+\fB$SHELL\fR
+environment variable\&.
 .RE
 .PP
 .RS 4
-Оболочка, указанная в записи файла
+The shell indicated in the
 /etc/passwd
-для заданного пользователя\&.
+entry for the target user\&.
 .RE
 .PP
 .RS 4
-/bin/sh, если ни одной оболочке не было найдено с помощью методов, указанных выше\&.
+/bin/sh
+if a shell could not be found by any above method\&.
 .RE
 .sp
-Если заданный пользователь имеет ограниченную оболочку (то есть оболочка в поле пользовательской записи в файле
+If the target user has a restricted shell (i\&.e\&. the shell field of this user\*(Aqs entry in
 /etc/passwd
-отсутствует в файле
-/etc/shells), то параметр
+is not listed in
+/etc/shells), then the
 \fB\-\-shell\fR
-или переменная окружения
+option or the
 \fB$SHELL\fR
-не будут учтены, если
+environment variable won\*(Aqt be taken into account, unless
 \fBsu\fR
-не была запущена суперпользователем\&.
+is called by root\&.
 .RE
 .PP
 \fB\-m\fR, \fB\-p\fR, \fB\-\-preserve\-environment\fR
 .RS 4
-Сохранить текущее окружение за исключением:
+Preserve the current environment, except for:
 .PP
 \fB$PATH\fR
 .RS 4
-сбрасывается в значение
+reset according to the
+/etc/login\&.defs
+options
 \fBENV_PATH\fR
-или
+or
 \fBENV_SUPATH\fR
-(смотрите далее) из
-/etc/login\&.defs;
+(see below);
 .RE
 .PP
 \fB$IFS\fR
 .RS 4
-сбрасывается в значение
-\(Fo<space><tab><newline>\(Fc, если она установлена\&.
+reset to
+\(Fo<space><tab><newline>\(Fc, if it was set\&.
 .RE
 .sp
-Если заданный пользователь имеет ограниченную оболочку, то этот параметр не сработает (если
+If the target user has a restricted shell, this option has no effect (unless
 \fBsu\fR
-не запускается суперпользователем)\&.
+is called by root)\&.
 .sp
-Заметим, что поведение окружения по умолчанию таково:
+Note that the default behavior for the environment is the following:
 .PP
 .RS 4
-Переменные окружение
+The
 \fB$HOME\fR,
 \fB$SHELL\fR,
 \fB$USER\fR,
 \fB$LOGNAME\fR,
-\fB$PATH\fR
-и
+\fB$PATH\fR, and
 \fB$IFS\fR
-сбрасываются\&.
+environment variables are reset\&.
 .RE
 .PP
 .RS 4
-Если параметр
+If
 \fB\-\-login\fR
-не указан, то окружение копируется, за исключением переменных, перечисленных выше\&.
+is not used, the environment is copied, except for the variables above\&.
 .RE
 .PP
 .RS 4
-Если параметр
+If
 \fB\-\-login\fR
-указан, то переменные окружения
+is used, the
 \fB$TERM\fR,
 \fB$COLORTERM\fR,
-\fB$DISPLAY\fR
-и
+\fB$DISPLAY\fR, and
 \fB$XAUTHORITY\fR
-копируются (если они установлены)\&.
+environment variables are copied if they were set\&.
 .RE
 .PP
 .RS 4
-Если параметр
+If
 \fB\-\-login\fR
-указан, то переменные окружения
+is used, the
 \fB$TZ\fR,
-\fB$HZ\fR
-и
+\fB$HZ\fR, and
 \fB$MAIL\fR
-устанавливаются согласно переменным файла
-/etc/login\&.defs:
+environment variables are set according to the
+/etc/login\&.defs
+options
 \fBENV_TZ\fR,
 \fBENV_HZ\fR,
-\fBMAIL_DIR\fR
-и
+\fBMAIL_DIR\fR, and
 \fBMAIL_FILE\fR
-(смотрите далее)\&.
+(see below)\&.
 .RE
 .PP
 .RS 4
-Если параметр
+If
 \fB\-\-login\fR
-указан, то дополнительные переменные окружения могут быть установлены из файла
+is used, other environment variables might be set by the
 \fBENVIRON_FILE\fR
-(смотрите далее)\&.
+file (see below)\&.
 .RE
+.sp
 .RE
 .SH "ПРЕДОСТЕРЕЖЕНИЯ"
 .PP
-Данная версия программы
+This version of
 \fBsu\fR
-может быть собрана с разными параметрами и только некоторые из них смогут быть использованы на любой машине\&.
+has many compilation options, only some of which may be in use at any particular site\&.
 .SH "НАСТРОЙКА"
 .PP
-На работу этого инструмента влияют следующие переменные настройки из
-/etc/login\&.defs:
+The following configuration variables in
+/etc/login\&.defs
+change the behavior of this tool:
 .PP
-\fBCONSOLE\fR (строка)
+\fBCONSOLE\fR (string)
 .RS 4
 Если определена, то значение равно или полному пути к файлу с именами устройств (одно на строку), или списку имён устройств, перечисленных через \(Fo:\(Fc\&. Вход суперпользователя будет разрешён только с этих устройств\&.
 .sp
@@ -234,36 +238,36 @@ and
 Устройства должны указываться без начального префикса /dev/\&.
 .RE
 .PP
-\fBCONSOLE_GROUPS\fR (строка)
+\fBCONSOLE_GROUPS\fR (string)
 .RS 4
-Список групп для добавления к набору пользовательских дополнительных групп при входе с консоли (определяемой переменной CONSOLE)\&. По умолчанию не указана\&.
+List of groups to add to the user\*(Aqs supplementary groups set when logging in on the console (as determined by the CONSOLE setting)\&. Default is none\&.
 
-Используйте осторожно \(em может дать пользователям постоянный доступ к этим группам, даже если они не входили с консоли\&.
+Use with caution \- it is possible for users to gain permanent access to these groups, even when not logged in on the console\&.
 .RE
 .PP
-\fBDEFAULT_HOME\fR (логический)
+\fBDEFAULT_HOME\fR (boolean)
 .RS 4
 Определяет, можно ли войти в систему, если нельзя выполнить cd в домашний каталог\&. По умолчанию \(Fono\(Fc\&.
 .sp
-Если равно
-\fIyes\fR, то пользователь будет попадать в корневой каталог (/), если невозможно выполнить cd в его домашний каталог\&.
+If set to
+\fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
 .RE
 .PP
-\fBENV_HZ\fR (строка)
+\fBENV_HZ\fR (string)
 .RS 4
-Если установлена, то будет использоваться для определения переменной окружения HZ при входе пользователя в систему\&. Значение должно начинаться с
-\fIHZ=\fR\&. Обычное значение для Linux \(em
+If set, it will be used to define the HZ environment variable when a user login\&. The value must be preceded by
+\fIHZ=\fR\&. A common value on Linux is
 \fIHZ=100\fR\&.
 .RE
 .PP
-\fBENVIRON_FILE\fR (строка)
+\fBENVIRON_FILE\fR (string)
 .RS 4
 Если этот файл существует и доступ для чтения, то из него читает регистрационное окружение\&. Каждая строка должна иметь формат: имя=значение\&.
 .sp
 Строки, начинающиеся с #, считаются комментарием и игнорируются\&.
 .RE
 .PP
-\fBENV_PATH\fR (строка)
+\fBENV_PATH\fR (string)
 .RS 4
 If set, it will be used to define the PATH environment variable when a regular user login\&. The value is a colon separated list of paths (for example
 \fI/bin:/usr/bin\fR) and can be preceded by
@@ -271,7 +275,7 @@ If set, it will be used to define the PATH environment variable when a regular u
 \fIPATH=/bin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_SUPATH\fR (строка)
+\fBENV_SUPATH\fR (string)
 .RS 4
 If set, it will be used to define the PATH environment variable when the superuser login\&. The value is a colon separated list of paths (for example
 \fI/sbin:/bin:/usr/sbin:/usr/bin\fR) and can be preceded by
@@ -279,106 +283,108 @@ If set, it will be used to define the PATH environment variable when the superus
 \fIPATH=/sbin:/bin:/usr/sbin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_TZ\fR (строка)
+\fBENV_TZ\fR (string)
 .RS 4
-Если установлена, то будет использоваться для определения переменной окружения TZ при входе пользователя\&. Значение может быть равно имени часового пояса, начинающегося
+If set, it will be used to define the TZ environment variable when a user login\&. The value can be the name of a timezone preceded by
 \fITZ=\fR
-(например,
-\fITZ=CST6CDT\fR), или полному пути к файлу с параметрами часового пояса (например,
+(for example
+\fITZ=CST6CDT\fR), or the full path to the file containing the timezone specification (for example
 /etc/tzname)\&.
 .sp
-Если указан полный путь, но файл не существует или недоступен для чтения, то используется значение по умолчанию:
+If a full path is specified but the file does not exist or cannot be read, the default is to use
 \fITZ=CST6CDT\fR\&.
 .RE
 .PP
-\fBLOGIN_STRING\fR (строка)
+\fBLOGIN_STRING\fR (string)
 .RS 4
 Строка\-приглашение к вводу пароля\&. Значение по умолчанию: \(FoPassword:\(Fc или перевод этой строки на разные языки\&. Если вы измените эту переменную, то перевод будет отсутствовать\&.
 .sp
-Если в строке содержится подстрока
-\fI%s\fR, то она будет заменена на имя пользователя\&.
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .PP
-\fBMAIL_CHECK_ENAB\fR (логический)
+\fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
 Включает проверку и показ состояния почтового ящика при входе\&.
 .sp
 Вы должны выключить это, если почтовый ящик проверяется из файлов автозапуска оболочки (\(Fomailx \-e\(Fc или похожей командой)\&.
 .RE
 .PP
-\fBMAIL_DIR\fR (строка)
+\fBMAIL_DIR\fR (string)
 .RS 4
 Почтовый каталог\&. Данный параметр нужен для управления почтовым ящиком при изменении или удалении учётной записи пользователя\&. Если параметр не задан, то используется значение указанное при сборке\&.
 .RE
 .PP
-\fBMAIL_FILE\fR (строка)
+\fBMAIL_FILE\fR (string)
 .RS 4
 Определяет расположение почтовых файлов пользователя относительно домашнего каталога\&.
 .RE
 .PP
-Переменные
+The
 \fBMAIL_DIR\fR
-и
+and
 \fBMAIL_FILE\fR
-используются командами
+variables are used by
 \fBuseradd\fR,
-\fBusermod\fR
-и
+\fBusermod\fR, and
 \fBuserdel\fR
-для создания, перемещения или удаления почты пользователя\&.
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-Если значение
+If
 \fBMAIL_CHECK_ENAB\fR
-равно
-\fIyes\fR, то они также используются для определения переменной окружения
-\fBMAIL\fR\&.
+is set to
+\fIyes\fR, they are also used to define the
+\fBMAIL\fR
+environment variable\&.
 .PP
-\fBQUOTAS_ENAB\fR (логический)
+\fBQUOTAS_ENAB\fR (boolean)
 .RS 4
-Включает установку ограничений ресурсов из
+Enable setting of resource limits from
 /etc/limits
-и ulimit, umask и niceness из поля gecos файла passwd\&.
+and ulimit, umask, and niceness from the user\*(Aqs passwd gecos field\&.
 .RE
 .PP
-\fBSULOG_FILE\fR (строка)
+\fBSULOG_FILE\fR (string)
 .RS 4
 Если определена, то любая активность su будет протоколироваться в этот файл\&.
 .RE
 .PP
-\fBSU_NAME\fR (строка)
+\fBSU_NAME\fR (string)
 .RS 4
 Если определена, то выводится имя команды когда работает \(Fosu \-\(Fc\&. Например, если значение равно \(Fosu\(Fc, то \(Fops\(Fc покажет команду как \(Fo\-su\(Fc\&. Если не определена, то \(Fops\(Fc покажет имя запускаемой оболочки например как \(Fo\-sh\(Fc\&.
 .RE
 .PP
-\fBSU_WHEEL_ONLY\fR (логический)
+\fBSU_WHEEL_ONLY\fR (boolean)
 .RS 4
-Если равна
-\fIyes\fR, то пользователь должен быть членом первой группы с gid 0 в файле
+If
+\fIyes\fR, the user must be listed as a member of the first gid 0 group in
 /etc/group
-(в большинстве систем Linux называется
-\fIroot\fR), чтобы иметь возможность запускать
+(called
+\fIroot\fR
+on most Linux systems) to be able to
 \fBsu\fR
-для получения uid 0\&. Если группа не существует, или пуста, то никто не сможет получить uid 0 с помощью
-\fBsu\fR\&.
+to uid 0 accounts\&. If the group doesn\*(Aqt exist or is empty, no one will be able to
+\fBsu\fR
+to uid 0\&.
 .RE
 .PP
-\fBSYSLOG_SU_ENAB\fR (логический)
+\fBSYSLOG_SU_ENAB\fR (boolean)
 .RS 4
-Включить протоколирование \(Fosyslog\(Fc действий
+Enable "syslog" logging of
 \fBsu\fR
-\(em дополнительно к протоколированию в файле sulog\&.
+activity \- in addition to sulog file logging\&.
 .RE
 .PP
-\fBUSERGROUPS_ENAB\fR (логический)
+\fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
 Включает установку группы битов umask равной битам владельца (пример: 022 \-> 002, 077 \-> 007) для не суперпользователей, если uid равен gid и имя пользователя совпадает с именем первичной группы\&.
 .sp
-Если значение равно
-\fIyes\fR, то
+If set to
+\fIyes\fR,
 \fBuserdel\fR
-удаляет пользовательскую группу, если в ней нет больше членов, а
+will remove the user\*(Aqs group if it contains no more members, and
 \fBuseradd\fR
-по умолчанию создаёт группу с именем пользователя\&.
+will create by default a group with the name of the user\&.
 .RE
 .SH "ФАЙЛЫ"
 .PP
@@ -398,41 +404,41 @@ If set, it will be used to define the PATH environment variable when the superus
 .RE
 .SH "ВОЗВРАЩАЕМЫЕ ЗНАЧЕНИЯ"
 .PP
-При успешном выполнении
+On success,
 \fBsu\fR
-возвращает код выхода команды, которая была выполнена\&.
+returns the exit value of the command it executed\&.
 .PP
-Если выполнение команды завершилось по сигналу, то
+If this command was terminated by a signal,
 \fBsu\fR
-возвращает номер этого сигнала плюс 128\&.
+returns the number of this signal plus 128\&.
 .PP
-Если su завершила команду (так как был запрос сделать это и команда не завершилась в положенное время), то
+If su has to kill the command (because it was asked to terminate, and the command did not terminate in time),
 \fBsu\fR
-завершается с кодом 255\&.
+returns 255\&.
 .PP
-Некоторые коды выхода
+Some exit values from
 \fBsu\fR
-не зависят от запускаемой команды:
+are independent from the executed command:
 .PP
 \fI0\fR
 .RS 4
-Успешно (только для
-\fB\-\-help\fR)
+success (\fB\-\-help\fR
+only)
 .RE
 .PP
 \fI1\fR
 .RS 4
-Сбой аутентификации или системы
+System or authentication failure
 .RE
 .PP
 \fI126\fR
 .RS 4
-Запрошенная команда не найдена
+The requested command was not found
 .RE
 .PP
 \fI127\fR
 .RS 4
-Запрошенная команда не может быть выполнена
+The requested command could not be executed
 .RE
 .SH "СМОТРИТЕ ТАКЖЕ"
 .PP

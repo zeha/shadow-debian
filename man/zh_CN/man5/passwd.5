@@ -2,12 +2,12 @@
 .\"     Title: passwd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 文件格式和转化
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "PASSWD" "5" "2019-06-13" "shadow\-utils 4\&.7" "文件格式和转化"
+.TH "PASSWD" "5" "2019-12-01" "shadow\-utils 4\&.8" "文件格式和转化"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -32,7 +32,7 @@ passwd \- 密码文件
 .SH "描述"
 .PP
 /etc/passwd
-为每个用户账户包含一行，包含使用冒号 (\(lq:\(rq) 分隔的七个字段，分别是：
+contains one line for each user account, with seven fields delimited by colons (\(lq:\(rq)\&. These fields are:
 .sp
 .RS 4
 .ie n \{\
@@ -111,40 +111,55 @@ passwd \- 密码文件
 可选的用户命令解释器
 .RE
 .PP
-加密的密码字段可以为空，此时使用指定的登录名登录时不会要求认证。然而，如果
+If the
 \fIpassword\fR
-为空，一些读取
-/etc/passwd
-文件的程序可能会不允许
-\fI任何\fR
-访问。如果
-\fIpassword\fR
-字段是一个小写的
-\(lqx\(rq，那么加密的密码实际上存储于
+field is a lower\-case
+\(lqx\(rq, then the encrypted password is actually stored in the
 \fBshadow\fR(5)
-中；在
+file instead; there
+\fImust\fR
+be a corresponding line in the
 /etc/shadow
-文件中
-\fI必须\fR
-有对应的行，否则用户账户就会无效。如果
+file, or else the user account is invalid\&.
+.PP
+The encrypted
 \fIpassword\fR
-字段是其他任何字符串，将会被视为加密过的密码，如
+field may be empty, in which case no password is required to authenticate as the specified login name\&. However, some applications which read the
+/etc/passwd
+file may decide not to permit
+\fIany\fR
+access at all if the
+\fIpassword\fR
+field is blank\&.
+.PP
+A
+\fIpassword\fR
+field which starts with an exclamation mark means that the password is locked\&. The remaining characters on the line represent the
+\fIpassword\fR
+field before the password was locked\&.
+.PP
+Refer to
 \fBcrypt\fR(3)
-中的说明。
+for details on how this string is interpreted\&.
 .PP
-此注释字段被多个系统工具使用，例如
-\fBfinger\fR(1)。
+If the password field contains some string that is not a valid result of
+\fBcrypt\fR(3), for instance ! or *, the user will not be able to use a unix password to log in (but the user may log in the system by other means)\&.
 .PP
-主目录字段提供了初始工作目录的名称。\fBlogin\fR
-程序根据此信息设置
+The comment field is used by various system utilities, such as
+\fBfinger\fR(1)\&.
+.PP
+The home directory field provides the name of the initial working directory\&. The
+\fBlogin\fR
+program uses this information to set the value of the
 \fB$HOME\fR
-环境变量。
+environmental variable\&.
 .PP
-命令解释器字段提供了用户命令语言解释器的名称，或者开始时执行的程序的名称。\fBlogin\fR
-程序使用此信息设置
+The command interpreter field provides the name of the user\*(Aqs command language interpreter, or the name of the initial program to execute\&. The
+\fBlogin\fR
+program uses this information to set the value of the
 \fB$SHELL\fR
-环境变量的值。如果字段为空，默认值为
-/bin/sh。
+environmental variable\&. If this field is empty, it defaults to the value
+/bin/sh\&.
 .SH "文件"
 .PP
 /etc/passwd

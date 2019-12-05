@@ -2,12 +2,12 @@
 .\"     Title: chfn
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi utente
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "CHFN" "1" "13/06/2019" "shadow\-utils 4\&.7" "Comandi utente"
+.TH "CHFN" "1" "01/12/2019" "shadow\-utils 4\&.8" "Comandi utente"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,50 +34,53 @@ chfn \- cambia il nome dell\*(Aqutente e altre informazioni
 \fBchfn\fR [\fIopzioni\fR] [\fILOGIN\fR]
 .SH "DESCRIZIONE"
 .PP
+The
 \fBchfn\fR
-\(`e usato per cambiare il nome completo dell\*(Aqutilizzatore, il numero di stanza dell\*(Aqufficio, quello di telefono dell\*(Aqufficio e di casa\&. Questi dati sono normalmente stampati dal programma
+command changes user fullname, office room number, office phone number, and home phone number information for a user\*(Aqs account\&. This information is typically printed by
 \fBfinger\fR(1)
-o equivalenti\&. Un utente normale pu\(`o cambiare solo i dati relativi al proprio account, con eventuali altre limitazioni specificate in
-/etc/login\&.defs\&. (La configurazione predefinita impedisce la modifica del proprio nome completo\&.) Il super utente pu\(`o cambiare tutte le informazioni di ciascun utente\&. Inoltre, solo il super utente pu\(`o usare l\*(Aqopzione
+and similar programs\&. A normal user may only change the fields for her own account, subject to the restrictions in
+/etc/login\&.defs\&. (The default configuration is to prevent users from changing their fullname\&.) The superuser may change any field for any account\&. Additionally, only the superuser may use the
 \fB\-o\fR
-per la modifica delle parti non definite del campo GECOS\&.
+option to change the undefined portions of the GECOS field\&.
 .PP
-Questi campi non possono contenere nessun carattere due punti\&. Ad eccezione del campo
-\fIother\fR, non dovrebbero contenere nessuna virgola e nessun segno uguale\&. \(`E anche consigliato di evitare caratteri non US\-ACII, ma su questo viene fatto un controllo solo per il numero di telefono\&. Il campo
+These fields must not contain any colons\&. Except for the
 \fIother\fR
-viene utilizzato per memorizzare informazioni sull\*(Aq\(Foaccounting\(Fc da altre applicazioni\&.
+field, they should not contain any comma or equal sign\&. It is also recommended to avoid non\-US\-ASCII characters, but this is only enforced for the phone numbers\&. The
+\fIother\fR
+field is used to store accounting information used by other applications\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBchfn\fR
-accetta le seguenti opzioni:
+command are:
 .PP
-\fB\-f\fR, \fB\-\-full\-name\fR\ \&\fINOME_COMPLETO\fR
+\fB\-f\fR, \fB\-\-full\-name\fR\ \&\fIFULL_NAME\fR
 .RS 4
 Cambia il nome completo dell\*(Aqutente\&.
 .RE
 .PP
-\fB\-h\fR, \fB\-\-home\-phone\fR\ \&\fITELEFONO_CASA\fR
+\fB\-h\fR, \fB\-\-home\-phone\fR\ \&\fIHOME_PHONE\fR
 .RS 4
 Cambia il numero di telefono di casa dell\*(Aqutente\&.
 .RE
 .PP
-\fB\-o\fR, \fB\-\-other\fR\ \&\fIALTRO\fR
+\fB\-o\fR, \fB\-\-other\fR\ \&\fIOTHER\fR
 .RS 4
 Cambia il campo GECOS per le altre informazioni\&. Questo campo viene utilizzato per memorizzare informazioni di \(Foaccounting\(Fc usate da altre applicazioni, e pu\(`o essere modificato solo dal super utente\&.
 .RE
 .PP
-\fB\-r\fR, \fB\-\-room\fR\ \&\fINUMERO_STANZA\fR
+\fB\-r\fR, \fB\-\-room\fR\ \&\fIROOM_NUMBER\fR
 .RS 4
 Cambia il numero della stanza dell\*(Aqutente\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-u\fR, \fB\-\-help\fR
@@ -85,61 +88,62 @@ e usa i file di configurazione dalla directory
 Mostra un messaggio di aiuto ed esce\&.
 .RE
 .PP
-\fB\-w\fR, \fB\-\-work\-phone\fR\ \&\fITELEFONO_LAVORO\fR
+\fB\-w\fR, \fB\-\-work\-phone\fR\ \&\fIWORK_PHONE\fR
 .RS 4
 Cambia il numero di telefono di lavoro dell\*(Aqutente\&.
 .RE
 .PP
-Se nessuna delle opzioni \(`e selezionata,
+If none of the options are selected,
 \fBchfn\fR
-opera in maniera interattiva, chiedendo all\*(Aqutente il valore da impostare per ogni campo\&. Inserire un nuovo valore per sostituire il contenuto attuale, oppure lasciare la riga vuota per non cambiarlo\&. Il valore attuale \(`e mostrato tra le parentesi
-\fB[ ]\fR\&. Senza nessuna opzione,
+operates in an interactive fashion, prompting the user with the current values for all of the fields\&. Enter the new value to change the field, or leave the line blank to use the current value\&. The current value is displayed between a pair of
+\fB[ ]\fR
+marks\&. Without options,
 \fBchfn\fR
-opera sull\*(Aqaccount corrente\&.
+prompts for the current user account\&.
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
-\fBCHFN_AUTH\fR (booleano)
+\fBCHFN_AUTH\fR (boolean)
 .RS 4
-Se
-\fIyes\fR, il programma
+If
+\fIyes\fR, the
 \fBchfn\fR
-richieder\(`a l\*(Aqautenticazione prima di apportare qualsiasi modifica, a meno che non sia eseguito dal super utente\&.
+program will require authentication before making any changes, unless run by the superuser\&.
 .RE
 .PP
-\fBCHFN_RESTRICT\fR (testo)
+\fBCHFN_RESTRICT\fR (string)
 .RS 4
-Questo parametro specifica quali valori del campo
+This parameter specifies which values in the
 \fIgecos\fR
-del file
+field of the
 /etc/passwd
-possono essere cambiati da utenti normali usando il programma
-\fBchfn\fR\&. Pu\(`o essere una combinazione qualsiasi delle lettere
+file may be changed by regular users using the
+\fBchfn\fR
+program\&. It can be any combination of letters
 \fIf\fR,
 \fIr\fR,
 \fIw\fR,
-\fIh\fR
-per \(FoNome completo (f)\(Fc, \(FoNumero stanza (r)\(Fc, \(FoTelefono di lavoro (w)\(Fc e \(FoTelefono di casa (h)\(Fc\&. Per compatibilit\(`a con precedenti versioni,
+\fIh\fR, for Full name, Room number, Work phone, and Home phone, respectively\&. For backward compatibility,
 \fIyes\fR
-\(`e quivalente a
+is equivalent to
 \fIrwh\fR
-e
+and
 \fIno\fR
-\(`e equivalente a
-\fIfrwh\fR\&. Se non specificato, solo il super utente pu\(`o effettuare modifiche\&. Le impostazioni pi\(`u stringenti si ottengono installando
+is equivalent to
+\fIfrwh\fR\&. If not specified, only the superuser can make any changes\&. The most restrictive setting is better achieved by not installing
 \fBchfn\fR
-non SUID\&.
+SUID\&.
 .RE
 .PP
-\fBLOGIN_STRING\fR (testo)
+\fBLOGIN_STRING\fR (string)
 .RS 4
 Il testo da utilizzare per richiedere la password\&. Il valore predefinito \(`e \(FoPassword: \(Fc o una sua traduzione\&. Se si imposta questa variabile allora il testo non verr\(`a tradotto\&.
 .sp
-Se il testo contiene
-\fI%s\fR, questo verr\(`a sostituito dal nome dell\*(Aqutente\&.
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .SH "FILE"
 .PP

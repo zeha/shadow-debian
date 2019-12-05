@@ -2,12 +2,12 @@
 .\"     Title: faillog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Formats et conversions de fichiers
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "FAILLOG" "5" "13/06/2019" "shadow\-utils 4\&.7" "Formats et conversions de fich"
+.TH "FAILLOG" "5" "01/12/2019" "shadow\-utils 4\&.8" "Formats et conversions de fich"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -32,7 +32,7 @@ faillog \- journal des \('echecs de connexion
 .SH "DESCRIPTION"
 .PP
 /var/log/faillog
-maintient un compte des \('echecs de connexion et les limites pour chaque compte\&.
+maintains a count of login failures and the limits for each account\&.
 .PP
 Le fichier contient un nombre constant d\*(Aqenregistrements, tri\('es par identifiant d\*(Aqutilisateur num\('erique\&. Chaque enregistrement contient le nombre d\*(Aq\('echecs de connexion depuis la derni\(`ere connexion r\('eussie, le nombre maximum d\*(Aq\('echecs de connexion avant d\('esactivation du compte, la ligne sur laquelle a eu lieu le dernier \('echec de connexion, la date du dernier \('echec de connexion et la dur\('ee (en seconde) pendant laquelle le compte sera verrouill\('e apr\(`es un \('echec\&.
 .PP
@@ -43,11 +43,12 @@ La structure du fichier est la suivante\ \&:
 .\}
 .nf
 struct	faillog {
-	short   fail_cnt;      /* compteur des \('echecs */
-	short   fail_max;      /* nb max avant d\('esactivation */
-	char    fail_line[12]; /* ligne du dernier \('echec */
-	time_t  fail_time;     /* date du dernier \('echec */
-	long    fail_locktime;};
+	short   fail_cnt;
+	short   fail_max;
+	char    fail_line[12];
+	time_t  fail_time;
+	long    fail_locktime;
+};
 .fi
 .if n \{\
 .RE

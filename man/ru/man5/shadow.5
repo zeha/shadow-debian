@@ -2,12 +2,12 @@
 .\"     Title: shadow
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Форматы файлов
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "shadow" "5" "06/13/2019" "shadow\-utils 4\&.7" "Форматы файлов"
+.TH "shadow" "5" "12/01/2019" "shadow\-utils 4\&.8" "Форматы файлов"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,13 +31,12 @@
 shadow \- файл теневых паролей
 .SH "ОПИСАНИЕ"
 .PP
-Файл
 shadow
-содержит шифрованные пароли учётных записей пользователей и необязательную информацию об устаревании пароля\&.
+is a file which contains the password information for the system\*(Aqs accounts and optional aging information\&.
 .PP
 Этот файл должен быть недоступен обычному пользователю, если нужно обеспечить безопасность паролей\&.
 .PP
-Каждая строка файла содержит 9 полей, разделённых двоеточиями (\(Fo:\(Fc), расположенных в следующем порядке:
+Each line of this file contains 9 fields, separated by colons (\(Fo:\(Fc), in the following order:
 .PP
 \fBимя пользователя для входа в систему\fR
 .RS 4
@@ -46,16 +45,18 @@ shadow
 .PP
 \fBшифрованный пароль\fR
 .RS 4
-Подробней о пароле смотрите в справочной странице
-\fBcrypt\fR(3)\&.
-.sp
-Если поле пароля содержит строку, которая не удовлетворяет требованиям
-\fBcrypt\fR(3), например содержит ! или *, то пользователь не сможет использовать этот пароль unix для входа (но может войти в систему под другими паролями)\&.
-.sp
-Это поле может быть пустым, то есть для указанной учётной записи не требуется аутентификация по паролю\&. Однако, некоторые приложения, читающие файл
-/etc/shadow, могут вообще отказать в доступе, если поле пароля пусто\&.
+This field may be empty, in which case no passwords are required to authenticate as the specified login name\&. However, some applications which read the
+/etc/shadow
+file may decide not to permit any access at all if the password field is empty\&.
 .sp
 A password field which starts with an exclamation mark means that the password is locked\&. The remaining characters on the line represent the password field before the password was locked\&.
+.sp
+Refer to
+\fBcrypt\fR(3)
+for details on how this string is interpreted\&.
+.sp
+If the password field contains some string that is not a valid result of
+\fBcrypt\fR(3), for instance ! or *, the user will not be able to use a unix password to log in (but the user may log in the system by other means)\&.
 .RE
 .PP
 \fBдата последней смены пароля\fR

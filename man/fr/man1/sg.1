@@ -2,12 +2,12 @@
 .\"     Title: sg
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes utilisateur
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "SG" "1" "13/06/2019" "shadow\-utils 4\&.7" "Commandes utilisateur"
+.TH "SG" "1" "01/12/2019" "shadow\-utils 4\&.8" "Commandes utilisateur"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,35 +31,40 @@
 sg \- ex\('ecuter une commande avec un autre identifiant de groupe
 .SH "SYNOPSIS"
 .HP \w'\fBsg\fR\ 'u
-\fBsg\fR [\-] [groupe\ [\-c]\ commande]
+\fBsg\fR [\-] [group\ [\-c\ ]\ command]
 .SH "DESCRIPTION"
 .PP
-La commande
+The
 \fBsg\fR
-fonctionne de la m\(^eme mani\(`ere que
-\fBnewgrp\fR, mais prend une commande comme param\(`etre\&. Cette commande sera ex\('ecut\('ee avec un interpr\('eteur de commandes
-/bin/sh\&. Avec la plupart des interpr\('eteurs de commandes permettant d\*(Aqex\('ecuter
-\fBsg\fR, si la commande comporte plusieurs mots, il faut la placer entre des guillemets (\(Fo\ \&"\ \&\(Fc)\&. Une autre diff\('erence entre
+command works similar to
 \fBnewgrp\fR
-et
+but accepts a command\&. The command will be executed with the
+/bin/sh
+shell\&. With most shells you may run
 \fBsg\fR
-est que certains interpr\('eteurs de commandes traitent
+from, you need to enclose multi\-word commands in quotes\&. Another difference between
 \fBnewgrp\fR
-de fa\(,con particuli\(`ere, en se rempla\(,cant eux\-m\(^emes par une nouvelle instance d\*(Aqun interpr\('eteur que
+and
+\fBsg\fR
+is that some shells treat
 \fBnewgrp\fR
-cr\('ee\&. Ceci n\*(Aqest pas le cas de
-\fBsg\fR, ce qui permet de retrouver le groupe pr\('ec\('edent \(`a la sortie de
-\fBsg\fR\&.
+specially, replacing themselves with a new instance of a shell that
+\fBnewgrp\fR
+creates\&. This doesn\*(Aqt happen with
+\fBsg\fR, so upon exit from a
+\fBsg\fR
+command you are returned to your previous group ID\&.
 .SH "CONFIGURATION"
 .PP
-Les variables de configuration suivantes dans
+The following configuration variables in
 /etc/login\&.defs
-modifient le comportement de cet outil\ \&:
+change the behavior of this tool:
 .PP
-\fBSYSLOG_SG_ENAB\fR (bool\('een)
+\fBSYSLOG_SG_ENAB\fR (boolean)
 .RS 4
-Activer la journalisation \(Fo\ \&syslog\ \&\(Fc de l\*(Aqactivit\('e de
-\fBsg\fR\&.
+Enable "syslog" logging of
+\fBsg\fR
+activity\&.
 .RE
 .SH "FICHIERS"
 .PP
