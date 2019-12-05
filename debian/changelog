@@ -1,4 +1,4 @@
-shadow (1:4.7-3) UNRELEASED; urgency=medium
+shadow (1:4.8-1) UNRELEASED; urgency=medium
 
   [ Laurent Bigonville ]
   * Move the call to pam_motd before pam_selinux open
@@ -9,7 +9,11 @@ shadow (1:4.7-3) UNRELEASED; urgency=medium
   [ Yuriy M. Kaminskiy ]
   * Mark uidmap and login as Multi-Arch: foreign (Closes: #934473)
 
- -- Andreas Henriksson <andreas@fatal.se>  Thu, 05 Dec 2019 13:28:47 +0100
+  [ Andreas Henriksson ]
+  * New upstream release.
+    - man: generate translations using itstool instead of xml2po
+
+ -- Andreas Henriksson <andreas@fatal.se>  Thu, 05 Dec 2019 13:30:56 +0100
 
 shadow (1:4.7-2) unstable; urgency=medium
 
