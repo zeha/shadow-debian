@@ -1,3 +1,16 @@
+shadow (1:4.7-3) UNRELEASED; urgency=medium
+
+  [ Laurent Bigonville ]
+  * Move the call to pam_motd before pam_selinux open
+
+  [ Justin B Rye ]
+  * login: Update package description (Closes: #808301)
+
+  [ Yuriy M. Kaminskiy ]
+  * Mark uidmap and login as Multi-Arch: foreign (Closes: #934473)
+
+ -- Andreas Henriksson <andreas@fatal.se>  Thu, 05 Dec 2019 13:28:47 +0100
+
 shadow (1:4.7-2) unstable; urgency=medium
 
   [ Balint Reczey ]
