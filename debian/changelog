@@ -12,8 +12,13 @@ shadow (1:4.8-1) UNRELEASED; urgency=medium
   [ Andreas Henriksson ]
   * New upstream release.
     - man: generate translations using itstool instead of xml2po
+  * Replace gnome-doc-utils build-dep with itstool (Closes: #881889)
+  * Use explicit --without-su configure flag
+  * Refresh and massage patches to apply
+  * Cherry-pick upstream patch reverting bindir/sbindir
+  * Fix lintian warning useless-autoreconf-build-depends
 
- -- Andreas Henriksson <andreas@fatal.se>  Thu, 05 Dec 2019 13:30:56 +0100
+ -- Andreas Henriksson <andreas@fatal.se>  Thu, 05 Dec 2019 15:16:51 +0100
 
 shadow (1:4.7-2) unstable; urgency=medium
 
