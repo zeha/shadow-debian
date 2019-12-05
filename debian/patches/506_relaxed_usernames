@@ -17,15 +17,15 @@ Details:
 
 --- a/libmisc/chkname.c
 +++ b/libmisc/chkname.c
-@@ -48,6 +48,7 @@
+@@ -54,6 +54,7 @@
+ 		return true;
+ 	}
  
- static bool is_valid_name (const char *name)
- {
 +#if 0
  	/*
  	 * User/group names must match [a-z_][a-z0-9_-]*[$]
  	 */
-@@ -66,6 +67,26 @@
+@@ -73,6 +74,26 @@
  			return false;
  		}
  	}
@@ -54,7 +54,7 @@ Details:
  }
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
-@@ -651,12 +651,20 @@
+@@ -661,12 +661,20 @@
      </para>
  
      <para>
