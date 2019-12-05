@@ -2,12 +2,12 @@
 .\"     Title: chsh
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 用户命令
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "CHSH" "1" "2019-06-13" "shadow\-utils 4\&.7" "用户命令"
+.TH "CHSH" "1" "2019-12-01" "shadow\-utils 4\&.8" "用户命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -39,8 +39,9 @@ The
 command changes the user login shell\&. This determines the name of the user\*(Aqs initial login command\&. A normal user may only change the login shell for her own account; the superuser may change the login shell for any account\&.
 .SH "选项"
 .PP
+The options which apply to the
 \fBchsh\fR
-命令可以接受的选项有：
+command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -78,23 +79,24 @@ in
 is discouraged since accidentally changing to a restricted shell would prevent the user from ever changing her login shell back to its original value\&.
 .SH "配置文件"
 .PP
-在
+The following configuration variables in
 /etc/login\&.defs
-中有如下配置变量，可以用来更改此工具的行为：
+change the behavior of this tool:
 .PP
 \fBCHSH_AUTH\fR (boolean)
 .RS 4
-如果
-\fIyes\fR，\fBchsh\fR
-程序在做任何更改之前都会要求认证，除非是以超级用户身份运行的。
+If
+\fIyes\fR, the
+\fBchsh\fR
+program will require authentication before making any changes, unless run by the superuser\&.
 .RE
 .PP
 \fBLOGIN_STRING\fR (string)
 .RS 4
 此字符串用于提示输入密码。默认是 "Password: "，或者翻译了的结果(汉语中翻译为了\(lq密码：\(rq)。如果设置了此变量，提示不会被翻译。
 .sp
-如果字符串包含
-\fI%s\fR，将会被用户名替换。
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .SH "文件"
 .PP

@@ -2,12 +2,12 @@
 .\"     Title: lastlog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "LASTLOG" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "LASTLOG" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -35,24 +35,24 @@ lastlog \- riepiloga gli accessi pi\(`u recenti di tutti gli utenti o dell\*(Aqu
 .SH "DESCRIZIONE"
 .PP
 \fBlastlog\fR
-formatta e mostra il log degli ultimi accessi, contenuto nel file
-/var/log/lastlog\&. Le informazioni mostrate sono il
-\fInome utente\fR, la
-\fIporta\fR
-e la
-\fIdata dell\*(Aqultimo accesso\fR\&. Il comportamento predefinito (nessuna opzione specificata) \(`e di mostrare i record di ultimo accesso per tutti gli utenti, nell\*(Aqordine in cui compaiono in
+formats and prints the contents of the last login log
+/var/log/lastlog
+file\&. The
+\fIlogin\-name\fR,
+\fIport\fR, and
+\fIlast login time\fR
+will be printed\&. The default (no flags) causes lastlog entries to be printed, sorted by their order in
 /etc/passwd\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBlastlog\fR
-accetta le seguenti opzioni:
+command are:
 .PP
-\fB\-b\fR, \fB\-\-before\fR\ \&\fIGIORNI\fR
+\fB\-b\fR, \fB\-\-before\fR\ \&\fIDAYS\fR
 .RS 4
-Mostra solo i record di ultimo accesso pi\(`u vecchi di
-\fIGIORNI\fR
-giorni\&.
+Print only lastlog records older than
+\fIDAYS\fR\&.
 .RE
 .PP
 \fB\-C\fR, \fB\-\-clear\fR
@@ -69,10 +69,11 @@ Mostra un messaggio di aiuto ed esce\&.
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-S\fR, \fB\-\-set\fR
@@ -82,38 +83,41 @@ Set lastlog record of a user to the current time\&. This option can be used only
 (\fB\-\-user\fR))\&.
 .RE
 .PP
-\fB\-t\fR, \fB\-\-time\fR\ \&\fIGIORNI\fR
+\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAYS\fR
 .RS 4
-Mostra solo i record di ultimo accesso pi\(`u recenti di
-\fIGIORNI\fR\&.
+Print the lastlog records more recent than
+\fIDAYS\fR\&.
 .RE
 .PP
-\fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIINTERVALLO\fR
+\fB\-u\fR, \fB\-\-user\fR\ \&\fILOGIN\fR|\fIRANGE\fR
 .RS 4
 Mostra il record di ultimo accesso per l\*(Aqutente o gli utenti specificati da
 \fILOGIN\fR\&.
 .sp
-Gli utenti possono essere specificati utilizzando il loro nome oppure l\*(AqID numerico o tramite un
-\fIINTERVALLO\fR
-di utenti\&. Questo
-\fIINTERVALLO\fR
-di utenti ha tre forme: tra minimo e massimo (\fIUID_MIN\-UID_MAX\fR), fino ad un valore massimo (\fI\-UID_MAX\fR) o da un valore minimo (\fIUID_MIN\-\fR)\&.
+The users can be specified by a login name, a numerical user ID, or a
+\fIRANGE\fR
+of users\&. This
+\fIRANGE\fR
+of users can be specified with a min and max values (\fIUID_MIN\-UID_MAX\fR), a max value (\fI\-UID_MAX\fR), or a min value (\fIUID_MIN\-\fR)\&.
 .RE
 .PP
-Se l\*(Aqutente non ha mai effettuato accessi al sistema viene mostrato, al posto della porta e della data, il messaggio \(Fo\fI**Nessun accesso effettuato**\fR\(Fc\&.
+If the user has never logged in the message
+\fI** Never logged in**\fR
+will be displayed instead of the port and time\&.
 .PP
 Solo le registrazioni degli utenti correnti del sistema verranno mostrate\&. Ci potrebbero essere altre registrazioni per utenti cancellati in precedenza\&.
 .SH "NOTA"
 .PP
-Il file
+The
 lastlog
-\(`e un database che contiene informazioni sull\*(Aqultimo accesso di ogni utente\&. Non deve essere ruotato\&. Si tratta di un file \(Fosparse\(Fc, quindi la sua dimensione \(`e minore di quanto normalmente mostrato da \(Fo\fBls \-l\fR\(Fc (che potrebbe indicare una dimensione veramente grande se si hanno utenti con grandi UID in
-passwd)\&. Si pu\(`o vedere la dimensione effettiva con \(Fo\fBls \-s\fR\(Fc\&.
+file is a database which contains info on the last login of each user\&. You should not rotate it\&. It is a sparse file, so its size on the disk is usually much smaller than the one shown by "\fBls \-l\fR" (which can indicate a really big file if you have in
+passwd
+users with a high UID)\&. You can display its real size with "\fBls \-s\fR"\&.
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
 \fBLASTLOG_UID_MAX\fR (number)
 .RS 4

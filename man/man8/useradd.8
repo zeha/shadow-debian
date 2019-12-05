@@ -2,12 +2,12 @@
 .\"     Title: useradd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: English
 .\"
-.TH "USERADD" "8" "06/13/2019" "shadow\-utils 4\&.7" "System Management Commands"
+.TH "USERADD" "8" "12/01/2019" "shadow\-utils 4\&.8" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -56,6 +56,11 @@ By default, a group will also be created for the new user (see
 The options which apply to the
 \fBuseradd\fR
 command are:
+.PP
+\fB\-\-badname\fR\ \&
+.RS 4
+Allow names that do not conform to standards\&.
+.RE
 .PP
 \fB\-b\fR, \fB\-\-base\-dir\fR\ \&\fIBASE_DIR\fR
 .RS 4

@@ -2,12 +2,12 @@
 .\"     Title: shadow
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 文件格式和转化
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "SHADOW" "5" "2019-06-13" "shadow\-utils 4\&.7" "文件格式和转化"
+.TH "SHADOW" "5" "2019-12-01" "shadow\-utils 4\&.8" "文件格式和转化"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -32,11 +32,11 @@ shadow \- 影子化了的密码文件
 .SH "描述"
 .PP
 shadow
-是一个文件，它包含系统账户的密码信息和可选的年龄信息。
+is a file which contains the password information for the system\*(Aqs accounts and optional aging information\&.
 .PP
 如果没有维护好密码安全，此文件绝对不能让普通用户可读。
 .PP
-此文件的每行包括 9 个字段，使用半角冒号 (\(lq:\(rq) 分隔，顺序如下：
+Each line of this file contains 9 fields, separated by colons (\(lq:\(rq), in the following order:
 .PP
 \fB登录名\fR
 .RS 4
@@ -45,19 +45,18 @@ shadow
 .PP
 \fB加密了的密码\fR
 .RS 4
-请参考
-\fBcrypt\fR(3)
-来了解关于解析此字符串的细节信息。
-.sp
-如果密码字段包含一些不是
-\fBcrypt\fR(3)
-合法结果的字符，比如 ! 或 *，用户将无法使用 unix 密码登录(但是可以通过其它方法登录系统)。
-.sp
-此字段可以为空，此时认证为特定的登录名时，不要求密码。然而，一些读取
+This field may be empty, in which case no passwords are required to authenticate as the specified login name\&. However, some applications which read the
 /etc/shadow
-文件的应用程序，在密码字段为空时，可能决定禁止任何访问。
+file may decide not to permit any access at all if the password field is empty\&.
 .sp
 A password field which starts with an exclamation mark means that the password is locked\&. The remaining characters on the line represent the password field before the password was locked\&.
+.sp
+Refer to
+\fBcrypt\fR(3)
+for details on how this string is interpreted\&.
+.sp
+If the password field contains some string that is not a valid result of
+\fBcrypt\fR(3), for instance ! or *, the user will not be able to use a unix password to log in (but the user may log in the system by other means)\&.
 .RE
 .PP
 \fB最后一次更改密码的日期\fR

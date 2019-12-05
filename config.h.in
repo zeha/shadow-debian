@@ -517,6 +517,9 @@
 /* Define to 1 if your <sys/time.h> declares `struct tm'. */
 #undef TM_IN_SYS_TIME
 
+/* Define to allow the bcrypt password encryption algorithm */
+#undef USE_BCRYPT
+
 /* Define to support flushing of nscd caches */
 #undef USE_NSCD
 
@@ -574,6 +577,9 @@
 
 /* Build shadow with SELinux support */
 #undef WITH_SELINUX
+
+/* Build with su */
+#undef WITH_SU
 
 /* Build shadow with tcb support (incomplete) */
 #undef WITH_TCB

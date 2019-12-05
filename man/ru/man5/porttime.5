@@ -2,12 +2,12 @@
 .\"     Title: porttime
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Форматы файлов
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "porttime" "5" "06/13/2019" "shadow\-utils 4\&.7" "Форматы файлов"
+.TH "porttime" "5" "12/01/2019" "shadow\-utils 4\&.8" "Форматы файлов"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,44 +31,42 @@
 porttime \- файл с временами доступа к портам
 .SH "ОПИСАНИЕ"
 .PP
-Файл
 \fIporttime\fR
-содержит список устройств tty, имена пользователей и разрешённое время входа\&.
+contains a list of tty devices, user names, and permitted login times\&.
 .PP
 Каждая запись состоит из трёх полей, разделённых двоеточиями\&. В первом поле содержится список устройств tty (перечисленных через запятую) или звёздочка, указывающая, что все устройства tty попадают под правило этой записи\&. Во втором поле содержится список имён пользователей (перечисленных через запятую) или звёздочка, указывающая, что все имена пользователей попадают под правило этой записи\&. В третьем поле содержится список (через запятую) допустимого времени работы\&.
 .PP
-Каждая запись времени доступа состоит из нуля или более дней недели, обозначенных как
+Each access time entry consists of zero or more days of the week, abbreviated
 \fISu\fR,
 \fIMo\fR,
 \fITu\fR,
 \fIWe\fR,
 \fITh\fR,
-\fIFr\fR
-и
-\fISa\fR, а также временем начала и конца, записанного через дефис\&. Сокращение
+\fIFr\fR, and
+\fISa\fR, followed by a pair of times separated by a hyphen\&. The abbreviation
 \fIWk\fR
-можно использовать для обозначения периода с понедельника по пятницу, а
+may be used to represent Monday thru Friday, and
 \fIAl\fR
-обозначает каждый день\&. Если день не задан, то предполагается
+may be used to indicate every day\&. If no days are given,
 \fIAl\fR
-в качестве значения по умолчанию\&.
+is assumed\&.
 .SH "ПРИМЕРЫ"
 .PP
-Следующая запись разрешает доступ пользователю
+The following entry allows access to user
 \fBjfh\fR
-с любого порта по будням с 9:00 до 17:00\&.
+on every port during weekdays from 9am to 5pm\&.
 .PP
 *:jfh:Wk0900\-1700
 .PP
-Следующие записи разрешают доступ только пользователям
+The following entries allow access only to the users
 \fIroot\fR
-и
+and
 \fIoper\fR
-с
+on
 /dev/console
-в любое время\&. Это показывает, что файл
+at any time\&. This illustrates how the
 /etc/porttime
-обрабатывается в порядке появления записей в файле\&. Любой другой пользователь попадёт под правило второй записи, которая не разрешает доступ в любое время\&.
+file is an ordered list of access times\&. Any other user would match the second entry which does not permit access at any time\&.
 .sp
 .if n \{\
 .RS 4
@@ -82,9 +80,9 @@ porttime \- файл с временами доступа к портам
 .RE
 .\}
 .PP
-Следующая запись разрешает доступ пользователю
+The following entry allows access for the user
 \fIgames\fR
-с любого порта в нерабочие часы\&.
+on any port during non\-working hours\&.
 .PP
 *:games:Wk1700\-0900,SaSu0000\-2400
 .SH "ФАЙЛЫ"

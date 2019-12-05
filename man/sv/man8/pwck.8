@@ -2,12 +2,12 @@
 .\"     Title: pwck
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13-06-2019
+.\"      Date: 01-12-2019
 .\"    Manual: Systemhanteringskommandon
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Swedish
 .\"
-.TH "PWCK" "8" "13-06-2019" "shadow\-utils 4\&.7" "Systemhanteringskommandon"
+.TH "PWCK" "8" "01-12-2019" "shadow\-utils 4\&.8" "Systemhanteringskommandon"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -189,9 +189,14 @@ and
 \fB\-s\fR
 options cannot be combined\&.
 .PP
-Flaggorna som g\(:aller f\(:or kommandot
+The options which apply to the
 \fBpwck\fR
-\(:ar:
+command are:
+.PP
+\fB\-\-badname\fR\ \&
+.RS 4
+Allow names that do not conform to standards\&.
+.RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -205,9 +210,9 @@ Report errors only\&. The warnings which do not require any action from the user
 .PP
 \fB\-r\fR, \fB\-\-read\-only\fR
 .RS 4
-Starta kommandot
+Execute the
 \fBpwck\fR
-i skrivskyddat l\(:age\&.
+command in read\-only mode\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
@@ -221,11 +226,11 @@ directory\&.
 .PP
 \fB\-s\fR, \fB\-\-sort\fR
 .RS 4
-Sorterar poster i
+Sort entries in
 /etc/passwd
-och
+and
 /etc/shadow
-efter UID\&.
+by UID\&.
 .RE
 .PP
 By default,
@@ -276,38 +281,38 @@ S\(:aker anv\(:andarkontoinformation\&.
 .RE
 .SH "AVSLUTNINGSV\(:ARDEN"
 .PP
-Kommandot
+The
 \fBpwck\fR
-avslutas med f\(:oljande v\(:arden:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-lyckad
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-ogiltig kommandosyntax
+invalid command syntax
 .RE
 .PP
 \fI2\fR
 .RS 4
-en eller flera felaktiga l\(:osenordsposter
+one or more bad password entries
 .RE
 .PP
 \fI3\fR
 .RS 4
-kan inte \(:oppna l\(:osenordsfiler
+can\*(Aqt open password files
 .RE
 .PP
 \fI4\fR
 .RS 4
-kan inte l\(oasa l\(:osenordsfiler
+can\*(Aqt lock password files
 .RE
 .PP
 \fI5\fR
 .RS 4
-kan inte uppdatera l\(:osenordsfiler
+can\*(Aqt update password files
 .RE
 .PP
 \fI6\fR

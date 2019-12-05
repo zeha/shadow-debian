@@ -2,12 +2,12 @@
 .\"     Title: chgpasswd
 .\"    Author: Thomas K\(/loczko <kloczek@pld.org.pl>
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Команды управления системой
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "chgpasswd" "8" "06/13/2019" "shadow\-utils 4\&.7" "Команды управления системой"
+.TH "chgpasswd" "8" "12/01/2019" "shadow\-utils 4\&.8" "Команды управления системой"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,13 +34,13 @@ chgpasswd \- обновляет пароли групп в пакетном ре
 \fBchgpasswd\fR [\fIпараметры\fR]
 .SH "ОПИСАНИЕ"
 .PP
-Программа
+The
 \fBchgpasswd\fR
-читает список пар \(Foгруппа пароль\(Fc из стандартного входного потока и обновляет информацию о существующих группах\&. Каждая строка имеет вид:
+command reads a list of group name and password pairs from standard input and uses this information to update a set of existing groups\&. Each line is of the format:
 .PP
-\fIимя_группы\fR:\fIпароль\fR
+\fIgroup_name\fR:\fIpassword\fR
 .PP
-По умолчанию, передаваемый пароль должен быть в виде обычного текста и шифруется командой
+By default the supplied password must be in clear\-text, and is encrypted by
 \fBchgpasswd\fR\&.
 .PP
 The default encryption algorithm can be defined for the system with the
@@ -55,8 +55,9 @@ options\&.
 Данная команда предназначена для работы в крупных системных средах, где за один раз заводится несколько учётных записей\&.
 .SH "ПАРАМЕТРЫ"
 .PP
-Параметры команды
-\fBchgpasswd\fR:
+The options which apply to the
+\fBchgpasswd\fR
+command are:
 .PP
 \fB\-c\fR, \fB\-\-crypt\-method\fR
 .RS 4
@@ -80,12 +81,13 @@ options\&.
 Использовать алгоритм шифрования MD5 вместо DES, если пароли передаются не шифрованными\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIКАТ_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Выполнить изменения в каталоге
-\fIКАТ_CHROOT\fR
-и использовать файлы настройки из каталога
-\fIКАТ_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-sha\-rounds\fR
@@ -98,7 +100,7 @@ options\&.
 .sp
 Вы можете использовать этот параметр только при методе шифрования SHA256 или SHA512\&.
 .sp
-По умолчанию, количество раундов определяется переменными SHA_CRYPT_MIN_ROUNDS и SHA_CRYPT_MAX_ROUNDS из
+By default, the number of rounds is defined by the SHA_CRYPT_MIN_ROUNDS and SHA_CRYPT_MAX_ROUNDS variables in
 /etc/login\&.defs\&.
 .RE
 .SH "ПРЕДОСТЕРЕЖЕНИЯ"
@@ -108,27 +110,29 @@ options\&.
 Вы должны проверить, что пароль и метод шифрования соответствует политике системных паролей\&.
 .SH "НАСТРОЙКА"
 .PP
-На работу этого инструмента влияют следующие переменные настройки из
-/etc/login\&.defs:
+The following configuration variables in
+/etc/login\&.defs
+change the behavior of this tool:
 .PP
-\fBENCRYPT_METHOD\fR (строка)
+\fBENCRYPT_METHOD\fR (string)
 .RS 4
 Задаёт системный алгоритм шифрования по умолчанию для шифрования паролей (используется, если алгоритм не указан в командной строке)\&.
 .sp
-Возможны следующие значения:
+It can take one of these values:
 \fIDES\fR
-(по умолчанию),
+(default),
 \fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
 .sp
-Замечание: этот параметр переопределяет переменную
-\fBMD5_CRYPT_ENAB\fR\&.
+Note: this parameter overrides the
+\fBMD5_CRYPT_ENAB\fR
+variable\&.
 .RE
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (число)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Максимальное количество членов в записи о группе\&. При достижения максимума заводится новая запись группы (строка) в
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(с тем же именем, паролем и тем же GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Значение по умолчанию равно 0, означающее, что ограничения на количество членов в группе нет\&.
 .sp
@@ -139,29 +143,30 @@ options\&.
 Замечание: разделение групп поддерживается не всеми инструментами (даже в наборе инструментов Shadow)\&. Вы не должны использовать эту переменную, если вам действительно это ненужно\&.
 .RE
 .PP
-\fBMD5_CRYPT_ENAB\fR (логический)
+\fBMD5_CRYPT_ENAB\fR (boolean)
 .RS 4
-Обозначает, что пароль должен быть зашифрован по алгоритму на основе MD5\&. Если значение равно
-\fIyes\fR, то новые пароли будут зашифрованы по алгоритму на основе MD5, совместимому с используемым в новых версиях FreeBSD\&. Он поддерживает пароли неограниченной длины и имеет более длинную строку соли\&. Установите в
-\fIno\fR, если вам нужно копировать шифрованные пароли в другие системы, которые не поддерживают новый алгоритм\&. По умолчанию
+Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
+\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
+\fIno\fR
+if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
 \fIno\fR\&.
 .sp
-Эта переменная переопределяется переменной
+This variable is superseded by the
 \fBENCRYPT_METHOD\fR
-или любым параметром командной строки, который задаёт алгоритм шифрования\&.
+variable or by any command line option used to configure the encryption algorithm\&.
 .sp
-Эта переменная устарела; используйте
+This variable is deprecated\&. You should use
 \fBENCRYPT_METHOD\fR\&.
 .RE
 .PP
-\fBSHA_CRYPT_MIN_ROUNDS\fR (число), \fBSHA_CRYPT_MAX_ROUNDS\fR (число)
+\fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)
 .RS 4
-Если значение
+When
 \fBENCRYPT_METHOD\fR
-равно
+is set to
 \fISHA256\fR
-или
-\fISHA512\fR, эта переменная определяет количество раундов SHA, используемых алгоритмом шифрования по умолчанию (если количество раундов не задано в командной строке)\&.
+or
+\fISHA512\fR, this defines the number of SHA rounds used by the encryption algorithm by default (when the number of rounds is not specified on the command line)\&.
 .sp
 Увеличение количества раундов повышает сложность подбора пароля простым перебором\&. Но заметим, что при этом для аутентификации пользователей требуется большее количество процессорных ресурсов\&.
 .sp
@@ -169,16 +174,16 @@ options\&.
 .sp
 Значения должны лежать в диапазоне 1000\-999999999\&.
 .sp
-Если задано какое\-то одно значение \(em
+If only one of the
 \fBSHA_CRYPT_MIN_ROUNDS\fR
-или
+or
 \fBSHA_CRYPT_MAX_ROUNDS\fR
-\(em то будет использовано это значение\&.
+values is set, then this value will be used\&.
 .sp
-Если
+If
 \fBSHA_CRYPT_MIN_ROUNDS\fR
 >
-\fBSHA_CRYPT_MAX_ROUNDS\fR, то используется большее значение\&.
+\fBSHA_CRYPT_MAX_ROUNDS\fR, the highest value will be used\&.
 .RE
 .SH "ФАЙЛЫ"
 .PP

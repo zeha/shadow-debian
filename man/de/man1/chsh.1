@@ -2,12 +2,12 @@
 .\"     Title: chsh
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Dienstprogramme f\(:ur Benutzer
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "CHSH" "1" "13.06.2019" "shadow\-utils 4\&.7" "Dienstprogramme f\(:ur Benutzer"
+.TH "CHSH" "1" "01.12.2019" "shadow\-utils 4\&.8" "Dienstprogramme f\(:ur Benutzer"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,26 +34,27 @@ chsh \- \(:andert die Anmelde\-Shell
 \fBchsh\fR [\fIOptionen\fR] [\fIANMELDENAME\fR]
 .SH "BESCHREIBUNG"
 .PP
-Der Befehl
+The
 \fBchsh\fR
-\(:andert die Anmelde\-Shell eines Benutzers\&. Er legt den Befehl fest, der bei der Anmeldung ausgef\(:uhrt wird\&. Ein normaler Benutzer kann nur die Anmelde\-Shell seines eigenen Kontos \(:andern, w\(:ahrend Root dies f\(:ur alle Konten darf\&.
+command changes the user login shell\&. This determines the name of the user\*(Aqs initial login command\&. A normal user may only change the login shell for her own account; the superuser may change the login shell for any account\&.
 .SH "OPTIONEN"
 .PP
-Die Optionen, die vom Befehl
+The options which apply to the
 \fBchsh\fR
-unterst\(:utzt werden, sind:
+command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
 zeigt die Hilfe an und beendet das Programm
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_VERZ\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-f\(:uhrt die Ver\(:anderungen in dem Verzeichnis
-\fICHROOT_VERZ\fR
-durch und verwendet die Konfigurationsdateien aus dem Verzeichnis
-\fICHROOT_VERZ\fR
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-shell\fR\ \&\fISHELL\fR
@@ -61,43 +62,41 @@ durch und verwendet die Konfigurationsdateien aus dem Verzeichnis
 Der Name der neuen Anmelde\-Shell des Benutzers\&. Falls dieses Feld leer gelassen wird, verwendet das System die Standard\-Anmelde\-Shell\&.
 .RE
 .PP
-Wenn die Option
+If the
 \fB\-s\fR
-nicht ausgew\(:ahlt ist, wird
+option is not selected,
 \fBchsh\fR
-im interaktiven Modus betrieben\&. Dabei wird der Benutzer mit der aktuellen Anmelde\-Shell zur Eingabe einer neuen aufgefordert\&. Durch Eingabe eines Wertes wird die Shell ge\(:andert, w\(:ahrend sie bei einer leeren Zeile beibehalten wird\&. Die aktuelle Shell wird zwischen einem Paar von
+operates in an interactive fashion, prompting the user with the current login shell\&. Enter the new value to change the shell, or leave the line blank to use the current one\&. The current shell is displayed between a pair of
 \fI[ ]\fR
-angezeigt\&.
+marks\&.
 .SH "ANMERKUNGEN"
 .PP
-Die einzige Beschr\(:ankung f\(:ur die Anmelde\-Shell ist, dass der Name des Befehls in der Datei
-/etc/shells
-enthalten sein muss\&. Root darf allerdings jeden beliebigen Befehl vergeben\&. Bei Konten, denen eine beschr\(:ankte Anmelde\-Shell zugewiesen ist, ist es nicht m\(:oglich, die Anmelde\-Shell zu \(:andern\&. Daher ist es nicht ratsam,
+The only restriction placed on the login shell is that the command name must be listed in
+/etc/shells, unless the invoker is the superuser, and then any value may be added\&. An account with a restricted login shell may not change her login shell\&. For this reason, placing
 /bin/rsh
 in
 /etc/shells
-einzutragen, da ein Benutzer nicht zu seiner urspr\(:unglichen Anmelde\-Shell zur\(:uckwechseln kann, falls er versehentlich eine beschr\(:ankte Shell als Anmelde\-Shell ausw\(:ahlt\&.
+is discouraged since accidentally changing to a restricted shell would prevent the user from ever changing her login shell back to its original value\&.
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
-\fBCHSH_AUTH\fR (boolesch)
+\fBCHSH_AUTH\fR (boolean)
 .RS 4
-Falls
-\fIyes\fR, ben\(:otigt das Programm
+If
+\fIyes\fR, the
 \fBchsh\fR
-eine Authentifizierung, bevor es \(:Anderungen vornimmt, sofern es nicht von Root ausgef\(:uhrt wird\&.
+program will require authentication before making any changes, unless run by the superuser\&.
 .RE
 .PP
-\fBLOGIN_STRING\fR (Zeichenkette)
+\fBLOGIN_STRING\fR (string)
 .RS 4
 Diese Zeichenkette wird bei der Eingabeaufforderung des Passworts (Prompt) verwendet\&. Standardm\(:a\(ssig wird \(FcPassword: \(Fo oder eine \(:Ubersetzung davon benutzt\&. Wenn Sie diese Variable definieren, wird die Eingabeaufforderung nicht \(:ubersetzt\&.
 .sp
-Wenn die Zeichenkette ein
-\fI%s\fR
-enth\(:alt, wird dies durch den Benutzernamen ersetzt\&.
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .SH "DATEIEN"
 .PP

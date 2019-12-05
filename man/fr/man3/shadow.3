@@ -2,12 +2,12 @@
 .\"     Title: shadow
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Appels de biblioth\(`eque
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "SHADOW" "3" "13/06/2019" "shadow\-utils 4\&.7" "Appels de biblioth\(`eque"
+.TH "SHADOW" "3" "01/12/2019" "shadow\-utils 4\&.8" "Appels de biblioth\(`eque"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -59,23 +59,25 @@ shadow, getspnam \- routines d\*(Aqutilisation des mots de passe cach\('es
 .SH "DESCRIPTION"
 .PP
 \fIshadow\fR
-manipule le contenu du fichier des mots de passe cach\('es,
-/etc/shadow\&. La structure d\('efinie dans le fichier inclus est\ \&:
+manipulates the contents of the shadow password file,
+/etc/shadow\&. The structure in the
+\fI#include\fR
+file is:
 .sp
 .if n \{\
 .RS 4
 .\}
 .nf
 struct spwd {
-      char		*sp_namp; /* nom de connexion de l\*(Aqutilisateur */
-      char		*sp_pwdp; /* mot de passe chiffr\('e */
-      long int		sp_lstchg; /* dernier changement de mot de passe */
-      long int		sp_min; /* jours avant de pouvoir changer de mot de passe */
-      long int		sp_max; /* jours avant l\*(Aqobligation de changer de mot de passe */
-      long int		sp_warn; /* jours d\*(Aqavertissement avant la fin de validit\('e */
-      long int		sp_inact; /* jours avant que le compte soit inactif */
-      long int		sp_expire; /* date de fin de validit\('e du compte */
-      unsigned long int	sp_flag; /* r\('eserv\('e pour une utilisation future */
+      char		*sp_namp; /* user login name */
+      char		*sp_pwdp; /* encrypted password */
+      long int		sp_lstchg; /* last password change */
+      long int		sp_min; /* days until change allowed\&. */
+      long int		sp_max; /* days before change required */
+      long int		sp_warn; /* days warning for expiration */
+      long int		sp_inact; /* days before account inactive */
+      long int		sp_expire; /* date when account expires */
+      unsigned long int	sp_flag; /* reserved for future use */
 }
     
 .fi
@@ -185,49 +187,49 @@ sp_flag \- r\('eserv\('e pour une utilisation future
 .RE
 .SH "DESCRIPTION"
 .PP
-\fIGetspent\fR,
+\fIgetspent\fR,
 \fIgetspname\fR,
-\fIfgetspent\fR, et
+\fIfgetspent\fR, and
 \fIsgetspent\fR
-renvoient tous un pointeur vers une structure
+each return a pointer to a
 \fIstruct spwd\fR\&.
-\fIGetspent\fR
-renvoie l\*(Aqentr\('ee suivante du fichier, et
+\fIgetspent\fR
+returns the next entry from the file, and
 \fIfgetspent\fR
-renvoie l\*(Aqentr\('ee suivante du flux qui est consid\('er\('e comme \('etant un fichier au format correct\&.
-\fISgetspent\fR
-renvoie un pointeur vers une structure
+returns the next entry from the given stream, which is assumed to be a file of the proper format\&.
+\fIsgetspent\fR
+returns a pointer to a
 \fIstruct spwd\fR
-en utilisant la cha\(^ine de caract\(`ere fournie en entr\('ee\&.
-\fIGetspnam\fR
-cherche \(`a partir de la position courante une entr\('ee correspondant \(`a
-\fInom\fR
-dans le fichier fourni en entr\('ee\&.
+using the provided string as input\&.
+\fIgetspnam\fR
+searches from the current position in the file for an entry matching
+\fIname\fR\&.
 .PP
-\fISetspent\fR
-et
+\fIsetspent\fR
+and
 \fIendspent\fR
-peuvent \(^etre utilis\('es pour d\('ebuter et terminer l\*(Aqacc\(`es au fichier de mots de passe cach\('es\&.
+may be used to begin and end, respectively, access to the shadow password file\&.
 .PP
-Les fonctions
+The
 \fIlckpwdf\fR
-et
+and
 \fIulckpwdf\fR
-doivent \(^etre utilis\('ees pour garantir un acc\(`es exclusif au fichier
-/etc/shadow\&.
-\fILckpwdf\fR
-essaie de placer un verrou avec
-\fIpw_lock\fR
-pendant 15 secondes\&. Il essaie ensuite de placer un second verrou en utilisant
-\fIspw_lock\fR
-pendant le reste de ces 15 secondes\&. Si un de ces verrous ne peut \(^etre plac\('e,
+routines should be used to insure exclusive access to the
+/etc/shadow
+file\&.
 \fIlckpwdf\fR
-renvoie \-1\&. Quand les deux verrous peuvent \(^etre plac\('es, la valeur 0 est renvoy\('ee\&.
+attempts to acquire a lock using
+\fIpw_lock\fR
+for up to 15 seconds\&. It continues by attempting to acquire a second lock using
+\fIspw_lock\fR
+for the remainder of the initial 15 seconds\&. Should either attempt fail after a total of 15 seconds,
+\fIlckpwdf\fR
+returns \-1\&. When both locks are acquired 0 is returned\&.
 .SH "DIAGNOSTICS"
 .PP
-Les fonctions renvoient NULL si plus aucune entr\('ee n\*(Aqest disponible ou si une erreur est survenue lors du traitement\&. Les fonctions dont la valeur de retour est un
+Routines return NULL if no more entries are available or if an error occurs during processing\&. Routines which have
 \fIint\fR
-renvoient 0 en cas de succ\(`es et \-1 en cas d\*(Aq\('echec\&.
+as the return value return 0 for success and \-1 for failure\&.
 .SH "AVERTISSEMENTS"
 .PP
 Ces fonctions peuvent n\*(Aq\(^etre utilis\('ees que par le superutilisateur car l\*(Aqacc\(`es au fichier de mots de passe cach\('es est restreint\&.

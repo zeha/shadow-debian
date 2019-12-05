@@ -2,12 +2,12 @@
 .\"     Title: sg
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi utente
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "SG" "1" "13/06/2019" "shadow\-utils 4\&.7" "Comandi utente"
+.TH "SG" "1" "01/12/2019" "shadow\-utils 4\&.8" "Comandi utente"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,37 +31,40 @@
 sg \- esegue un comando con un diverso ID di gruppo
 .SH "SINOSSI"
 .HP \w'\fBsg\fR\ 'u
-\fBsg\fR [\-] [comando\ [\-c]\ group]
+\fBsg\fR [\-] [group\ [\-c\ ]\ command]
 .SH "DESCRIZIONE"
 .PP
-Il comando
+The
 \fBsg\fR
-funziona in maniera analoga a
-\fBnewgrp\fR, ma accetta un comando che viene eseguito con la shell
-/bin/sh\&. La maggior parte delle shell che permettono l\*(Aquso di
-\fBsg\fR
-richiede che i comandi composti da pi\(`u parole siano inclusi tra apici\&. Un\*(Aqaltra differenza tra
+command works similar to
 \fBnewgrp\fR
-e
+but accepts a command\&. The command will be executed with the
+/bin/sh
+shell\&. With most shells you may run
 \fBsg\fR
-\(`e che alcune shell trattano
+from, you need to enclose multi\-word commands in quotes\&. Another difference between
 \fBnewgrp\fR
-in maniera speciale, sostituendo se stesse con la shell creata da
-\fBnewgrp\fR\&. Questo non accade con
-\fBsg\fR, per cui all\*(Aquscita del comando
+and
 \fBsg\fR
-si ritorna al precedente ID di gruppo\&.
+is that some shells treat
+\fBnewgrp\fR
+specially, replacing themselves with a new instance of a shell that
+\fBnewgrp\fR
+creates\&. This doesn\*(Aqt happen with
+\fBsg\fR, so upon exit from a
+\fBsg\fR
+command you are returned to your previous group ID\&.
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
-\fBSYSLOG_SG_ENAB\fR (booleano)
+\fBSYSLOG_SG_ENAB\fR (boolean)
 .RS 4
-Abilita il tracciamento dell\*(Aqattivit\(`a di
+Enable "syslog" logging of
 \fBsg\fR
-su \(Fosyslog\(Fc\&.
+activity\&.
 .RE
 .SH "FILE"
 .PP

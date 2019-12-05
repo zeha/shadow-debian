@@ -2,12 +2,12 @@
 .\"     Title: gshadow
 .\"    Author: Nicolas Fran\(,cois <nicolas.francois@centraliens.net>
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 文件格式和转化
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "GSHADOW" "5" "2019-06-13" "shadow\-utils 4\&.7" "文件格式和转化"
+.TH "GSHADOW" "5" "2019-12-01" "shadow\-utils 4\&.8" "文件格式和转化"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -32,7 +32,7 @@ gshadow \- 影子化了的组文件
 .SH "描述"
 .PP
 /etc/gshadow
-包含影子化了的组账户信息。
+contains the shadowed information for group accounts\&.
 .PP
 如果没有维护好密码安全，此文件绝对不能让普通用户可读。
 .PP
@@ -45,9 +45,9 @@ gshadow \- 影子化了的组文件
 .PP
 \fB加密了的密码\fR
 .RS 4
-请参考
+Refer to
 \fBcrypt\fR(3)
-来了解关于解析此字符串的细节信息。
+for details on how this string is interpreted\&.
 .sp
 If the password field contains some string that is not a valid result of
 \fBcrypt\fR(3), for instance ! or *, users will not be able to use a unix password to access the group (but group members do not need the password)\&.
@@ -59,9 +59,8 @@ The password is used when a user who is not a member of the group wants to gain 
 .sp
 A password field which starts with an exclamation mark means that the password is locked\&. The remaining characters on the line represent the password field before the password was locked\&.
 .sp
-此密码取代
-/etc/group
-中指定的任何密码。
+This password supersedes any password specified in
+/etc/group\&.
 .RE
 .PP
 \fB管理员\fR

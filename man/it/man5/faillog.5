@@ -2,12 +2,12 @@
 .\"     Title: faillog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Formati di file e conversioni
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "FAILLOG" "5" "13/06/2019" "shadow\-utils 4\&.7" "Formati di file e conversioni"
+.TH "FAILLOG" "5" "01/12/2019" "shadow\-utils 4\&.8" "Formati di file e conversioni"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -32,7 +32,7 @@ faillog \- file di log degli accessi falliti
 .SH "DESCRIZIONE"
 .PP
 /var/log/faillog
-mantiene un contatore di accessi falliti e dei vari limiti per ogni account\&.
+maintains a count of login failures and the limits for each account\&.
 .PP
 Questo file \(`e composto da record di lunghezza fissa, indicizzati dal valore numerico di UID\&. Ciascun record contiene il conteggio degli accessi falliti a partire dall\*(Aqultimo login corretto, il numero massimo di tentativi permessi prima che l\*(Aqaccount venga disabilitato, il terminale sul quale l\*(Aqultimo tentativo fallito \(`e avvenuto, la data in cui \(`e avvenuto, e infine il periodo (in secondi) durante il quale l\*(Aqaccount verr\(`a bloccato a seguito di un fallimento\&.
 .PP

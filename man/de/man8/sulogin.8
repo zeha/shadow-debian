@@ -2,12 +2,12 @@
 .\"     Title: sulogin
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Befehle zur Systemverwaltung
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "SULOGIN" "8" "13.06.2019" "shadow\-utils 4\&.7" "Befehle zur Systemverwaltung"
+.TH "SULOGIN" "8" "01.12.2019" "shadow\-utils 4\&.8" "Befehle zur Systemverwaltung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -47,7 +47,8 @@ has an entry for a single user login\&.
 .PP
 The user is prompted
 .PP
-Type control\-d to proceed with normal startup, (or give root password for system maintenance):
+Type control\-d to proceed with normal startup,
+(or give root password for system maintenance):
 .PP
 Input and output will be performed with the standard file descriptors unless the optional device name argument is provided\&.
 .PP
@@ -75,29 +76,27 @@ should execute the sulogin command in single user mode\&.
 As complete an environment as possible is created\&. However, various devices may be unmounted or uninitialized and many of the user commands may be unavailable or nonfunctional as a result\&.
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
-\fBENV_HZ\fR (Zeichenkette)
+\fBENV_HZ\fR (string)
 .RS 4
-Wenn vergeben, wird damit die Umgebungsvariable HZ definiert, wenn sich ein Benutzer anmeldet\&. Dem Wert muss ein
-\fIHZ=\fR
-vorangestellt werden\&. Ein \(:ublicher Wert bei Linux ist
+If set, it will be used to define the HZ environment variable when a user login\&. The value must be preceded by
+\fIHZ=\fR\&. A common value on Linux is
 \fIHZ=100\fR\&.
 .RE
 .PP
-\fBENV_TZ\fR (Zeichenkette)
+\fBENV_TZ\fR (string)
 .RS 4
-Wenn gesetzt, wird damit die Umgebungsvariable TZ definiert, wenn sich ein Benutzer anmeldet\&. Der Wert kann der Name der Zeitzone sein, dem
+If set, it will be used to define the TZ environment variable when a user login\&. The value can be the name of a timezone preceded by
 \fITZ=\fR
-vorausgeht (zum Beispiel
-\fITZ=CST6CDT\fR), oder der vollst\(:andige Pfad der Datei, welche die Konfiguration der Zeitzone enth\(:alt (zum Beispiel
+(for example
+\fITZ=CST6CDT\fR), or the full path to the file containing the timezone specification (for example
 /etc/tzname)\&.
 .sp
-Wenn ein vollst\(:andiger Pfadname angegeben wird, die Datei aber nicht existiert oder nicht lesbar ist, wird
-\fITZ=CST6CDT\fR
-verwendet\&.
+If a full path is specified but the file does not exist or cannot be read, the default is to use
+\fITZ=CST6CDT\fR\&.
 .RE
 .SH "DATEIEN"
 .PP

@@ -2,12 +2,12 @@
 .\"     Title: groupdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Kommandoer for systemh\(oandtering
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Danish
 .\"
-.TH "GROUPDEL" "8" "13/06/2019" "shadow\-utils 4\&.7" "Kommandoer for systemh\(oandterin"
+.TH "GROUPDEL" "8" "01/12/2019" "shadow\-utils 4\&.8" "Kommandoer for systemh\(oandterin"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -40,9 +40,9 @@ command modifies the system account files, deleting all entries that refer to
 \fIGROUP\fR\&. The named group must exist\&.
 .SH "TILVALG"
 .PP
-Tilvalgene som g\(aelder for kommandoen
+The options which apply to the
 \fBgroupdel\fR
-er:
+command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -51,10 +51,11 @@ Vis hj\(aelpeteksten og afslut\&.
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Brug \(aendringer i mappen
+Apply changes in the
 \fICHROOT_DIR\fR
-og brug konfigurationsfilerne fra mappen
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-P\fR, \fB\-\-prefix\fR\ \&\fIPREFIX_DIR\fR
@@ -72,9 +73,9 @@ De kan ikke fjerne den prim\(aere gruppe for en eksisterende bruger\&. Du skal f
 Du skal manuelt kontrollere alle filsystemer for at sikre dig, at ingen filer fortsat er ejet af denne gruppe\&.
 .SH "KONFIGURATION"
 .PP
-De f\(/olgende konfigurationsvariabler i
+The following configuration variables in
 /etc/login\&.defs
-\(aendrer opf\(/orelsen for dette v\(aerkt\(/oj:
+change the behavior of this tool:
 .PP
 \fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
@@ -103,9 +104,9 @@ Information om sikret gruppekonto\&.
 .RE
 .SH "EXIT VALUES"
 .PP
-Kommandoen
+The
 \fBgroupdel\fR
-findes med de f\(/olgende v\(aerdier:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
@@ -119,12 +120,12 @@ invalid command syntax
 .PP
 \fI6\fR
 .RS 4
-angivet gruppe findes ikke
+specified group doesn\*(Aqt exist
 .RE
 .PP
 \fI8\fR
 .RS 4
-Kan ikke fjerne brugers prim\(aere gruppe
+can\*(Aqt remove user\*(Aqs primary group
 .RE
 .PP
 \fI10\fR

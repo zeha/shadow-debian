@@ -2,12 +2,12 @@
 .\"     Title: grpck
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 系统管理命令
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "GRPCK" "8" "2019-06-13" "shadow\-utils 4\&.7" "系统管理命令"
+.TH "GRPCK" "8" "2019-12-01" "shadow\-utils 4\&.8" "系统管理命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -73,8 +73,8 @@ have the proper format and contain valid data\&. The user is prompted to delete 
 .sp -1
 .IP \(bu 2.3
 .\}
-有效的组标识符
-(仅 /etc/group)
+a valid group identifier
+(/etc/group only)
 .RE
 .sp
 .RS 4
@@ -85,9 +85,8 @@ have the proper format and contain valid data\&. The user is prompted to delete 
 .sp -1
 .IP \(bu 2.3
 .\}
-有效的成员和
-管理员
-列表。
+a valid list of members
+and administrators
 .RE
 .sp
 .RS 4
@@ -119,13 +118,15 @@ are not able to alter corrupted or duplicated entries\&.
 should be used in those circumstances to remove the offending entries\&.
 .SH "选项"
 .PP
+The
 \fB\-r\fR
-和
+and
 \fB\-s\fR
-选项不能联合使用。
+options cannot be combined\&.
 .PP
+The options which apply to the
 \fBgrpck\fR
-可以接受的选项有：
+command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -152,9 +153,10 @@ directory\&.
 .PP
 \fB\-s\fR, \fB\-\-sort\fR
 .RS 4
-根据 GID 在
-/etc/group和 /etc/gshadow
-中进行排序。
+Sort entries in
+/etc/group
+and /etc/gshadow
+by GID\&.
 .RE
 .PP
 By default,
@@ -166,15 +168,15 @@ and /etc/gshadow\&. The user may select alternate files with the
 and \fIshadow\fR parameters\&.
 .SH "配置文件"
 .PP
-在
+The following configuration variables in
 /etc/login\&.defs
-中有如下配置变量，可以用来更改此工具的行为：
+change the behavior of this tool:
 .PP
 \fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-每个组条目的最大成员数。达到最大值时，在
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-开始一个新条目(行)(使用同样的名称，同样的密码，同样的 GID)。
+(with the same name, same password, and same GID)\&.
 .sp
 默认值是 0，意味着组中的成员数没有限制。
 .sp
@@ -202,42 +204,44 @@ and \fIshadow\fR parameters\&.
 .RE
 .SH "退出值"
 .PP
+The
 \fBgrpck\fR
-可以返回如下值：
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-成功
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-无效的命令语法
+invalid command syntax
 .RE
 .PP
 \fI2\fR
 .RS 4
-一个或多个坏掉的组条目
+one or more bad group entries
 .RE
 .PP
 \fI3\fR
 .RS 4
-无法打开组文件
+can\*(Aqt open group files
 .RE
 .PP
 \fI4\fR
 .RS 4
-无法锁定组文件
+can\*(Aqt lock group files
 .RE
 .PP
 \fI5\fR
 .RS 4
-无法更新组文件
+can\*(Aqt update group files
 .RE
 .SH "参见"
 .PP
 \fBgroup\fR(5),
 \fBgroupmod\fR(8),
-\fBgshadow\fR(5),\fBpasswd\fR(5),
+\fBgshadow\fR(5),
+\fBpasswd\fR(5),
 \fBpwck\fR(8),
 \fBshadow\fR(5)\&.

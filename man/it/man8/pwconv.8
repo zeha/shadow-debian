@@ -2,12 +2,12 @@
 .\"     Title: pwconv
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "PWCONV" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "PWCONV" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -40,81 +40,82 @@ pwconv, pwunconv, grpconv, grpunconv \- convertono a e da password e gruppi shad
 \fBgrpunconv\fR [\fIopzioni\fR]
 .SH "DESCRIZIONE"
 .PP
+The
 \fBpwconv\fR
-crea
+command creates
 \fIshadow\fR
-da
+from
 \fIpasswd\fR
-e da un eventuale preesistente
+and an optionally existing
 \fIshadow\fR\&.
 .PP
+The
 \fBpwunconv\fR
-crea
+command creates
 \fIpasswd\fR
-da
+from
 \fIpasswd\fR
-e
+and
 \fIshadow\fR
-e poi cancella
+and then removes
 \fIshadow\fR\&.
 .PP
+The
 \fBgrpconv\fR
-crea
+command creates
 \fIgshadow\fR
-da
+from
 \fIgroup\fR
-e da un eventuale preesistente
+and an optionally existing
 \fIgshadow\fR\&.
 .PP
+The
 \fBgrpunconv\fR
-crea
+command creates
 \fIgroup\fR
-da
+from
 \fIgroup\fR
-e
+and
 \fIgshadow\fR
-e quindi rimuove
+and then removes
 \fIgshadow\fR\&.
 .PP
-Questi quattro programmi agiscono tutti sui file normali e oscurati (shadow) delle password e dei gruppi:
+These four programs all operate on the normal and shadow password and group files:
 /etc/passwd,
 /etc/group,
-/etc/shadow
-e
+/etc/shadow, and
 /etc/gshadow\&.
 .PP
-Ciascun programma, prima della conversione, acquisisce i lock necessari\&.
+Each program acquires the necessary locks before conversion\&.
 \fBpwconv\fR
-e
+and
 \fBgrpconv\fR
-sono simili\&. Per prima cosa vengono rimosse le voci nel file shadow che non esistono nel file principale\&. Quindi vengono aggiornate le voci oscurate che non hanno \(Fox\(Fc come password nel file principale\&. Vengono aggiunte le eventuali voci oscurate mancanti\&. Infine, le password nel file principale vengono sostituite con \(Fox\(Fc\&. Questi programmi possono essere usati per le conversioni iniziali cos\(`i come per aggiornare il file oscurato se il file principale viene modificato a mano\&.
+are similar\&. First, entries in the shadowed file which don\*(Aqt exist in the main file are removed\&. Then, shadowed entries which don\*(Aqt have `x\*(Aq as the password in the main file are updated\&. Any missing shadowed entries are added\&. Finally, passwords in the main file are replaced with `x\*(Aq\&. These programs can be used for initial conversion as well to update the shadowed file if the main file is edited by hand\&.
 .PP
 \fBpwconv\fR
-user\(`a i valori
+will use the values of
 \fIPASS_MIN_DAYS\fR,
-\fIPASS_MAX_DAYS\fR
-e
+\fIPASS_MAX_DAYS\fR, and
 \fIPASS_WARN_AGE\fR
-da
+from
 /etc/login\&.defs
-al momento dell\*(Aqaggiunta di nuove voci a
+when adding new entries to
 /etc/shadow\&.
 .PP
-Analogamente,
+Likewise
 \fBpwunconv\fR
-e
+and
 \fBgrpunconv\fR
-sono simili\&. Le password nel file principale vengono aggiornate dal file shadow\&. Voci che esistono nel file principale ma non nel file shadow vengono lasciate stare\&. Infine, viene rimosso il file shadow\&. Alcune informazioni sull\*(Aqinvecchiamento delle password vengono perse da
-\fBpwunconv\fR\&. Convertir\(`a solo quello che potr\(`a\&.
+are similar\&. Passwords in the main file are updated from the shadowed file\&. Entries which exist in the main file but not in the shadowed file are left alone\&. Finally, the shadowed file is removed\&. Some password aging information is lost by
+\fBpwunconv\fR\&. It will convert what it can\&.
 .SH "OPZIONI"
 .PP
-Le opzioni che si possono applicare ai comandi
+The options which apply to the
 \fBpwconv\fR,
 \fBpwunconv\fR,
-\fBgrpconv\fR
-e
+\fBgrpconv\fR, and
 \fBgrpunconv\fR
-sono:
+commands are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -123,32 +124,33 @@ Mostra un messaggio di aiuto ed esce\&.
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .SH "ERRORI"
 .PP
-Errori nel file delle password o dei gruppi (come elementi non validi o duplicati) possono causare dei cicli infiniti in questi programmi, oppure degli errori non prevedibili\&. Eseguire
+Errors in the password or group files (such as invalid or duplicate entries) may cause these programs to loop forever or fail in other strange ways\&. Please run
 \fBpwck\fR
-e
+and
 \fBgrpck\fR
-per correggere ogni eventuale errore prima di convertire da o verso password o gruppi shadow\&.
+to correct any such errors before converting to or from shadow passwords or groups\&.
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variable in
 /etc/login\&.defs
-influenzano il comportamento di
+changes the behavior of
 \fBgrpconv\fR
-e
+and
 \fBgrpunconv\fR:
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (numero)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Numero massimo di membri per gruppo\&. Quando viene raggiunto il massimo, viene creata una nuova riga per il gruppo nel file
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(con lo stesso nome, stessa password e stesso GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Il valore predefinito \(`e 0, che non pone nessun limite al numero di membri per gruppo\&.
 .sp
@@ -159,22 +161,22 @@ Se si deve impostare questo limite, si pu\(`o usare 25\&.
 Nota: la divisione dei gruppi potrebbe non essere supportata da ogni strumento (anche all\*(Aqinterno del pacchetto Shadow)\&. Non si dovrebbe utilizzare questa variabile a meno di esserci forzati\&.
 .RE
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-influenzano il comportamento di
+change the behavior of
 \fBpwconv\fR:
 .PP
-\fBPASS_MAX_DAYS\fR (numerico)
+\fBPASS_MAX_DAYS\fR (number)
 .RS 4
 Il numero massimo di giorni che una password pu\(`o essere utilizzata\&. Se la password \(`e pi\(`u vecchia verr\(`a imposto il suo cambiamento\&. Se non specificato viene assunto \-1 (che disabilita questo controllo)\&.
 .RE
 .PP
-\fBPASS_MIN_DAYS\fR (numerico)
+\fBPASS_MIN_DAYS\fR (number)
 .RS 4
 Il numero minimo di giorni tra due cambiamenti di password\&. Ogni tentativo di cambiare la password prima di questo periodo verr\(`a rifiutato\&. Se non specificato viene assunto \-1 (che disabilita questo controllo)\&.
 .RE
 .PP
-\fBPASS_WARN_AGE\fR (numerico)
+\fBPASS_WARN_AGE\fR (number)
 .RS 4
 Il numero di giorni per i quali un utente va avvisato che la sua password sta per scadere\&. Se zero l\*(Aqutente viene avvisato solo alla scadenza\&. Un valore negativo indica che non si deve avvisare mai\&. Se non specificato allora non c\*(Aq\(`e nessun avviso\&.
 .RE

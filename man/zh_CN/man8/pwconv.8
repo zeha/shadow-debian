@@ -2,12 +2,12 @@
 .\"     Title: pwconv
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 系统管理命令
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "PWCONV" "8" "2019-06-13" "shadow\-utils 4\&.7" "系统管理命令"
+.TH "PWCONV" "8" "2019-12-01" "shadow\-utils 4\&.8" "系统管理命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -40,76 +40,82 @@ pwconv, pwunconv, grpconv, grpunconv \- 在影子密码和组以及其它直接�
 \fBgrpunconv\fR [\fI选项\fR]
 .SH "描述"
 .PP
+The
 \fBpwconv\fR
-命令使用
-\fIpasswd\fR
-以及可选并已经存在的
+command creates
 \fIshadow\fR
-来创建
-\fIshadow\fR。
+from
+\fIpasswd\fR
+and an optionally existing
+\fIshadow\fR\&.
 .PP
+The
 \fBpwunconv\fR
-命令使用
+command creates
 \fIpasswd\fR
-和
+from
+\fIpasswd\fR
+and
 \fIshadow\fR
-来创建
-\fIpasswd\fR，然后移除
-\fIshadow\fR。
+and then removes
+\fIshadow\fR\&.
 .PP
+The
 \fBgrpconv\fR
-从
-\fIgroup\fR
-和可能存在的
+command creates
 \fIgshadow\fR
-创建
-\fIgshadow\fR。
+from
+\fIgroup\fR
+and an optionally existing
+\fIgshadow\fR\&.
 .PP
+The
 \fBgrpunconv\fR
-命令从
+command creates
 \fIgroup\fR
-和
+from
+\fIgroup\fR
+and
 \fIgshadow\fR
-创建
-\fIgroup\fR，然后移除
-\fIgshadow\fR。
+and then removes
+\fIgshadow\fR\&.
 .PP
-这四个程序都可以操作普通或影子密码和组文件：/etc/passwd,
+These four programs all operate on the normal and shadow password and group files:
+/etc/passwd,
 /etc/group,
-/etc/shadow
-和
-/etc/gshadow。
+/etc/shadow, and
+/etc/gshadow\&.
 .PP
-转换前，每个程序都会获取需要的锁。\fBpwconv\fR
-和
+Each program acquires the necessary locks before conversion\&.
+\fBpwconv\fR
+and
 \fBgrpconv\fR
-也类似。首先删除，存在于在影子文件中，但在主文件中却没有的条目；然后，更新在主文件中不使用\(lqx\(rq作为密码的影子条目，会添加所有缺失的条目；最后，将主文件中的密码替换为\(lqx\(rq。这两个工具可以用于初始转换以及根据手动编辑的主文件更新影子文件。
+are similar\&. First, entries in the shadowed file which don\*(Aqt exist in the main file are removed\&. Then, shadowed entries which don\*(Aqt have `x\*(Aq as the password in the main file are updated\&. Any missing shadowed entries are added\&. Finally, passwords in the main file are replaced with `x\*(Aq\&. These programs can be used for initial conversion as well to update the shadowed file if the main file is edited by hand\&.
 .PP
 \fBpwconv\fR
-向
-/etc/shadow
-添加条目时，将使用/etc/login\&.defs
-中的
+will use the values of
 \fIPASS_MIN_DAYS\fR,
-\fIPASS_MAX_DAYS\fR
-和
+\fIPASS_MAX_DAYS\fR, and
 \fIPASS_WARN_AGE\fR
-值。
+from
+/etc/login\&.defs
+when adding new entries to
+/etc/shadow\&.
 .PP
+Likewise
 \fBpwunconv\fR
-和
+and
 \fBgrpunconv\fR
-与此类似。主文件中的密码会根据影子文件更新。在主文件中存在，但不在影子文件中的条目单独留下。最后，移除影子文件。一些密码年龄信息会因为
-\fBpwunconv\fR
-而丢失。它只转换它可以转换的。
+are similar\&. Passwords in the main file are updated from the shadowed file\&. Entries which exist in the main file but not in the shadowed file are left alone\&. Finally, the shadowed file is removed\&. Some password aging information is lost by
+\fBpwunconv\fR\&. It will convert what it can\&.
 .SH "选项"
 .PP
+The options which apply to the
 \fBpwconv\fR,
 \fBpwunconv\fR,
-\fBgrpconv\fR
-和
+\fBgrpconv\fR, and
 \fBgrpunconv\fR
-命令可以接受的选项有：
+commands are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -126,25 +132,25 @@ directory\&.
 .RE
 .SH "缺陷"
 .PP
-在 passwd 或 group 文件中有错误(比如，有重复条目)可能会造成这些程序死循环或者以奇怪的方式失败。在转换自，或转换到影子密码或组文件前，请运行
+Errors in the password or group files (such as invalid or duplicate entries) may cause these programs to loop forever or fail in other strange ways\&. Please run
 \fBpwck\fR
-和
+and
 \fBgrpck\fR
-来修正此类错误。
+to correct any such errors before converting to or from shadow passwords or groups\&.
 .SH "配置文件"
 .PP
+The following configuration variable in
 /etc/login\&.defs
-中的如下配置变量改变
+changes the behavior of
 \fBgrpconv\fR
-和
-\fBgrpunconv\fR
-的行为：
+and
+\fBgrpunconv\fR:
 .PP
 \fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-每个组条目的最大成员数。达到最大值时，在
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-开始一个新条目(行)(使用同样的名称，同样的密码，同样的 GID)。
+(with the same name, same password, and same GID)\&.
 .sp
 默认值是 0，意味着组中的成员数没有限制。
 .sp
@@ -155,10 +161,10 @@ directory\&.
 注意：分割组可能不受所有工具的支持(甚至在 Shadow 工具集中)。您不应该使用这个变量，除非真的需要。
 .RE
 .PP
+The following configuration variables in
 /etc/login\&.defs
-中的如下配置变量改变
-\fBpwconv\fR
-的行为：
+change the behavior of
+\fBpwconv\fR:
 .PP
 \fBPASS_MAX_DAYS\fR (number)
 .RS 4

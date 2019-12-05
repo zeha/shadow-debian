@@ -2,12 +2,12 @@
 .\"     Title: userdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "USERDEL" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "USERDEL" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,30 +34,30 @@ userdel \- rimuove l\*(Aqaccount di un utente ed i file relativi
 \fBuserdel\fR [opzioni] \fILOGIN\fR
 .SH "DESCRIZIONE"
 .PP
-Il comando
+The
 \fBuserdel\fR
-modifica i file di account del sistema, rimuovendo tutte le voci che si riferiscono al nome utente
-\fILOGIN\fR\&. L\*(Aqutente indicato deve esistere\&.
+command modifies the system account files, deleting all entries that refer to the user name
+\fILOGIN\fR\&. The named user must exist\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBuserdel\fR
-accetta le seguenti opzioni:
+command are:
 .PP
 \fB\-f\fR, \fB\-\-force\fR
 .RS 4
-Questa opzione forza la cancellazione di un account utente anche se l\*(Aqutente \(`e ancora collegato al sistema\&. Inoltre forza
+This option forces the removal of the user account, even if the user is still logged in\&. It also forces
 \fBuserdel\fR
-a rimuovere la directory home dell\*(Aqutente e la casella di posta anche se un altro utente usa la stessa directory home o se la casella di posta non \(`e di propriet\(`a dell\*(Aqutente specificato\&. Se
+to remove the user\*(Aqs home directory and mail spool, even if another user uses the same home directory or if the mail spool is not owned by the specified user\&. If
 \fBUSERGROUPS_ENAB\fR
-\(`e impostato a
+is defined to
 \fIyes\fR
 in
 /etc/login\&.defs
-e se esiste un gruppo con lo stesso nome dell\*(Aqutente cancellato, allora il gruppo stesso viene cancellato anche se risulta il gruppo primario di un altro utente\&.
+and if a group exists with the same name as the deleted user, then this group will be removed, even if it is still the primary group of another user\&.
 .sp
-\fINota:\fR
-questa opzione \(`e pericolosa e pu\(`o lasciare il sistema in uno stato incoerente\&.
+\fINote:\fR
+This option is dangerous and may leave your system in an inconsistent state\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -69,18 +69,20 @@ Mostra un messaggio di aiuto ed esce\&.
 .RS 4
 I file nella home directory dell\*(Aqutente verranno rimossi insieme alla home directory stessa e alla casella di posta dell\*(Aqutente\&. I file collocati in altri file system dovranno essere cercati e rimossi manualmente\&.
 .sp
-La directory di spool per la posta \(`e definita dalla variabile
+The mail spool is defined by the
 \fBMAIL_DIR\fR
-nel file
-login\&.defs\&.
+variable in the
+login\&.defs
+file\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-P\fR, \fB\-\-prefix\fR\ \&\fIPREFIX_DIR\fR
@@ -98,43 +100,42 @@ Rimuove tutti gli utenti SELinux assegnati al login utente\&.
 .RE
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
-\fBMAIL_DIR\fR (testo)
+\fBMAIL_DIR\fR (string)
 .RS 4
 La directory di spool per la posta\&. Questa \(`e necessaria per manipolare la casella di posta quando il corrispondente account utente viene modificato o cancellato\&. Se non \(`e specificata viene utilizzato un valore impostato al momento della compilazione\&.
 .RE
 .PP
-\fBMAIL_FILE\fR (testo)
+\fBMAIL_FILE\fR (string)
 .RS 4
 Imposta la posizione delle caselle di posta degli utenti relative alla loro directory home\&.
 .RE
 .PP
-Le variabili
+The
 \fBMAIL_DIR\fR
-e
+and
 \fBMAIL_FILE\fR
-vengono utilizzate da
+variables are used by
 \fBuseradd\fR,
-\fBusermod\fR
-e
+\fBusermod\fR, and
 \fBuserdel\fR
-per creare, spostare e cancellare le caselle di posta dell\*(Aqutente\&.
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-Se
+If
 \fBMAIL_CHECK_ENAB\fR
-\(`e impostata a
-\fIyes\fR
-allora sono anche utilizzate per impostare la variabile d\*(Aqambiente
-\fBMAIL\fR\&.
+is set to
+\fIyes\fR, they are also used to define the
+\fBMAIL\fR
+environment variable\&.
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (numero)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Numero massimo di membri per gruppo\&. Quando viene raggiunto il massimo, viene creata una nuova riga per il gruppo nel file
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(con lo stesso nome, stessa password e stesso GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Il valore predefinito \(`e 0, che non pone nessun limite al numero di membri per gruppo\&.
 .sp
@@ -145,13 +146,13 @@ Se si deve impostare questo limite, si pu\(`o usare 25\&.
 Nota: la divisione dei gruppi potrebbe non essere supportata da ogni strumento (anche all\*(Aqinterno del pacchetto Shadow)\&. Non si dovrebbe utilizzare questa variabile a meno di esserci forzati\&.
 .RE
 .PP
-\fBUSERDEL_CMD\fR (testo)
+\fBUSERDEL_CMD\fR (string)
 .RS 4
 Se definito, questo comando viene eseguito quando si cancella un utente\&. Dovrebbe rimuovere tutti i compiti di stampa/cron/at di propriet\(`a dell\*(Aqutente da cancellare (passato come primo argomento)\&.
 .sp
 Il codice d\*(Aquscita restituito dallo script non \(`e preso in considerazione\&.
 .sp
-Ecco uno script di esempio che rimuove i job dell\*(Aqutente, sia di cron che at che di stampa:
+Here is an example script, which removes the user\*(Aqs cron, at and print jobs:
 .sp
 .if n \{\
 .RS 4
@@ -159,43 +160,44 @@ Ecco uno script di esempio che rimuove i job dell\*(Aqutente, sia di cron che at
 .nf
 #! /bin/sh
 
-# Verifica la presenza dell\*(Aqargomento obbligatorio
+# Check for the required argument\&.
 if [ $# != 1 ]; then
-   echo "Uso: $0 username"
-   exit 1
+	echo "Usage: $0 username"
+	exit 1
 fi
 
-# Rimuove i compiti di cron
+# Remove cron jobs\&.
 crontab \-r \-u $1
 
-# Rimuove i compiti di at
-# Nota che verranno rimossi tutti i compiti di propriet\(`a dello stesso UID,
-# anche se condiviso con un altro nome utente\&.
+# Remove at jobs\&.
+# Note that it will remove any jobs owned by the same UID,
+# even if it was shared by a different username\&.
 AT_SPOOL_DIR=/var/spool/cron/atjobs
 find $AT_SPOOL_DIR \-name "[^\&.]*" \-type f \-user $1 \-delete \e;
 
-# Rimuove le stampe
+# Remove print jobs\&.
 lprm $1
 
-# Finito\&.
+# All done\&.
 exit 0
-    
+      
 .fi
 .if n \{\
 .RE
 .\}
+.sp
 .RE
 .PP
-\fBUSERGROUPS_ENAB\fR (booleano)
+\fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
 Abilita l\*(Aqimpostazione dei bit di gruppo di umask in modo che siano gli stessi dei bit del proprietario (esempio: 022 \-> 002, 077 \-> 007) per utenti non root a condizione che uid e gid siano identici e che il nome utente sia lo stesso del gruppo primario\&.
 .sp
-Se impostato a
+If set to
 \fIyes\fR,
 \fBuserdel\fR
-canceller\(`a il gruppo dell\*(Aqutente se non contiene altri membri, e
+will remove the user\*(Aqs group if it contains no more members, and
 \fBuseradd\fR
-creer\(`a automaticamente un gruppo con lo stesso nome dell\*(Aqutente\&.
+will create by default a group with the name of the user\&.
 .RE
 .SH "FILE"
 .PP
@@ -230,67 +232,67 @@ Per user subordinate user IDs\&.
 .RE
 .SH "VALORI RESTITUITI"
 .PP
-Il comando
+The
 \fBuserdel\fR
-esce con i seguenti valori:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-successo
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-impossibile aggiornare il file delle password
+can\*(Aqt update password file
 .RE
 .PP
 \fI2\fR
 .RS 4
-sintassi del comando errata
+invalid command syntax
 .RE
 .PP
 \fI6\fR
 .RS 4
-l\*(Aqutente specificato non esiste
+specified user doesn\*(Aqt exist
 .RE
 .PP
 \fI8\fR
 .RS 4
-utente attualmente connesso al sistema
+user currently logged in
 .RE
 .PP
 \fI10\fR
 .RS 4
-non \(`e possibile aggiornare il file group
+can\*(Aqt update group file
 .RE
 .PP
 \fI12\fR
 .RS 4
-non \(`e possibile cancellare la directory home
+can\*(Aqt remove home directory
 .RE
 .SH "AVVISI/CAVEAT"
 .PP
 \fBuserdel\fR
-non permetter\(`a la cancellazione di un account se ci sono in esecuzione processi dell\*(Aqaccount stesso\&. In quel caso si deve prima terminare quei processi o bloccare la password o l\*(Aqaccount, e cancellare l\*(Aqaccount successivamente\&. L\*(Aqopzione
+will not allow you to remove an account if there are running processes which belong to this account\&. In that case, you may have to kill those processes or lock the user\*(Aqs password or account and remove the account later\&. The
 \fB\-f\fR
-forza la cancellazione dell\*(Aqaccount\&.
+option can force the deletion of this account\&.
 .PP
 Occorre controllare manualmente tutti i file system per assicurarsi che non rimanga nessun file di propriet\(`a di questo utente\&.
 .PP
 Non \(`e possibile rimuovere nessun attributo NIS su un client NIS\&. Questo deve essere fatto sul server NIS\&.
 .PP
-Se
+If
 \fBUSERGROUPS_ENAB\fR
-\(`e impostato a
+is defined to
 \fIyes\fR
 in
 /etc/login\&.defs,
 \fBuserdel\fR
-canceller\(`a il gruppo che ha lo stesso nome dell\*(Aqutente\&. Per evitare incoerenze tra i database di passwd e group,
+will delete the group with the same name as the user\&. To avoid inconsistencies in the passwd and group databases,
 \fBuserdel\fR
-verificher\(`a che questo gruppo non sia utilizzato come gruppo primario da altri utenti, e nel caso emetter\(`a un avviso senza cancellare il gruppo\&. L\*(Aqopzione
+will check that this group is not used as a primary group for another user, and will just warn without deleting the group otherwise\&. The
 \fB\-f\fR
-forza la cancellazione di questo gruppo\&.
+option can force the deletion of this group\&.
 .SH "VEDERE ANCHE"
 .PP
 \fBchfn\fR(1),

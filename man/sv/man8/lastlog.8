@@ -2,12 +2,12 @@
 .\"     Title: lastlog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13-06-2019
+.\"      Date: 01-12-2019
 .\"    Manual: Systemhanteringskommandon
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Swedish
 .\"
-.TH "LASTLOG" "8" "13-06-2019" "shadow\-utils 4\&.7" "Systemhanteringskommandon"
+.TH "LASTLOG" "8" "01-12-2019" "shadow\-utils 4\&.8" "Systemhanteringskommandon"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -45,11 +45,11 @@ will be printed\&. The default (no flags) causes lastlog entries to be printed, 
 /etc/passwd\&.
 .SH "FLAGGOR"
 .PP
-Flaggorna som g\(:aller f\(:or kommandot
+The options which apply to the
 \fBlastlog\fR
-\(:ar:
+command are:
 .PP
-\fB\-b\fR, \fB\-\-before\fR\ \&\fIDAGAR\fR
+\fB\-b\fR, \fB\-\-before\fR\ \&\fIDAYS\fR
 .RS 4
 Print only lastlog records older than
 \fIDAYS\fR\&.
@@ -83,7 +83,7 @@ Set lastlog record of a user to the current time\&. This option can be used only
 (\fB\-\-user\fR))\&.
 .RE
 .PP
-\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAGAR\fR
+\fB\-t\fR, \fB\-\-time\fR\ \&\fIDAYS\fR
 .RS 4
 Print the lastlog records more recent than
 \fIDAYS\fR\&.

@@ -2,12 +2,12 @@
 .\"     Title: gshadow
 .\"    Author: Nicolas Fran\(,cois <nicolas.francois@centraliens.net>
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Dateiformate und konvertierung
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "GSHADOW" "5" "13.06.2019" "shadow\-utils 4\&.7" "Dateiformate und konvertierung"
+.TH "GSHADOW" "5" "01.12.2019" "shadow\-utils 4\&.8" "Dateiformate und konvertierung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,9 +31,8 @@
 gshadow \- Shadow\-Datei f\(:ur Gruppen
 .SH "BESCHREIBUNG"
 .PP
-In
 /etc/gshadow
-befinden sich die Informationen f\(:ur das Shadow\-Gruppen\-System\&.
+contains the shadowed information for group accounts\&.
 .PP
 Um die Sicherheit der Passw\(:orter zu gew\(:ahrleisten, darf diese Datei nicht f\(:ur normale Benutzer lesbar sein\&.
 .PP
@@ -46,13 +45,12 @@ Es muss sich um einen g\(:ultigen, auf dem System vorhandenen Gruppennamen hande
 .PP
 \fBverschl\(:usseltes Passwort\fR
 .RS 4
-Sie sollten in
+Refer to
 \fBcrypt\fR(3)
-nachsehen, wenn Sie mehr \(:uber die Bedeutung dieser Zeichenkette wissen wollen\&.
+for details on how this string is interpreted\&.
 .sp
-Wenn das Passwortfeld eine Zeichenkette enth\(:alt, die kein zul\(:assiges Ergebnis von
-\fBcrypt\fR(3)
-ist, z\&.B\&. ! oder *, k\(:onnen Benutzer nicht mit einem Unix\-Passwort Zugang zu der Gruppe erhalten, wobei Gruppenmitglieder kein Passwort ben\(:otigen\&.
+If the password field contains some string that is not a valid result of
+\fBcrypt\fR(3), for instance ! or *, users will not be able to use a unix password to access the group (but group members do not need the password)\&.
 .sp
 The password is used when a user who is not a member of the group wants to gain the permissions of this group (see
 \fBnewgrp\fR(1))\&.
@@ -61,9 +59,8 @@ Dieses Feld kann leer bleiben\&. Dies hat zur Folge, dass nur Gruppenmitglieder 
 .sp
 A password field which starts with an exclamation mark means that the password is locked\&. The remaining characters on the line represent the password field before the password was locked\&.
 .sp
-Dieses Passwort geht den in
-/etc/group
-definierten Passw\(:ortern vor\&.
+This password supersedes any password specified in
+/etc/group\&.
 .RE
 .PP
 \fBGruppenverwalter\fR
@@ -81,9 +78,8 @@ Es muss sich dabei um eine durch Kommas getrennte Liste von Benutzernamen handel
 .sp
 Mitglieder haben Zugang zu der Gruppe, ohne eine Passwort eingeben zu m\(:ussen\&.
 .sp
-Sie sollten die gleiche Benutzerliste wie in
-/etc/group
-verwenden\&.
+You should use the same list of users as in
+/etc/group\&.
 .RE
 .SH "DATEIEN"
 .PP

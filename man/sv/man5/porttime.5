@@ -2,12 +2,12 @@
 .\"     Title: porttime
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13-06-2019
+.\"      Date: 01-12-2019
 .\"    Manual: Filformat och konversioner
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Swedish
 .\"
-.TH "PORTTIME" "5" "13-06-2019" "shadow\-utils 4\&.7" "Filformat och konversioner"
+.TH "PORTTIME" "5" "01-12-2019" "shadow\-utils 4\&.8" "Filformat och konversioner"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -32,7 +32,7 @@ porttime \- port access time file
 .SH "BESKRIVNING"
 .PP
 \fIporttime\fR
-inneh\(oaller en lista av tty\-enheter, anv\(:andarnamn och till\(oatna inloggningstider\&.
+contains a list of tty devices, user names, and permitted login times\&.
 .PP
 Each entry consists of three colon separated fields\&. The first field is a comma separated list of tty devices, or an asterisk to indicate that all tty devices are matched by this entry\&. The second field is a comma separated list of user names, or an asterisk to indicated that all user names are matched by this entry\&. The third field is a comma separated list of permitted access times\&.
 .PP
@@ -52,21 +52,21 @@ may be used to indicate every day\&. If no days are given,
 is assumed\&.
 .SH "EXEMPEL"
 .PP
-F\(:oljande post till\(oater \(oatkomst f\(:or anv\(:andaren
+The following entry allows access to user
 \fBjfh\fR
-p\(oa varje port under veckodagar fr\(oan 09\&.00 till 17\&.00\&.
+on every port during weekdays from 9am to 5pm\&.
 .PP
 *:jfh:Wk0900\-1700
 .PP
-De f\(:oljande posterna till\(oater \(oatkomst endast till anv\(:andarna
+The following entries allow access only to the users
 \fIroot\fR
-och
+and
 \fIoper\fR
-p\(oa
+on
 /dev/console
-n\(:ar som helst\&. Detta illustrerar hur filen
+at any time\&. This illustrates how the
 /etc/porttime
-\(:ar en ordnad lista f\(:or \(oatkomsttider\&. Alla andra anv\(:andare skulle matcha den andra poster, vilken inte till\(oater n\(oagon \(oatkomst oavsett tid\&.
+file is an ordered list of access times\&. Any other user would match the second entry which does not permit access at any time\&.
 .sp
 .if n \{\
 .RS 4
@@ -80,9 +80,9 @@ n\(:ar som helst\&. Detta illustrerar hur filen
 .RE
 .\}
 .PP
-F\(:olajnde post till\(oater \(oatkomst f\(:or anv\(:andaren
+The following entry allows access for the user
 \fIgames\fR
-p\(oa valfri port men inte under arbetstid\&.
+on any port during non\-working hours\&.
 .PP
 *:games:Wk1700\-0900,SaSu0000\-2400
 .SH "FILER"

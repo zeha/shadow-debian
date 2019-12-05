@@ -2,12 +2,12 @@
 .\"     Title: groupadd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13-06-2019
+.\"      Date: 01-12-2019
 .\"    Manual: Systemhanteringskommandon
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Swedish
 .\"
-.TH "GROUPADD" "8" "13-06-2019" "shadow\-utils 4\&.7" "Systemhanteringskommandon"
+.TH "GROUPADD" "8" "01-12-2019" "shadow\-utils 4\&.8" "Systemhanteringskommandon"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -39,9 +39,9 @@ The
 command creates a new group account using the values specified on the command line plus the default values from the system\&. The new group will be entered into the system files as needed\&.
 .SH "FLAGGOR"
 .PP
-Flaggorna som g\(:aller f\(:or kommandot
+The options which apply to the
 \fBgroupadd\fR
-\(:ar:
+command are:
 .PP
 \fB\-f\fR, \fB\-\-force\fR
 .RS 4
@@ -71,21 +71,21 @@ description\&.
 Visa hj\(:alpmeddelande och avsluta\&.
 .RE
 .PP
-\fB\-K\fR, \fB\-\-key\fR\ \&\fINYCKEL\fR=\fIV\(:ARDE\fR
+\fB\-K\fR, \fB\-\-key\fR\ \&\fIKEY\fR=\fIVALUE\fR
 .RS 4
-\(oAsidos\(:atter standardv\(:arden i
+Overrides
 /etc/login\&.defs
-(GID_MIN, GID_MAX och andra)\&. Flera flaggor av
+defaults (GID_MIN, GID_MAX and others)\&. Multiple
 \fB\-K\fR
-kan anges\&.
+options can be specified\&.
 .sp
 Example:
 \fB\-K\fR\ \&\fIGID_MIN\fR=\fI100\fR\ \&
 \fB\-K\fR\ \&\fIGID_MAX\fR=\fI499\fR
 .sp
-Notera:
+Note:
 \fB\-K\fR\ \&\fIGID_MIN\fR=\fI10\fR,\fIGID_MAX\fR=\fI499\fR
-fungerar \(:annu inte\&.
+doesn\*(Aqt work yet\&.
 .RE
 .PP
 \fB\-o\fR, \fB\-\-non\-unique\fR
@@ -93,7 +93,7 @@ fungerar \(:annu inte\&.
 This option permits to add a group with a non\-unique GID\&.
 .RE
 .PP
-\fB\-p\fR, \fB\-\-password\fR\ \&\fIL\(:OSENORD\fR
+\fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORD\fR
 .RS 4
 The encrypted password, as returned by
 \fBcrypt\fR(3)\&. The default is to disable the password\&.
@@ -208,40 +208,40 @@ If the groupname already exists in an external group database such as NIS or LDA
 will deny the group creation request\&.
 .SH "AVSLUTNINGSV\(:ARDEN"
 .PP
-Kommandot
+The
 \fBgroupadd\fR
-avslutas med f\(:oljande v\(:arden:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-lyckad
+success
 .RE
 .PP
 \fI2\fR
 .RS 4
-ogiltig kommandosyntax
+invalid command syntax
 .RE
 .PP
 \fI3\fR
 .RS 4
-ogiltigt argument till flagga
+invalid argument to option
 .RE
 .PP
 \fI4\fR
 .RS 4
-GID inte unikt (n\(:ar
+GID not unique (when
 \fB\-o\fR
-inte anv\(:ands)
+not used)
 .RE
 .PP
 \fI9\fR
 .RS 4
-gruppnamn inte unikt
+group name not unique
 .RE
 .PP
 \fI10\fR
 .RS 4
-kan inte uppdatera gruppfilen
+can\*(Aqt update group file
 .RE
 .SH "SE OCKS\(oA"
 .PP

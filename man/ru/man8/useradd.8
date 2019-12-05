@@ -2,12 +2,12 @@
 .\"     Title: useradd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Команды управления системой
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "useradd" "8" "06/13/2019" "shadow\-utils 4\&.7" "Команды управления системой"
+.TH "useradd" "8" "12/01/2019" "shadow\-utils 4\&.8" "Команды управления системой"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -38,62 +38,68 @@ useradd \- регистрирует нового пользователя или
 \fBuseradd\fR \-D [\fIпараметры\fR]
 .SH "ОПИСАНИЕ"
 .PP
-При запуске без параметра
+When invoked without the
 \fB\-D\fR
-команда
+option, the
 \fBuseradd\fR
-создаёт новую учётную запись пользователя, используя значения из командной строки и системные значения по умолчанию\&. В зависимости от параметров командной строки, команда
+command creates a new user account using the values specified on the command line plus the default values from the system\&. Depending on command line options, the
 \fBuseradd\fR
-обновляет системные файлы, а также может создать домашний каталог нового пользователя и скопировать начальные файлы настроек\&.
+command will update system files and may also create the new user\*(Aqs home directory and copy initial files\&.
 .PP
-По умолчанию, для нового пользователя также создаётся группа (смотрите параметры
+By default, a group will also be created for the new user (see
 \fB\-g\fR,
 \fB\-N\fR,
-\fB\-U\fR
-и
+\fB\-U\fR, and
 \fBUSERGROUPS_ENAB\fR)\&.
 .SH "ПАРАМЕТРЫ"
 .PP
-Параметры команды
-\fBuseradd\fR:
-.PP
-\fB\-b\fR, \fB\-\-base\-dir\fR \fIБАЗОВЫЙ_КАТАЛОГ\fR
-.RS 4
-Базовый системный каталог по умолчанию, если другой каталог не указан с помощью параметра
-\fB\-d\fR\&. Значение
-\fIБАЗОВЫЙ_КАТАЛОГ\fR
-объединяется с именем учётной записи для определения домашнего каталога\&. Если не указан параметр
-\fB\-m\fR, то
-\fIБАЗОВЫЙ_КАТАЛОГ\fR
-должен существовать\&.
-.sp
-Если этот параметр не задан, то команда
+The options which apply to the
 \fBuseradd\fR
-будет использовать базовый каталог, указанный в переменной
-\fBHOME\fR
-в файле
-/etc/default/useradd
-иначе
-/home
-(по умолчанию)\&.
+command are:
+.PP
+\fB\-\-badname\fR\ \&
+.RS 4
+Allow names that do not conform to standards\&.
 .RE
 .PP
-\fB\-c\fR, \fB\-\-comment\fR\ \&\fIКОММЕНТАРИЙ\fR
+\fB\-b\fR, \fB\-\-base\-dir\fR\ \&\fIBASE_DIR\fR
+.RS 4
+The default base directory for the system if
+\fB\-d\fR\ \&\fIHOME_DIR\fR
+is not specified\&.
+\fIBASE_DIR\fR
+is concatenated with the account name to define the home directory\&. If the
+\fB\-m\fR
+option is not used,
+\fIBASE_DIR\fR
+must exist\&.
+.sp
+If this option is not specified,
+\fBuseradd\fR
+will use the base directory specified by the
+\fBHOME\fR
+variable in
+/etc/default/useradd, or
+/home
+by default\&.
+.RE
+.PP
+\fB\-c\fR, \fB\-\-comment\fR\ \&\fICOMMENT\fR
 .RS 4
 Любая текстовая строка\&. Обычно, здесь коротко описывается учётная запись, и в настоящее время используется как поле для имени и фамилии пользователя\&.
 .RE
 .PP
-\fB\-d\fR, \fB\-\-home\-dir\fR \fIДОМАШНИЙ_КАТАЛОГ\fR
+\fB\-d\fR, \fB\-\-home\-dir\fR\ \&\fIHOME_DIR\fR
 .RS 4
-Для создаваемого пользователя будет использован каталог
-\fIДОМАШНИЙ_КАТАЛОГ\fR
-в качестве начального каталога\&. По умолчанию, это значение получается объединением
-\fIИМЕНИ\fR
-пользователя с
-\fIБАЗОВЫМ_КАТАЛОГОМ\fR
-и используется как имя домашнего каталога\&. Каталог
-\fIДОМАШНИЙ_КАТАЛОГ\fR
-необязательно должен существовать, но не будет создан, если его нет\&.
+The new user will be created using
+\fIHOME_DIR\fR
+as the value for the user\*(Aqs login directory\&. The default is to append the
+\fILOGIN\fR
+name to
+\fIBASE_DIR\fR
+and use that as the login directory name\&. The directory
+\fIHOME_DIR\fR
+does not have to exist but will not be created if it is missing\&.
 .RE
 .PP
 \fB\-D\fR, \fB\-\-defaults\fR
@@ -101,57 +107,59 @@ useradd \- регистрирует нового пользователя или
 Смотрите далее в подразделе \(FoИзменение значений по умолчанию\(Fc\&.
 .RE
 .PP
-\fB\-e\fR, \fB\-\-expiredate\fR \fIДАТА_УСТАРЕВАНИЯ\fR
+\fB\-e\fR, \fB\-\-expiredate\fR\ \&\fIEXPIRE_DATE\fR
 .RS 4
-Дата, когда учётная запись пользователя будет заблокирована\&. Дата задаётся в формате
-\fIГГГГ\-ММ\-ДД\fR\&.
+The date on which the user account will be disabled\&. The date is specified in the format
+\fIYYYY\-MM\-DD\fR\&.
 .sp
-Если этот параметр не задан, то команда
+If not specified,
 \fBuseradd\fR
-будет использовать дату устаревания по умолчанию, указанную в переменной
+will use the default expiry date specified by the
 \fBEXPIRE\fR
-в файле
-/etc/default/useradd, иначе пустую строку (без устаревания, по умолчанию)\&.
+variable in
+/etc/default/useradd, or an empty string (no expiry) by default\&.
 .RE
 .PP
-\fB\-f\fR, \fB\-\-inactive\fR\ \&\fIДНЕЙ\fR
+\fB\-f\fR, \fB\-\-inactive\fR\ \&\fIINACTIVE\fR
 .RS 4
 Если указано значение 0, то учётная запись блокируется сразу после устаревания пароля, а при значении \-1 данная возможность не используется\&.
 .sp
-Если этот параметр не задан, то команда
+If not specified,
 \fBuseradd\fR
-будет использовать срок неактивности по умолчанию, указанный в переменной
+will use the default inactivity period specified by the
 \fBINACTIVE\fR
-в файле
-/etc/default/useradd
-или \-1 (по умолчанию)\&.
+variable in
+/etc/default/useradd, or \-1 by default\&.
 .RE
 .PP
-\fB\-g\fR, \fB\-\-gid\fR\ \&\fIГРУППА\fR
+\fB\-g\fR, \fB\-\-gid\fR\ \&\fIGROUP\fR
 .RS 4
 Имя или числовой идентификатор первичной группы пользователя\&. Группа с таким именем должна существовать\&. Идентификатор группы должен указывать на уже существующую группу\&.
 .sp
-Если не указан, то поведение
+If not specified, the behavior of
 \fBuseradd\fR
-зависит от переменной
+will depend on the
 \fBUSERGROUPS_ENAB\fR
-в файле
-/etc/login\&.defs\&. Если значение этой переменной равно
+variable in
+/etc/login\&.defs\&. If this variable is set to
 \fIyes\fR
-(или в командной строке указан параметр
-\fB\-U/\-\-user\-group\fR), то для пользователя будет создана группа с тем же именем как его имя для входа\&. Если значение переменной равно
+(or
+\fB\-U/\-\-user\-group\fR
+is specified on the command line), a group will be created for the user, with the same name as her loginname\&. If the variable is set to
 \fIno\fR
-(или в командной строке указан параметр
-\fB\-N/\-\-no\-user\-group\fR), то useradd установит первичную группу нового пользователя равной значению переменной
+(or
+\fB\-N/\-\-no\-user\-group\fR
+is specified on the command line), useradd will set the primary group of the new user to the value specified by the
 \fBGROUP\fR
-из файла
-/etc/default/useradd, или 100 (по умолчанию)\&.
+variable in
+/etc/default/useradd, or 100 by default\&.
 .RE
 .PP
-\fB\-G\fR, \fB\-\-groups\fR\ \&\fIГРУППА1\fR[\fI,ГРУППА2,\&...\fR[\fI,ГРУППАN\fR]]]
+\fB\-G\fR, \fB\-\-groups\fR\ \&\fIGROUP1\fR[\fI,GROUP2,\&.\&.\&.\fR[\fI,GROUPN\fR]]]
 .RS 4
-Список дополнительных групп, в которых числится пользователь\&. Перечисление групп осуществляется через запятую, без промежуточных пробелов\&. На указанные группы действуют те же ограничения, что и для группы указанной в параметре
-\fB\-g\fR\&. По умолчанию пользователь входит только в начальную группу\&.
+A list of supplementary groups which the user is also a member of\&. Each group is separated from the next by a comma, with no intervening whitespace\&. The groups are subject to the same restrictions as the group given with the
+\fB\-g\fR
+option\&. The default is for the user to belong only to the initial group\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -159,27 +167,27 @@ useradd \- регистрирует нового пользователя или
 Показать краткую справку и закончить работу\&.
 .RE
 .PP
-\fB\-k\fR, \fB\-\-skel\fR\ \&\fIКАТАЛОГ_ШАБЛОНОВ\fR
+\fB\-k\fR, \fB\-\-skel\fR\ \&\fISKEL_DIR\fR
 .RS 4
-Каталог с шаблонами, который содержит файлы и каталоги для копирования в домашний каталог пользователя при создании домашнего каталога командой
+The skeleton directory, which contains files and directories to be copied in the user\*(Aqs home directory, when the home directory is created by
 \fBuseradd\fR\&.
 .sp
-Этот параметр можно использовать только с параметром
+This option is only valid if the
 \fB\-m\fR
-(или
-\fB\-\-create\-home\fR)\&.
+(or
+\fB\-\-create\-home\fR) option is specified\&.
 .sp
-Если этот параметр не задан, то каталог шаблонов определяется переменной
+If this option is not set, the skeleton directory is defined by the
 \fBSKEL\fR
-из файла
-/etc/default/useradd, или равен
-/etc/skel
-(по умолчанию)\&.
+variable in
+/etc/default/useradd
+or, by default,
+/etc/skel\&.
 .sp
 Если возможно, выполняется копирование ACL и расширенных атрибутов\&.
 .RE
 .PP
-\fB\-K\fR, \fB\-\-key\fR\ \&\fIКЛЮЧ\fR=\fIЗНАЧЕНИЕ\fR
+\fB\-K\fR, \fB\-\-key\fR\ \&\fIKEY\fR=\fIVALUE\fR
 .RS 4
 Overrides
 /etc/login\&.defs
@@ -207,38 +215,39 @@ By default, the user\*(Aqs entries in the lastlog and faillog databases are rese
 .PP
 \fB\-m\fR, \fB\-\-create\-home\fR
 .RS 4
-Создать домашний каталог пользователя, если он не существует\&. Файлы и каталоги, содержащиеся в каталоге шаблонов (который можно указать с помощью параметра the
+Create the user\*(Aqs home directory if it does not exist\&. The files and directories contained in the skeleton directory (which can be defined with the
 \fB\-k\fR
-option), будут скопированы в домашний каталог\&.
+option) will be copied to the home directory\&.
 .sp
-По умолчанию, если этот параметр не указан и не задана переменная
-\fBCREATE_HOME\fR, домашний каталог не создаётся\&.
+By default, if this option is not specified and
+\fBCREATE_HOME\fR
+is not enabled, no home directories are created\&.
 .RE
 .PP
 \fB\-M\fR, \fB\-\-no\-create\-home\fR
 .RS 4
-Не создавать домашний каталог пользователя, даже если значение системной переменной в файле
+Do no create the user\*(Aqs home directory, even if the system wide setting from
 /etc/login\&.defs
-(\fBCREATE_HOME\fR) равно
+(\fBCREATE_HOME\fR) is set to
 \fIyes\fR\&.
 .RE
 .PP
 \fB\-N\fR, \fB\-\-no\-user\-group\fR
 .RS 4
-Не создавать группу с тем же именем как у пользователя, но добавить пользователя в группу, заданную параметром
+Do not create a group with the same name as the user, but add the user to the group specified by the
 \fB\-g\fR
-или переменной
+option or by the
 \fBGROUP\fR
-из файла
+variable in
 /etc/default/useradd\&.
 .sp
-Поведение по умолчанию (если не указан параметр
+The default behavior (if the
 \fB\-g\fR,
-\fB\-N\fR
-и
-\fB\-U\fR) определяется переменной
+\fB\-N\fR, and
+\fB\-U\fR
+options are not specified) is defined by the
 \fBUSERGROUPS_ENAB\fR
-из файла
+variable in
 /etc/login\&.defs\&.
 .RE
 .PP
@@ -246,17 +255,18 @@ option), будут скопированы в домашний каталог\&.
 .RS 4
 Разрешить создание учётной записи с уже имеющимся (не уникальным) UID\&.
 .sp
-Этот параметр можно использовать только с параметром
-\fB\-u\fR\&.
+This option is only valid in combination with the
+\fB\-u\fR
+option\&.
 .RE
 .PP
-\fB\-p\fR, \fB\-\-password\fR\ \&\fIПАРОЛЬ\fR
+\fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORD\fR
 .RS 4
-Шифрованное значение пароля, которое возвращает функция
-\fBcrypt\fR(3)\&. По умолчанию пароль отключён\&.
+The encrypted password, as returned by
+\fBcrypt\fR(3)\&. The default is to disable the password\&.
 .sp
-\fBЗамечание:\fR
-Этот параметр использовать не рекомендуется, так как пароль (или не шифрованный пароль) будет видим другими пользователям в списке процессов\&.
+\fBNote:\fR
+This option is not recommended because the password (or encrypted password) will be visible by users listing the processes\&.
 .sp
 Вы должны проверить, что пароль соответствует политике системных паролей\&.
 .RE
@@ -265,14 +275,15 @@ option), будут скопированы в домашний каталог\&.
 .RS 4
 Создать системную учётную запись\&.
 .sp
-Системные пользователи создаются без информации об устаревании в
-/etc/shadow, и их числовые идентификаторы выбираются из диапазона
-\fBSYS_UID_MIN\fR\-\fBSYS_UID_MAX\fR, определённого в
-/etc/login\&.defs, а не из
+System users will be created with no aging information in
+/etc/shadow, and their numeric identifiers are chosen in the
+\fBSYS_UID_MIN\fR\-\fBSYS_UID_MAX\fR
+range, defined in
+/etc/login\&.defs, instead of
 \fBUID_MIN\fR\-\fBUID_MAX\fR
-(это же касается и части с
+(and their
 \fBGID\fR
-при создании групп)\&.
+counterparts for the creation of groups)\&.
 .sp
 Note that
 \fBuseradd\fR
@@ -283,12 +294,13 @@ will not create a home directory for such a user, regardless of the default sett
 options if you want a home directory for a system account to be created\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIКАТ_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Выполнить изменения в каталоге
-\fIКАТ_CHROOT\fR
-и использовать файлы настройки из каталога
-\fIКАТ_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-P\fR, \fB\-\-prefix\fR\ \&\fIPREFIX_DIR\fR
@@ -300,38 +312,40 @@ directory and use the configuration files from the
 directory\&. This option does not chroot and is intended for preparing a cross\-compilation target\&. Some limitations: NIS and LDAP users/groups are not verified\&. PAM authentication is using the host files\&. No SELINUX support\&.
 .RE
 .PP
-\fB\-s\fR, \fB\-\-shell\fR\ \&\fIОБОЛОЧКА\fR
+\fB\-s\fR, \fB\-\-shell\fR\ \&\fISHELL\fR
 .RS 4
-Имя регистрационной оболочки пользователя\&. По умолчанию это поле пусто, что вызывает выбор регистрационной оболочки по умолчанию согласно значению переменной
+The name of the user\*(Aqs login shell\&. The default is to leave this field blank, which causes the system to select the default login shell specified by the
 \fBSHELL\fR
-из файла
-/etc/default/useradd, или по умолчанию используется пустая строка\&.
+variable in
+/etc/default/useradd, or an empty string by default\&.
 .RE
 .PP
 \fB\-u\fR, \fB\-\-uid\fR\ \&\fIUID\fR
 .RS 4
-Числовое значение идентификатора пользователя (ID)\&. Оно должно быть уникальным, если не используется параметр
-\fB\-o\fR\&. Значение должно быть неотрицательным\&. По умолчанию используется наименьшее значение ID большее или равное
+The numerical value of the user\*(Aqs ID\&. This value must be unique, unless the
+\fB\-o\fR
+option is used\&. The value must be non\-negative\&. The default is to use the smallest ID value greater than or equal to
 \fBUID_MIN\fR
-и большее чем у остальных пользователей\&.
+and greater than every other user\&.
 .sp
-Смотрите также описание
+See also the
 \fB\-r\fR
-и
-\fBUID_MAX\fR\&.
+option and the
+\fBUID_MAX\fR
+description\&.
 .RE
 .PP
 \fB\-U\fR, \fB\-\-user\-group\fR
 .RS 4
 Создать группу с тем же именем что и у пользователя, и добавить пользователя в эту группу\&.
 .sp
-Поведение по умолчанию (если не указан параметр
+The default behavior (if the
 \fB\-g\fR,
-\fB\-N\fR
-и
-\fB\-U\fR) определяется переменной
+\fB\-N\fR, and
+\fB\-U\fR
+options are not specified) is defined by the
 \fBUSERGROUPS_ENAB\fR
-из файла
+variable in
 /etc/login\&.defs\&.
 .RE
 .PP
@@ -341,118 +355,118 @@ directory\&. This option does not chroot and is intended for preparing a cross\-
 .RE
 .SS "Изменение значений по умолчанию"
 .PP
-При запуске программы только с параметром
+When invoked with only the
 \fB\-D\fR
-команда
+option,
 \fBuseradd\fR
-показывает текущие значения по умолчанию\&. Если программа запускается с параметром
+will display the current default values\&. When invoked with
 \fB\-D\fR
-вместе с другими параметрами, то
+plus other options,
 \fBuseradd\fR
-обновляет значения по умолчанию этих указанных параметров\&. Изменяемые параметры:
+will update the default values for the specified options\&. Valid default\-changing options are:
 .PP
-\fB\-b\fR, \fB\-\-base\-dir\fR \fIБАЗОВЫЙ_КАТАЛОГ\fR
+\fB\-b\fR, \fB\-\-base\-dir\fR\ \&\fIBASE_DIR\fR
 .RS 4
-Начальная часть пути нового домашнего каталога пользователя\&. Имя пользователя будет добавлено в конец
-\fIДОМАШНЕГО_КАТАЛОГА\fR
-для создания имени нового каталога, если при создании новой учётной записи не указан параметр
-\fB\-d\fR\&.
+The path prefix for a new user\*(Aqs home directory\&. The user\*(Aqs name will be affixed to the end of
+\fIBASE_DIR\fR
+to form the new user\*(Aqs home directory name, if the
+\fB\-d\fR
+option is not used when creating a new account\&.
 .sp
-Этот параметр изменяет переменную
+This option sets the
 \fBHOME\fR
-в файле
+variable in
 /etc/default/useradd\&.
 .RE
 .PP
-\fB\-e\fR, \fB\-\-expiredate\fR \fIДАТА_УСТАРЕВАНИЯ\fR
+\fB\-e\fR, \fB\-\-expiredate\fR\ \&\fIEXPIRE_DATE\fR
 .RS 4
 Дата, когда учётная запись пользователя заблокирована\&.
 .sp
-Этот параметр изменяет переменную
+This option sets the
 \fBEXPIRE\fR
-в файле
+variable in
 /etc/default/useradd\&.
 .RE
 .PP
-\fB\-f\fR, \fB\-\-inactive\fR\ \&\fIДНЕЙ\fR
+\fB\-f\fR, \fB\-\-inactive\fR\ \&\fIINACTIVE\fR
 .RS 4
 Число дней, которые должны пройти после устаревания пароля, перед тем как учётная запись будет заблокирована\&.
 .sp
-Этот параметр изменяет переменную
+This option sets the
 \fBINACTIVE\fR
-в файле
+variable in
 /etc/default/useradd\&.
 .RE
 .PP
-\fB\-g\fR, \fB\-\-gid\fR\ \&\fIГРУППА\fR
+\fB\-g\fR, \fB\-\-gid\fR\ \&\fIGROUP\fR
 .RS 4
-Имя группы или ID новой первичной группы пользователя (если используется
+The group name or ID for a new user\*(Aqs initial group (when the
 \fB\-N/\-\-no\-user\-group\fR
-или когда значение переменной
+is used or when the
 \fBUSERGROUPS_ENAB\fR
-равно
+variable is set to
 \fIno\fR
-(файл
-/etc/login\&.defs)\&. Группа с указанным именем должна существовать, а для числового идентификатора группы должна быть соответствующая запись\&.
+in
+/etc/login\&.defs)\&. The named group must exist, and a numerical group ID must have an existing entry\&.
 .sp
-Этот параметр изменяет переменную
+This option sets the
 \fBGROUP\fR
-в файле
+variable in
 /etc/default/useradd\&.
 .RE
 .PP
-\fB\-s\fR, \fB\-\-shell\fR\ \&\fIОБОЛОЧКА\fR
+\fB\-s\fR, \fB\-\-shell\fR\ \&\fISHELL\fR
 .RS 4
 Имя новой регистрационной командной оболочки пользователя\&.
 .sp
-Этот параметр изменяет переменную
+This option sets the
 \fBSHELL\fR
-в файле
+variable in
 /etc/default/useradd\&.
 .RE
 .SH "ЗАМЕЧАНИЯ"
 .PP
-Системный администратор сам решает, какие файлы нужно положить в каталог
+The system administrator is responsible for placing the default user files in the
 /etc/skel/
-(или в любой другой каталог шаблонов, указанный в
+directory (or any other skeleton directory specified in
 /etc/default/useradd
-или в командной строке)\&.
+or on the command line)\&.
 .SH "ПРЕДОСТЕРЕЖЕНИЯ"
 .PP
 Нельзя добавить пользователя в группу NIS или LDAP\&. Это необходимо делать на соответствующем сервере\&.
 .PP
-Также, если имя пользователя уже существует во внешней базе данных такой как NIS или LDAP, то
+Similarly, if the username already exists in an external user database such as NIS or LDAP,
 \fBuseradd\fR
-не станет создавать учётную запись пользователя\&.
+will deny the user account creation request\&.
 .PP
 Имена пользователей должны начинаться со строчной буквы или символа подчёркивания, и должны состоять только из строчных букв, цифр, символов подчёркивания и минус\&. Они могут заканчиваться знаком доллара\&. Это можно описать регулярным выражением: [a\-z_][a\-z0\-9_\-]*[$]?
 .PP
 Имена пользователей могут быть длиной не более 32 знаков\&.
 .SH "НАСТРОЙКА"
 .PP
-На работу этого инструмента влияют следующие переменные настройки из
-/etc/login\&.defs:
+The following configuration variables in
+/etc/login\&.defs
+change the behavior of this tool:
 .PP
-\fBCREATE_HOME\fR (логический)
+\fBCREATE_HOME\fR (boolean)
 .RS 4
 Определяет, должен ли создаваться по умолчанию домашний каталог для новых пользователей\&.
 .sp
 Эта переменная не влияет на системных пользователей и может быть переопределена из командной строки\&.
 .RE
 .PP
-\fBGID_MAX\fR (число), \fBGID_MIN\fR (число)
+\fBGID_MAX\fR (number), \fBGID_MIN\fR (number)
 .RS 4
-Диапазон идентификаторов групп, используемый в программах
+Range of group IDs used for the creation of regular groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-или
-\fBnewusers\fR
-для создания обычных групп\&.
+\fBgroupadd\fR, or
+\fBnewusers\fR\&.
 .sp
-Значение по умолчанию для
+The default value for
 \fBGID_MIN\fR
-(соотв\&.
-\fBGID_MAX\fR) равно 1000 (соотв\&. 60000)\&.
+(resp\&.
+\fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
 \fBLASTLOG_UID_MAX\fR (number)
@@ -464,38 +478,38 @@ No
 option present in the configuration means that there is no user ID limit for writing lastlog entries\&.
 .RE
 .PP
-\fBMAIL_DIR\fR (строка)
+\fBMAIL_DIR\fR (string)
 .RS 4
 Почтовый каталог\&. Данный параметр нужен для управления почтовым ящиком при изменении или удалении учётной записи пользователя\&. Если параметр не задан, то используется значение указанное при сборке\&.
 .RE
 .PP
-\fBMAIL_FILE\fR (строка)
+\fBMAIL_FILE\fR (string)
 .RS 4
 Определяет расположение почтовых файлов пользователя относительно домашнего каталога\&.
 .RE
 .PP
-Переменные
+The
 \fBMAIL_DIR\fR
-и
+and
 \fBMAIL_FILE\fR
-используются командами
+variables are used by
 \fBuseradd\fR,
-\fBusermod\fR
-и
+\fBusermod\fR, and
 \fBuserdel\fR
-для создания, перемещения или удаления почты пользователя\&.
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-Если значение
+If
 \fBMAIL_CHECK_ENAB\fR
-равно
-\fIyes\fR, то они также используются для определения переменной окружения
-\fBMAIL\fR\&.
+is set to
+\fIyes\fR, they are also used to define the
+\fBMAIL\fR
+environment variable\&.
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (число)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Максимальное количество членов в записи о группе\&. При достижения максимума заводится новая запись группы (строка) в
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(с тем же именем, паролем и тем же GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Значение по умолчанию равно 0, означающее, что ограничения на количество членов в группе нет\&.
 .sp
@@ -506,17 +520,17 @@ option present in the configuration means that there is no user ID limit for wri
 Замечание: разделение групп поддерживается не всеми инструментами (даже в наборе инструментов Shadow)\&. Вы не должны использовать эту переменную, если вам действительно это ненужно\&.
 .RE
 .PP
-\fBPASS_MAX_DAYS\fR (число)
+\fBPASS_MAX_DAYS\fR (number)
 .RS 4
 Максимальное число дней использования пароля\&. Если пароль старее этого числа, то будет запущена процедура смены пароля\&. Если значение не задано, то предполагается значение \-1 (то есть возможность ограничения не используется)\&.
 .RE
 .PP
-\fBPASS_MIN_DAYS\fR (число)
+\fBPASS_MIN_DAYS\fR (number)
 .RS 4
 Максимальное число дней между изменениями пароля\&. Любая смена пароля ранее заданного срока выполнена не будет\&. Если значение не задано, то предполагается значение \-1 (то есть возможность ограничения не используется)\&.
 .RE
 .PP
-\fBPASS_WARN_AGE\fR (число)
+\fBPASS_WARN_AGE\fR (number)
 .RS 4
 Число дней за которое начнёт выдаваться предупреждение об устаревании пароля\&. Нулевое значение означает, что предупреждение выдаётся в день устаревания, при отрицательном значении предупреждение выдаваться не будет\&. Если значение не задано, выдача предупреждения отключается\&.
 .RE
@@ -567,78 +581,76 @@ The default values for
 are respectively 100000, 600100000 and 65536\&.
 .RE
 .PP
-\fBSYS_GID_MAX\fR (число), \fBSYS_GID_MIN\fR (число)
+\fBSYS_GID_MAX\fR (number), \fBSYS_GID_MIN\fR (number)
 .RS 4
-Диапазон идентификаторов групп, используемый в программах
+Range of group IDs used for the creation of system groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-или
-\fBnewusers\fR
-для создания системных групп\&.
+\fBgroupadd\fR, or
+\fBnewusers\fR\&.
 .sp
-Значение по умолчанию для
+The default value for
 \fBSYS_GID_MIN\fR
-(соотв\&.\fBSYS_GID_MAX\fR) равно 101 (соотв\&.
+(resp\&.
+\fBSYS_GID_MAX\fR) is 101 (resp\&.
 \fBGID_MIN\fR\-1)\&.
 .RE
 .PP
-\fBSYS_UID_MAX\fR (число), \fBSYS_UID_MIN\fR (число)
+\fBSYS_UID_MAX\fR (number), \fBSYS_UID_MIN\fR (number)
 .RS 4
-Диапазон идентификаторов пользователей, используемый в программах
+Range of user IDs used for the creation of system users by
 \fBuseradd\fR
-или
-\fBnewusers\fR
-для создания системных пользователей\&.
+or
+\fBnewusers\fR\&.
 .sp
-Значение по умолчанию для
+The default value for
 \fBSYS_UID_MIN\fR
-(соотв\&.
-\fBSYS_UID_MAX\fR) равно 101 (соотв\&.
+(resp\&.
+\fBSYS_UID_MAX\fR) is 101 (resp\&.
 \fBUID_MIN\fR\-1)\&.
 .RE
 .PP
-\fBUID_MAX\fR (число), \fBUID_MIN\fR (число)
+\fBUID_MAX\fR (number), \fBUID_MIN\fR (number)
 .RS 4
-Диапазон идентификаторов пользователей, используемый в программах
+Range of user IDs used for the creation of regular users by
 \fBuseradd\fR
-или
-\fBnewusers\fR
-для создания обычных пользователей\&.
+or
+\fBnewusers\fR\&.
 .sp
-Значение по умолчанию для
+The default value for
 \fBUID_MIN\fR
-(соотв\&.
-\fBUID_MAX\fR) равно 1000 (соотв\&. 60000)\&.
+(resp\&.
+\fBUID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
-\fBUMASK\fR (число)
+\fBUMASK\fR (number)
 .RS 4
 Задаёт начальное значение маски доступа для создаваемых файлов\&. Если не указано, то маска устанавливается в 022\&.
 .sp
-Команды
 \fBuseradd\fR
-и
+and
 \fBnewusers\fR
-используют эту маску для установки прав доступа к домашнему каталогу, который они создают\&.
+use this mask to set the mode of the home directory they create
 .sp
-Также она используется программой
+It is also used by
 \fBlogin\fR
-для задания начального значения umask пользователя\&. Заметим, что эта маска может быть переопределена из пользовательской строки GECOS (если установлена переменная
-\fBQUOTAS_ENAB\fR) или указанием ограничения с идентификатором
-\fIK\fR, в
+to define users\*(Aq initial umask\&. Note that this mask can be overridden by the user\*(Aqs GECOS line (if
+\fBQUOTAS_ENAB\fR
+is set) or by the specification of a limit with the
+\fIK\fR
+identifier in
 \fBlimits\fR(5)\&.
 .RE
 .PP
-\fBUSERGROUPS_ENAB\fR (логический)
+\fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
 Включает установку группы битов umask равной битам владельца (пример: 022 \-> 002, 077 \-> 007) для не суперпользователей, если uid равен gid и имя пользователя совпадает с именем первичной группы\&.
 .sp
-Если значение равно
-\fIyes\fR, то
+If set to
+\fIyes\fR,
 \fBuserdel\fR
-удаляет пользовательскую группу, если в ней нет больше членов, а
+will remove the user\*(Aqs group if it contains no more members, and
 \fBuseradd\fR
-по умолчанию создаёт группу с именем пользователя\&.
+will create by default a group with the name of the user\&.
 .RE
 .SH "ФАЙЛЫ"
 .PP
@@ -688,54 +700,54 @@ Per user subordinate user IDs\&.
 .RE
 .SH "ВОЗВРАЩАЕМЫЕ ЗНАЧЕНИЯ"
 .PP
-Команда
+The
 \fBuseradd\fR
-завершая работу, возвращает следующие значения:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-успешное выполнение
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-не удалось изменить файл паролей
+can\*(Aqt update password file
 .RE
 .PP
 \fI2\fR
 .RS 4
-ошибка в параметрах команды
+invalid command syntax
 .RE
 .PP
 \fI3\fR
 .RS 4
-недопустимое значение параметра
+invalid argument to option
 .RE
 .PP
 \fI4\fR
 .RS 4
-такой UID уже существует (и не задан параметр
+UID already in use (and no
 \fB\-o\fR)
 .RE
 .PP
 \fI6\fR
 .RS 4
-указанная группа не существует
+specified group doesn\*(Aqt exist
 .RE
 .PP
 \fI9\fR
 .RS 4
-имя пользователя уже существует
+username already in use
 .RE
 .PP
 \fI10\fR
 .RS 4
-не удалось изменить файл групп
+can\*(Aqt update group file
 .RE
 .PP
 \fI12\fR
 .RS 4
-не удалось создать домашний каталог
+can\*(Aqt create home directory
 .RE
 .PP
 \fI14\fR

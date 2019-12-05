@@ -2,12 +2,12 @@
 .\"     Title: grpck
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Commandes de gestion du syst\(`eme
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: French
 .\"
-.TH "GRPCK" "8" "13/06/2019" "shadow\-utils 4\&.7" "Commandes de gestion du syst\(`em"
+.TH "GRPCK" "8" "01/12/2019" "shadow\-utils 4\&.8" "Commandes de gestion du syst\(`em"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,12 +34,12 @@ grpck \- V\('erifier l\*(Aqint\('egrit\('e des fichiers d\*(Aqadministration des
 \fBgrpck\fR [options] [\fIgroupe\fR\ [\ \fIshadow\fR\ ]]
 .SH "DESCRIPTION"
 .PP
-La commande
+The
 \fBgrpck\fR
-v\('erifie l\*(Aqint\('egrit\('e des informations sur les groupes du syst\(`eme\&. Toutes les entr\('ees de
+command verifies the integrity of the groups information\&. It checks that all entries in
 /etc/group
-et /etc/gshadow
-sont v\('erifi\('ees afin de s\*(Aqassurer qu\*(Aqelles ont le bon format et qu\*(Aqelles contiennent des donn\('ees valables dans chaque champ\&. Une confirmation de l\*(Aqutilisateur sera demand\('ee pour d\('etruire les entr\('ees mal format\('ees ou ayant d\*(Aqautres erreurs non r\('ecup\('erables\&.
+and /etc/gshadow
+have the proper format and contain valid data\&. The user is prompted to delete entries that are improperly formatted or which have other uncorrectable errors\&.
 .PP
 Voici les v\('erifications effectu\('ees\ \&:
 .sp
@@ -73,8 +73,8 @@ unicit\('e et validit\('e des noms de groupe\ \&;
 .sp -1
 .IP \(bu 2.3
 .\}
-validit\('e des identifiants de groupe
-(seulement /etc/group)\ \&;
+a valid group identifier
+(/etc/group only)
 .RE
 .sp
 .RS 4
@@ -85,8 +85,8 @@ validit\('e des identifiants de groupe
 .sp -1
 .IP \(bu 2.3
 .\}
-validit\('e de la liste de membres
-et d\*(Aqadministrateurs\ \&;
+a valid list of members
+and administrators
 .RE
 .sp
 .RS 4
@@ -97,36 +97,36 @@ et d\*(Aqadministrateurs\ \&;
 .sp -1
 .IP \(bu 2.3
 .\}
-correspondance d\*(Aqentr\('ee dans le fichier
+a corresponding entry in the
 /etc/gshadow
-(respectivement
+file (respectively
 /etc/group
-pour les v\('erifications de
-gshadow)\&.
+for the
+gshadow
+checks)
 .RE
 .PP
-Une erreur dans le nombre de champs ou la non unicit\('e d\*(Aqun nom de groupe sera fatale\&. Si le nombre de champs n\*(Aqest pas correct, il sera demand\('e \(`a l\*(Aqutilisateur de supprimer la ligne\&. Si l\*(Aqutilisateur ne r\('epond pas par l\*(Aqaffirmative, les v\('erifications suivantes ne seront pas effectu\('ees\&. Il sera \('egalement demand\('e de supprimer les entr\('ees correspondant aux noms de groupe redondants, mais dans ce cas, les autres v\('erifications seront effectu\('ees\&. Toutes les autres erreurs ne sont que des avertissements et l\*(Aqutilisateur est encourag\('e \(`a utiliser
+The checks for correct number of fields and unique group name are fatal\&. If an entry has the wrong number of fields, the user will be prompted to delete the entire line\&. If the user does not answer affirmatively, all further checks are bypassed\&. An entry with a duplicated group name is prompted for deletion, but the remaining checks will still be made\&. All other errors are warnings and the user is encouraged to run the
 \fBgroupmod\fR
-pour les corriger\&.
+command to correct the error\&.
 .PP
-Les commandes qui op\(`erent sur
-les fichiers
+The commands which operate on the
 /etc/group
-et /etc/gshadow
-ne peuvent pas modifier les entr\('ees corrompues ou redondantes\&.
+and /etc/gshadow files
+are not able to alter corrupted or duplicated entries\&.
 \fBgrpck\fR
-doit \(^etre utilis\('ee dans ce cas pour supprimer ces entr\('ees\&.
+should be used in those circumstances to remove the offending entries\&.
 .SH "OPTIONS"
 .PP
-Les options
+The
 \fB\-r\fR
-et
+and
 \fB\-s\fR
-ne peuvent pas \(^etre combin\('ees\&.
+options cannot be combined\&.
 .PP
-Les options disponibles pour la commande
+The options which apply to the
 \fBgrpck\fR
-sont\ \&:
+command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -135,48 +135,48 @@ Afficher un message d\*(Aqaide et quitter\&.
 .PP
 \fB\-r\fR, \fB\-\-read\-only\fR
 .RS 4
-Ex\('ecute la commande
+Execute the
 \fBgrpck\fR
-en mode lecture seule\&. Cela signifie qu\*(Aq\(`a toutes les questions concernant des modifications il sera r\('epondu
+command in read\-only mode\&. This causes all questions regarding changes to be answered
 \fIno\fR
-sans l\*(Aqintervention de l\*(Aqutilisateur\&.
+without user intervention\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fIR\('EP_CHROOT\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Appliquer les changements dans le r\('epertoire
-\fIR\('EP_CHROOT\fR
-et utiliser les fichiers de configuration du r\('epertoire
-\fIR\('EP_CHROOT\fR\&.
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-sort\fR
 .RS 4
-Trie les entr\('ees de
+Sort entries in
 /etc/group
-et /etc/gshadow
-par GID\&.
+and /etc/gshadow
+by GID\&.
 .RE
 .PP
-Par d\('efaut,
+By default,
 \fBgrpck\fR
-op\(`ere sur
+operates on
 /etc/group
-et /etc/gshadow\&. L\*(Aqutilisateur peut pr\('eciser d\*(Aqautres fichiers avec
-les param\(`etres
+and /etc/gshadow\&. The user may select alternate files with the
 \fIgroup\fR
-et \fIshadow\fR\&.
+and \fIshadow\fR parameters\&.
 .SH "CONFIGURATION"
 .PP
-Les variables de configuration suivantes dans
+The following configuration variables in
 /etc/login\&.defs
-modifient le comportement de cet outil\ \&:
+change the behavior of this tool:
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (nombre)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Nombre maximum de membres par entr\('ee de groupe\&. Lorsque le maximum est atteint, une nouvelle entr\('ee de groupe (ligne) est d\('emarr\('ee dans
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(avec le m\(^eme nom, m\(^eme mot de passe, et m\(^eme GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 La valeur par d\('efaut est 0, ce qui signifie qu\*(Aqil n\*(Aqy a pas de limites pour le nombre de membres dans un groupe\&.
 .sp
@@ -204,43 +204,44 @@ Informations sur les comptes des utilisateurs\&.
 .RE
 .SH "VALEURS DE RETOUR"
 .PP
-La commande
+The
 \fBgrpck\fR
-renvoie les valeurs suivantes en quittant\ \&:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-succ\(`es
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-erreur de syntaxe
+invalid command syntax
 .RE
 .PP
 \fI2\fR
 .RS 4
-une entr\('ee de groupe ou plus est incorrecte
+one or more bad group entries
 .RE
 .PP
 \fI3\fR
 .RS 4
-impossible d\*(Aqouvrir les fichiers group
+can\*(Aqt open group files
 .RE
 .PP
 \fI4\fR
 .RS 4
-impossible de verrouiller les fichiers group
+can\*(Aqt lock group files
 .RE
 .PP
 \fI5\fR
 .RS 4
-impossible de mettre \(`a jour les fichiers group
+can\*(Aqt update group files
 .RE
 .SH "VOIR AUSSI"
 .PP
 \fBgroup\fR(5),
 \fBgroupmod\fR(8),
-\fBgshadow\fR(5),\fBpasswd\fR(5),
+\fBgshadow\fR(5),
+\fBpasswd\fR(5),
 \fBpwck\fR(8),
 \fBshadow\fR(5)\&.

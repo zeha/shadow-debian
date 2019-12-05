@@ -2,12 +2,12 @@
 .\"     Title: groups
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Dienstprogramme f\(:ur Benutzer
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "GROUPS" "1" "13.06.2019" "shadow\-utils 4\&.7" "Dienstprogramme f\(:ur Benutzer"
+.TH "GROUPS" "1" "01.12.2019" "shadow\-utils 4\&.8" "Dienstprogramme f\(:ur Benutzer"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,24 +34,22 @@ groups \- zeigt die aktuell verwendeten Gruppennamen an
 \fBgroups\fR [\fIBenutzer\fR]
 .SH "BESCHREIBUNG"
 .PP
-Der Befehl
+The
 \fBgroups\fR
-zeigt die momentan verwendeten Gruppennamen oder IDs an\&. Wenn einem Wert kein Eintrag in
-/etc/group
-entspricht, wird die Gruppennummer ausgegeben\&. Mit der Option
+command displays the current group names or ID values\&. If the value does not have a corresponding entry in
+/etc/group, the value will be displayed as the numerical group value\&. The optional
 \fIuser\fR
-werden nur die Gruppen des bezeichneten
-\fIBenutzers\fR
-angezeigt\&.
+parameter will display the groups for the named
+\fIuser\fR\&.
 .SH "ANMERKUNGEN"
 .PP
-Auf Systemen, die keine simultanen Gruppen unterst\(:utzen, werden die Informationen aus
+Systems which do not support concurrent group sets will have the information from
 /etc/group
-ausgegeben\&. Wenn der Benutzer seine tats\(:achliche und effektive Gruppen\-ID \(:andern will, muss er
+reported\&. The user must use
 \fBnewgrp\fR
-oder
+or
 \fBsg\fR
-verwenden\&.
+to change his current real and effective group ID\&.
 .SH "DATEIEN"
 .PP
 /etc/group

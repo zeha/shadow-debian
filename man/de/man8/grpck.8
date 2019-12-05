@@ -2,12 +2,12 @@
 .\"     Title: grpck
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Befehle zur Systemverwaltung
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "GRPCK" "8" "13.06.2019" "shadow\-utils 4\&.7" "Befehle zur Systemverwaltung"
+.TH "GRPCK" "8" "01.12.2019" "shadow\-utils 4\&.8" "Befehle zur Systemverwaltung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,11 +34,12 @@ grpck \- \(:uberpr\(:uft die Stimmigkeit der Gruppendateien
 \fBgrpck\fR [Optionen] [\fIGruppe\fR\ [\ \fIshadow\fR\ ]]
 .SH "BESCHREIBUNG"
 .PP
-Der Befehl
-\fBgrpwck\fR
-\(:uberpr\(:uft die Stimmigkeit der Informationen \(:uber die Gruppen\&. Alle Eintr\(:age in
-/etc/groupund /etc/gshadow
-werden darauf \(:uberpr\(:uft, ob sie das richtige Format haben und g\(:ultige Daten enthalten\&. Bei einem Eintrag, der falsch formatiert ist oder andere unbehebbare Fehler enth\(:alt, wird der Benutzer aufgefordert, ihn zu l\(:oschen\&.
+The
+\fBgrpck\fR
+command verifies the integrity of the groups information\&. It checks that all entries in
+/etc/group
+and /etc/gshadow
+have the proper format and contain valid data\&. The user is prompted to delete entries that are improperly formatted or which have other uncorrectable errors\&.
 .PP
 Es wird \(:uberpr\(:uft, ob jeder Eintrag folgende Eigenschaften aufweist:
 .sp
@@ -72,8 +73,8 @@ einen eindeutigen und g\(:ultigen Gruppennamen
 .sp -1
 .IP \(bu 2.3
 .\}
-eine g\(:ultige Gruppenkennung
-(nur f\(:ur /etc/group)
+a valid group identifier
+(/etc/group only)
 .RE
 .sp
 .RS 4
@@ -84,8 +85,8 @@ eine g\(:ultige Gruppenkennung
 .sp -1
 .IP \(bu 2.3
 .\}
-eine g\(:ultige Liste der Mitglieder
-und Gruppenverwalter
+a valid list of members
+and administrators
 .RE
 .sp
 .RS 4
@@ -96,34 +97,36 @@ und Gruppenverwalter
 .sp -1
 .IP \(bu 2.3
 .\}
-einen passenden Eintrag in der Datei
+a corresponding entry in the
 /etc/gshadow
-(oder in
+file (respectively
 /etc/group
-bei der \(:Uberpr\(:ufung von
-gshadow)
+for the
+gshadow
+checks)
 .RE
 .PP
-Fehler bei der \(:Uberpr\(:ufung der richtigen Anzahl der Felder und des eindeutigen Benutzernamens sind schwerwiegend\&. Wenn ein Eintrag die falsche Anzahl von Feldern aufweist, wird der Benutzer aufgefordert, die gesamte Zeile zu l\(:oschen\&. Wenn er dies ablehnt, werden alle weiteren Tests ausgelassen\&. Bei einem Eintrag mit einem mehrfach verwendeten Benutzernamen wird der Benutzer aufgefordert, diesen Eintrag zu l\(:oschen\&. Sollte er dies ablehnen, werden dennoch die \(:ubrigen Tests ausgef\(:uhrt\&. Bei allen anderen Fehlern wird eine Warnung ausgegeben und der Benutzer aufgefordert, den Fehler mittels des Befehls
+The checks for correct number of fields and unique group name are fatal\&. If an entry has the wrong number of fields, the user will be prompted to delete the entire line\&. If the user does not answer affirmatively, all further checks are bypassed\&. An entry with a duplicated group name is prompted for deletion, but the remaining checks will still be made\&. All other errors are warnings and the user is encouraged to run the
 \fBgroupmod\fR
-zu beheben\&.
+command to correct the error\&.
 .PP
-Die Befehle, welche die
-Dateien /etc/group und /etc/gshadow
-bearbeiten, k\(:onnen falsche oder doppelte Eintr\(:age nicht ver\(:andern\&. In solchen F\(:allen sollte
-\fBgrpwck\fR
-verwendet werden, um die betreffenden Eintr\(:age zu entfernen\&.
+The commands which operate on the
+/etc/group
+and /etc/gshadow files
+are not able to alter corrupted or duplicated entries\&.
+\fBgrpck\fR
+should be used in those circumstances to remove the offending entries\&.
 .SH "OPTIONEN"
 .PP
-Die Optionen
+The
 \fB\-r\fR
-und
+and
 \fB\-s\fR
-k\(:onnen nicht zusammen verwendet werden\&.
+options cannot be combined\&.
 .PP
-Die Optionen, die vom Befehl
+The options which apply to the
 \fBgrpck\fR
-unterst\(:utzt werden, sind:
+command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -132,45 +135,48 @@ zeigt die Hilfe an und beendet das Programm
 .PP
 \fB\-r\fR, \fB\-\-read\-only\fR
 .RS 4
-F\(:uhrt den Befehl
+Execute the
 \fBgrpck\fR
-im Modus Nur\-Lesen aus\&. Dies hat zur Folge, dass alle Fragen, ob Ver\(:anderungen vorgenommen werden sollen, mit
+command in read\-only mode\&. This causes all questions regarding changes to be answered
 \fIno\fR
-beantworteten werden, ohne dass der Benutzer einzugreifen braucht\&.
+without user intervention\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_VERZ\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-f\(:uhrt die Ver\(:anderungen in dem Verzeichnis
-\fICHROOT_VERZ\fR
-durch und verwendet die Konfigurationsdateien aus dem Verzeichnis
-\fICHROOT_VERZ\fR
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-sort\fR
 .RS 4
-Ordnet die Eintr\(:age in
-/etc/groupund /etc/gshadow
-nach der GID\&.
+Sort entries in
+/etc/group
+and /etc/gshadow
+by GID\&.
 .RE
 .PP
-Standardm\(:a\(ssig arbeitet
+By default,
 \fBgrpck\fR
-mit
-/etc/groupund /etc/gshadow\&. Der Benutzer kann andere Dateien mit
-den Parametern \fIgroup\fR und \fIshadow\fR
-ausw\(:ahlen\&.
+operates on
+/etc/group
+and /etc/gshadow\&. The user may select alternate files with the
+\fIgroup\fR
+and \fIshadow\fR parameters\&.
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (Zahl)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Maximale Anzahl von Mitgliedern je Gruppeneintrag\&. Wenn das Maximum erreicht wird, wird ein weiterer Eintrag in
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(mit dem gleichen Namen, dem gleichen Passwort und der gleichen GID) erstellt\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Der Standardwert ist 0, was zur Folge hat, dass die Anzahl der Mitglieder einer Gruppe nicht begrenzt ist\&.
 .sp
@@ -198,43 +204,44 @@ Informationen zu den Benutzerkonten
 .RE
 .SH "R\(:UCKGABEWERTE"
 .PP
-Der Befehl
+The
 \fBgrpck\fR
-gibt beim Beenden folgende Werte zur\(:uck:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-Erfolg
+success
 .RE
 .PP
 \fI1\fR
 .RS 4
-unzul\(:assige Syntax f\(:ur diesen Befehl
+invalid command syntax
 .RE
 .PP
 \fI2\fR
 .RS 4
-ein oder mehrere fehlerhafte Gruppeneintr\(:age
+one or more bad group entries
 .RE
 .PP
 \fI3\fR
 .RS 4
-Die Gruppendateien k\(:onnen nicht ge\(:offnet werden\&.
+can\*(Aqt open group files
 .RE
 .PP
 \fI4\fR
 .RS 4
-Die Gruppendateien k\(:onnen nicht gesperrt werden\&.
+can\*(Aqt lock group files
 .RE
 .PP
 \fI5\fR
 .RS 4
-Die Gruppendateien k\(:onnen nicht aktualisiert werden\&.
+can\*(Aqt update group files
 .RE
 .SH "SIEHE AUCH"
 .PP
 \fBgroup\fR(5),
 \fBgroupmod\fR(8),
-\fBgshadow\fR(5),\fBpasswd\fR(5),
+\fBgshadow\fR(5),
+\fBpasswd\fR(5),
 \fBpwck\fR(8),
 \fBshadow\fR(5)\&.

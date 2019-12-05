@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Dienstprogramme f\(:ur Benutzer
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "LOGIN" "1" "13.06.2019" "shadow\-utils 4\&.7" "Dienstprogramme f\(:ur Benutzer"
+.TH "LOGIN" "1" "01.12.2019" "shadow\-utils 4\&.8" "Dienstprogramme f\(:ur Benutzer"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,80 +31,78 @@
 login \- startet eine Sitzung auf dem System
 .SH "\(:UBERSICHT"
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] [\-h\ \fIRechner\fR] [\fIBenutzername\fR] [\fIENV=VAR\fR...]
+\fBlogin\fR [\-p] [\-h\ \fIhost\fR] [\fIBenutzername\fR] [\fIENV=VAR\fR...]
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] [\-h\ \fIRechner\fR] \-f \fIBenutzername\fR
+\fBlogin\fR [\-p] [\-h\ \fIhost\fR] \-f \fIBenutzername\fR
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] \-r\ \fIRechner\fR
+\fBlogin\fR [\-p] \-r\ \fIhost\fR
 .SH "BESCHREIBUNG"
 .PP
-Das Programm
+The
 \fBlogin\fR
-wird verwendet, um eine neue Sitzung auf dem System zu starten\&. Es wird normalerweise automatisch als Antwort auf die
-\fIlogin:\fR\-Eingabeaufforderung auf dem Terminal des Benutzers ausgef\(:uhrt\&.
+program is used to establish a new session with the system\&. It is normally invoked automatically by responding to the
+\fIlogin:\fR
+prompt on the user\*(Aqs terminal\&.
 \fBlogin\fR
-kann von der Shell besonders behandelt werden und kann nicht als Subprozess gestartet werden\&. Wenn
+may be special to the shell and may not be invoked as a sub\-process\&. When called from a shell,
 \fBlogin\fR
-von einer Shell aufgerufen wird, sollte es als
+should be executed as
 \fBexec login\fR
-ausgef\(:uhrt werden, so dass die aktuelle Shell des Benutzers beendet wird (und somit verhindert wird, dass der neue Benutzer in die Sitzung des alten zur\(:uckkehren kann)\&. Der Versuch, von einer Shell au\(sser der Anmelde\-Shell
+which will cause the user to exit from the current shell (and thus will prevent the new logged in user to return to the session of the caller)\&. Attempting to execute
 \fBlogin\fR
-auszuf\(:uhren, wird eine Fehlermeldung erzeugen\&.
+from any shell but the login shell will produce an error message\&.
 .PP
-Falls erforderlich, wird der Benutzer anschlie\(ssend nach einem Passwort gefragt\&. Dieses wird w\(:ahrend der Eingabe nicht angezeigt\&. Es sind nur eine kleine Anzahl von Anmeldeversuchen zul\(:assig, ehe
+The user is then prompted for a password, where appropriate\&. Echoing is disabled to prevent revealing the password\&. Only a small number of password failures are permitted before
 \fBlogin\fR
-abbricht und die Kommunikation getrennt wird\&.
+exits and the communications link is severed\&.
 .PP
-Falls der Passwortverfall f\(:ur Ihr Konto aktiviert wurde, kann es sein, dass Sie vor der weiteren Nutzung nach einem neuen Passwort gefragt werden\&. Sie m\(:ussen Ihr altes und neues Passwort angegeben, bevor Sie fortfahren k\(:onnen\&. In der Dokumentation zu
+If password aging has been enabled for your account, you may be prompted for a new password before proceeding\&. You will be forced to provide your old password and the new password before continuing\&. Please refer to
 \fBpasswd\fR(1)
-finden sich weitere Informationen\&.
+for more information\&.
 .PP
-Nach einer erfolgreichen Anmeldung werden Ihnen Systemmeldungen pr\(:asentiert, sowie das Vorhandensein von Mails angezeigt\&. Die Anzeige der systemweiten Nachrichtendatei
-/etc/motd
-kann abgeschaltet werden, indem im Anmeldeverzeichnis eine leere Datei
+After a successful login, you will be informed of any system messages and the presence of mail\&. You may turn off the printing of the system message file,
+/etc/motd, by creating a zero\-length file
 \&.hushlogin
-angelegt wird\&. Je nach Zustand der Mailbox des Benutzers ist die Mailnachricht entweder \(Fc\fISie haben neue Mails\&.\fR\(Fo, \(Fc\fISie haben Mails\&.\fR\(Fo oder \(Fc\fIKeine Mails\&.\fR\(Fo\&.
+in your login directory\&. The mail message will be one of "\fIYou have new mail\&.\fR", "\fIYou have mail\&.\fR", or "\fINo Mail\&.\fR" according to the condition of your mailbox\&.
 .PP
-Die Benutzer\- und Gruppen\-IDs werden gem\(:a\(ss den Werten in
+Your user and group ID will be set according to their values in the
 /etc/passwd
-gesetzt\&. Die Werte f\(:ur
+file\&. The value for
 \fB$HOME\fR,
 \fB$SHELL\fR,
 \fB$PATH\fR,
-\fB$LOGNAME\fR
-und
+\fB$LOGNAME\fR, and
 \fB$MAIL\fR
-werden ebenfalls entsprechend den Feldern im Passworteintrag gesetzt\&. Werte f\(:ur ulimit, umask und nice k\(:onnen ebenfalls gem\(:a\(ss den Werten im GECOS\-Feld gesetzt werden\&.
+are set according to the appropriate fields in the password entry\&. Ulimit, umask and nice values may also be set according to entries in the GECOS field\&.
 .PP
-Bei einigen Installationen wird anf\(:anglich die Umgebungsvariable
+On some installations, the environmental variable
 \fB$TERM\fR
-entsprechend dem Terminaltyp Ihrer tty\-Zeile, wie sie in
-/etc/ttytype
-angegeben ist, gesetzt\&.
+will be initialized to the terminal type on your tty line, as specified in
+/etc/ttytype\&.
 .PP
 Ein Startskript f\(:ur Ihren Befehlsinterpreter kann auch ausgef\(:uhrt werden\&. Sehen Sie bitte in den entsprechenden Handbuchseiten f\(:ur weitere Informationen dar\(:uber nach\&.
 .PP
 Eine Subsystem\-Anmeldung wird durch einen \(Fc*\(Fo als erstes Zeichen der Anmelde\-Shell gekennzeichnet\&. Das angegebene Home\-Verzeichnis wird als Wurzel f\(:ur das Dateisystem verwendet, auf welchem der Benutzer tats\(:achlich angemeldet ist\&.
 .PP
-Es liegt NICHT in der Verantwortung von
-\fBlogin\fR, Benutzer aus der utmp\-Datei zu entfernen\&. Sowohl
-\fBgetty\fR(8)
-als auch
-\fBinit\fR(8)
-sind daf\(:ur zust\(:andig, die offenkundige Eigent\(:umerstellung einer Terminalsitzung aufzur\(:aumen\&. Falls Sie
+The
 \fBlogin\fR
-von der Shell ohne
-\fBexec\fR
-verwenden, wird der Benutzer, den Sie verwenden, weiterhin als angemeldet erscheinen, obwohl Sie die \(Fcuntergeordnete Sitzung\(Fo beendet haben\&.
+program is NOT responsible for removing users from the utmp file\&. It is the responsibility of
+\fBgetty\fR(8)
+and
+\fBinit\fR(8)
+to clean up apparent ownership of a terminal session\&. If you use
+\fBlogin\fR
+from the shell prompt without
+\fBexec\fR, the user you use will continue to appear to be logged in even after you log out of the "subsession"\&.
 .SH "OPTIONEN"
 .PP
 \fB\-f\fR
 .RS 4
 Keine Authentifizierung durchf\(:uhren, Benutzer ist bereits angemeldet\&.
 .sp
-Hinweis: In diesem Fall muss
-\fIBenutzername\fR
-angegeben werden\&.
+Note: In that case,
+\fIusername\fR
+is mandatory\&.
 .RE
 .PP
 \fB\-h\fR
@@ -122,43 +120,42 @@ beh\(:alt die Umgebungseinstellungen bei
 f\(:uhrt das Autologin\-Protokoll f\(:ur rlogin aus
 .RE
 .PP
-Die Optionen
+The
 \fB\-r\fR,
 \fB\-h\fR
-und
+and
 \fB\-f\fR
-k\(:onnen nur verwendet werden, wenn
+options are only used when
 \fBlogin\fR
-von Root ausgef\(:uhrt wird\&.
+is invoked by root\&.
 .SH "WARNUNGEN"
 .PP
-Diese Version von
+This version of
 \fBlogin\fR
-hat viele Optionen f\(:ur die Kompilierung, wobei eventuell nicht alle Optionen auf allen Systemen verwendet werden\&.
+has many compilation options, only some of which may be in use at any particular site\&.
 .PP
 Der Ort der Konfigurationsdateien kann je nach Konfiguration des Systems unterschiedlich sein\&.
 .PP
-Es liegt NICHT in der Verantwortung von
-\fBlogin\fR, Benutzer aus der utmp\-Datei zu entfernen\&. Sowohl
+The
+\fBlogin\fR
+program is NOT responsible for removing users from the utmp file\&. It is the responsibility of
 \fBgetty\fR(8)
-als auch
+and
 \fBinit\fR(8)
-sind daf\(:ur zust\(:andig, die offenkundige Eigent\(:umerstellung einer Terminalsitzung aufzur\(:aumen\&. Falls Sie
+to clean up apparent ownership of a terminal session\&. If you use
 \fBlogin\fR
-von der Shell ohne
-\fBexec\fR
-verwenden, wird der Benutzer, den Sie verwenden, weiterhin als angemeldet erscheinen, obwohl Sie die \(Fcuntergeordnete Sitzung\(Fo beendet haben\&.
+from the shell prompt without
+\fBexec\fR, the user you use will continue to appear to be logged in even after you log out of the "subsession"\&.
 .PP
-Wie bei jedem anderen Programm kann auch das Erscheinungsbild von
-\fBlogin\fR
-vorgespiegelt werden\&. Falls unseri\(:ose Benutzer physischen Zugriff auf den Rechner haben, kann dies von einem Angreifer verwendet werden, um das Passwort der Person zu erhalten, die sich als n\(:achste vor den Rechner setzt\&. In Linux k\(:onnen Benutzer den SAK\-Mechanismus verwenden, um einen vertrauensw\(:urdigen Pfad zu erstellen und somit diesem Angriff zu entgehen\&.
+As with any program,
+\fBlogin\fR\*(Aqs appearance can be faked\&. If non\-trusted users have physical access to a machine, an attacker could use this to obtain the password of the next person coming to sit in front of the machine\&. Under Linux, the SAK mechanism can be used by users to initiate a trusted path and prevent this kind of attack\&.
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
-\fBCONSOLE\fR (Zeichenkette)
+\fBCONSOLE\fR (string)
 .RS 4
 Die Konfiguration erfolgt entweder \(:uber die Angabe des vollen Pfadnamens einer Datei, welche die Namen der Ger\(:ate enth\(:alt (eines pro Zeile), oder mit einer Liste der Ger\(:atenamen, die mit \(Fc:\(Fo getrennt sind\&. Root kann sich nur auf diesen Ger\(:aten anmelden\&.
 .sp
@@ -167,279 +164,268 @@ Wenn es unkonfiguriert gelassen wird, kann sich Root auf jedem Ger\(:at anmelden
 Das Ger\(:at soll ohne vorangestelltes /dev/ angegeben werden\&.
 .RE
 .PP
-\fBCONSOLE_GROUPS\fR (Zeichenkette)
+\fBCONSOLE_GROUPS\fR (string)
 .RS 4
-Liste von Gruppen, deren Mitglied der Benutzer wird, wenn der sich auf der Konsole anmeldet, die mit dem Parameter CONSOLE festgelegt wird\&. Standardm\(:a\(ssig ist die Liste leer\&.
+List of groups to add to the user\*(Aqs supplementary groups set when logging in on the console (as determined by the CONSOLE setting)\&. Default is none\&.
 
-Seien Sie vorsichtig\&. Benutzer k\(:onnen dauerhaft Zugang zu den Gruppen erlangen, auch wenn sie nicht auf der Konsole angemeldet sind\&.
+Use with caution \- it is possible for users to gain permanent access to these groups, even when not logged in on the console\&.
 .RE
 .PP
-\fBDEFAULT_HOME\fR (boolesch)
+\fBDEFAULT_HOME\fR (boolean)
 .RS 4
 Legt fest, ob ein Login erlaubt wird, wenn mit cd nicht in das Home\-Verzeichnis gewechselt werden kann\&. Standardm\(:a\(ssig wird dies nicht zugelassen\&.
 .sp
-Falls auf
-\fIyes\fR
-gesetzt, wird der Benutzer mit dem Wurzelverzeichnis (/) angemeldet, wenn mit cd nicht in sein Home\-Verzeichnis gewechselt werden kann\&.
+If set to
+\fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
 .RE
 .PP
-\fBENV_HZ\fR (Zeichenkette)
+\fBENV_HZ\fR (string)
 .RS 4
-Wenn vergeben, wird damit die Umgebungsvariable HZ definiert, wenn sich ein Benutzer anmeldet\&. Dem Wert muss ein
-\fIHZ=\fR
-vorangestellt werden\&. Ein \(:ublicher Wert bei Linux ist
+If set, it will be used to define the HZ environment variable when a user login\&. The value must be preceded by
+\fIHZ=\fR\&. A common value on Linux is
 \fIHZ=100\fR\&.
 .RE
 .PP
-\fBENV_PATH\fR (Zeichenkette)
+\fBENV_PATH\fR (string)
 .RS 4
-Wenn gesetzt, wird damit die Umgebungsvariable PATH definiert, wenn sich ein normaler Benutzer anmeldet\&. Der Wert ist eine Liste, deren Eintr\(:age durch Doppelpunkte getrennt sind (zum Beispiel
-\fI/bin:/usr/bin\fR)\&. Ihr kann ein
-\fIPATH=\fR
-vorangestellt werden\&. Der Standardwert ist
+If set, it will be used to define the PATH environment variable when a regular user login\&. The value is a colon separated list of paths (for example
+\fI/bin:/usr/bin\fR) and can be preceded by
+\fIPATH=\fR\&. The default value is
 \fIPATH=/bin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_SUPATH\fR (Zeichenkette)
+\fBENV_SUPATH\fR (string)
 .RS 4
-Wenn gesetzt, wird damit die Umgebungsvariable PATH definiert, wenn sich der Superuser anmeldet\&. Der Wert ist eine Liste, deren Eintr\(:age durch Doppelpunkte getrennt sind (zum Beispiel
-\fI/sbin:/bin:/usr/sbin:/usr/bin\fR)\&. Ihr kann ein
-\fIPATH=\fR
-vorangestellt werden\&. Der Standardwert ist
+If set, it will be used to define the PATH environment variable when the superuser login\&. The value is a colon separated list of paths (for example
+\fI/sbin:/bin:/usr/sbin:/usr/bin\fR) and can be preceded by
+\fIPATH=\fR\&. The default value is
 \fIPATH=/sbin:/bin:/usr/sbin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_TZ\fR (Zeichenkette)
+\fBENV_TZ\fR (string)
 .RS 4
-Wenn gesetzt, wird damit die Umgebungsvariable TZ definiert, wenn sich ein Benutzer anmeldet\&. Der Wert kann der Name der Zeitzone sein, dem
+If set, it will be used to define the TZ environment variable when a user login\&. The value can be the name of a timezone preceded by
 \fITZ=\fR
-vorausgeht (zum Beispiel
-\fITZ=CST6CDT\fR), oder der vollst\(:andige Pfad der Datei, welche die Konfiguration der Zeitzone enth\(:alt (zum Beispiel
+(for example
+\fITZ=CST6CDT\fR), or the full path to the file containing the timezone specification (for example
 /etc/tzname)\&.
 .sp
-Wenn ein vollst\(:andiger Pfadname angegeben wird, die Datei aber nicht existiert oder nicht lesbar ist, wird
-\fITZ=CST6CDT\fR
-verwendet\&.
+If a full path is specified but the file does not exist or cannot be read, the default is to use
+\fITZ=CST6CDT\fR\&.
 .RE
 .PP
-\fBENVIRON_FILE\fR (Zeichenkette)
+\fBENVIRON_FILE\fR (string)
 .RS 4
 Wenn diese Datei vorhanden ist, wird die Anmeldeumgebung aus ihr gelesen\&. Jede Zeile sollte die Form Name=Wert haben\&.
 .sp
 Zeilen, die mit einem # beginnen, werden als Kommentare behandelt und daher ignoriert\&.
 .RE
 .PP
-\fBERASECHAR\fR (Zahl)
+\fBERASECHAR\fR (number)
 .RS 4
-Das L\(:oschzeichen des Terminals (\fI010\fR
-= R\(:ucktaste,
+Terminal ERASE character (\fI010\fR
+= backspace,
 \fI0177\fR
-= Entf)\&.
+= DEL)\&.
 .sp
 Wenn der Wert mit \(Fc0\(Fo beginnt, wird er als Oktalzahl gewertet, wenn er mit \(Fc0x\(Fo beginnt, als Hexadezimalzahl\&.
 .RE
 .PP
-\fBFAIL_DELAY\fR (Zahl)
+\fBFAIL_DELAY\fR (number)
 .RS 4
 Wartezeit in Sekunden, ehe nach einem fehlgeschlagenen Anmeldeversuch ein neuer unternommen werden kann
 .RE
 .PP
-\fBFAILLOG_ENAB\fR (boolesch)
+\fBFAILLOG_ENAB\fR (boolean)
 .RS 4
-aktiviert die Protokollierung und Anzeige der Informationen zu fehlgeschlagenen Anmeldeversuchen in
+Enable logging and display of
 /var/log/faillog
+login failure info\&.
 .RE
 .PP
-\fBFAKE_SHELL\fR (Zeichenkette)
+\fBFAKE_SHELL\fR (string)
 .RS 4
-Falls angegeben, f\(:uhrt
+If set,
 \fBlogin\fR
-diese Shell anstelle der in
-/etc/passwd
-angegebenen Shell des Benutzers aus\&.
+will execute this shell instead of the users\*(Aq shell specified in
+/etc/passwd\&.
 .RE
 .PP
-\fBFTMP_FILE\fR (Zeichenkette)
+\fBFTMP_FILE\fR (string)
 .RS 4
 Falls angegeben, werden fehlgeschlagene Anmeldeversuche in dieser Datei im Format utmp protokolliert\&.
 .RE
 .PP
-\fBHUSHLOGIN_FILE\fR (Zeichenkette)
+\fBHUSHLOGIN_FILE\fR (string)
 .RS 4
 Falls angegeben, kann diese Datei die \(:ubliche Informationsanzeige w\(:ahrend des Anmeldevorgangs unterbinden\&. Wenn ein vollst\(:andiger Pfad angegeben wird, wird der Modus ohne Anmeldeinformationen verwendet, wenn der Name oder die Shell des Benutzers in der Datei enthalten sind\&. Wenn kein vollst\(:andiger Pfad angegeben wird, wird der Modus ohne Anmeldeinformationen aktiviert, wenn die Datei im Home\-Verzeichnis des Benutzers existiert\&.
 .RE
 .PP
-\fBISSUE_FILE\fR (Zeichenkette)
+\fBISSUE_FILE\fR (string)
 .RS 4
 Falls angegeben, wird diese Datei vor der Anmeldeaufforderung angezeigt\&.
 .RE
 .PP
-\fBKILLCHAR\fR (Zahl)
+\fBKILLCHAR\fR (number)
 .RS 4
-Das KILL\-Zeichen des Terminals (\fI025\fR
+Terminal KILL character (\fI025\fR
 = CTRL/U)\&.
 .sp
 Wenn der Wert mit \(Fc0\(Fo beginnt, wird er als Oktalzahl gewertet, wenn er mit \(Fc0x\(Fo beginnt, als Hexadezimalzahl\&.
 .RE
 .PP
-\fBLASTLOG_ENAB\fR (boolesch)
+\fBLASTLOG_ENAB\fR (boolean)
 .RS 4
 aktiviert die Protokollierung und Anzeige der Informationen zu Anmeldezeiten in
 /var/log/lastlog
 .RE
 .PP
-\fBLOGIN_RETRIES\fR (Zahl)
+\fBLOGIN_RETRIES\fR (number)
 .RS 4
 maximale Anzahl von Anmeldeversuchen, wenn ein falsches Passwort eingegeben wird
 .RE
 .PP
-\fBLOGIN_STRING\fR (Zeichenkette)
+\fBLOGIN_STRING\fR (string)
 .RS 4
 Diese Zeichenkette wird bei der Eingabeaufforderung des Passworts (Prompt) verwendet\&. Standardm\(:a\(ssig wird \(FcPassword: \(Fo oder eine \(:Ubersetzung davon benutzt\&. Wenn Sie diese Variable definieren, wird die Eingabeaufforderung nicht \(:ubersetzt\&.
 .sp
-Wenn die Zeichenkette ein
-\fI%s\fR
-enth\(:alt, wird dies durch den Benutzernamen ersetzt\&.
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .PP
-\fBLOGIN_TIMEOUT\fR (Zahl)
+\fBLOGIN_TIMEOUT\fR (number)
 .RS 4
 H\(:ochstdauer f\(:ur einen Anmeldeversuch
 .RE
 .PP
-\fBLOG_OK_LOGINS\fR (boolesch)
+\fBLOG_OK_LOGINS\fR (boolean)
 .RS 4
 aktiviert die Protokollierung erfolgreicher Anmeldungen
 .RE
 .PP
-\fBLOG_UNKFAIL_ENAB\fR (boolesch)
+\fBLOG_UNKFAIL_ENAB\fR (boolean)
 .RS 4
 aktiviert die Anzeige unbekannter Benutzernamen, wenn fehlgeschlagene Anmeldeversuche aufgezeichnet werden
 .sp
 Hinweis: Das Protokollieren unbekannter Benutzernamen kann ein Sicherheitsproblem darstellen, wenn ein Benutzer sein Passwort anstelle seines Anmeldenamens eingibt\&.
 .RE
 .PP
-\fBMAIL_CHECK_ENAB\fR (boolesch)
+\fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
 aktiviert die Pr\(:ufung und Anzeige des Status der Mailbox bei der Anmeldung
 .sp
 Sie sollten dies abschalten, wenn schon die Startdateien der Shell die Mails pr\(:ufen (\(Fcmailx \-e\(Fo oder \(:ahnliches)\&.
 .RE
 .PP
-\fBMAIL_DIR\fR (Zeichenkette)
+\fBMAIL_DIR\fR (string)
 .RS 4
 Das Verzeichnis des Mail\-Spools\&. Diese Angabe wird ben\(:otigt, um die Mailbox zu bearbeiten, nachdem das entsprechende Benutzerkonto ver\(:andert oder gel\(:oscht wurde\&. Falls nicht angegeben, wird ein Standard verwendet, der beim Kompilieren festgelegt wurde\&.
 .RE
 .PP
-\fBMAIL_FILE\fR (Zeichenkette)
+\fBMAIL_FILE\fR (string)
 .RS 4
 Legt den Ort der Mail\-Spool\-Dateien eines Benutzers relativ zu seinem Home\-Verzeichnis fest\&.
 .RE
 .PP
-Die Variablen
+The
 \fBMAIL_DIR\fR
-und
+and
 \fBMAIL_FILE\fR
-werden von
+variables are used by
 \fBuseradd\fR,
-\fBusermod\fR
-und
+\fBusermod\fR, and
 \fBuserdel\fR
-verwendet, um den Mail\-Spool eines Benutzers zu erstellen, zu verschieben oder zu l\(:oschen\&.
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-Falls
+If
 \fBMAIL_CHECK_ENAB\fR
-auf
-\fIyes\fR
-gesetzt ist, werden sie auch verwendet, um die Umgebungsvariable
+is set to
+\fIyes\fR, they are also used to define the
 \fBMAIL\fR
-festzulegen\&.
+environment variable\&.
 .PP
-\fBMOTD_FILE\fR (Zeichenkette)
+\fBMOTD_FILE\fR (string)
 .RS 4
 Falls angegeben, eine Aufz\(:ahlung von Dateien, welche die bei der Anmeldung anzuzeigenden \(FcNachrichten des Tages\(Fo enth\(:alt\&. Die Dateien werden mit einem \(Fc:\(Fo getrennt\&.
 .RE
 .PP
-\fBNOLOGINS_FILE\fR (Zeichenkette)
+\fBNOLOGINS_FILE\fR (string)
 .RS 4
 Falls angegeben, der Name einer Datei, deren Existenz Anmeldungen au\(sser von Root verhindert\&. Der Inhalt der Datei sollte die Gr\(:unde enthalten, weshalb Anmeldungen untersagt sind\&.
 .RE
 .PP
-\fBPORTTIME_CHECKS_ENAB\fR (boolesch)
+\fBPORTTIME_CHECKS_ENAB\fR (boolean)
 .RS 4
-aktiviert die Auswertung der in
-/etc/porttime
-angegebenen Zeitbegrenzungen
+Enable checking of time restrictions specified in
+/etc/porttime\&.
 .RE
 .PP
-\fBQUOTAS_ENAB\fR (boolesch)
+\fBQUOTAS_ENAB\fR (boolean)
 .RS 4
-aktiviert das Setzen von Resourcenbeschr\(:ankungen aus
+Enable setting of resource limits from
 /etc/limits
-und von ulimit, umask und niceness aus dem gecos\-Feld des Benutzers von passwd
+and ulimit, umask, and niceness from the user\*(Aqs passwd gecos field\&.
 .RE
 .PP
-\fBTTYGROUP\fR (Zeichenkette), \fBTTYPERM\fR (Zeichenkette)
+\fBTTYGROUP\fR (string), \fBTTYPERM\fR (string)
 .RS 4
-Die Rechte des Terminals: Das Anmelde\-tty geh\(:ort der Gruppe
+The terminal permissions: the login tty will be owned by the
 \fBTTYGROUP\fR
-an, die Rechte werden auf
-\fBTTYPERM\fR
-gesetzt\&.
+group, and the permissions will be set to
+\fBTTYPERM\fR\&.
 .sp
-Standardm\(:a\(ssig ist der Eigent\(:umer des Terminals die Hauptgruppe des Benutzers, die Rechte werden auf
-\fI0600\fR
-gesetzt\&.
+By default, the ownership of the terminal is set to the user\*(Aqs primary group and the permissions are set to
+\fI0600\fR\&.
 .sp
 \fBTTYGROUP\fR
-kann der Gruppenname oder die als Zahl ausgedr\(:uckte Gruppen\-ID sein\&.
+can be either the name of a group or a numeric group identifier\&.
 .sp
-Wenn Sie ein
-\fBwrite\fR\-Programm haben, das \(Fcsetgid\(Fo f\(:ur eine Gruppe besitzt, der das Terminal geh\(:ort, sollten Sie TTYGROUP die Gruppennummer und TTYPERM den Wert 0620 zuweisen\&. Oder Sie sollten TTYGROUP als Kommentar belassen und TTYPERM den Wert 622 oder 600 zuweisen\&.
+If you have a
+\fBwrite\fR
+program which is "setgid" to a special group which owns the terminals, define TTYGROUP to the group number and TTYPERM to 0620\&. Otherwise leave TTYGROUP commented out and assign TTYPERM to either 622 or 600\&.
 .RE
 .PP
-\fBTTYTYPE_FILE\fR (Zeichenkette)
+\fBTTYTYPE_FILE\fR (string)
 .RS 4
 Falls angegeben, eine Datei, welche einer tty\-Zeile den Umgebungsparameter TERM zuweist\&. Jede Zeile hat das Format wie etwa \(Fcvt100 tty01\(Fo\&.
 .RE
 .PP
-\fBULIMIT\fR (Zahl)
+\fBULIMIT\fR (number)
 .RS 4
-der Standardwert von
+Default
 \fBulimit\fR
+value\&.
 .RE
 .PP
-\fBUMASK\fR (Zahl)
+\fBUMASK\fR (number)
 .RS 4
 Die Bit\-Gruppe, welche die Rechte von erstellten Dateien bestimmt, wird anf\(:anglich auf diesen Wert gesetzt\&. Falls nicht angegeben, wird sie auf 022 gesetzt\&.
 .sp
 \fBuseradd\fR
-und
+and
 \fBnewusers\fR
-verwenden diese Bit\-Gruppe, um die Rechte des von ihnen erstellten Home\-Verzeichnisses zu setzen\&.
+use this mask to set the mode of the home directory they create
 .sp
-Sie wird auch von
+It is also used by
 \fBlogin\fR
-verwendet, um die anf\(:angliche Umask eines Benutzers zu bestimmen\&. Beachten Sie, dass diese Bit\-Gruppe durch die GECOS\-Zeile des Benutzers (wenn
+to define users\*(Aq initial umask\&. Note that this mask can be overridden by the user\*(Aqs GECOS line (if
 \fBQUOTAS_ENAB\fR
-gesetzt wurde) oder die Festlegung eines Limits in
-\fBlimits\fR(5)
-mit der Kennung
+is set) or by the specification of a limit with the
 \fIK\fR
-\(:uberschrieben werden kann\&.
+identifier in
+\fBlimits\fR(5)\&.
 .RE
 .PP
-\fBUSERGROUPS_ENAB\fR (boolesch)
+\fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
 Erlaubt Benutzern, die nicht Root sind, die Umask\-Gruppen\-Bits auf ihre Umask\-Bits zu setzen (Beispiel: 022 \-> 002, 077 \-> 007), falls die UID mit der GID identisch ist sowie der Benutzername mit dem Gruppennamen \(:ubereinstimmt\&.
 .sp
-Wenn der Wert
-\fIyes\fR
-ist, wird
+If set to
+\fIyes\fR,
 \fBuserdel\fR
-die Gruppe des Benutzers entfernen, falls sie keine Mitglieder mehr hat, und
+will remove the user\*(Aqs group if it contains no more members, and
 \fBuseradd\fR
-wird standardm\(:a\(ssig eine Gruppe mit dem Namen des Benutzers erstellen\&.
+will create by default a group with the name of the user\&.
 .RE
 .SH "DATEIEN"
 .PP

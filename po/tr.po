@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2019-06-13 11:45-0500\n"
+"POT-Creation-Date: 2019-12-01 11:37-0600\n"
 "PO-Revision-Date: 2008-03-29 20:31+0200\n"
 "Last-Translator: Mehmet Türker <mturker@innova.com.tr>\n"
 "Language-Team: Türkçe <tr@li.org>\n"
@@ -56,6 +56,15 @@ msgstr "Parola: "
 #, c-format
 msgid "%s's Password: "
 msgstr "%s kullanıcı parolası: "
+
+#, fuzzy
+#| msgid "Cannot open the password file.\n"
+msgid "Cannot open audit interface.\n"
+msgstr "Parola dosyası açılamıyor.\n"
+
+#, c-format
+msgid "%s: can not get previous SELinux process context: %s\n"
+msgstr ""
 
 #, c-format
 msgid "[libsemanage]: %s\n"
@@ -330,6 +339,26 @@ msgstr "Tek (benzersiz) bir GID alınamadı (kullanılabilecek mevcut GID yok)\n
 
 #, c-format
 msgid ""
+"%s: Invalid configuration: SUB_GID_MIN (%lu), SUB_GID_MAX (%lu), "
+"SUB_GID_COUNT (%lu)\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: Can't get unique subordinate GID range\n"
+msgstr "%s: kullanıcı yaratılamıyor\n"
+
+#, c-format
+msgid ""
+"%s: Invalid configuration: SUB_UID_MIN (%lu), SUB_UID_MAX (%lu), "
+"SUB_UID_COUNT (%lu)\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: Can't get unique subordinate UID range\n"
+msgstr "%s: kullanıcı yaratılamıyor\n"
+
+#, c-format
+msgid ""
 "%s: Invalid configuration: SYS_UID_MIN (%lu), UID_MIN (%lu), SYS_UID_MAX "
 "(%lu)\n"
 msgstr ""
@@ -354,6 +383,48 @@ msgstr "Benzersiz bir UID alınamıyor (mevcut UID yok)\n"
 #, fuzzy, c-format
 msgid "%s: Can't get unique UID (no more available UIDs)\n"
 msgstr "Benzersiz bir UID alınamıyor (mevcut UID yok)\n"
+
+#, c-format
+msgid "%s: Not enough arguments to form %u mappings\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: Memory allocation failure\n"
+msgstr "%s: PAM yetkilendirmesi başarısız oldu\n"
+
+#, c-format
+msgid "%s: subuid overflow detected.\n"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "%s: invalid field '%s'\n"
+msgid "%s: Invalid map file %s specified\n"
+msgstr "%s: geçersiz alan '%s'\n"
+
+#, c-format
+msgid "%s: Could not prctl(PR_SET_KEEPCAPS)\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: Could not seteuid to %d\n"
+msgstr "Yapılandırma bilgileri için yer ayrılamadı.\n"
+
+#, fuzzy, c-format
+msgid "%s: Could not set caps\n"
+msgstr "Yapılandırma bilgileri için yer ayrılamadı.\n"
+
+#, fuzzy, c-format
+#| msgid "%s: can't open file\n"
+msgid "%s: snprintf failed!\n"
+msgstr "%s: dosya açılamıyor\n"
+
+#, fuzzy, c-format
+msgid "%s: open of %s failed: %s\n"
+msgstr "%s: satır %d: chown başarısız oldu\n"
+
+#, fuzzy, c-format
+msgid "%s: write to %s failed: %s\n"
+msgstr "%s: satır %d: chown başarısız oldu\n"
 
 msgid "Too many logins.\n"
 msgstr "Çok fazla oturum.\n"
@@ -406,6 +477,27 @@ msgstr "Parola değişti "
 
 msgid "passwd: password updated successfully\n"
 msgstr "passwd: şifre başarıyla güncellendi\n"
+
+#, c-format
+msgid "%s: PAM modules requesting echoing are not supported.\n"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "%s: repository %s not supported\n"
+msgid "%s: conversation type %d not supported.\n"
+msgstr "%s: depo %s desteklenmiyor\n"
+
+#, fuzzy, c-format
+#| msgid "%s: pam_start: error %d\n"
+msgid "%s: (user %s) pam_start failure %d\n"
+msgstr "%s: pam_start: hata %d\n"
+
+#, fuzzy, c-format
+#| msgid "passwd: pam_start() failed, error %d\n"
+msgid ""
+"%s: (user %s) pam_chauthtok() failed, error:\n"
+"%s\n"
+msgstr "passwd: pam_start() başarısız, hata %d\n"
 
 #, c-format
 msgid "Incorrect password for %s.\n"
@@ -466,6 +558,15 @@ msgstr "Geçersiz kök dizin '%s'\n"
 msgid "Can't change root directory to '%s'\n"
 msgstr "Kök dizin '%s' olarak değiştirilemiyor\n"
 
+#, c-format
+msgid "%s: user %s is currently logged in\n"
+msgstr "%s: kullanıcı %s şu an oturumda\n"
+
+#, fuzzy, c-format
+#| msgid "%s: user %s is currently logged in\n"
+msgid "%s: user %s is currently used by process %d\n"
+msgstr "%s: kullanıcı %s şu an oturumda\n"
+
 msgid "Unable to determine your tty name."
 msgstr "Kullanıcı isminiz belirlenemedi."
 
@@ -490,6 +591,9 @@ msgid ""
 msgstr ""
 
 msgid "  -h, --help                    display this help message and exit\n"
+msgstr ""
+
+msgid "  -i, --iso8601                 use YYYY-MM-DD when printing dates\n"
 msgstr ""
 
 #, fuzzy
@@ -754,8 +858,12 @@ msgstr ""
 "  -s, --sha-rounds              SHA* kripto algoritmaları için kullanılacak\n"
 "                                SHA yuvarlamaları sayısı\n"
 
+#, fuzzy
+#| msgid ""
+#| "  -s, --sha-rounds              number of SHA rounds for the SHA*\n"
+#| "                                crypt algorithms\n"
 msgid ""
-"  -s, --sha-rounds              number of SHA rounds for the SHA*\n"
+"  -s, --sha-rounds              number of rounds for the SHA or BCRYPT\n"
 "                                crypt algorithms\n"
 msgstr ""
 "  -s, --sha-rounds              SHA* kripto algoritmaları için kullanılacak\n"
@@ -1465,6 +1573,50 @@ msgstr ""
 msgid "Usage: logoutd\n"
 msgstr "Kullanım: id\n"
 
+#, c-format
+msgid "%s: gid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"usage: %s <pid> <gid> <lowergid> <count> [ <gid> <lowergid> <count> ] ... \n"
+msgstr ""
+
+#, c-format
+msgid "%s: kernel doesn't support setgroups restrictions\n"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "%s: can't open group file\n"
+msgid "%s: couldn't open process setgroups: %s\n"
+msgstr "%s: grup dosyası açılamıyor\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to read setgroups: %s\n"
+msgstr "%s: ayrıcalıklar iptal edilemedi (%s)\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to seek setgroups: %s\n"
+msgstr "%s: ayrıcalıklar iptal edilemedi (%s)\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to setgroups %s policy: %s\n"
+msgstr "%s: alanlar çok uzun\n"
+
+#, fuzzy, c-format
+msgid "%s: Could not open proc directory for target %u\n"
+msgstr "%s: geçersiz ana dizin '%s'\n"
+
+#, fuzzy, c-format
+msgid "%s: Could not stat directory for target %u\n"
+msgstr "%s: %s dizini yaratılamıyor\n"
+
+#, c-format
+msgid ""
+"%s: Target %u is owned by a different user: uid:%lu pw_uid:%lu st_uid:%lu, "
+"gid:%lu pw_gid:%lu st_gid:%lu\n"
+msgstr ""
+
 msgid "Usage: newgrp [-] [group]\n"
 msgstr "Kullanım: newgrp [-] [grup]\n"
 
@@ -1488,6 +1640,24 @@ msgstr "%s: kullanıcı `%s' mevcut değil\n"
 
 msgid "too many groups\n"
 msgstr "çok fazla grup\n"
+
+#, c-format
+msgid "%s: uid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"usage: %s <pid> <uid> <loweruid> <count> [ <uid> <loweruid> <count> ] ... \n"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s: Target process %u is owned by a different user: uid:%lu pw_uid:%lu "
+"st_uid:%lu, gid:%lu pw_gid:%lu st_gid:%lu\n"
+msgstr ""
+
+msgid "  -b, --badnames                allow bad names\n"
+msgstr ""
 
 msgid "  -r, --system                  create system accounts\n"
 msgstr ""
@@ -1676,7 +1846,7 @@ msgid "%s: repository %s not supported\n"
 msgstr "%s: depo %s desteklenmiyor\n"
 
 #, c-format
-msgid "%s: %s is not authorized to change the password of %s\n"
+msgid "%s: root is not authorized by SELinux to change the password of %s\n"
 msgstr ""
 
 #, c-format
@@ -1991,6 +2161,9 @@ msgid ""
 "Options:\n"
 msgstr "Kullanım: %s [girdi]\n"
 
+msgid "      --badnames                do not check for bad names\n"
+msgstr ""
+
 #, fuzzy
 msgid ""
 "  -b, --base-dir BASE_DIR       base directory for the home directory of "
@@ -2231,10 +2404,13 @@ msgstr "%s: kullanıcı yaratılamıyor\n"
 msgid "%s: can't create subordinate group IDs\n"
 msgstr "%s: grup yaratılamıyor\n"
 
-#, c-format
+#, fuzzy, c-format
+#| msgid ""
+#| "%s: warning: the home directory already exists.\n"
+#| "Not copying any file from skel directory into it.\n"
 msgid ""
-"%s: warning: the home directory already exists.\n"
-"Not copying any file from skel directory into it.\n"
+"%s: warning: the home directory %s already exists.\n"
+"%s: Not copying any file from skel directory into it.\n"
 msgstr ""
 "%s: uyarı: Ev dizini zaten mevcut.\n"
 "Temel dizinden hiçbir dosya kopyalanmıyor.\n"
@@ -2931,9 +3107,6 @@ msgstr "%s: geçersiz ana dizin '%s'\n"
 #~ "  -r, --remove                  ev dizinini ve mesaj arşivini sil\n"
 #~ "\n"
 
-#~ msgid "%s: user %s is currently logged in\n"
-#~ msgstr "%s: kullanıcı %s şu an oturumda\n"
-
 #, fuzzy
 #~| msgid ""
 #~| "Usage: usermod [options] LOGIN\n"
@@ -3379,9 +3552,6 @@ msgstr "%s: geçersiz ana dizin '%s'\n"
 #~ msgid "Cannot lock the password file; try again later.\n"
 #~ msgstr "Parola dosyası kilitlenemiyor, daha sonra tekrar deneyin.\n"
 
-#~ msgid "Cannot open the password file.\n"
-#~ msgstr "Parola dosyası açılamıyor.\n"
-
 #~ msgid "Error updating the password entry.\n"
 #~ msgstr "Parola kaydı güncellenmesinde hata.\n"
 
@@ -3393,9 +3563,6 @@ msgstr "%s: geçersiz ana dizin '%s'\n"
 
 #~ msgid "%s: can't lock group file\n"
 #~ msgstr "%s: grup dosyası kilitlenemiyor\n"
-
-#~ msgid "%s: can't open group file\n"
-#~ msgstr "%s: grup dosyası açılamıyor\n"
 
 #~ msgid "%s: can't lock gshadow file\n"
 #~ msgstr "%s: gölge dosyası kilitlenemiyor\n"
@@ -3456,9 +3623,6 @@ msgstr "%s: geçersiz ana dizin '%s'\n"
 
 #~ msgid "%s: can't get shadow lock\n"
 #~ msgstr "%s: gölge kilidi koyulamıyor\n"
-
-#~ msgid "%s: can't open file\n"
-#~ msgstr "%s: dosya açılamıyor\n"
 
 #~ msgid "%s: can't re-write shadow file\n"
 #~ msgstr "%s: gölge dosyası tekrar yazılamıyor\n"

@@ -2,12 +2,12 @@
 .\"     Title: groupadd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 系统管理命令
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "GROUPADD" "8" "2019-06-13" "shadow\-utils 4\&.7" "系统管理命令"
+.TH "GROUPADD" "8" "2019-12-01" "shadow\-utils 4\&.8" "系统管理命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -39,8 +39,9 @@ The
 command creates a new group account using the values specified on the command line plus the default values from the system\&. The new group will be entered into the system files as needed\&.
 .SH "选项"
 .PP
+The options which apply to the
 \fBgroupadd\fR
-命令可以接受的选项有：
+command are:
 .PP
 \fB\-f\fR, \fB\-\-force\fR
 .RS 4
@@ -78,10 +79,13 @@ defaults (GID_MIN, GID_MAX and others)\&. Multiple
 \fB\-K\fR
 options can be specified\&.
 .sp
-示例：\fB\-K\fR\ \&\fIGID_MIN\fR=\fI100\fR\ \&\fB\-K\fR\ \&\fIGID_MAX\fR=\fI499\fR
+Example:
+\fB\-K\fR\ \&\fIGID_MIN\fR=\fI100\fR\ \&
+\fB\-K\fR\ \&\fIGID_MAX\fR=\fI499\fR
 .sp
-注意：\fB\-K\fR\ \&\fIGID_MIN\fR=\fI10\fR,\fIGID_MAX\fR=\fI499\fR
-尚不能工作。
+Note:
+\fB\-K\fR\ \&\fIGID_MIN\fR=\fI10\fR,\fIGID_MAX\fR=\fI499\fR
+doesn\*(Aqt work yet\&.
 .RE
 .PP
 \fB\-o\fR, \fB\-\-non\-unique\fR
@@ -91,11 +95,11 @@ options can be specified\&.
 .PP
 \fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORD\fR
 .RS 4
-加密了的密码，就像
-\fBcrypt\fR(3)
-的返回值。默认为禁用密码。
+The encrypted password, as returned by
+\fBcrypt\fR(3)\&. The default is to disable the password\&.
 .sp
-\fB注意：\fR不推荐使用这个选项，因为密码(或加密过的密码)会被用户通过列出这个过程而看到。
+\fBNote:\fR
+This option is not recommended because the password (or encrypted password) will be visible by users listing the processes\&.
 .sp
 您应该确保密码符合系统的密码政策。
 .RE
@@ -130,28 +134,28 @@ directory\&. This option does not chroot and is intended for preparing a cross\-
 .RE
 .SH "配置文件"
 .PP
-在
+The following configuration variables in
 /etc/login\&.defs
-中有如下配置变量，可以用来更改此工具的行为：
+change the behavior of this tool:
 .PP
 \fBGID_MAX\fR (number), \fBGID_MIN\fR (number)
 .RS 4
-\fBuseradd\fR，\fBgroupadd\fR
-或
-\fBnewusers\fR
-创建的常规组的组 ID 的范围。
+Range of group IDs used for the creation of regular groups by
+\fBuseradd\fR,
+\fBgroupadd\fR, or
+\fBnewusers\fR\&.
 .sp
+The default value for
 \fBGID_MIN\fR
-和
-\fBGID_MAX\fR
-的默认值分别是 1000 和 60000。
+(resp\&.
+\fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
 \fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-每个组条目的最大成员数。达到最大值时，在
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-开始一个新条目(行)(使用同样的名称，同样的密码，同样的 GID)。
+(with the same name, same password, and same GID)\&.
 .sp
 默认值是 0，意味着组中的成员数没有限制。
 .sp
@@ -164,16 +168,16 @@ directory\&. This option does not chroot and is intended for preparing a cross\-
 .PP
 \fBSYS_GID_MAX\fR (number), \fBSYS_GID_MIN\fR (number)
 .RS 4
-\fBuseradd\fR、\fBgroupadd\fR
-或
-\fBnewusers\fR
-创建的系统组的组 ID 的范围。
+Range of group IDs used for the creation of system groups by
+\fBuseradd\fR,
+\fBgroupadd\fR, or
+\fBnewusers\fR\&.
 .sp
+The default value for
 \fBSYS_GID_MIN\fR
-和
-\fBSYS_GID_MAX\fR
-的默认值分别是 101 和
-\fBGID_MIN\fR\-1。
+(resp\&.
+\fBSYS_GID_MAX\fR) is 101 (resp\&.
+\fBGID_MIN\fR\-1)\&.
 .RE
 .SH "文件"
 .PP
@@ -195,7 +199,7 @@ Shadow 密码套件配置。
 .PP
 组名必须以小写字母或者下划线开头，跟随小写字母、下划线或短横线。可以由美元符号结束。用正则表达式就是：[a\-z_][a\-z0\-9_\-]*[$]?
 .PP
-组名最长为 16 个字符。
+Groupnames may only be up to 16 characters long\&.
 .PP
 You may not add a NIS or LDAP group\&. This must be performed on the corresponding server\&.
 .PP
@@ -204,38 +208,40 @@ If the groupname already exists in an external group database such as NIS or LDA
 will deny the group creation request\&.
 .SH "退出值"
 .PP
+The
 \fBgroupadd\fR
-可能以如下值退出：
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4
-成功
+success
 .RE
 .PP
 \fI2\fR
 .RS 4
-无效的命令语法
+invalid command syntax
 .RE
 .PP
 \fI3\fR
 .RS 4
-给了选项一个无效的参数
+invalid argument to option
 .RE
 .PP
 \fI4\fR
 .RS 4
-GID 不唯一 (没有使用
-\fB\-o\fR)
+GID not unique (when
+\fB\-o\fR
+not used)
 .RE
 .PP
 \fI9\fR
 .RS 4
-组名不唯一
+group name not unique
 .RE
 .PP
 \fI10\fR
 .RS 4
-无法更新组文件
+can\*(Aqt update group file
 .RE
 .SH "参见"
 .PP

@@ -2,12 +2,12 @@
 .\"     Title: vipw
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Polecenia Zarządzania Systemem
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Polish
 .\"
-.TH "VIPW" "8" "06/13/2019" "shadow\-utils 4\&.7" "Polecenia Zarządzania Systemem"
+.TH "VIPW" "8" "12/01/2019" "shadow\-utils 4\&.8" "Polecenia Zarządzania Systemem"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -36,33 +36,29 @@ vipw, vigr \- edytuj plik hase\(/l, grup lub ich wersji chronionych
 \fBvigr\fR [\fIopcje\fR]
 .SH "OPIS"
 .PP
-Polecenia
+The
 \fBvipw\fR
-i
+and
 \fBvigr\fR
-umożliwiają modyfikację plik\('ow odpowiednio
+commands edits the files
 /etc/passwd
-i
-/etc/group\&. Przy zastosowaniu flagi
+and
+/etc/group, respectively\&. With the
 \fB\-s\fR
-modyfikują także dodatkowe wersje chronione tych plik\('ow \- odpowiednio
+flag, they will edit the shadow versions of those files,
 /etc/shadow
-i
-/etc/gshadow\&. Dla ochrony przed uszkodzeniem w trakcie modyfikacji tych plik\('ow programy te ustawiają odpowiednie blokady\&. Szukając edytora programy te używają w pierwszej kolejności zmiennej środowiska
-\fB$VISUAL\fR, a następnie
-\fB$EDITOR\fR, a na końcu a na końcu domyślnego edytora
+and
+/etc/gshadow, respectively\&. The programs will set the appropriate locks to prevent file corruption\&. When looking for an editor, the programs will first try the environment variable
+\fB$VISUAL\fR, then the environment variable
+\fB$EDITOR\fR, and finally the default editor,
 \fBvi\fR(1)\&.
 .SH "OPCJE"
 .PP
-Polecenia
+The options which apply to the
 \fBvipw\fR
-i
+and
 \fBvigr\fR
-posiadają następujące opcje:Polecenia
-\fBvipw\fR
-i
-\fBvigr\fR
-posiadają następujące opcje:
+commands are:
 .PP
 \fB\-g\fR, \fB\-\-group\fR
 .RS 4

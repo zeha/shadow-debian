@@ -2,12 +2,12 @@
 .\"     Title: groupadd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "GROUPADD" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "GROUPADD" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,34 +34,36 @@ groupadd \- crea un nuovo gruppo
 \fBgroupadd\fR [\fIopzioni\fR] \fIgruppo\fR
 .SH "DESCRIZIONE"
 .PP
-Il comando
+The
 \fBgroupadd\fR
-crea un nuovo account di gruppo usando i valori specificati sulla riga di comando ed i valori predefiniti dal sistema\&. Il nuovo gruppo verr\(`a aggiunto ai file di sistema secondo necessit\(`a\&.
+command creates a new group account using the values specified on the command line plus the default values from the system\&. The new group will be entered into the system files as needed\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBgroupadd\fR
-accetta le seguenti opzioni:
+command are:
 .PP
 \fB\-f\fR, \fB\-\-force\fR
 .RS 4
-Questa opzione fa s\(`i che il comando esca con esito positivo nel caso che il gruppo esista gi\(`a\&. Quando utilizzato con l\*(Aqopzione
-\fB\-g\fR, e il GID specificato esiste, un altro GID (univoco) viene scelto (cio\(`e
+This option causes the command to simply exit with success status if the specified group already exists\&. When used with
+\fB\-g\fR, and the specified GID already exists, another (unique) GID is chosen (i\&.e\&.
 \fB\-g\fR
-viene ignorato)\&.
+is turned off)\&.
 .RE
 .PP
-"\fB\-g\fR, \fB\-\-gid\fR\ \&\fIGID\fR
+\fB\-g\fR, \fB\-\-gid\fR\ \&\fIGID\fR
 .RS 4
-Il valore numerico dell\*(Aqidentificatore (ID) del gruppo\&. Questo valore deve essere univoco, a meno che non venga usata l\*(Aqopzione
-\fB\-o\fR\&. Il valore deve essere non\-negativo\&. La scelta predefinita \(`e quella di usare il minimo valore di ID maggiore o eguale a
+The numerical value of the group\*(Aqs ID\&. This value must be unique, unless the
+\fB\-o\fR
+option is used\&. The value must be non\-negative\&. The default is to use the smallest ID value greater than or equal to
 \fBGID_MIN\fR
-e superiore a qualunque altro gruppo\&.
+and greater than every other group\&.
 .sp
-Vedere anche l\*(Aqopzione
+See also the
 \fB\-r\fR
-e la descrizione di
-\fBGID_MAX\fR\&.
+option and the
+\fBGID_MAX\fR
+description\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -69,19 +71,21 @@ e la descrizione di
 Mostra un messaggio di aiuto ed esce\&.
 .RE
 .PP
-\fB\-K\fR, \fB\-\-key\fR\ \&\fIKEY\fR=\fIVALUE\fR\&.
+\fB\-K\fR, \fB\-\-key\fR\ \&\fIKEY\fR=\fIVALUE\fR
 .RS 4
-Ha la precedenza sui valori predefiniti (GID_MIN, GID_MAX e altri) definiti in
-/etc/login\&.defs\&. Pi\(`u opzioni
+Overrides
+/etc/login\&.defs
+defaults (GID_MIN, GID_MAX and others)\&. Multiple
 \fB\-K\fR
-possono essere specificate\&.
+options can be specified\&.
 .sp
-Esempio:
-\fB\-K\fR\ \&\fIGID_MIN\fR=\fI100\fR\ \&\fB\-K\fR\ \&\fIGID_MAX\fR=\fI499\fR
+Example:
+\fB\-K\fR\ \&\fIGID_MIN\fR=\fI100\fR\ \&
+\fB\-K\fR\ \&\fIGID_MAX\fR=\fI499\fR
 .sp
-Nota:
+Note:
 \fB\-K\fR\ \&\fIGID_MIN\fR=\fI10\fR,\fIGID_MAX\fR=\fI499\fR
-non funziona ancora\&.
+doesn\*(Aqt work yet\&.
 .RE
 .PP
 \fB\-o\fR, \fB\-\-non\-unique\fR
@@ -91,11 +95,11 @@ Questa opzione permette di aggiungere un gruppo con un GID non univoco\&.
 .PP
 \fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORD\fR
 .RS 4
-La password cifrata, come restituita da
-\fBcrypt\fR(3)\&. Il comportamento predefinito \(`e di disabilitare la password\&.
+The encrypted password, as returned by
+\fBcrypt\fR(3)\&. The default is to disable the password\&.
 .sp
-\fBNota:\fR
-questa opzione non \(`e consigliata perch\('e la password (o password cifrata) sar\(`a visibile agli utenti che elencano i processi\&.
+\fBNote:\fR
+This option is not recommended because the password (or encrypted password) will be visible by users listing the processes\&.
 .sp
 Ci si deve accertare che la password rispetti le norme delle password del sistema\&.
 .RE
@@ -104,19 +108,20 @@ Ci si deve accertare che la password rispetti le norme delle password del sistem
 .RS 4
 Crea un gruppo di sistema\&.
 .sp
-L\*(Aqidentificativo numerico del nuovo gruppo di sistema \(`e scelto nell\*(Aqintervallo
+The numeric identifiers of new system groups are chosen in the
 \fBSYS_GID_MIN\fR\-\fBSYS_GID_MAX\fR
-definito in
-login\&.defs, al posto di
+range, defined in
+login\&.defs, instead of
 \fBGID_MIN\fR\-\fBGID_MAX\fR\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-P\fR, \fB\-\-prefix\fR\ \&\fIPREFIX_DIR\fR
@@ -129,29 +134,28 @@ directory\&. This option does not chroot and is intended for preparing a cross\-
 .RE
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
-\fBGID_MAX\fR (numerico), \fBGID_MIN\fR (numerico)
+\fBGID_MAX\fR (number), \fBGID_MIN\fR (number)
 .RS 4
-Intervallo di ID di gruppo per la creazione di gruppi normali tramite
+Range of group IDs used for the creation of regular groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-o
+\fBgroupadd\fR, or
 \fBnewusers\fR\&.
 .sp
-Il valore predefinito per
+The default value for
 \fBGID_MIN\fR
-(rispettivamente
-\fBGID_MAX\fR) \(`e 1000 (rispettivmente 60000)\&.
+(resp\&.
+\fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (numero)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Numero massimo di membri per gruppo\&. Quando viene raggiunto il massimo, viene creata una nuova riga per il gruppo nel file
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(con lo stesso nome, stessa password e stesso GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Il valore predefinito \(`e 0, che non pone nessun limite al numero di membri per gruppo\&.
 .sp
@@ -162,18 +166,17 @@ Se si deve impostare questo limite, si pu\(`o usare 25\&.
 Nota: la divisione dei gruppi potrebbe non essere supportata da ogni strumento (anche all\*(Aqinterno del pacchetto Shadow)\&. Non si dovrebbe utilizzare questa variabile a meno di esserci forzati\&.
 .RE
 .PP
-\fBSYS_GID_MAX\fR (numerico), \fBSYS_GID_MIN\fR (numerico)
+\fBSYS_GID_MAX\fR (number), \fBSYS_GID_MIN\fR (number)
 .RS 4
-Intervallo di ID di gruppo utilizzato per la creazione di un gruppo di sistema da
+Range of group IDs used for the creation of system groups by
 \fBuseradd\fR,
-\fBgroupadd\fR
-o
+\fBgroupadd\fR, or
 \fBnewusers\fR\&.
 .sp
-Il valore predefinito per
+The default value for
 \fBSYS_GID_MIN\fR
-(rispettivamente
-\fBSYS_GID_MAX\fR) \(`e 101 (rispettivamente
+(resp\&.
+\fBSYS_GID_MAX\fR) is 101 (resp\&.
 \fBGID_MIN\fR\-1)\&.
 .RE
 .SH "FILE"
@@ -196,18 +199,50 @@ Configurazione del pacchetto password shadow
 .PP
 I nomi di gruppo devono iniziare con una lettera minuscola o l\*(Aqunderscore, seguiti da lettere minuscole, cifre numeriche, underscore o trattini\&. Possono terminare con il simbolo del dollaro\&. In termini di espressioni regolari: [a\-z_][a\-z0\-9_\-]*[$]?
 .PP
-I nomi di gruppo possono essere al massimo di 16 caratteri\&.
+Groupnames may only be up to 16 characters long\&.
 .PP
 Non \(`e possibile aggiungere un gruppo NIS o LDAP\&. Questo deve essere fatto sul server corrispondente\&.
 .PP
-Se il nome di gruppo esiste gi\(`a in un database esterno come quello NIS o LDAP,
+If the groupname already exists in an external group database such as NIS or LDAP,
 \fBgroupadd\fR
-negher\(`a la richiesta di creazione del gruppo\&.
+will deny the group creation request\&.
 .SH "VALORI RESTITUITI"
 .PP
-Il comando
+The
 \fBgroupadd\fR
-restituisce i seguenti valori:
+command exits with the following values:
+.PP
+\fI0\fR
+.RS 4
+success
+.RE
+.PP
+\fI2\fR
+.RS 4
+invalid command syntax
+.RE
+.PP
+\fI3\fR
+.RS 4
+invalid argument to option
+.RE
+.PP
+\fI4\fR
+.RS 4
+GID not unique (when
+\fB\-o\fR
+not used)
+.RE
+.PP
+\fI9\fR
+.RS 4
+group name not unique
+.RE
+.PP
+\fI10\fR
+.RS 4
+can\*(Aqt update group file
+.RE
 .SH "VEDERE ANCHE"
 .PP
 \fBchfn\fR(1),

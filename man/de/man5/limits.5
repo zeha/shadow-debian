@@ -2,12 +2,12 @@
 .\"     Title: limits
 .\"    Author: Luca Berra
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Dateiformate und konvertierung
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "LIMITS" "5" "13.06.2019" "shadow\-utils 4\&.7" "Dateiformate und konvertierung"
+.TH "LIMITS" "5" "01.12.2019" "shadow\-utils 4\&.8" "Dateiformate und konvertierung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,12 +31,11 @@
 limits \- Festlegung von Resourcenbeschr\(:ankungen
 .SH "BESCHREIBUNG"
 .PP
-Die
-\fIlimits\fR\-Datei (standardm\(:a\(ssig
-/etc/limits
-oder die durch LIMITS_FILE in
-config\&.h
-festgelegte) bezeichnet die von Ihnen eingef\(:uhrte Beschr\(:ankung von Ressourcen\&. Sie sollte Root geh\(:oren und nur von ihm lesbar sein\&.
+The
+\fIlimits\fR
+file (/etc/limits
+by default or LIMITS_FILE defined
+config\&.h) describes the resource limits you wish to impose\&. It should be owned by root and readable by root account only\&.
 .PP
 Standardm\(:a\(ssig bestehen f\(:ur Root keine Einschr\(:ankungen\&. Tats\(:achlich gibt es keine M\(:oglichkeit, mit diesem Verfahren Root\-Konten (Konten mit der UID 0) Beschr\(:ankungen aufzuerlegen\&.
 .PP
@@ -48,9 +47,9 @@ oder in der Form:
 .PP
 \fI@Gruppe BESCHR\(:ANKUNGSZEICHENKETTE\fR
 .PP
-Die
-\fIBESCHR\(:ANKUNGSZEICHENKETTE\fR
-ist eine Kette von Ressourcen\-Beschr\(:ankungen\&. Jede Beschr\(:ankung besteht aus einer Buchstabenkennung, der eine zahlenm\(:a\(ssige Beschr\(:ankung folgt\&.
+The
+\fILIMITS_STRING\fR
+is a string of a concatenated list of resource limits\&. Each limit consists of a letter identifier followed by a numerical limit\&.
 .PP
 G\(:ultige Kennungen sind:
 .sp
@@ -106,9 +105,8 @@ F: maximum file size (KB)
 .sp -1
 .IP \(bu 2.3
 .\}
-K: Maske f\(:ur die Dateierstellung, wird von
-\fBumask\fR(2)
-gesetzt\&.
+K: file creation mask, set by
+\fBumask\fR(2)\&.
 .RE
 .sp
 .RS 4
@@ -174,9 +172,8 @@ O: Maximale Echtzeit\-Priorit\(:at
 .sp -1
 .IP \(bu 2.3
 .\}
-P: Prozesspriorit\(:at, wird von
-\fBsetpriority\fR(2)
-gesetzt\&.
+P: process priority, set by
+\fBsetpriority\fR(2)\&.
 .RE
 .sp
 .RS 4
@@ -223,17 +220,17 @@ T: maximale CPU\-Zeit (Min)
 U: maximale Anzahl von Prozessen
 .RE
 .PP
-Zum Beispiel ist
+For example,
 \fIL2D2048N5\fR
-eine g\(:ultige
-\fIBESCHR\(:ANKUNGSZEICHENKETTE\fR\&. Um das Lesen zu erleichtern, werden folgende Eintr\(:age gleich behandelt:
+is a valid
+\fILIMITS_STRING\fR\&. For reading convenience, the following entries are equivalent:
 .sp
 .if n \{\
 .RS 4
 .\}
 .nf
-      Benutzername L2D2048N5
-      Benutzername L2 D2048 N5
+      username L2D2048N5
+      username L2 D2048 N5
     
 .fi
 .if n \{\
@@ -246,12 +243,12 @@ the rest of the line is considered a limit string, thus comments are not allowed
 \fBlogin\fR
 program\&.
 .PP
-Standardwerte werden mit dem Benutzernamen \(Fc\fI*\fR\(Fo festgelegt\&. Falls Sie mehrfach
-\fIStandard\fR\-Werte in der
-\fIBESCHR\(:ANKUNGSDATEI\fR
-bestimmen, wird nur der letzte ber\(:ucksichtigt\&.
+The default entry is denoted by username "\fI*\fR"\&. If you have multiple
+\fIdefault\fR
+entries in your
+\fILIMITS_FILE\fR, then the last one will be used as the default entry\&.
 .PP
-Beschr\(:ankungen, die in der Form \(Fc\fI@group\fR\(Fo festgelegt wurden, gelten f\(:ur alle Mitglieder der angegebenen Gruppe
+The limits specified in the form "\fI@group\fR" apply to the members of the specified
 \fIgroup\fR\&.
 .PP
 If more than one line with limits for a user exist, only the first line for this user will be considered\&.
@@ -260,9 +257,9 @@ If no lines are specified for a user, the last
 \fI@group\fR
 line matching a group whose the user is a member of will be considered, or the last line with default limits if no groups contain the user\&.
 .PP
-Mit einem Gedankenstrich \(Fc\fI\-\fR\(Fo k\(:onnen Sie alle Beschr\(:ankungen f\(:ur einen Benutzer zu entfernen\&.
+To completely disable limits for a user, a single dash "\fI\-\fR" will do\&.
 .PP
-Um f\(:ur einen Benutzer eine bestimmte Beschr\(:ankung zu entfernen, m\(:ussen Sie f\(:ur diese Beschr\(:ankung anstelle des numerischen Wertes einen Gedankenstrich \(Fc\fI\-\fR\(Fo setzen\&.
+To disable a limit for a user, a single dash "\fI\-\fR" can be used instead of the numerical value for this limit\&.
 .PP
 Ber\(:ucksichtigen Sie auch, dass alle Beschr\(:ankungen nur JE ANMELDUNG gelten\&. Sie sind nicht global und auch nicht dauerhaft\&. Vielleicht wird es einmal globale Beschr\(:ankungen geben, f\(:ur jetzt muss dies aber reichen ;)
 .SH "DATEIEN"

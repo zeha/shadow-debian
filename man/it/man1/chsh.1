@@ -2,12 +2,12 @@
 .\"     Title: chsh
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi utente
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "CHSH" "1" "13/06/2019" "shadow\-utils 4\&.7" "Comandi utente"
+.TH "CHSH" "1" "01/12/2019" "shadow\-utils 4\&.8" "Comandi utente"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,14 +34,14 @@ chsh \- cambia la shell di login
 \fBchsh\fR [\fIopzioni\fR] [\fILOGIN\fR]
 .SH "DESCRIZIONE"
 .PP
-Il comando
+The
 \fBchsh\fR
-cambia la shell di login dell\*(Aqutente, in altre parole determina il comando iniziale eseguito quando un utente accede al sistema\&. Chiunque pu\(`o cambiare la propria shell di login, mentre l\*(Aqamministratore pu\(`o cambiare la shell di login per ogni account\&.
+command changes the user login shell\&. This determines the name of the user\*(Aqs initial login command\&. A normal user may only change the login shell for her own account; the superuser may change the login shell for any account\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBchsh\fR
-accetta le seguenti opzioni:
+command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
@@ -50,10 +50,11 @@ Mostra un messaggio di aiuto ed esce\&.
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-s\fR, \fB\-\-shell\fR\ \&\fISHELL\fR
@@ -61,38 +62,41 @@ e usa i file di configurazione dalla directory
 Il nome della nuova shell di login dell\*(Aqutente\&. Lasciando questo campo vuoto si fa in modo che il sistema selezioni la shell di login predefinita\&.
 .RE
 .PP
-Se non viene usata l\*(Aqopzione
-\fB\-s\fR,
+If the
+\fB\-s\fR
+option is not selected,
 \fBchsh\fR
-opera in maniera interattiva, mostrando all\*(Aqutente la shell attuale\&. Inserire il nuovo valore oppure lasciare la riga vuota per non modificare il valore attuale\&. La shell attuale \(`e mostrata tra parentesi
-\fI[ ]\fR\&.
+operates in an interactive fashion, prompting the user with the current login shell\&. Enter the new value to change the shell, or leave the line blank to use the current one\&. The current shell is displayed between a pair of
+\fI[ ]\fR
+marks\&.
 .SH "NOTA"
 .PP
-L\*(Aqunica limitazione sulla scelta della shell di login \(`e che il nome del comando deve essere presente in
-/etc/shells; fa eccezione l\*(Aqamministratore di sistema, che \(`e libero di scegliere qualsiasi valore\&. Un account con una shell di login limitata non pu\(`o cambiare la propria shell di login\&. Per questo motivo \(`e sconsigliato includere
+The only restriction placed on the login shell is that the command name must be listed in
+/etc/shells, unless the invoker is the superuser, and then any value may be added\&. An account with a restricted login shell may not change her login shell\&. For this reason, placing
 /bin/rsh
 in
-/etc/shells: se accidentalmente un utente selezionasse una shell limitata, non potrebbe pi\(`u tornare alla shell di login che usava originariamente\&.
+/etc/shells
+is discouraged since accidentally changing to a restricted shell would prevent the user from ever changing her login shell back to its original value\&.
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
-\fBCHSH_AUTH\fR (booleano)
+\fBCHSH_AUTH\fR (boolean)
 .RS 4
-Se
-\fIyes\fR, il comando
+If
+\fIyes\fR, the
 \fBchsh\fR
-richieder\(`a l\*(Aqautenticazione prima di apportare qualsiasi modifica, a meno che sia utilizzato dal super utente\&.
+program will require authentication before making any changes, unless run by the superuser\&.
 .RE
 .PP
-\fBLOGIN_STRING\fR (testo)
+\fBLOGIN_STRING\fR (string)
 .RS 4
 Il testo da utilizzare per richiedere la password\&. Il valore predefinito \(`e \(FoPassword: \(Fc o una sua traduzione\&. Se si imposta questa variabile allora il testo non verr\(`a tradotto\&.
 .sp
-Se il testo contiene
-\fI%s\fR, questo verr\(`a sostituito dal nome dell\*(Aqutente\&.
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .SH "FILE"
 .PP

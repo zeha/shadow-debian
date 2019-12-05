@@ -2,12 +2,12 @@
 .\"     Title: su
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Dienstprogramme f\(:ur Benutzer
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "SU" "1" "13.06.2019" "shadow\-utils 4\&.7" "Dienstprogramme f\(:ur Benutzer"
+.TH "SU" "1" "01.12.2019" "shadow\-utils 4\&.8" "Dienstprogramme f\(:ur Benutzer"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -55,31 +55,30 @@ option is special: it is also recognized after
 .PP
 Der Benutzer wird gegebenenfalls nach einem Passwort gefragt\&. Ung\(:ultige Passworteingaben werden eine Fehlermeldung erzeugen\&. Sowohl erfolgreiche als auch misslungene Versuche werden protokolliert, um Missbrauch des Systems zu entdecken\&.
 .PP
-Die aktuelle Umgebung wird an die neue Shell \(:ubergeben\&. Der Wert von
+The current environment is passed to the new shell\&. The value of
 \fB$PATH\fR
-wird f\(:ur normale Benutzer auf
+is reset to
 /bin:/usr/bin
-gesetzt, f\(:ur Root auf
-/sbin:/bin:/usr/sbin:/usr/bin\&. Dieses Verhalten kann durch die Definition von
+for normal users, or
+/sbin:/bin:/usr/sbin:/usr/bin
+for the superuser\&. This may be changed with the
 \fBENV_PATH\fR
-und
+and
 \fBENV_SUPATH\fR
-in
-/etc/login\&.defs
-ge\(:andert werden\&.
+definitions in
+/etc/login\&.defs\&.
 .PP
 Eine Subsystem\-Anmeldung wird durch einen \(Fc*\(Fo als erstes Zeichen der Anmelde\-Shell gekennzeichnet\&. Das angegebene Home\-Verzeichnis wird als Wurzel f\(:ur das Dateisystem verwendet, auf welchem der Benutzer tats\(:achlich angemeldet ist\&.
 .SH "OPTIONEN"
 .PP
-Die Optionen, die vom Befehl
+The options which apply to the
 \fBsu\fR
-unterst\(:utzt werden, sind:
+command are:
 .PP
-\fB\-c\fR, \fB\-\-command\fR\ \&\fIBEFEHL\fR
+\fB\-c\fR, \fB\-\-command\fR\ \&\fICOMMAND\fR
 .RS 4
-gibt einen Befehl an, der von der Shell mittels ihrer Option
-\fB\-c\fR
-ausgef\(:uhrt wird
+Specify a command that will be invoked by the shell using its
+\fB\-c\fR\&.
 .sp
 The executed command will have no controlling terminal\&. This option cannot be used to execute interactive programs which need a controlling TTY\&.
 .RE
@@ -101,139 +100,136 @@ and
 .RS 4
 die Shell, die gestartet wird
 .sp
-Die aufgerufene Shell wird bestimmt durch (h\(:ochste Priorit\(:at zuerst):
+The invoked shell is chosen from (highest priority first):
 .PP
 .RS 4
-die Shell, die mit \-\-shell angegeben wurde
+The shell specified with \-\-shell\&.
 .RE
 .PP
 .RS 4
-Falls
+If
 \fB\-\-preserve\-environment\fR
-verwendet wird, die Shell, die durch die Umgebungsvariable
+is used, the shell specified by the
 \fB$SHELL\fR
-festgelegt wird\&.
+environment variable\&.
 .RE
 .PP
 .RS 4
-die Shell, die in
+The shell indicated in the
 /etc/passwd
-f\(:ur den Zielbenutzer angegeben ist
+entry for the target user\&.
 .RE
 .PP
 .RS 4
-/bin/sh, falls durch die obigen Methoden keine Shell gefunden werden kann
+/bin/sh
+if a shell could not be found by any above method\&.
 .RE
 .sp
-Falls der Zielbenutzer eine beschr\(:ankte Shell hat (d\&.h\&. das Feld f\(:ur die Shell im Eintrag des Benutzers in
+If the target user has a restricted shell (i\&.e\&. the shell field of this user\*(Aqs entry in
 /etc/passwd
-ist nicht in
-/etc/shells) aufgef\(:uhrt), werden die Option
+is not listed in
+/etc/shells), then the
 \fB\-\-shell\fR
-und die Umgebungsvariable
+option or the
 \fB$SHELL\fR
-nicht beachtet, sofern
+environment variable won\*(Aqt be taken into account, unless
 \fBsu\fR
-nicht von Root aufgerufen wird\&.
+is called by root\&.
 .RE
 .PP
 \fB\-m\fR, \fB\-p\fR, \fB\-\-preserve\-environment\fR
 .RS 4
-Erh\(:alt die aktuelle Umgebung mit Ausnahme von:
+Preserve the current environment, except for:
 .PP
 \fB$PATH\fR
 .RS 4
-auf den Ausgangswert entsprechend der Optionen
-\fBENV_PATH\fR
-oder
-\fBENV_SUPATH\fR
-in
+reset according to the
 /etc/login\&.defs
-zur\(:ucksetzen (siehe unten);
+options
+\fBENV_PATH\fR
+or
+\fBENV_SUPATH\fR
+(see below);
 .RE
 .PP
 \fB$IFS\fR
 .RS 4
-auf
-\(Bq<space><tab><newline>\(lq
-zur\(:ucksetzen, falls es ver\(:andert wurde
+reset to
+\(Bq<space><tab><newline>\(lq, if it was set\&.
 .RE
 .sp
-Falls der Zielbenutzer eine beschr\(:ankte Shell besitzt, hat diese Option keinen Effekt (sofern
+If the target user has a restricted shell, this option has no effect (unless
 \fBsu\fR
-nicht von Root aufgerufen wird)\&.
+is called by root)\&.
 .sp
-Beachten Sie, dass Folgendes das Standardverhalten f\(:ur die Umgebung ist:
+Note that the default behavior for the environment is the following:
 .PP
 .RS 4
-Die Umgebungsvariablen
+The
 \fB$HOME\fR,
 \fB$SHELL\fR,
 \fB$USER\fR,
 \fB$LOGNAME\fR,
-\fB$PATH\fR
-und
+\fB$PATH\fR, and
 \fB$IFS\fR
-werden zur\(:uckgesetzt\&.
+environment variables are reset\&.
 .RE
 .PP
 .RS 4
-Falls nicht
+If
 \fB\-\-login\fR
-verwendet wurde, wird die Umgebung mit der Ausnahme der genannten Variablen kopiert\&.
+is not used, the environment is copied, except for the variables above\&.
 .RE
 .PP
 .RS 4
-Falls
+If
 \fB\-\-login\fR
-verwendet wurde, werden die Variablen
+is used, the
 \fB$TERM\fR,
 \fB$COLORTERM\fR,
-\fB$DISPLAY\fR
-und
+\fB$DISPLAY\fR, and
 \fB$XAUTHORITY\fR
-\(:ubernommen, wenn ihnen ein Wert zugewiesen wurde\&.
+environment variables are copied if they were set\&.
 .RE
 .PP
 .RS 4
-Falls
+If
 \fB\-\-login\fR
-verwendet wurde, werden die Umgebungsvariablen
+is used, the
 \fB$TZ\fR,
-\fB$HZ\fR
-und
+\fB$HZ\fR, and
 \fB$MAIL\fR
-auf die in
+environment variables are set according to the
 /etc/login\&.defs
-definierten Optionen
+options
 \fBENV_TZ\fR,
 \fBENV_HZ\fR,
-\fBMAIL_DIR\fR
-und
+\fBMAIL_DIR\fR, and
 \fBMAIL_FILE\fR
-(siehe unten) gesetzt\&.
+(see below)\&.
 .RE
 .PP
 .RS 4
-Wenn
+If
 \fB\-\-login\fR
-verwendet wird, k\(:onnen andere Umgebungsvariablen mit der Datei
+is used, other environment variables might be set by the
 \fBENVIRON_FILE\fR
-vergeben werden (siehe unten)\&.
+file (see below)\&.
 .RE
+.sp
 .RE
 .SH "WARNUNGEN"
 .PP
-Diese Version von
+This version of
 \fBsu\fR
-hat viele Kompilierungsoptionen\&. Deren N\(:utzlichkeit h\(:angt von den Anforderungen der jeweiligen Umgebung ab\&.
+has many compilation options, only some of which may be in use at any particular site\&.
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
-\fBCONSOLE\fR (Zeichenkette)
+\fBCONSOLE\fR (string)
 .RS 4
 Die Konfiguration erfolgt entweder \(:uber die Angabe des vollen Pfadnamens einer Datei, welche die Namen der Ger\(:ate enth\(:alt (eines pro Zeile), oder mit einer Liste der Ger\(:atenamen, die mit \(Fc:\(Fo getrennt sind\&. Root kann sich nur auf diesen Ger\(:aten anmelden\&.
 .sp
@@ -242,161 +238,153 @@ Wenn es unkonfiguriert gelassen wird, kann sich Root auf jedem Ger\(:at anmelden
 Das Ger\(:at soll ohne vorangestelltes /dev/ angegeben werden\&.
 .RE
 .PP
-\fBCONSOLE_GROUPS\fR (Zeichenkette)
+\fBCONSOLE_GROUPS\fR (string)
 .RS 4
-Liste von Gruppen, deren Mitglied der Benutzer wird, wenn der sich auf der Konsole anmeldet, die mit dem Parameter CONSOLE festgelegt wird\&. Standardm\(:a\(ssig ist die Liste leer\&.
+List of groups to add to the user\*(Aqs supplementary groups set when logging in on the console (as determined by the CONSOLE setting)\&. Default is none\&.
 
-Seien Sie vorsichtig\&. Benutzer k\(:onnen dauerhaft Zugang zu den Gruppen erlangen, auch wenn sie nicht auf der Konsole angemeldet sind\&.
+Use with caution \- it is possible for users to gain permanent access to these groups, even when not logged in on the console\&.
 .RE
 .PP
-\fBDEFAULT_HOME\fR (boolesch)
+\fBDEFAULT_HOME\fR (boolean)
 .RS 4
 Legt fest, ob ein Login erlaubt wird, wenn mit cd nicht in das Home\-Verzeichnis gewechselt werden kann\&. Standardm\(:a\(ssig wird dies nicht zugelassen\&.
 .sp
-Falls auf
-\fIyes\fR
-gesetzt, wird der Benutzer mit dem Wurzelverzeichnis (/) angemeldet, wenn mit cd nicht in sein Home\-Verzeichnis gewechselt werden kann\&.
+If set to
+\fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
 .RE
 .PP
-\fBENV_HZ\fR (Zeichenkette)
+\fBENV_HZ\fR (string)
 .RS 4
-Wenn vergeben, wird damit die Umgebungsvariable HZ definiert, wenn sich ein Benutzer anmeldet\&. Dem Wert muss ein
-\fIHZ=\fR
-vorangestellt werden\&. Ein \(:ublicher Wert bei Linux ist
+If set, it will be used to define the HZ environment variable when a user login\&. The value must be preceded by
+\fIHZ=\fR\&. A common value on Linux is
 \fIHZ=100\fR\&.
 .RE
 .PP
-\fBENVIRON_FILE\fR (Zeichenkette)
+\fBENVIRON_FILE\fR (string)
 .RS 4
 Wenn diese Datei vorhanden ist, wird die Anmeldeumgebung aus ihr gelesen\&. Jede Zeile sollte die Form Name=Wert haben\&.
 .sp
 Zeilen, die mit einem # beginnen, werden als Kommentare behandelt und daher ignoriert\&.
 .RE
 .PP
-\fBENV_PATH\fR (Zeichenkette)
+\fBENV_PATH\fR (string)
 .RS 4
-Wenn gesetzt, wird damit die Umgebungsvariable PATH definiert, wenn sich ein normaler Benutzer anmeldet\&. Der Wert ist eine Liste, deren Eintr\(:age durch Doppelpunkte getrennt sind (zum Beispiel
-\fI/bin:/usr/bin\fR)\&. Ihr kann ein
-\fIPATH=\fR
-vorangestellt werden\&. Der Standardwert ist
+If set, it will be used to define the PATH environment variable when a regular user login\&. The value is a colon separated list of paths (for example
+\fI/bin:/usr/bin\fR) and can be preceded by
+\fIPATH=\fR\&. The default value is
 \fIPATH=/bin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_SUPATH\fR (Zeichenkette)
+\fBENV_SUPATH\fR (string)
 .RS 4
-Wenn gesetzt, wird damit die Umgebungsvariable PATH definiert, wenn sich der Superuser anmeldet\&. Der Wert ist eine Liste, deren Eintr\(:age durch Doppelpunkte getrennt sind (zum Beispiel
-\fI/sbin:/bin:/usr/sbin:/usr/bin\fR)\&. Ihr kann ein
-\fIPATH=\fR
-vorangestellt werden\&. Der Standardwert ist
+If set, it will be used to define the PATH environment variable when the superuser login\&. The value is a colon separated list of paths (for example
+\fI/sbin:/bin:/usr/sbin:/usr/bin\fR) and can be preceded by
+\fIPATH=\fR\&. The default value is
 \fIPATH=/sbin:/bin:/usr/sbin:/usr/bin\fR\&.
 .RE
 .PP
-\fBENV_TZ\fR (Zeichenkette)
+\fBENV_TZ\fR (string)
 .RS 4
-Wenn gesetzt, wird damit die Umgebungsvariable TZ definiert, wenn sich ein Benutzer anmeldet\&. Der Wert kann der Name der Zeitzone sein, dem
+If set, it will be used to define the TZ environment variable when a user login\&. The value can be the name of a timezone preceded by
 \fITZ=\fR
-vorausgeht (zum Beispiel
-\fITZ=CST6CDT\fR), oder der vollst\(:andige Pfad der Datei, welche die Konfiguration der Zeitzone enth\(:alt (zum Beispiel
+(for example
+\fITZ=CST6CDT\fR), or the full path to the file containing the timezone specification (for example
 /etc/tzname)\&.
 .sp
-Wenn ein vollst\(:andiger Pfadname angegeben wird, die Datei aber nicht existiert oder nicht lesbar ist, wird
-\fITZ=CST6CDT\fR
-verwendet\&.
+If a full path is specified but the file does not exist or cannot be read, the default is to use
+\fITZ=CST6CDT\fR\&.
 .RE
 .PP
-\fBLOGIN_STRING\fR (Zeichenkette)
+\fBLOGIN_STRING\fR (string)
 .RS 4
 Diese Zeichenkette wird bei der Eingabeaufforderung des Passworts (Prompt) verwendet\&. Standardm\(:a\(ssig wird \(FcPassword: \(Fo oder eine \(:Ubersetzung davon benutzt\&. Wenn Sie diese Variable definieren, wird die Eingabeaufforderung nicht \(:ubersetzt\&.
 .sp
-Wenn die Zeichenkette ein
-\fI%s\fR
-enth\(:alt, wird dies durch den Benutzernamen ersetzt\&.
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .PP
-\fBMAIL_CHECK_ENAB\fR (boolesch)
+\fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
 aktiviert die Pr\(:ufung und Anzeige des Status der Mailbox bei der Anmeldung
 .sp
 Sie sollten dies abschalten, wenn schon die Startdateien der Shell die Mails pr\(:ufen (\(Fcmailx \-e\(Fo oder \(:ahnliches)\&.
 .RE
 .PP
-\fBMAIL_DIR\fR (Zeichenkette)
+\fBMAIL_DIR\fR (string)
 .RS 4
 Das Verzeichnis des Mail\-Spools\&. Diese Angabe wird ben\(:otigt, um die Mailbox zu bearbeiten, nachdem das entsprechende Benutzerkonto ver\(:andert oder gel\(:oscht wurde\&. Falls nicht angegeben, wird ein Standard verwendet, der beim Kompilieren festgelegt wurde\&.
 .RE
 .PP
-\fBMAIL_FILE\fR (Zeichenkette)
+\fBMAIL_FILE\fR (string)
 .RS 4
 Legt den Ort der Mail\-Spool\-Dateien eines Benutzers relativ zu seinem Home\-Verzeichnis fest\&.
 .RE
 .PP
-Die Variablen
+The
 \fBMAIL_DIR\fR
-und
+and
 \fBMAIL_FILE\fR
-werden von
+variables are used by
 \fBuseradd\fR,
-\fBusermod\fR
-und
+\fBusermod\fR, and
 \fBuserdel\fR
-verwendet, um den Mail\-Spool eines Benutzers zu erstellen, zu verschieben oder zu l\(:oschen\&.
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-Falls
+If
 \fBMAIL_CHECK_ENAB\fR
-auf
-\fIyes\fR
-gesetzt ist, werden sie auch verwendet, um die Umgebungsvariable
+is set to
+\fIyes\fR, they are also used to define the
 \fBMAIL\fR
-festzulegen\&.
+environment variable\&.
 .PP
-\fBQUOTAS_ENAB\fR (boolesch)
+\fBQUOTAS_ENAB\fR (boolean)
 .RS 4
-aktiviert das Setzen von Resourcenbeschr\(:ankungen aus
+Enable setting of resource limits from
 /etc/limits
-und von ulimit, umask und niceness aus dem gecos\-Feld des Benutzers von passwd
+and ulimit, umask, and niceness from the user\*(Aqs passwd gecos field\&.
 .RE
 .PP
-\fBSULOG_FILE\fR (Zeichenkette)
+\fBSULOG_FILE\fR (string)
 .RS 4
 Wenn angegeben, wird jeder Aufruf von su in dieser Datei protokolliert\&.
 .RE
 .PP
-\fBSU_NAME\fR (Zeichenkette)
+\fBSU_NAME\fR (string)
 .RS 4
 Damit kann die Anzeige des Namens des Befehls festgelegt werden, wenn \(Fcsu \-\(Fo ausgef\(:uhrt wird\&. Wenn beispielsweise dies auf \(Fcsu\(Fo gesetzt wurde, zeigt \(Fcps\(Fo den Befehl als \(Fc\-su\(Fo an\&. Wenn es dagegen nicht vergeben wurde, wird \(Fcps\(Fo den Namen der Shell anzeigen, die ausgef\(:uhrt wird, also etwa \(Fc\-sh\(Fo\&.
 .RE
 .PP
-\fBSU_WHEEL_ONLY\fR (boolesch)
+\fBSU_WHEEL_ONLY\fR (boolean)
 .RS 4
-Falls
-\fIyes\fR, muss der Benutzer Mitglied der ersten Gruppe mit der GID 0 in
+If
+\fIyes\fR, the user must be listed as a member of the first gid 0 group in
 /etc/group
-sein (auf den meisten Linux\-Systemen hei\(sst die
-\fIroot\fR), um mit
+(called
+\fIroot\fR
+on most Linux systems) to be able to
 \fBsu\fR
-zu einem Konto mit der UID 0 wechseln zu k\(:onnen\&. Falls die Gruppe nicht existiert oder keine Mitglieder hat, kann niemand mittels
+to uid 0 accounts\&. If the group doesn\*(Aqt exist or is empty, no one will be able to
 \fBsu\fR
-zur UID 0 wechseln\&.
+to uid 0\&.
 .RE
 .PP
-\fBSYSLOG_SU_ENAB\fR (boolesch)
+\fBSYSLOG_SU_ENAB\fR (boolean)
 .RS 4
-aktiviert das Protokollieren der Aktivit\(:aten von
+Enable "syslog" logging of
 \fBsu\fR
-in \(Fcsyslog\(Fo neben der Protokollierung in der sulog\-Datei
+activity \- in addition to sulog file logging\&.
 .RE
 .PP
-\fBUSERGROUPS_ENAB\fR (boolesch)
+\fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
 Erlaubt Benutzern, die nicht Root sind, die Umask\-Gruppen\-Bits auf ihre Umask\-Bits zu setzen (Beispiel: 022 \-> 002, 077 \-> 007), falls die UID mit der GID identisch ist sowie der Benutzername mit dem Gruppennamen \(:ubereinstimmt\&.
 .sp
-Wenn der Wert
-\fIyes\fR
-ist, wird
+If set to
+\fIyes\fR,
 \fBuserdel\fR
-die Gruppe des Benutzers entfernen, falls sie keine Mitglieder mehr hat, und
+will remove the user\*(Aqs group if it contains no more members, and
 \fBuseradd\fR
-wird standardm\(:a\(ssig eine Gruppe mit dem Namen des Benutzers erstellen\&.
+will create by default a group with the name of the user\&.
 .RE
 .SH "DATEIEN"
 .PP
@@ -416,41 +404,41 @@ Konfiguration der Shadow\-Passwort\-Werkzeugsammlung
 .RE
 .SH "R\(:UCKGABEWERTE"
 .PP
-Wenn
+On success,
 \fBsu\fR
-erfolgreich ausgef\(:uhrt wird, gibt es den R\(:uckgabewert des mit ihm ausgef\(:uhrten Befehls zur\(:uck\&.
+returns the exit value of the command it executed\&.
 .PP
-Wenn dieser Befehl mit einem Signal beendet wurde, gibt
+If this command was terminated by a signal,
 \fBsu\fR
-die Nummer des Signals plus 128 zur\(:uck\&.
+returns the number of this signal plus 128\&.
 .PP
-Wenn
+If su has to kill the command (because it was asked to terminate, and the command did not terminate in time),
 \fBsu\fR
-den Befehl mit kill beenden musste (weil er der Aufforderung, sich zu beenden, nicht rechtzeitig nachgekommen ist), gibt es 255 zur\(:uck\&.
+returns 255\&.
 .PP
-Einige R\(:uckgabewerte von
+Some exit values from
 \fBsu\fR
-sind unabh\(:angig von dem ausgef\(:uhrten Befehl:
+are independent from the executed command:
 .PP
 \fI0\fR
 .RS 4
-Erfolg (nur bei
-\fB\-\-help\fR)
+success (\fB\-\-help\fR
+only)
 .RE
 .PP
 \fI1\fR
 .RS 4
-System\- oder Anmeldefehler
+System or authentication failure
 .RE
 .PP
 \fI126\fR
 .RS 4
-Der angegebene Befehl konnte nicht gefunden werden\&.
+The requested command was not found
 .RE
 .PP
 \fI127\fR
 .RS 4
-Der angegebene Befehl konnte nicht ausgef\(:uhrt werden\&.
+The requested command could not be executed
 .RE
 .SH "SIEHE AUCH"
 .PP

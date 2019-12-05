@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-06-13
+.\"      Date: 2019-12-01
 .\"    Manual: 用户命令
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Chinese Simplified
 .\"
-.TH "LOGIN" "1" "2019-06-13" "shadow\-utils 4\&.7" "用户命令"
+.TH "LOGIN" "1" "2019-12-01" "shadow\-utils 4\&.8" "用户命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,11 +31,11 @@
 login \- 在系统上启动回话
 .SH "大纲"
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] [\-h\ \fI主机\fR] [\fI用户名\fR] [\fIENV=VAR\fR...]
+\fBlogin\fR [\-p] [\-h\ \fIhost\fR] [\fI用户名\fR] [\fIENV=VAR\fR...]
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] [\-h\ \fI主机\fR] \-f \fI用户名\fR
+\fBlogin\fR [\-p] [\-h\ \fIhost\fR] \-f \fI用户名\fR
 .HP \w'\fBlogin\fR\ 'u
-\fBlogin\fR [\-p] \-r\ \fI主机\fR
+\fBlogin\fR [\-p] \-r\ \fIhost\fR
 .SH "描述"
 .PP
 The
@@ -100,8 +100,9 @@ from the shell prompt without
 .RS 4
 不要执行认证，用户已经预认证过。
 .sp
-注意：此时，\fIusername\fR
-是强制的。
+Note: In that case,
+\fIusername\fR
+is mandatory\&.
 .RE
 .PP
 \fB\-h\fR
@@ -119,18 +120,19 @@ from the shell prompt without
 为 rlogin (远程登录)执行 autologin (自动登录)协议。
 .RE
 .PP
+The
 \fB\-r\fR,
 \fB\-h\fR
 and
 \fB\-f\fR
-只能用于 root 使用
+options are only used when
 \fBlogin\fR
-时。
+is invoked by root\&.
 .SH "CAVEATS"
 .PP
-此版本的
+This version of
 \fBlogin\fR
-有很多编译选项，只有一部分可以在任何站点使用。
+has many compilation options, only some of which may be in use at any particular site\&.
 .PP
 文件的位置由系统配置决定。
 .PP
@@ -149,9 +151,9 @@ As with any program,
 \fBlogin\fR\*(Aqs appearance can be faked\&. If non\-trusted users have physical access to a machine, an attacker could use this to obtain the password of the next person coming to sit in front of the machine\&. Under Linux, the SAK mechanism can be used by users to initiate a trusted path and prevent this kind of attack\&.
 .SH "配置文件"
 .PP
-在
+The following configuration variables in
 /etc/login\&.defs
-中有如下配置变量，可以用来更改此工具的行为：
+change the behavior of this tool:
 .PP
 \fBCONSOLE\fR (string)
 .RS 4
@@ -164,24 +166,24 @@ As with any program,
 .PP
 \fBCONSOLE_GROUPS\fR (string)
 .RS 4
-在控制台登录时，添加到用户附加组集中的组列表(就如 CONSOLE 所确定的)。默认是无。
-使用时需要注意：这可能使用户获取这些组的永久权限，甚至登录到的不是此控制台时。
+List of groups to add to the user\*(Aqs supplementary groups set when logging in on the console (as determined by the CONSOLE setting)\&. Default is none\&.
+
+Use with caution \- it is possible for users to gain permanent access to these groups, even when not logged in on the console\&.
 .RE
 .PP
 \fBDEFAULT_HOME\fR (boolean)
 .RS 4
 如果不能 cd 到主目录时，说明是否允许登录。默认是否。
 .sp
-如果设置为
-\fIyes\fR，如果不能 cd 到主目录时，用户将会登录到根目录(/)。
+If set to
+\fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
 .RE
 .PP
 \fBENV_HZ\fR (string)
 .RS 4
-如果设置了，将会用于在用户登录时定义 HZ 环境变量。值必须以
-\fIHZ=\fR
-开头。Linux 上的常用值是
-\fIHZ=100\fR。
+If set, it will be used to define the HZ environment variable when a user login\&. The value must be preceded by
+\fIHZ=\fR\&. A common value on Linux is
+\fIHZ=100\fR\&.
 .RE
 .PP
 \fBENV_PATH\fR (string)
@@ -202,14 +204,14 @@ If set, it will be used to define the PATH environment variable when the superus
 .PP
 \fBENV_TZ\fR (string)
 .RS 4
-如果设置了，它将用于在用户登录时定义 TZ 环境变量。此值可以是以
+If set, it will be used to define the TZ environment variable when a user login\&. The value can be the name of a timezone preceded by
 \fITZ=\fR
-开头的时区名(例如
-\fITZ=CST6CDT\fR)，或者是包含时区规则的文件完整路径(例如
-/etc/tzname)。
+(for example
+\fITZ=CST6CDT\fR), or the full path to the file containing the timezone specification (for example
+/etc/tzname)\&.
 .sp
-如果将完整路径指定为了一个不存在或不可读的文件，则默认使用
-\fITZ=CST6CDT\fR。
+If a full path is specified but the file does not exist or cannot be read, the default is to use
+\fITZ=CST6CDT\fR\&.
 .RE
 .PP
 \fBENVIRON_FILE\fR (string)
@@ -221,10 +223,10 @@ If set, it will be used to define the PATH environment variable when the superus
 .PP
 \fBERASECHAR\fR (number)
 .RS 4
-终端擦除字符 (\fI010\fR
+Terminal ERASE character (\fI010\fR
 = backspace,
 \fI0177\fR
-= DEL)。
+= DEL)\&.
 .sp
 此值可以使用前缀\(lq0\(rq表示八进制，\(lq0x\(rq表示十六进制。
 .RE
@@ -236,17 +238,17 @@ If set, it will be used to define the PATH environment variable when the superus
 .PP
 \fBFAILLOG_ENAB\fR (boolean)
 .RS 4
-允许登录并显示
+Enable logging and display of
 /var/log/faillog
-登录失败信息。
+login failure info\&.
 .RE
 .PP
 \fBFAKE_SHELL\fR (string)
 .RS 4
-如果设置了，\fBlogin\fR
-将执行此 shell 而不是在
-/etc/passwd
-中指定的用户 shell。
+If set,
+\fBlogin\fR
+will execute this shell instead of the users\*(Aq shell specified in
+/etc/passwd\&.
 .RE
 .PP
 \fBFTMP_FILE\fR (string)
@@ -266,8 +268,8 @@ If defined, this file can inhibit all the usual chatter during the login sequenc
 .PP
 \fBKILLCHAR\fR (number)
 .RS 4
-终端 KILL 字符 (\fI025\fR
-= CTRL/U)。
+Terminal KILL character (\fI025\fR
+= CTRL/U)\&.
 .sp
 此值可以使用前缀\(lq0\(rq表示八进制，\(lq0x\(rq表示十六进制。
 .RE
@@ -286,8 +288,8 @@ If defined, this file can inhibit all the usual chatter during the login sequenc
 .RS 4
 此字符串用于提示输入密码。默认是 "Password: "，或者翻译了的结果(汉语中翻译为了\(lq密码：\(rq)。如果设置了此变量，提示不会被翻译。
 .sp
-如果字符串包含
-\fI%s\fR，将会被用户名替换。
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
 .RE
 .PP
 \fBLOGIN_TIMEOUT\fR (number)
@@ -324,21 +326,22 @@ If defined, this file can inhibit all the usual chatter during the login sequenc
 定义用户邮箱文件的位置(相对于主目录)。
 .RE
 .PP
+The
 \fBMAIL_DIR\fR
 and
 \fBMAIL_FILE\fR
-变量由
-\fBuseradd\fR，\fBusermod\fR
-和
+variables are used by
+\fBuseradd\fR,
+\fBusermod\fR, and
 \fBuserdel\fR
-用于创建、移动或删除用户邮箱。
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-如果
+If
 \fBMAIL_CHECK_ENAB\fR
-设置为
-\fIyes\fR，它们也被用于定义
+is set to
+\fIyes\fR, they are also used to define the
 \fBMAIL\fR
-环境变量。
+environment variable\&.
 .PP
 \fBMOTD_FILE\fR (string)
 .RS 4
@@ -388,9 +391,9 @@ If defined, file which maps tty line to TERM environment parameter\&. Each line 
 .PP
 \fBULIMIT\fR (number)
 .RS 4
-默认
+Default
 \fBulimit\fR
-值。
+value\&.
 .RE
 .PP
 \fBUMASK\fR (number)
@@ -398,29 +401,30 @@ If defined, file which maps tty line to TERM environment parameter\&. Each line 
 文件模式创建掩码初始化为此值。如果没有指定，掩码初始化为 022。
 .sp
 \fBuseradd\fR
-和
+and
 \fBnewusers\fR
-使用此掩码设置它们创建的用户主目录的模式。
+use this mask to set the mode of the home directory they create
 .sp
-也被
+It is also used by
 \fBlogin\fR
-用于指定用户的初始 umask。注意，此掩码可以被用户的 GECOS 行覆盖(当设置了
+to define users\*(Aq initial umask\&. Note that this mask can be overridden by the user\*(Aqs GECOS line (if
 \fBQUOTAS_ENAB\fR
-时)，也可以被带
+is set) or by the specification of a limit with the
 \fIK\fR
-指示符的
-\fBlimits\fR(5)
-定义的限制值覆盖。
+identifier in
+\fBlimits\fR(5)\&.
 .RE
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
 如果 uid 和 gid 相同，用户名和主用户名也相同，使非 root 组的组掩码位和属主位相同 (如：022 \-> 002, 077 \-> 007)。
 .sp
-如果设置为
-\fIyes\fR，如果组中没有成员了，\fBuserdel\fR
-将移除此用户组，\fBuseradd\fR
-创建用户时，也会创建一个同名的默认组。
+If set to
+\fIyes\fR,
+\fBuserdel\fR
+will remove the user\*(Aqs group if it contains no more members, and
+\fBuseradd\fR
+will create by default a group with the name of the user\&.
 .RE
 .SH "文件"
 .PP

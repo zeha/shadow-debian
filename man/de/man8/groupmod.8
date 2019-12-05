@@ -2,12 +2,12 @@
 .\"     Title: groupmod
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Befehle zur Systemverwaltung
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "GROUPMOD" "8" "13.06.2019" "shadow\-utils 4\&.7" "Befehle zur Systemverwaltung"
+.TH "GROUPMOD" "8" "01.12.2019" "shadow\-utils 4\&.8" "Befehle zur Systemverwaltung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,45 +34,42 @@ groupmod \- \(:andert die Eigenschaften einer Gruppe auf dem System
 \fBgroupmod\fR [\fIOptionen\fR] \fIGRUPPE\fR
 .SH "BESCHREIBUNG"
 .PP
-Der Befehl
+The
 \fBgroupmod\fR
-\(:andert die Eigenschaften der angegebenen
-\fIGRUPPE\fR, indem die passenden Eintr\(:age in der Gruppendatenbank ge\(:andert werden\&.
+command modifies the definition of the specified
+\fIGROUP\fR
+by modifying the appropriate entry in the group database\&.
 .SH "OPTIONEN"
 .PP
-Die Optionen, die vom Befehl
+The options which apply to the
 \fBgroupmod\fR
-unterst\(:utzt werden, sind:
+command are:
 .PP
 \fB\-g\fR, \fB\-\-gid\fR\ \&\fIGID\fR
 .RS 4
-Die Gruppen\-ID der angegebenen
-\fIGRUPPE\fR
-wird zu
-\fIGID\fR
-ge\(:andert\&.
+The group ID of the given
+\fIGROUP\fR
+will be changed to
+\fIGID\fR\&.
 .sp
-Der Wert von
+The value of
 \fIGID\fR
-muss eine nicht negative, dezimale Zahl sein\&. Er muss eindeutig sein, au\(sser wenn die Option
+must be a non\-negative decimal integer\&. This value must be unique, unless the
 \fB\-o\fR
-verwendet wird\&.
+option is used\&.
 .sp
 Benutzer, welche die Gruppe als Hauptgruppe verwenden, werden aktualisiert, um die Gruppe als Hauptgruppe zu behalten\&.
 .sp
-Bei Dateien, welche die alte Gruppen\-ID haben und weiterhin der Gruppe
-\fIGROUP\fR
-geh\(:oren sollen, muss die Gruppen\-ID per Hand angepasst werden\&.
+Any files that have the old group ID and must continue to belong to
+\fIGROUP\fR, must have their group ID changed manually\&.
 .sp
-Die Werte von
+No checks will be performed with regard to the
 \fBGID_MIN\fR,
 \fBGID_MAX\fR,
-\fBSYS_GID_MIN\fR
-und
+\fBSYS_GID_MIN\fR, or
 \fBSYS_GID_MAX\fR
-aus
-/etc/login\&.defs
-werden nicht gepr\(:uft\&.
+from
+/etc/login\&.defs\&.
 .RE
 .PP
 \fB\-h\fR, \fB\-\-help\fR
@@ -80,41 +77,42 @@ werden nicht gepr\(:uft\&.
 zeigt die Hilfe an und beendet das Programm
 .RE
 .PP
-\fB\-n\fR, \fB\-\-new\-name\fR\ \&\fINEUE_GRUPPE\fR
+\fB\-n\fR, \fB\-\-new\-name\fR\ \&\fINEW_GROUP\fR
 .RS 4
-Der Gruppenname wird vom Namen
-\fIGRUPPE\fR
-zu
-\fINEUE_GRUPPE\fR
-ge\(:andert\&.
+The name of the group will be changed from
+\fIGROUP\fR
+to
+\fINEW_GROUP\fR
+name\&.
 .RE
 .PP
 \fB\-o\fR, \fB\-\-non\-unique\fR
 .RS 4
-Wenn sie mit der Option
+When used with the
 \fB\-g\fR
-verwendet wird, kann mit ihr der Wert der Gruppen\-\fIGID\fR
-auf einen nicht eindeutigen Wert gesetzt werden\&.
+option, allow to change the group
+\fIGID\fR
+to a non\-unique value\&.
 .RE
 .PP
-\fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORT\fR
+\fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORD\fR
 .RS 4
-das verschl\(:usselte Passwort, wie es von
-\fBcrypt\fR(3)
-zur\(:uckgegeben wird
+The encrypted password, as returned by
+\fBcrypt\fR(3)\&.
 .sp
-\fBHinweis:\fR
-Diese Option ist nicht empfehlenswert, weil das Passwort (auch wenn es verschl\(:usselt ist) f\(:ur Benutzer sichtbar ist, die sich den Prozess anzeigen lassen\&.
+\fBNote:\fR
+This option is not recommended because the password (or encrypted password) will be visible by users listing the processes\&.
 .sp
 Sie sollten sicherstellen, dass das Passwort den Passwortrichtlinien des Systems entspricht\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_VERZ\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-f\(:uhrt die Ver\(:anderungen in dem Verzeichnis
-\fICHROOT_VERZ\fR
-durch und verwendet die Konfigurationsdateien aus dem Verzeichnis
-\fICHROOT_VERZ\fR
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-P\fR, \fB\-\-prefix\fR\ \&\fIPREFIX_DIR\fR
@@ -127,15 +125,15 @@ directory\&. This option does not chroot and is intended for preparing a cross\-
 .RE
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (Zahl)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Maximale Anzahl von Mitgliedern je Gruppeneintrag\&. Wenn das Maximum erreicht wird, wird ein weiterer Eintrag in
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(mit dem gleichen Namen, dem gleichen Passwort und der gleichen GID) erstellt\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Der Standardwert ist 0, was zur Folge hat, dass die Anzahl der Mitglieder einer Gruppe nicht begrenzt ist\&.
 .sp
@@ -168,9 +166,9 @@ Informationen zu den Benutzerkonten
 .RE
 .SH "R\(:UCKGABEWERTE"
 .PP
-Der Befehl
+The
 \fBgroupmod\fR
-gibt beim Beenden folgende Werte zur\(:uck:
+command exits with the following values:
 .PP
 \fI0\fR
 .RS 4

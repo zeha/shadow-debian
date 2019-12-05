@@ -2,12 +2,12 @@
 .\"     Title: usermod
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13.06.2019
+.\"      Date: 01.12.2019
 .\"    Manual: Befehle zur Systemverwaltung
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: German
 .\"
-.TH "USERMOD" "8" "13.06.2019" "shadow\-utils 4\&.7" "Befehle zur Systemverwaltung"
+.TH "USERMOD" "8" "01.12.2019" "shadow\-utils 4\&.8" "Befehle zur Systemverwaltung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,67 +34,78 @@ usermod \- ver\(:andert ein Benutzerkonto
 \fBusermod\fR [\fIOptionen\fR] \fIANMELDENAME\fR
 .SH "BESCHREIBUNG"
 .PP
-Der Befehl
+The
 \fBusermod\fR
-ver\(:andert die Kontodateien des Systems, so dass sie die \(:Anderungen enthalten, die in der Befehlszeile eingegeben wurden\&.
+command modifies the system account files to reflect the changes that are specified on the command line\&.
 .SH "OPTIONEN"
 .PP
-Die Optionen, die vom Befehl
+The options which apply to the
 \fBusermod\fR
-unterst\(:utzt werden, sind:
+command are:
 .PP
 \fB\-a\fR, \fB\-\-append\fR
 .RS 4
-F\(:ugt den Benutzer weiteren Gruppen hinzu\&. Kann nur zusammen mit der Option
+Add the user to the supplementary group(s)\&. Use only with the
 \fB\-G\fR
-verwendet werden\&.
+option\&.
 .RE
 .PP
-\fB\-c\fR, \fB\-\-comment\fR\ \&\fIKOMMENTAR\fR
+\fB\-b\fR, \fB\-\-badnames\fR
 .RS 4
-Der neue Wert des Kommentarfelds in der Passwortdatei des Benutzers\&. Er wird normalerweise mit dem Werkzeug
-\fBchfn\fR(1)
-ver\(:andert\&.
+Allow names that do not conform to standards\&.
 .RE
 .PP
-\fB\-d\fR, \fB\-\-home\fR\ \&\fIHOME_VERZ\fR
+\fB\-b\fR, \fB\-\-badnames\fR
+.RS 4
+Allow names that do not conform to standards\&.
+.RE
+.PP
+\fB\-c\fR, \fB\-\-comment\fR\ \&\fICOMMENT\fR
+.RS 4
+The new value of the user\*(Aqs password file comment field\&. It is normally modified using the
+\fBchfn\fR(1)
+utility\&.
+.RE
+.PP
+\fB\-d\fR, \fB\-\-home\fR\ \&\fIHOME_DIR\fR
 .RS 4
 das neue Home\-Verzeichnis des Benutzers
 .sp
-Wenn die Option
+If the
 \fB\-m\fR
-verwendet wurde, wird der Inhalt des aktuellen Home\-Verzeichnisses in das neue Home\-Verzeichnis verschoben\&. Falls dieses nicht existiert, wird es angelegt\&.
+option is given, the contents of the current home directory will be moved to the new home directory, which is created if it does not already exist\&.
 .RE
 .PP
-\fB\-e\fR, \fB\-\-expiredate\fR\ \&\fIVERFALLS_DATUM\fR
+\fB\-e\fR, \fB\-\-expiredate\fR\ \&\fIEXPIRE_DATE\fR
 .RS 4
-Das Datum, an welchem das Benutzerkonto deaktiviert wird\&. Das Datum muss im Format
-\fIJJJJ\-MM\-TT\fR
-angegeben werden\&.
+The date on which the user account will be disabled\&. The date is specified in the format
+\fIYYYY\-MM\-DD\fR\&.
 .sp
-Wenn das Argument
-\fIVERFALLS_DATUM\fR
-leer bleibt, wird der Verfall des Kontos deaktiviert\&.
+An empty
+\fIEXPIRE_DATE\fR
+argument will disable the expiration of the account\&.
 .sp
-Diese Option ben\(:otigt die Datei
-/etc/shadow\&. Falls die Datei
+This option requires a
 /etc/shadow
-leer sein sollte, wird ein Eintrag erstellt\&.
+file\&. A
+/etc/shadow
+entry will be created if there were none\&.
 .RE
 .PP
-\fB\-f\fR, \fB\-\-inactive\fR\ \&\fIINAKTIV\fR
+\fB\-f\fR, \fB\-\-inactive\fR\ \&\fIINACTIVE\fR
 .RS 4
 Die Anzahl von Tagen, nach denen ein Passwort abgelaufen ist, bis das Konto deaktiviert wird\&.
 .sp
 Ein Wert von 0 deaktiviert das Konto, sobald das Passwort abl\(:auft\&. Ein Wert von \-1 schaltet diese Funktion ab\&.
 .sp
-Diese Option ben\(:otigt die Datei
-/etc/shadow\&. Falls die Datei
+This option requires a
 /etc/shadow
-leer sein sollte, wird ein Eintrag erstellt\&.
+file\&. A
+/etc/shadow
+entry will be created if there were none\&.
 .RE
 .PP
-\fB\-g\fR, \fB\-\-gid\fR\ \&\fIGRUPPE\fR
+\fB\-g\fR, \fB\-\-gid\fR\ \&\fIGROUP\fR
 .RS 4
 Der Name oder die Zahl der anf\(:anglichen Anmeldegruppe eines neuen Benutzers\&. Der Gruppenname muss existieren\&.
 .sp
@@ -103,79 +114,76 @@ Jede Datei im Home\-Verzeichnis des Benutzers, die der alten Hauptgruppe des Ben
 Die Gruppenzugeh\(:origkeit von Dateien au\(sserhalb des Home\-Verzeichnisses des Benutzers muss per Hand angepasst werden\&.
 .RE
 .PP
-\fB\-G\fR, \fB\-\-groups\fR\ \&\fIGRUPPE_1\fR[\fI,GRUPPE_2, \&.\&.\&.\fR[\fI,GRUPPE_N\fR]]]
+\fB\-G\fR, \fB\-\-groups\fR\ \&\fIGROUP1\fR[\fI,GROUP2,\&.\&.\&.\fR[\fI,GROUPN\fR]]]
 .RS 4
-Eine Liste zus\(:atzlicher Gruppen, denen der Benutzer ebenfalls angeh\(:ort\&. Die Gruppen sind durch Kommata ohne Leerzeichen von einander zu trennen\&. Die Gruppen unterliegen denselben Beschr\(:ankungen wie die Gruppe, die mit der Option
+A list of supplementary groups which the user is also a member of\&. Each group is separated from the next by a comma, with no intervening whitespace\&. The groups are subject to the same restrictions as the group given with the
 \fB\-g\fR
-bestimmt wurde\&.
+option\&.
 .sp
-Wenn der Benutzer aktuell Mitglied einer Gruppe ist, die nicht angegeben ist, wird er aus dieser Gruppe entfernt\&. Dieses Verhalten kann mit der Option
+If the user is currently a member of a group which is not listed, the user will be removed from the group\&. This behaviour can be changed via the
 \fB\-a\fR
-abgeschaltet werden\&. Damit wird der Benutzer nur den angegebenen Gruppen hinzugef\(:ugt, ohne aus den \(:ubrigen gel\(:oscht zu werden\&.
+option, which appends the user to the current supplementary group list\&.
 .RE
 .PP
-\fB\-l\fR, \fB\-\-login\fR\ \&\fINEUER_ANMELDENAME\fR
+\fB\-l\fR, \fB\-\-login\fR\ \&\fINEW_LOGIN\fR
 .RS 4
-Der Benutzername wird von
-\fIANMELDENAME\fR
-zu
-\fINEUER_ANMELDENAME\fR
-ver\(:andert\&. Andere Ver\(:anderungen werden nicht vorgenommen\&. Daher sollte wahrscheinlich der Name des Home\-Verzeichnisses des Benutzers per Hand ge\(:andert werden, um dem neuen Anmeldenamen Rechnung zu tragen\&.
+The name of the user will be changed from
+\fILOGIN\fR
+to
+\fINEW_LOGIN\fR\&. Nothing else is changed\&. In particular, the user\*(Aqs home directory or mail spool should probably be renamed manually to reflect the new login name\&.
 .RE
 .PP
 \fB\-L\fR, \fB\-\-lock\fR
 .RS 4
-Sperrt das Passwort eines Benutzers\&. Dadurch wird ein \(Fc!\(Fo vor das verschl\(:usselte Passwort gesetzt, wodurch im Ergebnis das Passwort abgeschaltet wird\&. Sie k\(:onnen diese Option nicht mit
+Lock a user\*(Aqs password\&. This puts a \*(Aq!\*(Aq in front of the encrypted password, effectively disabling the password\&. You can\*(Aqt use this option with
 \fB\-p\fR
-oder
-\fB\-U\fR
-verwenden\&.
+or
+\fB\-U\fR\&.
 .sp
-Hinweis: Wenn Sie das Konto sperren wollen (und nicht nur den Zugang mit einem Passwort), m\(:ussen Sie auch das
-\fIVERFALLSDATUM\fR
-auf
-\fI1\fR
-setzen\&.
+Note: if you wish to lock the account (not only access with a password), you should also set the
+\fIEXPIRE_DATE\fR
+to
+\fI1\fR\&.
 .RE
 .PP
 \fB\-m\fR, \fB\-\-move\-home\fR
 .RS 4
 verschiebt den Inhalt des Home\-Verzeichnisses eines Benutzers zu dem neuen Ziel
 .sp
-Diese Option ist nur in Verbindung mit der Option
+This option is only valid in combination with the
 \fB\-d\fR
-(oder
-\fB\-\-home\fR) zul\(:assig\&.
+(or
+\fB\-\-home\fR) option\&.
 .sp
 \fBusermod\fR
-versucht, den Eigent\(:umer der Dateien anzupassen und die Rechte, ACL und erweiterten Attribute zu \(:ubernehmen, aber Anpassungen per Hand k\(:onnen dennoch notwendig sein\&.
+will try to adapt the ownership of the files and to copy the modes, ACL and extended attributes, but manual changes might be needed afterwards\&.
 .RE
 .PP
 \fB\-o\fR, \fB\-\-non\-unique\fR
 .RS 4
-Wenn es mit der Option
+When used with the
 \fB\-u\fR
-verwendet wird, kann mit dieser Option der Wert der Benutzer\-ID auf einen nicht eindeutigen Wert gesetzt werden\&.
+option, this option allows to change the user ID to a non\-unique value\&.
 .RE
 .PP
-\fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORT\fR
+\fB\-p\fR, \fB\-\-password\fR\ \&\fIPASSWORD\fR
 .RS 4
-das verschl\(:usselte Passwort, wie es von
-\fBcrypt\fR(3)
-zur\(:uckgegeben wird
+The encrypted password, as returned by
+\fBcrypt\fR(3)\&.
 .sp
-\fBHinweis:\fR
-Diese Option ist nicht empfehlenswert, weil das Passwort (auch wenn es verschl\(:usselt ist) f\(:ur Benutzer sichtbar ist, die sich den Prozess anzeigen lassen\&.
+\fBNote:\fR
+This option is not recommended because the password (or encrypted password) will be visible by users listing the processes\&.
 .sp
 Sie sollten sicherstellen, dass das Passwort den Passwortrichtlinien des Systems entspricht\&.
 .RE
 .PP
-\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_VERZ\fR
+\fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-f\(:uhrt die Ver\(:anderungen in dem Verzeichnis
-\fICHROOT_VERZ\fR
-durch und verwendet die Konfigurationsdateien aus dem Verzeichnis
-\fICHROOT_VERZ\fR
+Apply changes in the
+\fICHROOT_DIR\fR
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .PP
 \fB\-P\fR, \fB\-\-prefix\fR\ \&\fIPREFIX_DIR\fR
@@ -196,42 +204,37 @@ Der Name der neuen Anmelde\-Shell des Benutzers\&. Falls dieses Feld leer gelass
 .RS 4
 der neue numerische Wert der UID des Benutzers
 .sp
-Dieser Wert muss eindeutig sein, sofern nicht die Option
+This value must be unique, unless the
 \fB\-o\fR
-verwendet wird\&. Der Wert darf nicht negativ sein\&.
+option is used\&. The value must be non\-negative\&.
 .sp
 F\(:ur die Mailbox des Benutzers und alle Dateien, die ihm geh\(:oren und sich in seinem Home\-Verzeichnis befinden, wird die ID des Eigent\(:umers automatisch angepasst\&.
 .sp
 Der Eigent\(:umer von Dateien au\(sserhalb des Home\-Verzeichnisses des Benutzers muss per Hand angepasst werden\&.
 .sp
-Die Werte von
+No checks will be performed with regard to the
 \fBUID_MIN\fR,
 \fBUID_MAX\fR,
-\fBSYS_UID_MIN\fR
-und
+\fBSYS_UID_MIN\fR, or
 \fBSYS_UID_MAX\fR
-aus
-/etc/login\&.defs
-werden nicht gepr\(:uft\&.
+from
+/etc/login\&.defs\&.
 .RE
 .PP
 \fB\-U\fR, \fB\-\-unlock\fR
 .RS 4
-Gibt das Passwort eines Benutzers frei\&. Dies entfernt das \(Fc!\(Fo vor dem verschl\(:usselten Passwort\&. Sie k\(:onnen diese Option nicht mit
+Unlock a user\*(Aqs password\&. This removes the \*(Aq!\*(Aq in front of the encrypted password\&. You can\*(Aqt use this option with
 \fB\-p\fR
-oder
-\fB\-U\fR
-verwenden\&.
+or
+\fB\-L\fR\&.
 .sp
-Hinweis: Falls Sie das Benutzerkonto freigeben wollen (und nicht nur den Zugang mit einem Passwort), sollten Sie auch das
-\fIVERFALLSDATUM\fR
-bearbeiten (zum Beispiel auf
-\fI99999\fR
-oder den Wert von
+Note: if you wish to unlock the account (not only access with a password), you should also set the
+\fIEXPIRE_DATE\fR
+(for example to
+\fI99999\fR, or to the
 \fBEXPIRE\fR
-aus
-/etc/default/useradd
-setzen)\&.
+value from
+/etc/default/useradd)\&.
 .RE
 .PP
 \fB\-v\fR, \fB\-\-add\-subuids\fR\ \&\fIFIRST\fR\-\fILAST\fR
@@ -294,13 +297,15 @@ No checks will be performed with regard to
 from /etc/login\&.defs\&.
 .RE
 .PP
-\fB\-Z\fR, \fB\-\-selinux\-user\fR\ \&\fISE\-BENUTZER\fR
+\fB\-Z\fR, \fB\-\-selinux\-user\fR\ \&\fISEUSER\fR
 .RS 4
 der neue SELinux\-Benutzer f\(:ur den Anmeldenamen des Benutzers
 .sp
-Wenn
-\fISEBENUTZER\fR
-leer ist, wird die Zuordnung von SELinux\-Benutzern (sofern vorhanden) aus den Anmeldeinformationen des Benutzers entfernt
+A blank
+\fISEUSER\fR
+will remove the SELinux user mapping for user
+\fILOGIN\fR
+(if any)\&.
 .RE
 .SH "WARNUNGEN"
 .PP
@@ -308,16 +313,18 @@ You must make certain that the named user is not executing any processes when th
 \fBusermod\fR
 checks this on Linux\&. On other platforms it only uses utmp to check if the user is logged in\&.
 .PP
-Sie m\(:ussen den Eigent\(:umer von
-\fBcrontab\fR\-Dateien oder
-\fBat\fR\-Auftr\(:agen per Hand \(:andern\&.
+You must change the owner of any
+\fBcrontab\fR
+files or
+\fBat\fR
+jobs manually\&.
 .PP
 Sie m\(:ussen alle \(:Anderung in Bezug auf NIS auf dem NIS\-Server vornehmen\&.
 .SH "KONFIGURATION"
 .PP
-Die folgenden Konfigurationsvariablen in
+The following configuration variables in
 /etc/login\&.defs
-beeinflussen das Verhalten dieses Werkzeugs:
+change the behavior of this tool:
 .PP
 \fBLASTLOG_UID_MAX\fR (number)
 .RS 4
@@ -328,40 +335,38 @@ No
 option present in the configuration means that there is no user ID limit for writing lastlog entries\&.
 .RE
 .PP
-\fBMAIL_DIR\fR (Zeichenkette)
+\fBMAIL_DIR\fR (string)
 .RS 4
 Das Verzeichnis des Mail\-Spools\&. Diese Angabe wird ben\(:otigt, um die Mailbox zu bearbeiten, nachdem das entsprechende Benutzerkonto ver\(:andert oder gel\(:oscht wurde\&. Falls nicht angegeben, wird ein Standard verwendet, der beim Kompilieren festgelegt wurde\&.
 .RE
 .PP
-\fBMAIL_FILE\fR (Zeichenkette)
+\fBMAIL_FILE\fR (string)
 .RS 4
 Legt den Ort der Mail\-Spool\-Dateien eines Benutzers relativ zu seinem Home\-Verzeichnis fest\&.
 .RE
 .PP
-Die Variablen
+The
 \fBMAIL_DIR\fR
-und
+and
 \fBMAIL_FILE\fR
-werden von
+variables are used by
 \fBuseradd\fR,
-\fBusermod\fR
-und
+\fBusermod\fR, and
 \fBuserdel\fR
-verwendet, um den Mail\-Spool eines Benutzers zu erstellen, zu verschieben oder zu l\(:oschen\&.
+to create, move, or delete the user\*(Aqs mail spool\&.
 .PP
-Falls
+If
 \fBMAIL_CHECK_ENAB\fR
-auf
-\fIyes\fR
-gesetzt ist, werden sie auch verwendet, um die Umgebungsvariable
+is set to
+\fIyes\fR, they are also used to define the
 \fBMAIL\fR
-festzulegen\&.
+environment variable\&.
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (Zahl)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Maximale Anzahl von Mitgliedern je Gruppeneintrag\&. Wenn das Maximum erreicht wird, wird ein weiterer Eintrag in
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(mit dem gleichen Namen, dem gleichen Passwort und der gleichen GID) erstellt\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Der Standardwert ist 0, was zur Folge hat, dass die Anzahl der Mitglieder einer Gruppe nicht begrenzt ist\&.
 .sp

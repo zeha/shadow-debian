@@ -2,12 +2,12 @@
 .\"     Title: gshadow
 .\"    Author: Nicolas Fran\(,cois <nicolas.francois@centraliens.net>
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 06/13/2019
+.\"      Date: 12/01/2019
 .\"    Manual: Форматы файлов
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Russian
 .\"
-.TH "gshadow" "5" "06/13/2019" "shadow\-utils 4\&.7" "Форматы файлов"
+.TH "gshadow" "5" "12/01/2019" "shadow\-utils 4\&.8" "Форматы файлов"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -31,9 +31,8 @@
 gshadow \- файл с защищаемой информацией о группах
 .SH "ОПИСАНИЕ"
 .PP
-Файл
 /etc/gshadow
-содержит защищаемую информацию о группах\&.
+contains the shadowed information for group accounts\&.
 .PP
 Этот файл должен быть недоступен обычному пользователю, если нужно обеспечить безопасность паролей\&.
 .PP
@@ -46,11 +45,12 @@ gshadow \- файл с защищаемой информацией о групп
 .PP
 \fBшифрованный пароль\fR
 .RS 4
-Подробней о пароле смотрите в справочной странице
-\fBcrypt\fR(3)\&.
+Refer to
+\fBcrypt\fR(3)
+for details on how this string is interpreted\&.
 .sp
-Если поле пароля содержит строку, которая не удовлетворяет требованиям
-\fBcrypt\fR(3), например содержит ! или *, то пользователь не сможет использовать пароль unix для доступа в группу (а члену группы пароль не нужен)\&.
+If the password field contains some string that is not a valid result of
+\fBcrypt\fR(3), for instance ! or *, users will not be able to use a unix password to access the group (but group members do not need the password)\&.
 .sp
 The password is used when a user who is not a member of the group wants to gain the permissions of this group (see
 \fBnewgrp\fR(1))\&.
@@ -59,7 +59,7 @@ The password is used when a user who is not a member of the group wants to gain 
 .sp
 A password field which starts with an exclamation mark means that the password is locked\&. The remaining characters on the line represent the password field before the password was locked\&.
 .sp
-Данный пароль заменяет любой пароль, указанный в файле
+This password supersedes any password specified in
 /etc/group\&.
 .RE
 .PP
@@ -78,7 +78,7 @@ A password field which starts with an exclamation mark means that the password i
 .sp
 Члены могут иметь доступ к группе без ввода пароля\&.
 .sp
-Вы должны использовать тот же список пользователей что и в
+You should use the same list of users as in
 /etc/group\&.
 .RE
 .SH "ФАЙЛЫ"

@@ -2,12 +2,12 @@
 .\"     Title: groupmems
 .\"    Author: George Kraft, IV
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 13/06/2019
+.\"      Date: 01/12/2019
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.7
+.\"    Source: shadow-utils 4.8
 .\"  Language: Italian
 .\"
-.TH "GROUPMEMS" "8" "13/06/2019" "shadow\-utils 4\&.7" "Comandi per la gestione del si"
+.TH "GROUPMEMS" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -34,40 +34,45 @@ groupmems \- membri amministratori del gruppo primario dell\*(Aqutente
 \fBgroupmems\fR \-a\ \fIuser_name\fR | \-d\ \fIuser_name\fR | [\-g\ \fIgroup_name\fR] | \-l | \-p 
 .SH "DESCRIZIONE"
 .PP
-Il comando
+The
 \fBgroupmems\fR
-permette a utenti di amministrare la lista di membri del proprio gruppo senza richiedere i privilegi di amministratore\&. Il comando
+command allows a user to administer their own group membership list without the requirement of superuser privileges\&. The
 \fBgroupmems\fR
-\(`e per sistemi che configurano gli utenti perch\('e siano in un gruppo primario con lo stesso nome dell\*(Aqutente (esempio: guest/guest)\&.
+utility is for systems that configure its users to be in their own name sake primary group (i\&.e\&., guest / guest)\&.
 .PP
-Solo il super utente, come amministratore, pu\(`o utilizzare
+Only the superuser, as administrator, can use
 \fBgroupmems\fR
-per modificare l\*(Aqelenco di membri di altri gruppi\&.
+to alter the memberships of other groups\&.
 .SH "OPZIONI"
 .PP
-Il comando
+The options which apply to the
 \fBgroupmems\fR
-accetta le seguenti opzioni:
+command are:
 .PP
 \fB\-a\fR, \fB\-\-add\fR\ \&\fIuser_name\fR
 .RS 4
 Add a user to the group membership list\&.
 .sp
-Se esiste il file
+If the
 /etc/gshadow
-e il gruppo non vi \(`e presente, viene aggiunto\&.
+file exist, and the group has no entry in the
+/etc/gshadow
+file, a new entry will be created\&.
 .RE
 .PP
 \fB\-d\fR, \fB\-\-delete\fR\ \&\fIuser_name\fR
 .RS 4
 Cancella un utente dall\*(Aqelenco degli utenti del gruppo\&.
 .sp
-Se esiste il file
-/etc/gshadow, l\*(Aqutente verr\(`a rimosso dalle liste di utenti e amministratori del gruppo\&.
-.sp
-Se esiste il file
+If the
 /etc/gshadow
-e il gruppo non vi \(`e presente, viene aggiunto\&.
+file exist, the user will be removed from the list of members and administrators of the group\&.
+.sp
+If the
+/etc/gshadow
+file exist, and the group has no entry in the
+/etc/gshadow
+file, a new entry will be created\&.
 .RE
 .PP
 \fB\-g\fR, \fB\-\-group\fR\ \&\fIgroup_name\fR
@@ -89,40 +94,44 @@ Elenca tutti i membri del gruppo\&.
 .RS 4
 Elimina tutti gli utenti dalla lista dei membri del gruppo\&.
 .sp
-Se esiste il file
+If the
 /etc/gshadow
-e il gruppo non vi \(`e presente, viene aggiunto\&.
+file exist, and the group has no entry in the
+/etc/gshadow
+file, a new entry will be created\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
-Effettua le modifiche nella directory
+Apply changes in the
 \fICHROOT_DIR\fR
-e usa i file di configurazione dalla directory
-\fICHROOT_DIR\fR\&.
+directory and use the configuration files from the
+\fICHROOT_DIR\fR
+directory\&.
 .RE
 .SH "CONFIGURAZIONE"
 .PP
-L\*(Aqeseguibile
+The
 \fBgroupmems\fR
-dovrebbe avere i permessi
+executable should be in mode
 2770
-ed essere di propriet\(`a di
+as user
 \fIroot\fR
-e del gruppo
-\fIgroups\fR\&. L\*(Aqamministratore di sistema pu\(`o aggiungere utenti al gruppo
+and in group
+\fIgroups\fR\&. The system administrator can add users to group
 \fIgroups\fR
-per permettere loro di poter gestire l\*(Aqelenco di membri del proprio gruppo tramite il comando
-\fBgroupmems\fR\&.
+to allow or disallow them using the
+\fBgroupmems\fR
+utility to manage their own group membership list\&.
 .sp
 .if n \{\
 .RS 4
 .\}
 .nf
-        $ groupadd \-r groups
-        $ chmod 2770 groupmems
-        $ chown root\&.groups groupmems
-        $ groupmems \-g groups \-a gk4
+	$ groupadd \-r groups
+	$ chmod 2770 groupmems
+	$ chown root\&.groups groupmems
+	$ groupmems \-g groups \-a gk4
     
 .fi
 .if n \{\
@@ -130,15 +139,15 @@ per permettere loro di poter gestire l\*(Aqelenco di membri del proprio gruppo t
 .\}
 .SH "CONFIGURAZIONE"
 .PP
-Le seguenti variabili di configurazione in
+The following configuration variables in
 /etc/login\&.defs
-cambiano il comportamento di questo strumento:
+change the behavior of this tool:
 .PP
-\fBMAX_MEMBERS_PER_GROUP\fR (numero)
+\fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
-Numero massimo di membri per gruppo\&. Quando viene raggiunto il massimo, viene creata una nuova riga per il gruppo nel file
+Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
 /etc/group
-(con lo stesso nome, stessa password e stesso GID)\&.
+(with the same name, same password, and same GID)\&.
 .sp
 Il valore predefinito \(`e 0, che non pone nessun limite al numero di membri per gruppo\&.
 .sp
