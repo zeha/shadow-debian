@@ -15,7 +15,7 @@ Build-Depends: dh-autoreconf,
                libxml2-utils,
                libselinux1-dev [linux-any],
                libsemanage1-dev [linux-any],
-               gnome-doc-utils,
+               itstool,
                bison,
                libaudit-dev [linux-any]
 Standards-Version: 3.9.5
