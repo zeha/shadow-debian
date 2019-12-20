@@ -1,4 +1,4 @@
-shadow (1:4.8-1) UNRELEASED; urgency=medium
+shadow (1:4.8-1) unstable; urgency=medium
 
   [ Laurent Bigonville ]
   * Move the call to pam_motd before pam_selinux open
@@ -18,7 +18,10 @@ shadow (1:4.8-1) UNRELEASED; urgency=medium
   * Cherry-pick upstream patch reverting bindir/sbindir
   * Fix lintian warning useless-autoreconf-build-depends
 
- -- Andreas Henriksson <andreas@fatal.se>  Thu, 05 Dec 2019 15:16:51 +0100
+  [ Balint Reczey ]
+  * debian/login.su.pam: Drop unused file
+
+ -- Balint Reczey <rbalint@ubuntu.com>  Fri, 20 Dec 2019 16:39:40 +0100
 
 shadow (1:4.7-2) unstable; urgency=medium
 
