@@ -32,7 +32,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.1.4.2\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2019-12-01 11:37-0600\n"
+"POT-Creation-Date: 2020-01-23 14:59-0600\n"
 "PO-Revision-Date: 2011-11-23 23:56+0100\n"
 "Last-Translator: Francisco Javier Cuadrado <fcocuadrado@gmail.com>\n"
 "Language-Team: Debian l10n Spanish <debian-l10n-spanish@lists.debian.org>\n"
@@ -2482,6 +2482,11 @@ msgstr "%s: campo «%s» incorrecto\n"
 #, c-format
 msgid "%s: invalid shell '%s'\n"
 msgstr "%s: consola «%s» incorrecta\n"
+
+#, fuzzy, c-format
+#| msgid "%s: Warning: %s is not executable\n"
+msgid "%s: Warning: missing or non-executable shell '%s'\n"
+msgstr "%s: aviso: %s no es un ejecutable\n"
 
 #, fuzzy, c-format
 #| msgid "%s: cannot rewrite password file\n"

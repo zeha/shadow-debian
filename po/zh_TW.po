@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.9\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2019-12-01 11:37-0600\n"
+"POT-Creation-Date: 2020-01-23 14:59-0600\n"
 "PO-Revision-Date: 2019-09-23 21:29+0800\n"
 "Last-Translator: pan93412 <pan93412@gmail.com>\n"
 "Language-Team: Chinese <chinese-l10n@googlegroups.com>\n"
@@ -2313,6 +2313,11 @@ msgstr "%s：欄位「%s」無效\n"
 #, c-format
 msgid "%s: invalid shell '%s'\n"
 msgstr "%s：shell「%s」無效\n"
+
+#, fuzzy, c-format
+#| msgid "%s: Warning: %s is not executable\n"
+msgid "%s: Warning: missing or non-executable shell '%s'\n"
+msgstr "%s：警告：%s 不能執行\n"
 
 #, c-format
 msgid "%s: -Z cannot be used with --prefix\n"

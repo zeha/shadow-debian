@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2019-12-01 11:37-0600\n"
+"POT-Creation-Date: 2020-01-23 14:59-0600\n"
 "PO-Revision-Date: 2007-11-25 20:56+0100\n"
 "Last-Translator: SZERVÁC Attila <sas@321.hu>\n"
 "Language-Team: Hungarian <gnome@gnome.hu>\n"
@@ -2220,6 +2220,10 @@ msgstr "%s: érvénytelen mező: \"%s\"\n"
 #, c-format
 msgid "%s: invalid shell '%s'\n"
 msgstr "%s: érvénytelen parancsértelmező: \"%s\"\n"
+
+#, fuzzy, c-format
+msgid "%s: Warning: missing or non-executable shell '%s'\n"
+msgstr "%s: figyelem: %s tulajdonosa nem %s\n"
 
 #, fuzzy, c-format
 #| msgid "%s: cannot rewrite password file\n"

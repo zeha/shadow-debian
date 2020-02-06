@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 01.12.2019
+.\"      Date: 23.01.2020
 .\"    Manual: Dienstprogramme f\(:ur Benutzer
-.\"    Source: shadow-utils 4.8
+.\"    Source: shadow-utils 4.8.1
 .\"  Language: German
 .\"
-.TH "LOGIN" "1" "01.12.2019" "shadow\-utils 4\&.8" "Dienstprogramme f\(:ur Benutzer"
+.TH "LOGIN" "1" "23.01.2020" "shadow\-utils 4\&.8\&.1" "Dienstprogramme f\(:ur Benutzer"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -404,7 +404,9 @@ Die Bit\-Gruppe, welche die Rechte von erstellten Dateien bestimmt, wird anf\(:a
 \fBuseradd\fR
 and
 \fBnewusers\fR
-use this mask to set the mode of the home directory they create
+use this mask to set the mode of the home directory they create if
+\fBHOME_MODE\fR
+is not set\&.
 .sp
 It is also used by
 \fBlogin\fR

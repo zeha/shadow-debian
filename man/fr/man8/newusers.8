@@ -2,12 +2,12 @@
 .\"     Title: newusers
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 01/12/2019
+.\"      Date: 23/01/2020
 .\"    Manual: Commandes de gestion du syst\(`eme
-.\"    Source: shadow-utils 4.8
+.\"    Source: shadow-utils 4.8.1
 .\"  Language: French
 .\"
-.TH "NEWUSERS" "8" "01/12/2019" "shadow\-utils 4\&.8" "Commandes de gestion du syst\(`em"
+.TH "NEWUSERS" "8" "23/01/2020" "shadow\-utils 4\&.8\&.1" "Commandes de gestion du syst\(`em"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -213,6 +213,18 @@ The default value for
 \fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
+\fBHOME_MODE\fR (number)
+.RS 4
+The mode for new home directories\&. If not specified, the
+\fBUMASK\fR
+is used to create the mode\&.
+.sp
+\fBuseradd\fR
+and
+\fBnewusers\fR
+use this to set the mode of the home directory they create\&.
+.RE
+.PP
 \fBMAX_MEMBERS_PER_GROUP\fR (number)
 .RS 4
 Maximum members per group entry\&. When the maximum is reached, a new group entry (line) is started in
@@ -380,7 +392,9 @@ Valeur d\*(Aqinitialisation du masque de permissions\&. S\*(Aqil n\*(Aqest pas p
 \fBuseradd\fR
 and
 \fBnewusers\fR
-use this mask to set the mode of the home directory they create
+use this mask to set the mode of the home directory they create if
+\fBHOME_MODE\fR
+is not set\&.
 .sp
 It is also used by
 \fBlogin\fR

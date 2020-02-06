@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 12/01/2019
+.\"      Date: 01/23/2020
 .\"    Manual: Пользовательские команды
-.\"    Source: shadow-utils 4.8
+.\"    Source: shadow-utils 4.8.1
 .\"  Language: Russian
 .\"
-.TH "login" "1" "12/01/2019" "shadow\-utils 4\&.8" "Пользовательские команды"
+.TH "login" "1" "01/23/2020" "shadow\-utils 4\&.8\&.1" "Пользовательские команды"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -403,7 +403,9 @@ value\&.
 \fBuseradd\fR
 and
 \fBnewusers\fR
-use this mask to set the mode of the home directory they create
+use this mask to set the mode of the home directory they create if
+\fBHOME_MODE\fR
+is not set\&.
 .sp
 It is also used by
 \fBlogin\fR
