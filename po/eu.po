@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: eu\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2019-12-01 11:37-0600\n"
+"POT-Creation-Date: 2020-01-23 14:59-0600\n"
 "PO-Revision-Date: 2011-11-26 19:42+0100\n"
 "Last-Translator: Piarres Beobide <pi@beobide.net>\n"
 "Language-Team: Euskara <debian-l10n-eu@lists.debian.org>\n"
@@ -2380,6 +2380,10 @@ msgstr "%s: '%s' eremu baliogabea\n"
 #, c-format
 msgid "%s: invalid shell '%s'\n"
 msgstr "%s: '%s' shell baliogabea\n"
+
+#, fuzzy, c-format
+msgid "%s: Warning: missing or non-executable shell '%s'\n"
+msgstr "%s: abisua: %s ez dago %s(r)en jabegoan\n"
 
 #, c-format
 msgid "%s: -Z cannot be used with --prefix\n"

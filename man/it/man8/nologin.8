@@ -2,12 +2,12 @@
 .\"     Title: nologin
 .\"    Author: Nicolas Fran\(,cois <nicolas.francois@centraliens.net>
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 01/12/2019
+.\"      Date: 23/01/2020
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.8
+.\"    Source: shadow-utils 4.8.1
 .\"  Language: Italian
 .\"
-.TH "NOLOGIN" "8" "01/12/2019" "shadow\-utils 4\&.8" "Comandi per la gestione del si"
+.TH "NOLOGIN" "8" "23/01/2020" "shadow\-utils 4\&.8\&.1" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -40,6 +40,10 @@ command displays a message that an account is not available and exits non\-zero\
 .PP
 To disable all logins, investigate
 \fBnologin\fR(5)\&.
+.PP
+If
+\fBSSH_ORIGINAL_COMMAND\fR
+is populated it will be logged\&.
 .SH "VEDERE ANCHE"
 .PP
 \fBlogin\fR(1),

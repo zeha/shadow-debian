@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.15\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2019-12-01 11:37-0600\n"
+"POT-Creation-Date: 2020-01-23 14:59-0600\n"
 "PO-Revision-Date: 2007-11-25 20:58+0100\n"
 "Last-Translator: Parlin Imanuel Toh <parlin_i@yahoo.com>\n"
 "Language-Team: Debian Indonesia <debid@yahoogroups.com>\n"
@@ -2205,6 +2205,10 @@ msgstr "%s: ruas `%s' tak sah\n"
 #, fuzzy, c-format
 msgid "%s: invalid shell '%s'\n"
 msgstr "%s: shell `%s' tak sah\n"
+
+#, fuzzy, c-format
+msgid "%s: Warning: missing or non-executable shell '%s'\n"
+msgstr "%s: perhatian %s tak dimiliki oleh %s\n"
 
 #, fuzzy, c-format
 #| msgid "%s: cannot rewrite password file\n"

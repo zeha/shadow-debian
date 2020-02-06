@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 01/12/2019
+.\"      Date: 23/01/2020
 .\"    Manual: Comandi utente
-.\"    Source: shadow-utils 4.8
+.\"    Source: shadow-utils 4.8.1
 .\"  Language: Italian
 .\"
-.TH "LOGIN" "1" "01/12/2019" "shadow\-utils 4\&.8" "Comandi utente"
+.TH "LOGIN" "1" "23/01/2020" "shadow\-utils 4\&.8\&.1" "Comandi utente"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -403,7 +403,9 @@ La maschera di permessi alla creazione dei file \(`e inizializzata con questo va
 \fBuseradd\fR
 and
 \fBnewusers\fR
-use this mask to set the mode of the home directory they create
+use this mask to set the mode of the home directory they create if
+\fBHOME_MODE\fR
+is not set\&.
 .sp
 It is also used by
 \fBlogin\fR

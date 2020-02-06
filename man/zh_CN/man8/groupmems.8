@@ -2,12 +2,12 @@
 .\"     Title: groupmems
 .\"    Author: George Kraft, IV
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2019-12-01
+.\"      Date: 2020-01-23
 .\"    Manual: 系统管理命令
-.\"    Source: shadow-utils 4.8
+.\"    Source: shadow-utils 4.8.1
 .\"  Language: Chinese Simplified
 .\"
-.TH "GROUPMEMS" "8" "2019-12-01" "shadow\-utils 4\&.8" "系统管理命令"
+.TH "GROUPMEMS" "8" "2020-01-23" "shadow\-utils 4\&.8\&.1" "系统管理命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -114,7 +114,7 @@ directory\&.
 The
 \fBgroupmems\fR
 executable should be in mode
-2770
+2710
 as user
 \fIroot\fR
 and in group
@@ -129,7 +129,7 @@ utility to manage their own group membership list\&.
 .\}
 .nf
 	$ groupadd \-r groups
-	$ chmod 2770 groupmems
+	$ chmod 2710 groupmems
 	$ chown root\&.groups groupmems
 	$ groupmems \-g groups \-a gk4
     
