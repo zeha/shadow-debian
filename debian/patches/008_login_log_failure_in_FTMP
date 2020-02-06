@@ -48,4 +48,4 @@ Notes:
 +	{"FTMP_FILE", NULL},
  	{"GID_MAX", NULL},
  	{"GID_MIN", NULL},
- 	{"HUSHLOGIN_FILE", NULL},
+ 	{"HOME_MODE", NULL},

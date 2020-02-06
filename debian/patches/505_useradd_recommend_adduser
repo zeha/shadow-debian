@@ -6,7 +6,7 @@ Status wrt upstream: Debian specific patch.
 
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
-@@ -106,6 +106,12 @@
+@@ -107,6 +107,12 @@
    <refsect1 id='description'>
      <title>DESCRIPTION</title>
        <para>
