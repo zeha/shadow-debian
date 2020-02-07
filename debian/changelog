@@ -1,11 +1,11 @@
-shadow (1:4.8.1-1) UNRELEASED; urgency=medium
+shadow (1:4.8.1-1) unstable; urgency=medium
 
   * debian/default/useradd: Fix typo DHSELL -> DSHELL (Closes: #897028)
   * New upstream version 4.8.1
     - Update Dutch translation (Closes: #946608)
   * Refresh patches
 
- -- Balint Reczey <rbalint@ubuntu.com>  Thu, 06 Feb 2020 23:35:32 +0100
+ -- Balint Reczey <rbalint@ubuntu.com>  Fri, 07 Feb 2020 15:54:14 +0100
 
 shadow (1:4.8-1) unstable; urgency=medium
 
