@@ -590,7 +590,7 @@ shadow (1:4.1.4.2+svn3283-3) unstable; urgency=high
   * debian/patches/300_CVE-2011-0721: Fix insufficient input sanitation
     leading to possible user or group creation in NIS environments.
 
- -- Nicolas FRANCOIS (Nekral) <nicolas.francois@centraliens.net>  Mon, 13 Feb 2011 23:20:05 +0100
+ -- Nicolas FRANCOIS (Nekral) <nicolas.francois@centraliens.net>  Sun, 13 Feb 2011 23:20:05 +0100
 
 shadow (1:4.1.4.2+svn3283-2) unstable; urgency=low
 
