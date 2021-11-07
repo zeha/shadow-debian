@@ -29,6 +29,7 @@ Multi-Arch: foreign
 Depends: ${shlibs:Depends},
          ${misc:Depends},
          libpam-modules
+Recommends: sensible-utils
 Replaces: manpages-tr (<< 1.0.5),
           manpages-zh (<< 1.5.1-1)
 Description: change and administer password and group data
