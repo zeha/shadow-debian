@@ -6,6 +6,7 @@ Section: admin
 Priority: required
 Build-Depends: debhelper-compat (= 13),
                gettext,
+               libcrypt-dev,
                libpam0g-dev,
                quilt,
                xsltproc,

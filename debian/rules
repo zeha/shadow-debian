@@ -20,6 +20,7 @@ DEB_CONFIGURE_EXTRA_FLAGS := --disable-shared \
 	--without-libcrack \
 	--mandir=/usr/share/man \
 	--with-libpam \
+	--with-yescrypt \
 	--enable-shadowgrp \
 	--enable-man \
 	--disable-account-tools-setuid \
