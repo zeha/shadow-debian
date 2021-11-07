@@ -1,3 +1,11 @@
+shadow (1:4.8.1-2) UNRELEASED; urgency=medium
+
+  * debian/control: Switch to libsemanage-dev from libsemanage1-dev
+    (Closes: #998633)
+  * ACK NMU
+
+ -- Balint Reczey <balint@balintreczey.hu>  Sun, 07 Nov 2021 14:50:27 +0100
+
 shadow (1:4.8.1-1.1) unstable; urgency=medium
 
   [ Johannes Schauer Marin Rodrigues ]
