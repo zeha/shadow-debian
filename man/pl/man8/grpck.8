@@ -2,12 +2,12 @@
 .\"     Title: grpck
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 01/23/2020
+.\"      Date: 07/22/2021
 .\"    Manual: Polecenia Zarządzania Systemem
-.\"    Source: shadow-utils 4.8.1
+.\"    Source: shadow-utils 4.9
 .\"  Language: Polish
 .\"
-.TH "GRPCK" "8" "01/23/2020" "shadow\-utils 4\&.8\&.1" "Polecenia Zarządzania Systemem"
+.TH "GRPCK" "8" "07/22/2021" "shadow\-utils 4\&.9" "Polecenia Zarządzania Systemem"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -157,6 +157,14 @@ Sort entries in
 /etc/group
 and /etc/gshadow
 by GID\&.
+.RE
+.PP
+\fB\-S\fR, \fB\-\-silence\-warnings\fR
+.RS 4
+Suppress more controversial warnings, in particular warnings about inconsistency between group members listed in
+/etc/group
+and
+/etc/ghadow\&.
 .RE
 .PP
 By default,

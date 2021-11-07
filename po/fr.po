@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow-man-pages 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2020-01-23 14:59-0600\n"
+"POT-Creation-Date: 2021-07-04 12:20+0200\n"
 "PO-Revision-Date: 2015-08-04 21:59+0200\n"
 "Last-Translator: Thomas Blein <tblein@tblein.eu>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -544,9 +544,20 @@ msgid "%s: unable to chroot to directory %s: %s\n"
 msgstr ""
 
 #, c-format
+msgid "Unable to obtain random bytes.\n"
+msgstr ""
+
+#, c-format
 msgid ""
 "Invalid ENCRYPT_METHOD value: '%s'.\n"
 "Defaulting to DES.\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"Unable to generate a salt from setting \"%s\", check your settings in "
+"ENCRYPT_METHOD and the corresponding configuration for your selected hash "
+"method.\n"
 msgstr ""
 
 #, c-format
@@ -794,6 +805,10 @@ msgstr ""
 msgid "Other"
 msgstr "autre"
 
+#, c-format
+msgid "%s: fields too long\n"
+msgstr ""
+
 msgid "Cannot change ID to root.\n"
 msgstr ""
 
@@ -846,10 +861,6 @@ msgid "Changing the user information for %s\n"
 msgstr "Modifier le nom complet et les informations associées à un utilisateur"
 
 #, c-format
-msgid "%s: fields too long\n"
-msgstr ""
-
-#, c-format
 msgid ""
 "Usage: %s [options]\n"
 "\n"
@@ -873,8 +884,8 @@ msgstr ""
 
 #, fuzzy
 msgid ""
-"  -s, --sha-rounds              number of rounds for the SHA or BCRYPT\n"
-"                                crypt algorithms\n"
+"  -s, --sha-rounds              number of rounds for the SHA, BCRYPT\n"
+"                                or YESCRYPT crypt algorithms\n"
 msgstr "N'ajoute pas l'utilisateur aux bases de données lastlog et faillog."
 
 #, c-format
@@ -1158,8 +1169,15 @@ msgstr ""
 msgid "  -r, --system                  create a system account\n"
 msgstr ""
 
-msgid "  -P, --prefix PREFIX_DIR       directory prefix\n"
+msgid "  -P, --prefix PREFIX_DI        directory prefix\n"
 msgstr ""
+
+msgid "  -U, --users USERS             list of user members of this group\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "Invalid member username %s\n"
+msgstr "unicité et validité des noms d'utilisateur ;"
 
 #, fuzzy, c-format
 msgid "%s: '%s' is not a valid group name\n"
@@ -1266,6 +1284,13 @@ msgstr ""
 msgid "%s: only root can use the -g/--group option\n"
 msgstr ""
 
+#, fuzzy
+msgid ""
+"  -a, --append                  append the users mentioned by -U option to "
+"the group \n"
+"                                without removing existing user members\n"
+msgstr "N'ajoute pas l'utilisateur aux bases de données lastlog et faillog."
+
 msgid "  -g, --gid GID                 change the group ID to GID\n"
 msgstr ""
 
@@ -1313,6 +1338,10 @@ msgid ""
 msgstr ""
 
 msgid "  -s, --sort                    sort entries by UID\n"
+msgstr ""
+
+msgid ""
+"  -S, --silence-warnings        silence controversial/paranoid warnings\n"
 msgstr ""
 
 #, c-format
@@ -1423,7 +1452,8 @@ msgid ""
 "  -u, --user LOGIN              print lastlog record of the specified LOGIN\n"
 msgstr ""
 
-msgid "Username         Port     From             Latest"
+#, c-format
+msgid "Username         Port     From%*sLatest\n"
 msgstr ""
 
 msgid "Username                Port     Latest"
@@ -1697,6 +1727,10 @@ msgstr "l'utilisateur indiqué n'existe pas"
 #, fuzzy, c-format
 msgid "%s: line %d: can't update password\n"
 msgstr "impossible de mettre à jour le fichier des mots de passe"
+
+#, fuzzy, c-format
+msgid "%s: line %d: homedir must be an absolute path\n"
+msgstr "l'utilisateur indiqué n'existe pas"
 
 #, c-format
 msgid "%s: line %d: mkdir %s failed: %s\n"
@@ -2014,6 +2048,14 @@ msgid ""
 msgstr ""
 
 #, c-format
+msgid "Password field is empty, this is forbidden for all accounts.\n"
+msgstr ""
+
+#, c-format
+msgid "Password field is empty, this is forbidden for super-user.\n"
+msgstr ""
+
+#, c-format
 msgid "You are not authorized to su %s\n"
 msgstr ""
 
@@ -2106,6 +2148,10 @@ msgstr ""
 
 #, c-format
 msgid "%s: too many groups specified (max %d).\n"
+msgstr ""
+
+#, c-format
+msgid "%s: Out of memory. Cannot find group '%s'.\n"
 msgstr ""
 
 #, c-format
@@ -2246,12 +2292,34 @@ msgstr ""
 msgid "%s: -Z requires SELinux enabled kernel\n"
 msgstr ""
 
+#, fuzzy, c-format
+msgid "%s: invalid user name '%s': use --badname to ignore\n"
+msgstr "unicité et validité des noms d'utilisateur ;"
+
+#, fuzzy, c-format
+msgid "%s: failed to open the faillog file for UID %lu: %s\n"
+msgstr ""
+"Ce champ est utilisé pour définir le répertoire personnel de l'utilisateur."
+
 #, c-format
 msgid "%s: failed to reset the faillog entry of UID %lu: %s\n"
 msgstr ""
 
 #, c-format
+msgid "%s: failed to close the faillog file for UID %lu: %s\n"
+msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: failed to open the lastlog file for UID %lu: %s\n"
+msgstr ""
+"Ce champ est utilisé pour définir le répertoire personnel de l'utilisateur."
+
+#, c-format
 msgid "%s: failed to reset the lastlog entry of UID %lu: %s\n"
+msgstr ""
+
+#, c-format
+msgid "%s: failed to close the lastlog file for UID %lu: %s\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -2295,8 +2363,16 @@ msgid "%s: warning: chmod on `%s' failed: %m\n"
 msgstr ""
 
 #, c-format
+msgid "%s: warning: chown on '%s' failed: %m\n"
+msgstr ""
+
+#, c-format
 msgid "%s: cannot reset SELinux file creation context\n"
 msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: cannot set SELinux context for mailbox file %s\n"
+msgstr "Impossible de mettre à jour la correspondance d'utilisateur SELinux"
 
 msgid "Creating mailbox file"
 msgstr ""
@@ -2306,6 +2382,17 @@ msgid ""
 msgstr ""
 
 msgid "Setting mailbox file permissions"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the SYS_UID_MIN %d and SYS_UID_MAX %d "
+"range.\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the UID_MIN %d and UID_MAX %d range.\n"
 msgstr ""
 
 #, c-format
@@ -2352,8 +2439,10 @@ msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
 msgstr ""
 
 msgid ""
-"  -f, --force                   force removal of files,\n"
-"                                even if not owned by user\n"
+"  -f, --force                   force some actions that would fail "
+"otherwise\n"
+"                                e.g. removal of user still logged in\n"
+"                                or files, even if not owned by the user\n"
 msgstr ""
 
 msgid "  -r, --remove                  remove home directory and mail spool\n"
@@ -2517,6 +2606,10 @@ msgstr ""
 
 #, c-format
 msgid "%s: user '%s' already exists in %s\n"
+msgstr ""
+
+#, c-format
+msgid "%s: homedir must be an absolute path\n"
 msgstr ""
 
 #, c-format

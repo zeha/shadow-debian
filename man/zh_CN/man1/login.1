@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2020-01-23
+.\"      Date: 2021-07-22
 .\"    Manual: 用户命令
-.\"    Source: shadow-utils 4.8.1
+.\"    Source: shadow-utils 4.9
 .\"  Language: Chinese Simplified
 .\"
-.TH "LOGIN" "1" "2020-01-23" "shadow\-utils 4\&.8\&.1" "用户命令"
+.TH "LOGIN" "1" "2021-07-22" "shadow\-utils 4\&.9" "用户命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -263,7 +263,7 @@ If defined, this file can inhibit all the usual chatter during the login sequenc
 .PP
 \fBISSUE_FILE\fR (string)
 .RS 4
-如果定义了，此文件将在每次的登录提示之前现实。
+如果定义了，此文件将在每次的登录提示之前显示。
 .RE
 .PP
 \fBKILLCHAR\fR (number)
@@ -311,7 +311,7 @@ If the string contains
 .PP
 \fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
-启用登录时检查和现实邮箱状态。
+启用登录时检查和显示邮箱状态。
 .sp
 如果 shell 的启动文件已经检查了邮件("mailx \-e" 或者其它同功能的工具)，您应该禁用它。
 .RE
@@ -467,7 +467,7 @@ System message of the day file\&.
 .PP
 $HOME/\&.hushlogin
 .RS 4
-阻止现实系统信息。
+阻止显示系统信息。
 .RE
 .PP
 /etc/login\&.defs
