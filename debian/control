@@ -13,7 +13,7 @@ Build-Depends: debhelper-compat (= 12),
                docbook-xml,
                libxml2-utils,
                libselinux1-dev [linux-any],
-               libsemanage1-dev [linux-any],
+               libsemanage-dev [linux-any],
                itstool,
                bison,
                libaudit-dev [linux-any]
