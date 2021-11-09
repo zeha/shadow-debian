@@ -1,2 +1,4 @@
 debian/cpgr.8
 debian/cppw.8
+usr/share/man/*/man8/chgpasswd.8
+usr/share/man/man8/chgpasswd.8
