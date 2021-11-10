@@ -1,16 +1,19 @@
-shadow (1:4.8.1-2) UNRELEASED; urgency=medium
+shadow (1:4.8.1-2) unstable; urgency=medium
 
   * debian/control: Switch to libsemanage-dev from libsemanage1-dev
     (Closes: #998633)
-  * ACK NMU
+  * ACK NMU, thanks for all the changes
   * Make passwd recommend sensible-utils because vipw uses sensible-editor
   * Add files to debian/not-installed or install them when they were missed
+    This change ships a few more man page translations
   * debian/control: Bump debhelper-compat version to 13
   * List man pages to install in debian/*.manpages instead of in
     debian/*.install
   * Clean up debian/control using 'cme fix dpkg-control'
+  * Rename deprecated debian/passwd.tmpfile to debian/passwd.tmpfiles
+  * debian/control: Revert to my personal email address in the Maintainer field
 
- -- Balint Reczey <balint@balintreczey.hu>  Wed, 10 Nov 2021 01:09:25 +0100
+ -- Balint Reczey <balint@balintreczey.hu>  Wed, 10 Nov 2021 10:39:04 +0100
 
 shadow (1:4.8.1-1.1) unstable; urgency=medium
 
