@@ -17,9 +17,9 @@ Build-Depends: debhelper-compat (= 13),
                itstool,
                bison,
                libaudit-dev [linux-any]
-Standards-Version: 3.9.5
-Vcs-Git: https://salsa.debian.org/debian/shadow -b master
+Standards-Version: 4.5.1
 Vcs-Browser: https://salsa.debian.org/debian/shadow
+Vcs-Git: https://salsa.debian.org/debian/shadow -b master
 Homepage: https://github.com/shadow-maint/shadow
 Rules-Requires-Root: binary-targets
 
@@ -30,8 +30,6 @@ Depends: ${shlibs:Depends},
          ${misc:Depends},
          libpam-modules
 Recommends: sensible-utils
-Replaces: manpages-tr (<< 1.0.5),
-          manpages-zh (<< 1.5.1-1)
 Description: change and administer password and group data
  This package includes passwd, chsh, chfn, and many other programs to
  maintain password and group data.
@@ -45,22 +43,11 @@ Essential: yes
 Pre-Depends: ${shlibs:Depends},
              ${misc:Depends},
              libpam-runtime,
-             libpam-modules (>= 1.1.8-1)
-Breaks: coreutils (<< 8.21~) [hurd-any],
-        passwd (<< 1:4.1.5.1-2~) [hurd-any],
-        hurd (<< 20140206~) [hurd-any],
+             libpam-modules
+Breaks: hurd (<< 20140206~) [hurd-any],
         util-linux (<< 2.32-0.2~)
-Conflicts: gnunet (<< 0.7.0c-2),
-           amavisd-new (<< 2.3.3-8),
-           python-4suite (<< 0.99cvs20060405-1),
-           backupninja (<< 0.9.3-5),
-           echolot (<< 2.1.8-4)
-Replaces: manpages-de (<< 0.5-3),
-          manpages-tr (<< 1.0.5),
-          manpages-zh (<< 1.5.1-1),
-          passwd (<< 1:4.1.5.1-2~) [hurd-any],
-          coreutils (<< 8.21~) [hurd-any],
-          hurd (<< 20140206~) [hurd-any]
+Conflicts: python-4suite (<< 0.99cvs20060405-1)
+Replaces: hurd (<< 20140206~) [hurd-any]
 Description: system login tools
  This package provides some required infrastructure for logins and for
  changing effective user or group IDs, including:
