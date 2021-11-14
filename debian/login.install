@@ -1,6 +1,6 @@
 debian/login.defs etc
 usr/share/locale/*/LC_MESSAGES/shadow.mo
-usr/sbin/nologin
+sbin/nologin usr/sbin
 usr/bin/faillog
 usr/bin/lastlog
 usr/bin/newgrp
