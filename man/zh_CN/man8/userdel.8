@@ -2,12 +2,12 @@
 .\"     Title: userdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2020-01-23
+.\"      Date: 2022-01-02
 .\"    Manual: 系统管理命令
-.\"    Source: shadow-utils 4.8.1
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: Chinese Simplified
 .\"
-.TH "USERDEL" "8" "2020-01-23" "shadow\-utils 4\&.8\&.1" "系统管理命令"
+.TH "USERDEL" "8" "2022-01-02" "shadow\-utils 4\&.11\&.1" "系统管理命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -62,7 +62,7 @@ This option is dangerous and may leave your system in an inconsistent state\&.
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
-现实帮助信息并退出。
+显示帮助信息并退出。
 .RE
 .PP
 \fB\-r\fR, \fB\-\-remove\fR
@@ -106,7 +106,9 @@ change the behavior of this tool:
 .PP
 \fBMAIL_DIR\fR (string)
 .RS 4
-邮箱目录。修改或删除用户账户时需要处理邮箱，如果没有指定，将使用编译时指定的默认值。
+The mail spool directory\&. This is needed to manipulate the mailbox when its corresponding user account is modified or deleted\&. If not specified, a compile\-time default is used\&. The parameter CREATE_MAIL_SPOOL in
+/etc/default/useradd
+determines whether the mail spool should be created\&.
 .RE
 .PP
 \fBMAIL_FILE\fR (string)
@@ -219,6 +221,21 @@ Shadow 密码套件配置。
 /etc/shadow
 .RS 4
 安全用户账户信息。
+.RE
+.PP
+/etc/shadow\-maint/userdel\-pre\&.d/*, /etc/shadow\-maint/userdel\-post\&.d/*
+.RS 4
+Run\-part files to execute during user deletion\&. The environment variable
+\fBACTION\fR
+will be populated with
+\fBuserdel\fR
+and
+\fBSUBJECT\fR
+with the username\&.
+userdel\-pre\&.d
+will be executed prior to any user deletion\&.
+userdel\-post\&.d
+will execute after user deletion\&. If a script exits non\-zero then execution will terminate\&.
 .RE
 .PP
 /etc/subgid

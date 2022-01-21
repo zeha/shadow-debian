@@ -2,12 +2,12 @@
 .\"     Title: userdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 23/01/2020
+.\"      Date: 02/01/2022
 .\"    Manual: Comandi per la gestione del sistema
-.\"    Source: shadow-utils 4.8.1
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: Italian
 .\"
-.TH "USERDEL" "8" "23/01/2020" "shadow\-utils 4\&.8\&.1" "Comandi per la gestione del si"
+.TH "USERDEL" "8" "02/01/2022" "shadow\-utils 4\&.11\&.1" "Comandi per la gestione del si"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -106,7 +106,9 @@ change the behavior of this tool:
 .PP
 \fBMAIL_DIR\fR (string)
 .RS 4
-La directory di spool per la posta\&. Questa \(`e necessaria per manipolare la casella di posta quando il corrispondente account utente viene modificato o cancellato\&. Se non \(`e specificata viene utilizzato un valore impostato al momento della compilazione\&.
+The mail spool directory\&. This is needed to manipulate the mailbox when its corresponding user account is modified or deleted\&. If not specified, a compile\-time default is used\&. The parameter CREATE_MAIL_SPOOL in
+/etc/default/useradd
+determines whether the mail spool should be created\&.
 .RE
 .PP
 \fBMAIL_FILE\fR (string)
@@ -219,6 +221,21 @@ Informazioni sugli account utente\&.
 /etc/shadow
 .RS 4
 Informazioni sicure sugli account utente\&.
+.RE
+.PP
+/etc/shadow\-maint/userdel\-pre\&.d/*, /etc/shadow\-maint/userdel\-post\&.d/*
+.RS 4
+Run\-part files to execute during user deletion\&. The environment variable
+\fBACTION\fR
+will be populated with
+\fBuserdel\fR
+and
+\fBSUBJECT\fR
+with the username\&.
+userdel\-pre\&.d
+will be executed prior to any user deletion\&.
+userdel\-post\&.d
+will execute after user deletion\&. If a script exits non\-zero then execution will terminate\&.
 .RE
 .PP
 /etc/subgid

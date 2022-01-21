@@ -2,12 +2,12 @@
 .\"     Title: chgpasswd
 .\"    Author: Thomas K\(/loczko <kloczek@pld.org.pl>
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2020-01-23
+.\"      Date: 2022-01-02
 .\"    Manual: 系统管理命令
-.\"    Source: shadow-utils 4.8.1
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: Chinese Simplified
 .\"
-.TH "CHGPASSWD" "8" "2020-01-23" "shadow\-utils 4\&.8\&.1" "系统管理命令"
+.TH "CHGPASSWD" "8" "2022-01-02" "shadow\-utils 4\&.11\&.1" "系统管理命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -73,7 +73,7 @@ command are:
 .PP
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
-现实帮助信息并退出。
+显示帮助信息并退出。
 .RE
 .PP
 \fB\-m\fR, \fB\-\-md5\fR
@@ -121,7 +121,9 @@ change the behavior of this tool:
 It can take one of these values:
 \fIDES\fR
 (default),
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
+\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&. MD5 and DES should not be used for new hashes, see
+crypt(5)
+for recommendations\&.
 .sp
 Note: this parameter overrides the
 \fBMD5_CRYPT_ENAB\fR
@@ -170,7 +172,7 @@ or
 .sp
 使用很多轮转，会让暴力破解更加困难。但是需要注意，认证用户时也会需要更多的 CPU 资源。
 .sp
-如果没有指定，libc 会选择默认的轮转数(5000)。
+If not specified, the libc will choose the default number of rounds (5000), which is orders of magnitude too low for modern hardware\&.
 .sp
 值必须在 1000 \- 999,999,999 之间。
 .sp

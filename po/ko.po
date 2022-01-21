@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.1.1\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2020-01-23 14:59-0600\n"
+"POT-Creation-Date: 2022-01-02 21:10-0600\n"
 "PO-Revision-Date: 2009-04-19 21:32+0900\n"
 "Last-Translator: Changwoo Ryu <cwryu@debian.org>\n"
 "Language-Team: Korean <debian-l10n-korean@lists.debian.org>\n"
@@ -532,12 +532,23 @@ msgid "%s: unable to chroot to directory %s: %s\n"
 msgstr "%s: 디렉터리 %s을(를) 만들 수 없습니다\n"
 
 #, c-format
+msgid "Unable to obtain random bytes.\n"
+msgstr ""
+
+#, c-format
 msgid ""
 "Invalid ENCRYPT_METHOD value: '%s'.\n"
 "Defaulting to DES.\n"
 msgstr ""
 "쓸 수 없는 ENCRYPT_METHOD 값: '%s'.\n"
 "기본값인 DES로 설정합니다.\n"
+
+#, c-format
+msgid ""
+"Unable to generate a salt from setting \"%s\", check your settings in "
+"ENCRYPT_METHOD and the corresponding configuration for your selected hash "
+"method.\n"
+msgstr ""
 
 #, c-format
 msgid "Unable to cd to '%s'\n"
@@ -774,6 +785,10 @@ msgstr "집 전화번호"
 msgid "Other"
 msgstr "기타"
 
+#, c-format
+msgid "%s: fields too long\n"
+msgstr "%s: 입력범위가 너무 깁니다\n"
+
 msgid "Cannot change ID to root.\n"
 msgstr "아이디를 루트로 바꿀 수는 없습니다.\n"
 
@@ -826,10 +841,6 @@ msgid "Changing the user information for %s\n"
 msgstr "%s의 사용자의 정보를 바꿉니다\n"
 
 #, c-format
-msgid "%s: fields too long\n"
-msgstr "%s: 입력범위가 너무 깁니다\n"
-
-#, c-format
 msgid ""
 "Usage: %s [options]\n"
 "\n"
@@ -854,8 +865,8 @@ msgstr "  -s, --sha-rounds              SHA* 암호화 알고리즘의 SHA 라�
 #| "  -s, --sha-rounds              number of SHA rounds for the SHA*\n"
 #| "                                crypt algorithms\n"
 msgid ""
-"  -s, --sha-rounds              number of rounds for the SHA or BCRYPT\n"
-"                                crypt algorithms\n"
+"  -s, --sha-rounds              number of rounds for the SHA, BCRYPT\n"
+"                                or YESCRYPT crypt algorithms\n"
 msgstr "  -s, --sha-rounds              SHA* 암호화 알고리즘의 SHA 라운드 수\n"
 
 #, c-format
@@ -1136,8 +1147,16 @@ msgstr ""
 msgid "  -r, --system                  create a system account\n"
 msgstr ""
 
-msgid "  -P, --prefix PREFIX_DIR       directory prefix\n"
+msgid "  -P, --prefix PREFIX_DI        directory prefix\n"
 msgstr ""
+
+msgid "  -U, --users USERS             list of user members of this group\n"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "invalid user name '%s'\n"
+msgid "Invalid member username %s\n"
+msgstr "올바르지 않은 사용자 이름 '%s'\n"
 
 #, c-format
 msgid "%s: '%s' is not a valid group name\n"
@@ -1244,6 +1263,13 @@ msgstr "%s: 그룹 이름이 사용자 이름과 맞지 않습니다\n"
 msgid "%s: only root can use the -g/--group option\n"
 msgstr "%s: root만 -g/--group 옵션을 쓸 수 있습니다\n"
 
+#, fuzzy
+msgid ""
+"  -a, --append                  append the users mentioned by -U option to "
+"the group \n"
+"                                without removing existing user members\n"
+msgstr "  -s, --sha-rounds              SHA* 암호화 알고리즘의 SHA 라운드 수\n"
+
 msgid "  -g, --gid GID                 change the group ID to GID\n"
 msgstr ""
 
@@ -1292,6 +1318,10 @@ msgid ""
 msgstr "  -s, --sha-rounds              SHA* 암호화 알고리즘의 SHA 라운드 수\n"
 
 msgid "  -s, --sort                    sort entries by UID\n"
+msgstr ""
+
+msgid ""
+"  -S, --silence-warnings        silence controversial/paranoid warnings\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -1370,9 +1400,6 @@ msgstr "%s: '%s'을(를) 삭제할 수 없습니다\n"
 msgid "Usage: id [-a]\n"
 msgstr "사용법: id [-a]\n"
 
-msgid "Usage: id\n"
-msgstr "사용법: id\n"
-
 msgid " groups="
 msgstr " 그룹 목록="
 
@@ -1399,8 +1426,10 @@ msgid ""
 "  -u, --user LOGIN              print lastlog record of the specified LOGIN\n"
 msgstr ""
 
-msgid "Username         Port     From             Latest"
-msgstr "사용자이름       포트     어디서           최근정보"
+#, fuzzy, c-format
+#| msgid "Username                Port     Latest"
+msgid "Username         Port     From%*sLatest\n"
+msgstr "사용자이름              포트     최근정보"
 
 msgid "Username                Port     Latest"
 msgstr "사용자이름              포트     최근정보"
@@ -1532,10 +1561,6 @@ msgstr "경고: 로그인이 일시적으로 폐쇄된 후 다시 로그인을 �
 #, c-format
 msgid "Last login: %s on %s"
 msgstr "마지막 로그인: %s on %s"
-
-#, c-format
-msgid "Last login: %.19s on %s"
-msgstr "마지막 로그인: %.19s on %s"
 
 #, c-format
 msgid " from %.*s"
@@ -1681,6 +1706,10 @@ msgid "%s: line %d: can't update password\n"
 msgstr "%s: %d번 줄: 암호를 업데이트 할 수 없습니다\n"
 
 #, fuzzy, c-format
+msgid "%s: line %d: homedir must be an absolute path\n"
+msgstr "%s: %d번 줄: 디렉터리 만들기에 실패했습니다\n"
+
+#, fuzzy, c-format
 msgid "%s: line %d: mkdir %s failed: %s\n"
 msgstr "%s: %d번 줄: 디렉터리 만들기에 실패했습니다\n"
 
@@ -1804,6 +1833,11 @@ msgstr "%s의 암호는 바꿀 수 없습니다.\n"
 msgid "The password for %s cannot be changed yet.\n"
 msgstr "%s의 암호는 아직 바꿀 수 없습니다.\n"
 
+#, fuzzy, c-format
+#| msgid "%s: shadow passwords required for -e\n"
+msgid "%s: malformed password data obtained for user %s\n"
+msgstr "%s: -e 옵션을 사용할 경우 셰도우 암호가 필요합니다\n"
+
 #, c-format
 msgid ""
 "%s: unlocking the password would result in a passwordless account.\n"
@@ -1837,10 +1871,6 @@ msgstr "%s의 암호를 바꾸지 않았습니다.\n"
 #, fuzzy, c-format
 msgid "%s: password changed.\n"
 msgstr "암호를 바꿨습니다."
-
-#, fuzzy, c-format
-msgid "%s: password expiry information changed.\n"
-msgstr "암호 사용만료 예고"
 
 #, fuzzy, c-format
 msgid ""
@@ -1949,16 +1979,16 @@ msgstr "암호 인증이 무시되었습니다.\n"
 msgid "Please enter your OWN password as authentication.\n"
 msgstr "인증하기 위해 본인의 암호를 입력하십시오.\n"
 
+#, c-format
+msgid "%s: signal masking malfunction\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: Cannot fork user shell\n"
 msgstr "%s: 사용자 이름을 인식할 수 없습니다.\n"
 
 #, c-format
 msgid "%s: signal malfunction\n"
-msgstr ""
-
-#, c-format
-msgid "%s: signal masking malfunction\n"
 msgstr ""
 
 msgid "Session terminated, terminating shell..."
@@ -2026,6 +2056,14 @@ msgid ""
 msgstr ""
 "%s: %s\n"
 "(무시됨)\n"
+
+#, c-format
+msgid "Password field is empty, this is forbidden for all accounts.\n"
+msgstr ""
+
+#, c-format
+msgid "Password field is empty, this is forbidden for super-user.\n"
+msgstr ""
 
 #, c-format
 msgid "You are not authorized to su %s\n"
@@ -2096,6 +2134,11 @@ msgstr ""
 msgid "%s: cannot create new defaults file: %s\n"
 msgstr "%s: 새로운 기본값 파일을 만들 수 없습니다\n"
 
+#, fuzzy, c-format
+#| msgid "%s: cannot create new defaults file\n"
+msgid "%s: cannot create directory for defaults file\n"
+msgstr "%s: 새로운 기본값 파일을 만들 수 없습니다\n"
+
 #, c-format
 msgid "%s: cannot create new defaults file\n"
 msgstr "%s: 새로운 기본값 파일을 만들 수 없습니다\n"
@@ -2123,6 +2166,11 @@ msgstr "%s: '%s' 그룹은 NIS 그룹입니다.\n"
 #, c-format
 msgid "%s: too many groups specified (max %d).\n"
 msgstr "%s: 그룹이 너무 많이 명시되었습니다 (최대 %d).\n"
+
+#, fuzzy, c-format
+#| msgid "%s: Out of memory. Cannot update %s.\n"
+msgid "%s: Out of memory. Cannot find group '%s'.\n"
+msgstr "%s: 메모리가 부족합니다. %s을(를) 업데이트할 수 없습니다.\n"
 
 #, c-format
 msgid ""
@@ -2266,13 +2314,40 @@ msgstr ""
 msgid "%s: -Z requires SELinux enabled kernel\n"
 msgstr ""
 
+#, fuzzy, c-format
+#| msgid "%s: invalid user name '%s'\n"
+msgid "%s: invalid user name '%s': use --badname to ignore\n"
+msgstr "%s: 쓸 수 없는 사용자 이름 '%s'\n"
+
+#, fuzzy, c-format
+#| msgid "%s: failed to reset the faillog entry of UID %lu: %s\n"
+msgid "%s: failed to open the faillog file for UID %lu: %s\n"
+msgstr ""
+"%s: UID %lu번의 로그인 실패 기록 항목을 초기화하는데 실패했습니다: %s\n"
+
 #, c-format
 msgid "%s: failed to reset the faillog entry of UID %lu: %s\n"
 msgstr ""
 "%s: UID %lu번의 로그인 실패 기록 항목을 초기화하는데 실패했습니다: %s\n"
 
+#, fuzzy, c-format
+#| msgid "%s: failed to reset the faillog entry of UID %lu: %s\n"
+msgid "%s: failed to close the faillog file for UID %lu: %s\n"
+msgstr ""
+"%s: UID %lu번의 로그인 실패 기록 항목을 초기화하는데 실패했습니다: %s\n"
+
+#, fuzzy, c-format
+#| msgid "%s: failed to reset the lastlog entry of UID %lu: %s\n"
+msgid "%s: failed to open the lastlog file for UID %lu: %s\n"
+msgstr "%s: UID %lu번의 최근 기록 항목을 초기화하는데 실패했습니다: %s\n"
+
 #, c-format
 msgid "%s: failed to reset the lastlog entry of UID %lu: %s\n"
+msgstr "%s: UID %lu번의 최근 기록 항목을 초기화하는데 실패했습니다: %s\n"
+
+#, fuzzy, c-format
+#| msgid "%s: failed to reset the lastlog entry of UID %lu: %s\n"
+msgid "%s: failed to close the lastlog file for UID %lu: %s\n"
 msgstr "%s: UID %lu번의 최근 기록 항목을 초기화하는데 실패했습니다: %s\n"
 
 #, fuzzy, c-format
@@ -2319,9 +2394,17 @@ msgstr "%s: %d번 줄: chown 실패했습니다\n"
 msgid "%s: warning: chmod on `%s' failed: %m\n"
 msgstr "%s: %d번 줄: chown 실패했습니다\n"
 
+#, fuzzy, c-format
+msgid "%s: warning: chown on '%s' failed: %m\n"
+msgstr "%s: %d번 줄: chown 실패했습니다\n"
+
 #, c-format
 msgid "%s: cannot reset SELinux file creation context\n"
 msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: cannot set SELinux context for mailbox file %s\n"
+msgstr "%s의 사용기한 정보를 바꿉니다\n"
 
 msgid "Creating mailbox file"
 msgstr "메일함 파일을 만드는 중"
@@ -2332,6 +2415,17 @@ msgstr "'mail' 그룹이 없습니다. 사용자의 메일함 파일을 0600 모
 
 msgid "Setting mailbox file permissions"
 msgstr "메일함의 파일 권한을 설정 중"
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the SYS_UID_MIN %d and SYS_UID_MAX %d "
+"range.\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the UID_MIN %d and UID_MAX %d range.\n"
+msgstr ""
 
 #, c-format
 msgid "%s: user '%s' already exists\n"
@@ -2368,6 +2462,10 @@ msgstr "%s: 사용자를 만들 수 없습니다\n"
 msgid "%s: can't create subordinate group IDs\n"
 msgstr "%s: 그룹을 만들 수 없습니다\n"
 
+#, c-format
+msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
+msgstr ""
+
 #, fuzzy, c-format
 #| msgid ""
 #| "%s: warning: the home directory already exists.\n"
@@ -2379,14 +2477,12 @@ msgstr ""
 "%s: 경고: 홈디렉터리가 이미 있습니다.\n"
 "skel 디렉터리에서 파일을 복사하지 않습니다.\n"
 
-#, c-format
-msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
-msgstr ""
-
 #, fuzzy
 msgid ""
-"  -f, --force                   force removal of files,\n"
-"                                even if not owned by user\n"
+"  -f, --force                   force some actions that would fail "
+"otherwise\n"
+"                                e.g. removal of user still logged in\n"
+"                                or files, even if not owned by the user\n"
 msgstr "  -s, --sha-rounds              SHA* 암호화 알고리즘의 SHA 라운드 수\n"
 
 msgid "  -r, --remove                  remove home directory and mail spool\n"
@@ -2499,6 +2595,14 @@ msgid ""
 "                                the user from other groups\n"
 msgstr ""
 
+#, fuzzy
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr "  -s, --sha-rounds              SHA* 암호화 알고리즘의 SHA 라운드 수\n"
+
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr ""
 
@@ -2555,6 +2659,10 @@ msgstr ""
 msgid "%s: user '%s' already exists in %s\n"
 msgstr "%s: '%s' 사용자가 이미 %s 안에 있습니다\n"
 
+#, c-format
+msgid "%s: homedir must be an absolute path\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: invalid subordinate uid range '%s'\n"
 msgstr "%s: 날짜 '%s'은(는) 잘못되었습니다\n"
@@ -2566,6 +2674,10 @@ msgstr "%s: 날짜 '%s'은(는) 잘못되었습니다\n"
 #, fuzzy, c-format
 msgid "%s: no options\n"
 msgstr "%s: %s을(를) 열 수 없습니다\n"
+
+#, c-format
+msgid "%s: %s and %s are mutually exclusive flags\n"
+msgstr ""
 
 #, c-format
 msgid "%s: the -L, -p, and -U flags are exclusive\n"
@@ -2740,6 +2852,19 @@ msgstr "%s: %s을(를) 복구할 수 없습니다: %s (바뀐 사항은 %s에 �
 #, fuzzy, c-format
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: 기본 디렉터리 '%s' 잘못되었습니다\n"
+
+#~ msgid "Usage: id\n"
+#~ msgstr "사용법: id\n"
+
+#~ msgid "Last login: %.19s on %s"
+#~ msgstr "마지막 로그인: %.19s on %s"
+
+#, fuzzy
+#~ msgid "%s: password expiry information changed.\n"
+#~ msgstr "암호 사용만료 예고"
+
+#~ msgid "Username         Port     From             Latest"
+#~ msgstr "사용자이름       포트     어디서           최근정보"
 
 #~ msgid "malloc(%d) failed\n"
 #~ msgstr "malloc(%d)에 실패\n"

@@ -2,12 +2,12 @@
 .\"     Title: login.defs
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 23/01/2020
-.\"    Manual: Formati di file e conversioni
-.\"    Source: shadow-utils 4.8.1
+.\"      Date: 02/01/2022
+.\"    Manual: File Formats and Configuration Files
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: Italian
 .\"
-.TH "LOGIN\&.DEFS" "5" "23/01/2020" "shadow\-utils 4\&.8\&.1" "Formati di file e conversioni"
+.TH "LOGIN\&.DEFS" "5" "02/01/2022" "shadow\-utils 4\&.11\&.1" "File Formats and Configuration"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -126,7 +126,9 @@ Definisce l\*(Aqalgoritmo di cifratura predefinito per le password (se non ne vi
 It can take one of these values:
 \fIDES\fR
 (default),
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
+\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&. MD5 and DES should not be used for new hashes, see
+crypt(5)
+for recommendations\&.
 .sp
 Note: this parameter overrides the
 \fBMD5_CRYPT_ENAB\fR
@@ -223,6 +225,15 @@ The default value for
 \fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
+\fBHMAC_CRYPTO_ALGO\fR (string)
+.RS 4
+Used to select the HMAC cryptography algorithm that the pam_timestamp module is going to use to calculate the keyed\-hash message authentication code\&.
+.sp
+Note: Check
+hmac(3)
+to see the possible algorithms that are available in your system\&.
+.RE
+.PP
 \fBHOME_MODE\fR (number)
 .RS 4
 The mode for new home directories\&. If not specified, the
@@ -306,7 +317,9 @@ Andrebbe disabilitato se i file di avvio della shell effettuano gi\(`a questo co
 .PP
 \fBMAIL_DIR\fR (string)
 .RS 4
-La directory di spool per la posta\&. Questa \(`e necessaria per manipolare la casella di posta quando il corrispondente account utente viene modificato o cancellato\&. Se non \(`e specificata viene utilizzato un valore impostato al momento della compilazione\&.
+The mail spool directory\&. This is needed to manipulate the mailbox when its corresponding user account is modified or deleted\&. If not specified, a compile\-time default is used\&. The parameter CREATE_MAIL_SPOOL in
+/etc/default/useradd
+determines whether the mail spool should be created\&.
 .RE
 .PP
 \fBMAIL_FILE\fR (string)
@@ -372,6 +385,11 @@ Se definito \(`e una lista di nomi di file con \(Fomessaggi del giorno\(Fc separ
 Se definito \(`e il nome di un file che impedisce l\*(Aqaccesso degli utenti non root\&. Il suo contenuto dovrebbe essere un messaggio che indica il motivo per il quale l\*(Aqaccesso \(`e impedito\&.
 .RE
 .PP
+\fBNONEXISTENT\fR (string)
+.RS 4
+If a system account intentionally does not have a home directory that exists, this string can be provided in the /etc/passwd entry for the account to indicate this\&. The result is that pwck will not emit a spurious warning for this account\&.
+.RE
+.PP
 \fBOBSCURE_CHECKS_ENAB\fR (boolean)
 .RS 4
 Abilita controlli addizionali durante il cambio password\&.
@@ -394,7 +412,7 @@ Il numero massimo di giorni che una password pu\(`o essere utilizzata\&. Se la p
 .PP
 \fBPASS_MIN_DAYS\fR (number)
 .RS 4
-Il numero minimo di giorni tra due cambiamenti di password\&. Ogni tentativo di cambiare la password prima di questo periodo verr\(`a rifiutato\&. Se non specificato viene assunto \-1 (che disabilita questo controllo)\&.
+The minimum number of days allowed between password changes\&. Any password changes attempted sooner than this will be rejected\&. If not specified, 0 will be assumed (which disables the restriction)\&.
 .RE
 .PP
 \fBPASS_WARN_AGE\fR (number)
@@ -442,7 +460,7 @@ or
 .sp
 Con molti cicli \(`e pi\(`u difficile trovare una password usando la forza bruta\&. Ma va notato che \(`e richiesta maggiore potenza di calcolo per autenticare gli utenti\&.
 .sp
-Se non specificato sar\(`a la libc a scegliere il numero di cicli (5000)\&.
+If not specified, the libc will choose the default number of rounds (5000), which is orders of magnitude too low for modern hardware\&.
 .sp
 Il valore deve essere compreso tra 1\&.000 e 999\&.999\&.999\&.
 .sp

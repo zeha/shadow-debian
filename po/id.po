@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.15\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2020-01-23 14:59-0600\n"
+"POT-Creation-Date: 2022-01-02 21:10-0600\n"
 "PO-Revision-Date: 2007-11-25 20:58+0100\n"
 "Last-Translator: Parlin Imanuel Toh <parlin_i@yahoo.com>\n"
 "Language-Team: Debian Indonesia <debid@yahoogroups.com>\n"
@@ -526,9 +526,20 @@ msgid "%s: unable to chroot to directory %s: %s\n"
 msgstr "%s: tak dapat membuat direktori %s\n"
 
 #, c-format
+msgid "Unable to obtain random bytes.\n"
+msgstr ""
+
+#, c-format
 msgid ""
 "Invalid ENCRYPT_METHOD value: '%s'.\n"
 "Defaulting to DES.\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"Unable to generate a salt from setting \"%s\", check your settings in "
+"ENCRYPT_METHOD and the corresponding configuration for your selected hash "
+"method.\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -764,6 +775,10 @@ msgstr "Telepon Rumah"
 msgid "Other"
 msgstr "Lain-lain"
 
+#, c-format
+msgid "%s: fields too long\n"
+msgstr "%s: ruas terlalu panjang\n"
+
 msgid "Cannot change ID to root.\n"
 msgstr "Tidak dapat mengubah ID menjadi root.\n"
 
@@ -815,10 +830,6 @@ msgstr "%s: `%s' merupakan master NIS untuk klien ini.\n"
 msgid "Changing the user information for %s\n"
 msgstr "Mengubah informasi pengguna dari %s\n"
 
-#, c-format
-msgid "%s: fields too long\n"
-msgstr "%s: ruas terlalu panjang\n"
-
 #, fuzzy, c-format
 msgid ""
 "Usage: %s [options]\n"
@@ -839,8 +850,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"  -s, --sha-rounds              number of rounds for the SHA or BCRYPT\n"
-"                                crypt algorithms\n"
+"  -s, --sha-rounds              number of rounds for the SHA, BCRYPT\n"
+"                                or YESCRYPT crypt algorithms\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -1115,8 +1126,16 @@ msgstr ""
 msgid "  -r, --system                  create a system account\n"
 msgstr ""
 
-msgid "  -P, --prefix PREFIX_DIR       directory prefix\n"
+msgid "  -P, --prefix PREFIX_DI        directory prefix\n"
 msgstr ""
+
+msgid "  -U, --users USERS             list of user members of this group\n"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "invalid user name '%s'\n"
+msgid "Invalid member username %s\n"
+msgstr "nama pengguna tak sah '%s'\n"
 
 #, fuzzy, c-format
 msgid "%s: '%s' is not a valid group name\n"
@@ -1222,6 +1241,12 @@ msgstr ""
 msgid "%s: only root can use the -g/--group option\n"
 msgstr ""
 
+msgid ""
+"  -a, --append                  append the users mentioned by -U option to "
+"the group \n"
+"                                without removing existing user members\n"
+msgstr ""
+
 msgid "  -g, --gid GID                 change the group ID to GID\n"
 msgstr ""
 
@@ -1269,6 +1294,10 @@ msgid ""
 msgstr ""
 
 msgid "  -s, --sort                    sort entries by UID\n"
+msgstr ""
+
+msgid ""
+"  -S, --silence-warnings        silence controversial/paranoid warnings\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -1347,9 +1376,6 @@ msgstr "%s: tidak dapat memperbaharui berkas %s\n"
 msgid "Usage: id [-a]\n"
 msgstr "Penggunaan: id [-a]\n"
 
-msgid "Usage: id\n"
-msgstr "Penggunaan: id\n"
-
 msgid " groups="
 msgstr " grup="
 
@@ -1376,8 +1402,10 @@ msgid ""
 "  -u, --user LOGIN              print lastlog record of the specified LOGIN\n"
 msgstr ""
 
-msgid "Username         Port     From             Latest"
-msgstr "Nama pengguna    Port     Dari             Terakhir"
+#, fuzzy, c-format
+#| msgid "Username                Port     Latest"
+msgid "Username         Port     From%*sLatest\n"
+msgstr "Nama pengguna           Port     Terakhir"
 
 msgid "Username                Port     Latest"
 msgstr "Nama pengguna           Port     Terakhir"
@@ -1509,10 +1537,6 @@ msgstr "Perhatian: login dibolehkan setelah penguncian sementara."
 #, c-format
 msgid "Last login: %s on %s"
 msgstr "Login terakhir: %s pada %s"
-
-#, c-format
-msgid "Last login: %.19s on %s"
-msgstr "Login terakhir: %.19s pada %s"
 
 #, c-format
 msgid " from %.*s"
@@ -1656,6 +1680,10 @@ msgid "%s: line %d: can't update password\n"
 msgstr "%s: baris %d: tak dapat memperbaharui kata sandi\n"
 
 #, fuzzy, c-format
+msgid "%s: line %d: homedir must be an absolute path\n"
+msgstr "%s: baris %d: mkdir gagal\n"
+
+#, fuzzy, c-format
 msgid "%s: line %d: mkdir %s failed: %s\n"
 msgstr "%s: baris %d: mkdir gagal\n"
 
@@ -1776,6 +1804,11 @@ msgstr "Kata sandi untuk %s tidak dapat diganti.\n"
 msgid "The password for %s cannot be changed yet.\n"
 msgstr "Kata sandi untuk %s tidak dapat diganti.\n"
 
+#, fuzzy, c-format
+#| msgid "%s: shadow passwords required for -e\n"
+msgid "%s: malformed password data obtained for user %s\n"
+msgstr "%s: kata sandi bayangan dibutuhkan untuk -e\n"
+
 #, c-format
 msgid ""
 "%s: unlocking the password would result in a passwordless account.\n"
@@ -1806,10 +1839,6 @@ msgstr "Kata sandi untuk %s tidak diubah.\n"
 #, fuzzy, c-format
 msgid "%s: password changed.\n"
 msgstr "Password telah diubah."
-
-#, fuzzy, c-format
-msgid "%s: password expiry information changed.\n"
-msgstr "Peringatan Kadaluarsanya Kata Sandi"
 
 #, fuzzy, c-format
 msgid ""
@@ -1918,16 +1947,16 @@ msgstr "Otentikasi kata sandi diabaikan.\n"
 msgid "Please enter your OWN password as authentication.\n"
 msgstr "Silakan masukkan kata sandi anda SENDIRI sebagai otentikasi.\n"
 
+#, c-format
+msgid "%s: signal masking malfunction\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: Cannot fork user shell\n"
 msgstr "%s: tidak dapat mengunci berkas %s\n"
 
 #, c-format
 msgid "%s: signal malfunction\n"
-msgstr ""
-
-#, c-format
-msgid "%s: signal masking malfunction\n"
 msgstr ""
 
 msgid "Session terminated, terminating shell..."
@@ -1984,6 +2013,14 @@ msgid ""
 msgstr ""
 "%s: %s\n"
 "(Diabaikan)\n"
+
+#, c-format
+msgid "Password field is empty, this is forbidden for all accounts.\n"
+msgstr ""
+
+#, c-format
+msgid "Password field is empty, this is forbidden for super-user.\n"
+msgstr ""
 
 #, c-format
 msgid "You are not authorized to su %s\n"
@@ -2054,6 +2091,11 @@ msgstr ""
 msgid "%s: cannot create new defaults file: %s\n"
 msgstr "%s: tak dapat membuat berkas-berkas bawaan yang baru\n"
 
+#, fuzzy, c-format
+#| msgid "%s: cannot create new defaults file\n"
+msgid "%s: cannot create directory for defaults file\n"
+msgstr "%s: tak dapat membuat berkas-berkas bawaan yang baru\n"
+
 #, c-format
 msgid "%s: cannot create new defaults file\n"
 msgstr "%s: tak dapat membuat berkas-berkas bawaan yang baru\n"
@@ -2081,6 +2123,10 @@ msgstr "%s: grup `%s' merupakan grup NIS.\n"
 #, c-format
 msgid "%s: too many groups specified (max %d).\n"
 msgstr "%s: grup yang diberikan terlalu banyak (maks %d).\n"
+
+#, fuzzy, c-format
+msgid "%s: Out of memory. Cannot find group '%s'.\n"
+msgstr "%s: kehabisan memori saat update_group\n"
 
 #, fuzzy, c-format
 msgid ""
@@ -2219,13 +2265,34 @@ msgstr "%s: tak dapat menulis kembali berkas kata sandi\n"
 msgid "%s: -Z requires SELinux enabled kernel\n"
 msgstr ""
 
+#, fuzzy, c-format
+#| msgid "%s: invalid user name '%s'\n"
+msgid "%s: invalid user name '%s': use --badname to ignore\n"
+msgstr "%s: nama pengguna `%s' tak sah\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to open the faillog file for UID %lu: %s\n"
+msgstr "%s: tak dapat membuat direktori %s\n"
+
 #, c-format
 msgid "%s: failed to reset the faillog entry of UID %lu: %s\n"
 msgstr ""
 
+#, fuzzy, c-format
+msgid "%s: failed to close the faillog file for UID %lu: %s\n"
+msgstr "%s: tak dapat membuat direktori %s\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to open the lastlog file for UID %lu: %s\n"
+msgstr "%s: tidak dapat memperbaharui berkas kata sandi\n"
+
 #, c-format
 msgid "%s: failed to reset the lastlog entry of UID %lu: %s\n"
 msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: failed to close the lastlog file for UID %lu: %s\n"
+msgstr "%s: tak dapat membuat direktori %s\n"
 
 #, fuzzy, c-format
 msgid "%s: failed to reset the tallylog entry of user \"%s\"\n"
@@ -2269,9 +2336,17 @@ msgstr "%s: baris %d: chown gagal\n"
 msgid "%s: warning: chmod on `%s' failed: %m\n"
 msgstr "%s: baris %d: chown gagal\n"
 
+#, fuzzy, c-format
+msgid "%s: warning: chown on '%s' failed: %m\n"
+msgstr "%s: baris %d: chown gagal\n"
+
 #, c-format
 msgid "%s: cannot reset SELinux file creation context\n"
 msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: cannot set SELinux context for mailbox file %s\n"
+msgstr "Mengubah informasi umur akun untuk %s\n"
 
 msgid "Creating mailbox file"
 msgstr ""
@@ -2281,6 +2356,17 @@ msgid ""
 msgstr ""
 
 msgid "Setting mailbox file permissions"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the SYS_UID_MIN %d and SYS_UID_MAX %d "
+"range.\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the UID_MIN %d and UID_MAX %d range.\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -2317,6 +2403,10 @@ msgstr "%s: tak dapat membuat %s\n"
 msgid "%s: can't create subordinate group IDs\n"
 msgstr "%s: tak dapat membuat %s\n"
 
+#, c-format
+msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
+msgstr ""
+
 #, fuzzy, c-format
 #| msgid ""
 #| "%s: warning: the home directory already exists.\n"
@@ -2328,13 +2418,11 @@ msgstr ""
 "%s: perhatian: direktori rumah telah ada.\n"
 "Tak menyalin berkas apapun dari direktori skel ke situ.\n"
 
-#, c-format
-msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
-msgstr ""
-
 msgid ""
-"  -f, --force                   force removal of files,\n"
-"                                even if not owned by user\n"
+"  -f, --force                   force some actions that would fail "
+"otherwise\n"
+"                                e.g. removal of user still logged in\n"
+"                                or files, even if not owned by the user\n"
 msgstr ""
 
 msgid "  -r, --remove                  remove home directory and mail spool\n"
@@ -2445,6 +2533,13 @@ msgid ""
 "                                the user from other groups\n"
 msgstr ""
 
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr ""
+
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr ""
 
@@ -2497,6 +2592,10 @@ msgstr ""
 msgid "%s: user '%s' already exists in %s\n"
 msgstr "%s: pengguna %s telah ada\n"
 
+#, c-format
+msgid "%s: homedir must be an absolute path\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: invalid subordinate uid range '%s'\n"
 msgstr "%s: tanggal `%s' tak sah\n"
@@ -2508,6 +2607,10 @@ msgstr "%s: tanggal `%s' tak sah\n"
 #, fuzzy, c-format
 msgid "%s: no options\n"
 msgstr "%s: tidak dapat membuka berkas %s\n"
+
+#, c-format
+msgid "%s: %s and %s are mutually exclusive flags\n"
+msgstr ""
 
 #, c-format
 msgid "%s: the -L, -p, and -U flags are exclusive\n"
@@ -2678,6 +2781,19 @@ msgstr "%s: tidak dapat mengembalikan %s: %s (perubahan ada dalam %s)\n"
 #, fuzzy, c-format
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: direktori awal `%s' tak sah\n"
+
+#~ msgid "Usage: id\n"
+#~ msgstr "Penggunaan: id\n"
+
+#~ msgid "Last login: %.19s on %s"
+#~ msgstr "Login terakhir: %.19s pada %s"
+
+#, fuzzy
+#~ msgid "%s: password expiry information changed.\n"
+#~ msgstr "Peringatan Kadaluarsanya Kata Sandi"
+
+#~ msgid "Username         Port     From             Latest"
+#~ msgstr "Nama pengguna    Port     Dari             Terakhir"
 
 #, fuzzy
 #~| msgid "Usage: %s [input]\n"

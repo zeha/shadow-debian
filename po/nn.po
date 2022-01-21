@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2020-01-23 14:59-0600\n"
+"POT-Creation-Date: 2022-01-02 21:10-0600\n"
 "PO-Revision-Date: 2004-06-03 21:41+0200\n"
 "Last-Translator: Håvard Korsvoll <korsvoll@skulelinux.no>\n"
 "Language-Team: Norwegian (Nynorsk) <i18n-nn@lister.ping.uio.no>\n"
@@ -527,9 +527,20 @@ msgid "%s: unable to chroot to directory %s: %s\n"
 msgstr "%s: kan ikkje oppretta mappa %s\n"
 
 #, c-format
+msgid "Unable to obtain random bytes.\n"
+msgstr ""
+
+#, c-format
 msgid ""
 "Invalid ENCRYPT_METHOD value: '%s'.\n"
 "Defaulting to DES.\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"Unable to generate a salt from setting \"%s\", check your settings in "
+"ENCRYPT_METHOD and the corresponding configuration for your selected hash "
+"method.\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -771,6 +782,10 @@ msgstr "Telefon, heime"
 msgid "Other"
 msgstr "Anna"
 
+#, c-format
+msgid "%s: fields too long\n"
+msgstr "%s: felta er for lange\n"
+
 msgid "Cannot change ID to root.\n"
 msgstr "Klarer ikkje endra ID til root.\n"
 
@@ -822,10 +837,6 @@ msgstr "%s: «%s» er NIS-hovud for denne klienten.\n"
 msgid "Changing the user information for %s\n"
 msgstr "Endrar brukarinformasjon for %s\n"
 
-#, c-format
-msgid "%s: fields too long\n"
-msgstr "%s: felta er for lange\n"
-
 #, fuzzy, c-format
 msgid ""
 "Usage: %s [options]\n"
@@ -846,8 +857,8 @@ msgid ""
 msgstr ""
 
 msgid ""
-"  -s, --sha-rounds              number of rounds for the SHA or BCRYPT\n"
-"                                crypt algorithms\n"
+"  -s, --sha-rounds              number of rounds for the SHA, BCRYPT\n"
+"                                or YESCRYPT crypt algorithms\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -1122,8 +1133,16 @@ msgstr ""
 msgid "  -r, --system                  create a system account\n"
 msgstr ""
 
-msgid "  -P, --prefix PREFIX_DIR       directory prefix\n"
+msgid "  -P, --prefix PREFIX_DI        directory prefix\n"
 msgstr ""
+
+msgid "  -U, --users USERS             list of user members of this group\n"
+msgstr ""
+
+#, fuzzy, c-format
+#| msgid "invalid user name '%s'\n"
+msgid "Invalid member username %s\n"
+msgstr "ugyldig brukarnamn «%s»\n"
 
 #, fuzzy, c-format
 msgid "%s: '%s' is not a valid group name\n"
@@ -1229,6 +1248,12 @@ msgstr ""
 msgid "%s: only root can use the -g/--group option\n"
 msgstr ""
 
+msgid ""
+"  -a, --append                  append the users mentioned by -U option to "
+"the group \n"
+"                                without removing existing user members\n"
+msgstr ""
+
 msgid "  -g, --gid GID                 change the group ID to GID\n"
 msgstr ""
 
@@ -1276,6 +1301,10 @@ msgid ""
 msgstr ""
 
 msgid "  -s, --sort                    sort entries by UID\n"
+msgstr ""
+
+msgid ""
+"  -S, --silence-warnings        silence controversial/paranoid warnings\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -1354,9 +1383,6 @@ msgstr "%s: klarer ikkje oppdatere fila %s\n"
 msgid "Usage: id [-a]\n"
 msgstr "Bruk: id [-a]\n"
 
-msgid "Usage: id\n"
-msgstr "Bruk: id\n"
-
 msgid " groups="
 msgstr " grupper="
 
@@ -1383,8 +1409,10 @@ msgid ""
 "  -u, --user LOGIN              print lastlog record of the specified LOGIN\n"
 msgstr ""
 
-msgid "Username         Port     From             Latest"
-msgstr "Brukarnamn       Port     Frå              Siste"
+#, fuzzy, c-format
+#| msgid "Username                Port     Latest"
+msgid "Username         Port     From%*sLatest\n"
+msgstr "Brukarnamn              Port     Siste"
 
 msgid "Username                Port     Latest"
 msgstr "Brukarnamn              Port     Siste"
@@ -1520,10 +1548,6 @@ msgstr "Åtvaring: innlogging gjort mogeleg igjen etter mellombels utestenging."
 #, c-format
 msgid "Last login: %s on %s"
 msgstr "Førre innlogging: %s på %s"
-
-#, c-format
-msgid "Last login: %.19s on %s"
-msgstr "Førre inlogging: %.19s på %s"
 
 #, c-format
 msgid " from %.*s"
@@ -1665,6 +1689,10 @@ msgid "%s: line %d: can't update password\n"
 msgstr "%s: linje %d: klarer ikkje oppdatere passord\n"
 
 #, fuzzy, c-format
+msgid "%s: line %d: homedir must be an absolute path\n"
+msgstr "%s: linje %d: mkdir feila\n"
+
+#, fuzzy, c-format
 msgid "%s: line %d: mkdir %s failed: %s\n"
 msgstr "%s: linje %d: mkdir feila\n"
 
@@ -1785,6 +1813,11 @@ msgstr "Passordet for %s kan ikkje endrast.\n"
 msgid "The password for %s cannot be changed yet.\n"
 msgstr "Passordet for %s kan ikkje endrast.\n"
 
+#, fuzzy, c-format
+#| msgid "%s: shadow passwords required for -e\n"
+msgid "%s: malformed password data obtained for user %s\n"
+msgstr "%s: skuggepassord krevst for -e\n"
+
 #, c-format
 msgid ""
 "%s: unlocking the password would result in a passwordless account.\n"
@@ -1815,10 +1848,6 @@ msgstr "Passordet til %s er ikkje endra.\n"
 #, fuzzy, c-format
 msgid "%s: password changed.\n"
 msgstr "Passord er endra."
-
-#, fuzzy, c-format
-msgid "%s: password expiry information changed.\n"
-msgstr "Åtvaring for utgått passord"
 
 #, fuzzy, c-format
 msgid ""
@@ -1927,16 +1956,16 @@ msgstr "Passordautentisering er forbigått.\n"
 msgid "Please enter your OWN password as authentication.\n"
 msgstr "Oppgje ditt EIGE passord for autentisering.\n"
 
+#, c-format
+msgid "%s: signal masking malfunction\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: Cannot fork user shell\n"
 msgstr "%s: klarer ikkje låse fila %s\n"
 
 #, c-format
 msgid "%s: signal malfunction\n"
-msgstr ""
-
-#, c-format
-msgid "%s: signal masking malfunction\n"
 msgstr ""
 
 msgid "Session terminated, terminating shell..."
@@ -1979,6 +2008,14 @@ msgid ""
 msgstr ""
 "%s: %s\n"
 "(Ignorert)\n"
+
+#, c-format
+msgid "Password field is empty, this is forbidden for all accounts.\n"
+msgstr ""
+
+#, c-format
+msgid "Password field is empty, this is forbidden for super-user.\n"
+msgstr ""
 
 #, c-format
 msgid "You are not authorized to su %s\n"
@@ -2049,6 +2086,11 @@ msgstr ""
 msgid "%s: cannot create new defaults file: %s\n"
 msgstr "%s: klarer ikkje opprette fil for standardverdiar\n"
 
+#, fuzzy, c-format
+#| msgid "%s: cannot create new defaults file\n"
+msgid "%s: cannot create directory for defaults file\n"
+msgstr "%s: klarer ikkje opprette fil for standardverdiar\n"
+
 #, c-format
 msgid "%s: cannot create new defaults file\n"
 msgstr "%s: klarer ikkje opprette fil for standardverdiar\n"
@@ -2076,6 +2118,10 @@ msgstr "%s: gruppe «%s» er ei NIS-gruppe.\n"
 #, c-format
 msgid "%s: too many groups specified (max %d).\n"
 msgstr "%s: for mange grupper spesifisert (maks %d).\n"
+
+#, fuzzy, c-format
+msgid "%s: Out of memory. Cannot find group '%s'.\n"
+msgstr "%s: slapp opp for minne i update_group\n"
 
 #, fuzzy, c-format
 msgid ""
@@ -2214,13 +2260,34 @@ msgstr "%s: klarer ikkje skriva ny passordfil\n"
 msgid "%s: -Z requires SELinux enabled kernel\n"
 msgstr ""
 
+#, fuzzy, c-format
+#| msgid "%s: invalid user name '%s'\n"
+msgid "%s: invalid user name '%s': use --badname to ignore\n"
+msgstr "%s: ugyldig brukarnamn «%s»\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to open the faillog file for UID %lu: %s\n"
+msgstr "%s: kan ikkje oppretta mappa %s\n"
+
 #, c-format
 msgid "%s: failed to reset the faillog entry of UID %lu: %s\n"
 msgstr ""
 
+#, fuzzy, c-format
+msgid "%s: failed to close the faillog file for UID %lu: %s\n"
+msgstr "%s: kan ikkje oppretta mappa %s\n"
+
+#, fuzzy, c-format
+msgid "%s: failed to open the lastlog file for UID %lu: %s\n"
+msgstr "%s: klarer ikkje oppdatere passordfil\n"
+
 #, c-format
 msgid "%s: failed to reset the lastlog entry of UID %lu: %s\n"
 msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: failed to close the lastlog file for UID %lu: %s\n"
+msgstr "%s: kan ikkje oppretta mappa %s\n"
 
 #, fuzzy, c-format
 msgid "%s: failed to reset the tallylog entry of user \"%s\"\n"
@@ -2264,9 +2331,17 @@ msgstr "%s: linje %d: chown feila\n"
 msgid "%s: warning: chmod on `%s' failed: %m\n"
 msgstr "%s: linje %d: chown feila\n"
 
+#, fuzzy, c-format
+msgid "%s: warning: chown on '%s' failed: %m\n"
+msgstr "%s: linje %d: chown feila\n"
+
 #, c-format
 msgid "%s: cannot reset SELinux file creation context\n"
 msgstr ""
+
+#, fuzzy, c-format
+msgid "%s: cannot set SELinux context for mailbox file %s\n"
+msgstr "Endrar aldringsformasjonen for %s\n"
 
 msgid "Creating mailbox file"
 msgstr ""
@@ -2276,6 +2351,17 @@ msgid ""
 msgstr ""
 
 msgid "Setting mailbox file permissions"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the SYS_UID_MIN %d and SYS_UID_MAX %d "
+"range.\n"
+msgstr ""
+
+#, c-format
+msgid ""
+"%s warning: %s's uid %d outside of the UID_MIN %d and UID_MAX %d range.\n"
 msgstr ""
 
 #, fuzzy, c-format
@@ -2314,18 +2400,20 @@ msgid "%s: can't create subordinate group IDs\n"
 msgstr "%s: kan ikkje oppretta %s\n"
 
 #, c-format
+msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
+msgstr ""
+
+#, c-format
 msgid ""
 "%s: warning: the home directory %s already exists.\n"
 "%s: Not copying any file from skel directory into it.\n"
 msgstr ""
 
-#, c-format
-msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
-msgstr ""
-
 msgid ""
-"  -f, --force                   force removal of files,\n"
-"                                even if not owned by user\n"
+"  -f, --force                   force some actions that would fail "
+"otherwise\n"
+"                                e.g. removal of user still logged in\n"
+"                                or files, even if not owned by the user\n"
 msgstr ""
 
 msgid "  -r, --remove                  remove home directory and mail spool\n"
@@ -2435,6 +2523,13 @@ msgid ""
 "                                the user from other groups\n"
 msgstr ""
 
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr ""
+
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr ""
 
@@ -2487,6 +2582,10 @@ msgstr ""
 msgid "%s: user '%s' already exists in %s\n"
 msgstr "%s: brukar %s finst\n"
 
+#, c-format
+msgid "%s: homedir must be an absolute path\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: invalid subordinate uid range '%s'\n"
 msgstr "%s: ugyldig dato «%s»\n"
@@ -2498,6 +2597,10 @@ msgstr "%s: ugyldig dato «%s»\n"
 #, fuzzy, c-format
 msgid "%s: no options\n"
 msgstr "%s: klarer ikkje opna fila %s\n"
+
+#, c-format
+msgid "%s: %s and %s are mutually exclusive flags\n"
+msgstr ""
 
 #, c-format
 msgid "%s: the -L, -p, and -U flags are exclusive\n"
@@ -2667,6 +2770,19 @@ msgstr "%s: klarer ikkje gjenoppretta %s: %s (endringane dine er i %s)\n"
 #, fuzzy, c-format
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: ugyldig startmappe «%s»\n"
+
+#~ msgid "Usage: id\n"
+#~ msgstr "Bruk: id\n"
+
+#~ msgid "Last login: %.19s on %s"
+#~ msgstr "Førre inlogging: %.19s på %s"
+
+#, fuzzy
+#~ msgid "%s: password expiry information changed.\n"
+#~ msgstr "Åtvaring for utgått passord"
+
+#~ msgid "Username         Port     From             Latest"
+#~ msgstr "Brukarnamn       Port     Frå              Siste"
 
 #, fuzzy
 #~| msgid "Usage: %s [input]\n"

@@ -2,12 +2,12 @@
 .\"     Title: login.defs
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 23.01.2020
-.\"    Manual: Dateiformate und konvertierung
-.\"    Source: shadow-utils 4.8.1
+.\"      Date: 02.01.2022
+.\"    Manual: File Formats and Configuration Files
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: German
 .\"
-.TH "LOGIN\&.DEFS" "5" "23.01.2020" "shadow\-utils 4\&.8\&.1" "Dateiformate und konvertierung"
+.TH "LOGIN\&.DEFS" "5" "02.01.2022" "shadow\-utils 4\&.11\&.1" "File Formats and Configuration"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -126,7 +126,9 @@ Damit wird der standardm\(:a\(ssige Verschl\(:usselungsalgorithmus, mit dem Pass
 It can take one of these values:
 \fIDES\fR
 (default),
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&.
+\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&. MD5 and DES should not be used for new hashes, see
+crypt(5)
+for recommendations\&.
 .sp
 Note: this parameter overrides the
 \fBMD5_CRYPT_ENAB\fR
@@ -223,6 +225,15 @@ The default value for
 \fBGID_MAX\fR) is 1000 (resp\&. 60000)\&.
 .RE
 .PP
+\fBHMAC_CRYPTO_ALGO\fR (string)
+.RS 4
+Used to select the HMAC cryptography algorithm that the pam_timestamp module is going to use to calculate the keyed\-hash message authentication code\&.
+.sp
+Note: Check
+hmac(3)
+to see the possible algorithms that are available in your system\&.
+.RE
+.PP
 \fBHOME_MODE\fR (number)
 .RS 4
 The mode for new home directories\&. If not specified, the
@@ -307,7 +318,9 @@ Sie sollten dies abschalten, wenn schon die Startdateien der Shell die Mails pr\
 .PP
 \fBMAIL_DIR\fR (string)
 .RS 4
-Das Verzeichnis des Mail\-Spools\&. Diese Angabe wird ben\(:otigt, um die Mailbox zu bearbeiten, nachdem das entsprechende Benutzerkonto ver\(:andert oder gel\(:oscht wurde\&. Falls nicht angegeben, wird ein Standard verwendet, der beim Kompilieren festgelegt wurde\&.
+The mail spool directory\&. This is needed to manipulate the mailbox when its corresponding user account is modified or deleted\&. If not specified, a compile\-time default is used\&. The parameter CREATE_MAIL_SPOOL in
+/etc/default/useradd
+determines whether the mail spool should be created\&.
 .RE
 .PP
 \fBMAIL_FILE\fR (string)
@@ -373,6 +386,11 @@ Falls angegeben, eine Aufz\(:ahlung von Dateien, welche die bei der Anmeldung an
 Falls angegeben, der Name einer Datei, deren Existenz Anmeldungen au\(sser von Root verhindert\&. Der Inhalt der Datei sollte die Gr\(:unde enthalten, weshalb Anmeldungen untersagt sind\&.
 .RE
 .PP
+\fBNONEXISTENT\fR (string)
+.RS 4
+If a system account intentionally does not have a home directory that exists, this string can be provided in the /etc/passwd entry for the account to indicate this\&. The result is that pwck will not emit a spurious warning for this account\&.
+.RE
+.PP
 \fBOBSCURE_CHECKS_ENAB\fR (boolean)
 .RS 4
 Aktiviert zus\(:atzliche Tests bei der Ver\(:anderung eines Passworts\&.
@@ -395,7 +413,7 @@ Die maximale Anzahl von Tagen, f\(:ur die ein Passwort verwendet werden darf\&. 
 .PP
 \fBPASS_MIN_DAYS\fR (number)
 .RS 4
-Die Mindestanzahl von Tagen, bevor ein Wechsel des Passworts zugelassen wird\&. Ein vorheriger Versuch, das Passwort zu \(:andern, wird abgelehnt\&. Falls nicht angegeben, wird \-1 angenommen (was zur Folge hat, dass diese Beschr\(:ankung abgeschaltet ist)\&.
+The minimum number of days allowed between password changes\&. Any password changes attempted sooner than this will be rejected\&. If not specified, 0 will be assumed (which disables the restriction)\&.
 .RE
 .PP
 \fBPASS_WARN_AGE\fR (number)
@@ -443,7 +461,7 @@ or
 .sp
 Je mehr Runden Sie definieren, umso schwieriger ist es, das Passwort mit sturem Durchprobieren (brute force) zu knacken; umso mehr Rechenleistung wird jedoch auch f\(:ur die Anmeldung eines Benutzers ben\(:otigt\&.
 .sp
-Falls Sie nichts angeben, wird libc die Standardanzahl der Runden festlegen (5000)\&.
+If not specified, the libc will choose the default number of rounds (5000), which is orders of magnitude too low for modern hardware\&.
 .sp
 Die Werte m\(:ussen zwischen 1000\-999\&.999\&.999 liegen\&.
 .sp
