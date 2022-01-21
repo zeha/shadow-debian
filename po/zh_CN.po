@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.15\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2021-07-04 12:20+0200\n"
+"POT-Creation-Date: 2022-01-02 21:10-0600\n"
 "PO-Revision-Date: 2018-06-16 18:17+0800\n"
 "Last-Translator: Daming Yang <lion@aosc.io>\n"
 "Language-Team: Chinese (simplified) <i18n-zh@googlegroups.com>\n"
@@ -1455,9 +1455,6 @@ msgstr "%s：无法删除 %s\n"
 msgid "Usage: id [-a]\n"
 msgstr "用法：id [-a]\n"
 
-msgid "Usage: id\n"
-msgstr "用法：id\n"
-
 msgid " groups="
 msgstr " 组="
 
@@ -1620,10 +1617,6 @@ msgstr "警告：将在暂时锁定一段时间后恢复登录。"
 #, c-format
 msgid "Last login: %s on %s"
 msgstr "上次登录：%s 在 %s 上"
-
-#, c-format
-msgid "Last login: %.19s on %s"
-msgstr "上次登录：%.19s 在 %s 上"
 
 #, c-format
 msgid " from %.*s"
@@ -1901,6 +1894,11 @@ msgstr "无法更改 %s 的密码。\n"
 msgid "The password for %s cannot be changed yet.\n"
 msgstr "尚无法更改 %s 的密码。\n"
 
+#, fuzzy, c-format
+#| msgid "%s: shadow passwords required for -e\n"
+msgid "%s: malformed password data obtained for user %s\n"
+msgstr "%s：-e 参数需要有影子密码\n"
+
 #, c-format
 msgid ""
 "%s: unlocking the password would result in a passwordless account.\n"
@@ -1934,10 +1932,6 @@ msgstr "%s 的密码未被改变。\n"
 #, c-format
 msgid "%s: password changed.\n"
 msgstr "%s：密码已更改。\n"
-
-#, c-format
-msgid "%s: password expiry information changed.\n"
-msgstr "%s：密码过期信息已更改。\n"
 
 #, c-format
 msgid ""
@@ -2053,16 +2047,16 @@ msgid "Please enter your OWN password as authentication.\n"
 msgstr "请输入您“自己”的密码作为验证。\n"
 
 #, c-format
+msgid "%s: signal masking malfunction\n"
+msgstr "%s：信号屏蔽(mask)故障\n"
+
+#, c-format
 msgid "%s: Cannot fork user shell\n"
 msgstr "%s：无法 fork 用户 shell\n"
 
 #, c-format
 msgid "%s: signal malfunction\n"
 msgstr "%s：信号故障\n"
-
-#, c-format
-msgid "%s: signal masking malfunction\n"
-msgstr "%s：信号屏蔽(mask)故障\n"
 
 msgid "Session terminated, terminating shell..."
 msgstr "会话结束，结束 shell ..."
@@ -2204,6 +2198,11 @@ msgstr "%s：%s 配置(位于 %s) 将被忽略\n"
 #, fuzzy, c-format
 #| msgid "%s: cannot create new defaults file\n"
 msgid "%s: cannot create new defaults file: %s\n"
+msgstr "%s：无法创建新的默认文件\n"
+
+#, fuzzy, c-format
+#| msgid "%s: cannot create new defaults file\n"
+msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s：无法创建新的默认文件\n"
 
 #, c-format
@@ -2533,6 +2532,10 @@ msgstr "%s：无法创建子用户 ID\n"
 msgid "%s: can't create subordinate group IDs\n"
 msgstr "%s：无法创建子用户组 ID\n"
 
+#, c-format
+msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
+msgstr "%s：警告：将用户名 %s 到 %s SELinux 的用户映射失败。\n"
+
 #, fuzzy, c-format
 #| msgid ""
 #| "%s: warning: the home directory already exists.\n"
@@ -2543,10 +2546,6 @@ msgid ""
 msgstr ""
 "%s：警告：此主目录已经存在。\n"
 "不从 skel 目录里向其中复制任何文件。\n"
-
-#, c-format
-msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
-msgstr "%s：警告：将用户名 %s 到 %s SELinux 的用户映射失败。\n"
 
 #, fuzzy
 #| msgid ""
@@ -2668,6 +2667,22 @@ msgstr ""
 "  -a, --append GROUP            将用户追加至上边 -G 中提到的附加组中，\n"
 "                                并不从其它组中删除此用户\n"
 
+#, fuzzy
+#| msgid ""
+#| "  -a, --append                  append the user to the supplemental "
+#| "GROUPS\n"
+#| "                                mentioned by the -G option without "
+#| "removing\n"
+#| "                                the user from other groups\n"
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr ""
+"  -a, --append GROUP            将用户追加至上边 -G 中提到的附加组中，\n"
+"                                并不从其它组中删除此用户\n"
+
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr "  -l, --login NEW_LOGIN         新的登录名称\n"
 
@@ -2738,6 +2753,10 @@ msgstr "%s：无效的子 GID 范围“%s”\n"
 #, c-format
 msgid "%s: no options\n"
 msgstr "%s：无选项\n"
+
+#, c-format
+msgid "%s: %s and %s are mutually exclusive flags\n"
+msgstr ""
 
 #, c-format
 msgid "%s: the -L, -p, and -U flags are exclusive\n"
@@ -2902,6 +2921,15 @@ msgstr "%s：无法恢复 %s：%s (您的修改在 %s 中)\n"
 #, c-format
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s：无法为“%s”找到 tcb 目录\n"
+
+#~ msgid "Usage: id\n"
+#~ msgstr "用法：id\n"
+
+#~ msgid "Last login: %.19s on %s"
+#~ msgstr "上次登录：%.19s 在 %s 上"
+
+#~ msgid "%s: password expiry information changed.\n"
+#~ msgstr "%s：密码过期信息已更改。\n"
 
 #~ msgid "Username         Port     From             Latest"
 #~ msgstr "用户名           端口     来自             最后登录时间"

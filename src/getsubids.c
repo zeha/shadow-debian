@@ -1,10 +1,13 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include <stdio.h>
+#include <string.h>
+#include <stdlib.h>
 #include "subid.h"
-#include "stdlib.h"
 #include "prototypes.h"
+#include "shadowlog.h"
 
 const char *Prog;
-FILE *shadow_logfd = NULL;
 
 void usage(void)
 {
@@ -21,17 +24,18 @@ int main(int argc, char *argv[])
 	const char *owner;
 
 	Prog = Basename (argv[0]);
-	shadow_logfd = stderr;
+	log_set_progname(Prog);
+	log_set_logfd(stderr);
 	if (argc < 2)
 		usage();
 	owner = argv[1];
 	if (argc == 3 && strcmp(argv[1], "-g") == 0) {
 		owner = argv[2];
-		count = get_subgid_ranges(owner, &ranges);
+		count = subid_get_gid_ranges(owner, &ranges);
 	} else if (argc == 2 && strcmp(argv[1], "-h") == 0) {
 		usage();
 	} else {
-		count = get_subuid_ranges(owner, &ranges);
+		count = subid_get_uid_ranges(owner, &ranges);
 	}
 	if (!ranges) {
 		fprintf(stderr, "Error fetching ranges\n");

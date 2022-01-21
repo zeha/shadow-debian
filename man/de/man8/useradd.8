@@ -2,12 +2,12 @@
 .\"     Title: useradd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 22.07.2021
+.\"      Date: 02.01.2022
 .\"    Manual: Befehle zur Systemverwaltung
-.\"    Source: shadow-utils 4.9
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: German
 .\"
-.TH "USERADD" "8" "22.07.2021" "shadow\-utils 4\&.9" "Befehle zur Systemverwaltung"
+.TH "USERADD" "8" "02.01.2022" "shadow\-utils 4\&.11\&.1" "Befehle zur Systemverwaltung"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -213,6 +213,14 @@ options can be specified, e\&.g\&.:
 F\(:ugt den Benutzer nicht zu den Datenbanken lastlog und faillog hinzu\&.
 .sp
 By default, the user\*(Aqs entries in the lastlog and faillog databases are reset to avoid reusing the entry from a previously deleted user\&.
+.sp
+If this option is not specified,
+\fBuseradd\fR
+will also consult the variable
+\fBLOG_INIT\fR
+in the
+/etc/default/useradd
+if set to no the user will not be added to the lastlog and faillog databases\&.
 .RE
 .PP
 \fB\-m\fR, \fB\-\-create\-home\fR
@@ -496,7 +504,9 @@ option present in the configuration means that there is no user ID limit for wri
 .PP
 \fBMAIL_DIR\fR (string)
 .RS 4
-Das Verzeichnis des Mail\-Spools\&. Diese Angabe wird ben\(:otigt, um die Mailbox zu bearbeiten, nachdem das entsprechende Benutzerkonto ver\(:andert oder gel\(:oscht wurde\&. Falls nicht angegeben, wird ein Standard verwendet, der beim Kompilieren festgelegt wurde\&.
+The mail spool directory\&. This is needed to manipulate the mailbox when its corresponding user account is modified or deleted\&. If not specified, a compile\-time default is used\&. The parameter CREATE_MAIL_SPOOL in
+/etc/default/useradd
+determines whether the mail spool should be created\&.
 .RE
 .PP
 \fBMAIL_FILE\fR (string)

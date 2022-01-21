@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow-man-pages 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2021-07-04 12:20+0200\n"
+"POT-Creation-Date: 2022-01-02 21:10-0600\n"
 "PO-Revision-Date: 2015-08-04 21:59+0200\n"
 "Last-Translator: Thomas Blein <tblein@tblein.eu>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -1422,9 +1422,6 @@ msgstr ""
 msgid "Usage: id [-a]\n"
 msgstr ""
 
-msgid "Usage: id\n"
-msgstr ""
-
 #, fuzzy
 msgid " groups="
 msgstr "groups"
@@ -1578,10 +1575,6 @@ msgstr ""
 
 #, c-format
 msgid "Last login: %s on %s"
-msgstr ""
-
-#, c-format
-msgid "Last login: %.19s on %s"
 msgstr ""
 
 #, c-format
@@ -1849,6 +1842,10 @@ msgstr "Les options ne peuvent pas être combinées."
 msgid "The password for %s cannot be changed yet.\n"
 msgstr "Les options ne peuvent pas être combinées."
 
+#, fuzzy, c-format
+msgid "%s: malformed password data obtained for user %s\n"
+msgstr "configuration de la suite des mots de passe cachés « shadow password »"
+
 #, c-format
 msgid ""
 "%s: unlocking the password would result in a passwordless account.\n"
@@ -1879,10 +1876,6 @@ msgstr ""
 #, fuzzy, c-format
 msgid "%s: password changed.\n"
 msgstr "Modifications du mot de passe"
-
-#, fuzzy, c-format
-msgid "%s: password expiry information changed.\n"
-msgstr "Modifier les informations de validité d'un mot de passe"
 
 #, c-format
 msgid ""
@@ -1997,15 +1990,15 @@ msgid "Please enter your OWN password as authentication.\n"
 msgstr ""
 
 #, c-format
+msgid "%s: signal masking malfunction\n"
+msgstr ""
+
+#, c-format
 msgid "%s: Cannot fork user shell\n"
 msgstr ""
 
 #, c-format
 msgid "%s: signal malfunction\n"
-msgstr ""
-
-#, c-format
-msgid "%s: signal masking malfunction\n"
 msgstr ""
 
 msgid "Session terminated, terminating shell..."
@@ -2120,6 +2113,10 @@ msgstr ""
 
 #, fuzzy, c-format
 msgid "%s: cannot create new defaults file: %s\n"
+msgstr "impossible de créer le répertoire personnel"
+
+#, fuzzy, c-format
+msgid "%s: cannot create directory for defaults file\n"
 msgstr "impossible de créer le répertoire personnel"
 
 #, c-format
@@ -2429,13 +2426,13 @@ msgid "%s: can't create subordinate group IDs\n"
 msgstr "Identifiants de groupe subordonnés par utilisateur."
 
 #, c-format
-msgid ""
-"%s: warning: the home directory %s already exists.\n"
-"%s: Not copying any file from skel directory into it.\n"
+msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
 msgstr ""
 
 #, c-format
-msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
+msgid ""
+"%s: warning: the home directory %s already exists.\n"
+"%s: Not copying any file from skel directory into it.\n"
 msgstr ""
 
 msgid ""
@@ -2553,6 +2550,14 @@ msgid ""
 "                                the user from other groups\n"
 msgstr ""
 
+#, fuzzy
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr "N'ajoute pas l'utilisateur aux bases de données lastlog et faillog."
+
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr ""
 
@@ -2623,6 +2628,10 @@ msgstr ""
 #, fuzzy, c-format
 msgid "%s: no options\n"
 msgstr "options"
+
+#, c-format
+msgid "%s: %s and %s are mutually exclusive flags\n"
+msgstr ""
 
 #, c-format
 msgid "%s: the -L, -p, and -U flags are exclusive\n"
@@ -2787,6 +2796,10 @@ msgstr ""
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr ""
 "Ce champ est utilisé pour définir le répertoire personnel de l'utilisateur."
+
+#, fuzzy
+#~ msgid "%s: password expiry information changed.\n"
+#~ msgstr "Modifier les informations de validité d'un mot de passe"
 
 #~ msgid "Marek"
 #~ msgstr "Marek"

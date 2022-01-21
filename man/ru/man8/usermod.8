@@ -2,12 +2,12 @@
 .\"     Title: usermod
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 07/22/2021
+.\"      Date: 01/02/2022
 .\"    Manual: Команды управления системой
-.\"    Source: shadow-utils 4.9
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: Russian
 .\"
-.TH "usermod" "8" "07/22/2021" "shadow\-utils 4\&.9" "Команды управления системой"
+.TH "usermod" "8" "01/02/2022" "shadow\-utils 4\&.11\&.1" "Команды управления системой"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -175,6 +175,13 @@ This option is not recommended because the password (or encrypted password) will
 Вы должны проверить, что пароль соответствует политике системных паролей\&.
 .RE
 .PP
+\fB\-r\fR, \fB\-\-remove\fR
+.RS 4
+Remove the user from named supplementary group(s)\&. Use only with the
+\fB\-G\fR
+option\&.
+.RE
+.PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
 .RS 4
 Apply changes in the
@@ -338,7 +345,9 @@ option present in the configuration means that there is no user ID limit for wri
 .PP
 \fBMAIL_DIR\fR (string)
 .RS 4
-Почтовый каталог\&. Данный параметр нужен для управления почтовым ящиком при изменении или удалении учётной записи пользователя\&. Если параметр не задан, то используется значение указанное при сборке\&.
+The mail spool directory\&. This is needed to manipulate the mailbox when its corresponding user account is modified or deleted\&. If not specified, a compile\-time default is used\&. The parameter CREATE_MAIL_SPOOL in
+/etc/default/useradd
+determines whether the mail spool should be created\&.
 .RE
 .PP
 \fBMAIL_FILE\fR (string)

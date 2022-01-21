@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.3\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2021-07-04 12:20+0200\n"
+"POT-Creation-Date: 2022-01-02 21:10-0600\n"
 "PO-Revision-Date: 2004-11-20 03:28+0100\n"
 "Last-Translator: Elian Myftiu <pinguini AT fastwebnet DOT it>\n"
 "Language-Team: Albanian <gnome-albanian-perkthyesit@lists.sourceforge.net>\n"
@@ -1369,9 +1369,6 @@ msgstr "Kujdes: grup i panjohur %s\n"
 msgid "Usage: id [-a]\n"
 msgstr ""
 
-msgid "Usage: id\n"
-msgstr ""
-
 msgid " groups="
 msgstr ""
 
@@ -1522,10 +1519,6 @@ msgstr ""
 
 #, c-format
 msgid "Last login: %s on %s"
-msgstr ""
-
-#, c-format
-msgid "Last login: %.19s on %s"
 msgstr ""
 
 #, c-format
@@ -1785,6 +1778,10 @@ msgid "The password for %s cannot be changed yet.\n"
 msgstr ""
 
 #, c-format
+msgid "%s: malformed password data obtained for user %s\n"
+msgstr ""
+
+#, c-format
 msgid ""
 "%s: unlocking the password would result in a passwordless account.\n"
 "You should set a password with usermod -p to unlock the password of this "
@@ -1813,10 +1810,6 @@ msgstr ""
 
 #, fuzzy, c-format
 msgid "%s: password changed.\n"
-msgstr "Fjalëkalimi yt ka skaduar."
-
-#, fuzzy, c-format
-msgid "%s: password expiry information changed.\n"
 msgstr "Fjalëkalimi yt ka skaduar."
 
 #, c-format
@@ -1927,16 +1920,16 @@ msgstr ""
 msgid "Please enter your OWN password as authentication.\n"
 msgstr ""
 
+#, c-format
+msgid "%s: signal masking malfunction\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: Cannot fork user shell\n"
 msgstr "Kujdes: grup i panjohur %s\n"
 
 #, c-format
 msgid "%s: signal malfunction\n"
-msgstr ""
-
-#, c-format
-msgid "%s: signal masking malfunction\n"
 msgstr ""
 
 msgid "Session terminated, terminating shell..."
@@ -2050,6 +2043,10 @@ msgstr ""
 
 #, fuzzy, c-format
 msgid "%s: cannot create new defaults file: %s\n"
+msgstr "Kujdes: grup i panjohur %s\n"
+
+#, fuzzy, c-format
+msgid "%s: cannot create directory for defaults file\n"
 msgstr "Kujdes: grup i panjohur %s\n"
 
 #, c-format
@@ -2355,13 +2352,13 @@ msgid "%s: can't create subordinate group IDs\n"
 msgstr "Kujdes: grup i panjohur %s\n"
 
 #, c-format
-msgid ""
-"%s: warning: the home directory %s already exists.\n"
-"%s: Not copying any file from skel directory into it.\n"
+msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
 msgstr ""
 
 #, c-format
-msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
+msgid ""
+"%s: warning: the home directory %s already exists.\n"
+"%s: Not copying any file from skel directory into it.\n"
 msgstr ""
 
 msgid ""
@@ -2476,6 +2473,13 @@ msgid ""
 "                                the user from other groups\n"
 msgstr ""
 
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr ""
+
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr ""
 
@@ -2543,6 +2547,10 @@ msgstr "Kujdes: grup i panjohur %s\n"
 #, fuzzy, c-format
 msgid "%s: no options\n"
 msgstr "Kujdes: grup i panjohur %s\n"
+
+#, c-format
+msgid "%s: %s and %s are mutually exclusive flags\n"
+msgstr ""
 
 #, c-format
 msgid "%s: the -L, -p, and -U flags are exclusive\n"
@@ -2702,6 +2710,10 @@ msgstr ""
 #, c-format
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr ""
+
+#, fuzzy
+#~ msgid "%s: password expiry information changed.\n"
+#~ msgstr "Fjalëkalimi yt ka skaduar."
 
 #, fuzzy
 #~ msgid "Password set to expire."

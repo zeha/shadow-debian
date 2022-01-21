@@ -1,10 +1,12 @@
+/* SPDX-License-Identifier: BSD-3-Clause */
+
 #include <stdio.h>
 #include "subid.h"
 #include "stdlib.h"
 #include "prototypes.h"
+#include "shadowlog.h"
 
 const char *Prog;
-FILE *shadow_logfd = NULL;
 
 void usage(void)
 {
@@ -20,16 +22,17 @@ int main(int argc, char *argv[])
 	uid_t *uids;
 
 	Prog = Basename (argv[0]);
-	shadow_logfd = stderr;
+	log_set_progname(Prog);
+	log_set_logfd(stderr);
 	if (argc < 2) {
 		usage();
 	}
 	if (argc == 3 && strcmp(argv[1], "-g") == 0)
-		n = get_subgid_owners(atoi(argv[2]), &uids);
+		n = subid_get_gid_owners(atoi(argv[2]), &uids);
 	else if (argc == 2 && strcmp(argv[1], "-h") == 0)
 		usage();
 	else
-		n = get_subuid_owners(atoi(argv[1]), &uids);
+		n = subid_get_uid_owners(atoi(argv[1]), &uids);
 	if (n < 0) {
 		fprintf(stderr, "No owners found\n");
 		exit(1);

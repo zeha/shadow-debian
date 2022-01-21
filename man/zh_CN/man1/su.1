@@ -2,12 +2,12 @@
 .\"     Title: su
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets v1.79.1 <http://docbook.sf.net/>
-.\"      Date: 2021-07-22
+.\"      Date: 2022-01-02
 .\"    Manual: 用户命令
-.\"    Source: shadow-utils 4.9
+.\"    Source: shadow-utils 4.11.1
 .\"  Language: Chinese Simplified
 .\"
-.TH "SU" "1" "2021-07-22" "shadow\-utils 4\&.9" "用户命令"
+.TH "SU" "1" "2022-01-02" "shadow\-utils 4\&.11\&.1" "用户命令"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -312,7 +312,9 @@ If the string contains
 .PP
 \fBMAIL_DIR\fR (string)
 .RS 4
-邮箱目录。修改或删除用户账户时需要处理邮箱，如果没有指定，将使用编译时指定的默认值。
+The mail spool directory\&. This is needed to manipulate the mailbox when its corresponding user account is modified or deleted\&. If not specified, a compile\-time default is used\&. The parameter CREATE_MAIL_SPOOL in
+/etc/default/useradd
+determines whether the mail spool should be created\&.
 .RE
 .PP
 \fBMAIL_FILE\fR (string)

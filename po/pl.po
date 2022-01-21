@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2021-07-04 12:20+0200\n"
+"POT-Creation-Date: 2022-01-02 21:10-0600\n"
 "PO-Revision-Date: 2007-11-25 20:53+0100\n"
 "Last-Translator: Tomasz Kłoczko <kloczek@pld.org.pl>\n"
 "Language-Team: Polish <translation-team-pl@lists.sourceforge.net>\n"
@@ -1389,9 +1389,6 @@ msgstr "%s: nie można zaktualizować pliku %s\n"
 msgid "Usage: id [-a]\n"
 msgstr "Użycie: id [-a]\n"
 
-msgid "Usage: id\n"
-msgstr "Użycie: id\n"
-
 msgid " groups="
 msgstr " grupy="
 
@@ -1552,10 +1549,6 @@ msgstr "Ostrzeżenie: logowanie ponownie odblokowanie po czasowej blokadzie."
 
 #, c-format
 msgid "Last login: %s on %s"
-msgstr "Ostatnie logowanie: %s na %s"
-
-#, c-format
-msgid "Last login: %.19s on %s"
 msgstr "Ostatnie logowanie: %s na %s"
 
 #, c-format
@@ -1824,6 +1817,11 @@ msgstr "Hasło dla %s nie może być zmienione.\n"
 msgid "The password for %s cannot be changed yet.\n"
 msgstr "Hasło dla %s nie może być zmienione.\n"
 
+#, fuzzy, c-format
+#| msgid "%s: shadow passwords required for -e\n"
+msgid "%s: malformed password data obtained for user %s\n"
+msgstr "%s: ukryte hasła wymagane dla -e\n"
+
 #, c-format
 msgid ""
 "%s: unlocking the password would result in a passwordless account.\n"
@@ -1854,10 +1852,6 @@ msgstr "Hasło dla %s pozostaje niezmienione.\n"
 #, fuzzy, c-format
 msgid "%s: password changed.\n"
 msgstr "Hasło zmienione."
-
-#, fuzzy, c-format
-msgid "%s: password expiry information changed.\n"
-msgstr "Ostrzeżenie o utracie ważności hasła"
 
 #, fuzzy, c-format
 msgid ""
@@ -1966,16 +1960,16 @@ msgstr "Uwierzytelnianie na podstawie hasła pominięte.\n"
 msgid "Please enter your OWN password as authentication.\n"
 msgstr "Proszę wpisz swoje WŁASNE hasło jako hasło uwierzytelniające.\n"
 
+#, c-format
+msgid "%s: signal masking malfunction\n"
+msgstr ""
+
 #, fuzzy, c-format
 msgid "%s: Cannot fork user shell\n"
 msgstr "%s: nie można zablokować pliku %s\n"
 
 #, c-format
 msgid "%s: signal malfunction\n"
-msgstr ""
-
-#, c-format
-msgid "%s: signal masking malfunction\n"
 msgstr ""
 
 msgid "Session terminated, terminating shell..."
@@ -2118,6 +2112,11 @@ msgstr ""
 #, fuzzy, c-format
 #| msgid "%s: cannot create new defaults file\n"
 msgid "%s: cannot create new defaults file: %s\n"
+msgstr "%s: nie można utworzyć nowego pliku z ustawieniami domyślnymi\n"
+
+#, fuzzy, c-format
+#| msgid "%s: cannot create new defaults file\n"
+msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s: nie można utworzyć nowego pliku z ustawieniami domyślnymi\n"
 
 #, c-format
@@ -2429,6 +2428,10 @@ msgstr "%s: nie można utworzyć %s\n"
 msgid "%s: can't create subordinate group IDs\n"
 msgstr "%s: nie można utworzyć %s\n"
 
+#, c-format
+msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
+msgstr ""
+
 #, fuzzy, c-format
 #| msgid ""
 #| "%s: warning: the home directory already exists.\n"
@@ -2439,10 +2442,6 @@ msgid ""
 msgstr ""
 "%s: uwaga: katalog domowy już istnieje.\n"
 "Pliki z katalogu skel nie są kopiowane.\n"
-
-#, c-format
-msgid "%s: warning: the user name %s to %s SELinux user mapping failed.\n"
-msgstr ""
 
 msgid ""
 "  -f, --force                   force some actions that would fail "
@@ -2560,6 +2559,13 @@ msgid ""
 "                                the user from other groups\n"
 msgstr ""
 
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr ""
+
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr ""
 
@@ -2627,6 +2633,10 @@ msgstr "%s: nieprawidłowa data '%s'\n"
 #, fuzzy, c-format
 msgid "%s: no options\n"
 msgstr "%s: nie można otworzyć pliku %s\n"
+
+#, c-format
+msgid "%s: %s and %s are mutually exclusive flags\n"
+msgstr ""
 
 #, c-format
 msgid "%s: the -L, -p, and -U flags are exclusive\n"
@@ -2798,6 +2808,16 @@ msgstr "%s: nie można odzyskać %s: %s (twoje zmiany są w %s)\n"
 #, fuzzy, c-format
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: nieprawidłowy katalog bazowy '%s'\n"
+
+#~ msgid "Usage: id\n"
+#~ msgstr "Użycie: id\n"
+
+#~ msgid "Last login: %.19s on %s"
+#~ msgstr "Ostatnie logowanie: %s na %s"
+
+#, fuzzy
+#~ msgid "%s: password expiry information changed.\n"
+#~ msgstr "Ostrzeżenie o utracie ważności hasła"
 
 #~ msgid "Username         Port     From             Latest"
 #~ msgstr "Użytkownik       Port     Z                Ostatnio"
