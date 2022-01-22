@@ -315,6 +315,11 @@ ENCRYPT_METHOD SHA512
 #
 NONEXISTENT	/nonexistent
 
+#
+# Allow newuidmap and newgidmap when running under an alternative
+# primary group.
+#
+#GRANT_AUX_GROUP_SUBIDS yes
 
 ################# OBSOLETED BY PAM ##############
 #						#
