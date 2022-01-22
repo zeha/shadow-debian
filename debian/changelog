@@ -1,4 +1,4 @@
-shadow (1:4.11.1+dfsg1-1) UNRELEASED; urgency=medium
+shadow (1:4.11.1+dfsg1-0exp1) experimental; urgency=medium
 
   * login: Don't list su command as shipped (Closes: #960637)
   * Install nologin /usr/sbin without patching makefiles
@@ -14,8 +14,16 @@ shadow (1:4.11.1+dfsg1-1) UNRELEASED; urgency=medium
   * debian/rules: Stop using --disable-shared to build shared libraries
   * Ship the libsubid4 and libsubid-dev packages and ship getsubids in uidmap
   * debian/rules: Drop obsolete variable setting
+  * debian/login.lintian-overrides: Drop unused override
+  * debian/control: Make the Vcs-Browser URL canonical
+  * debian/login.defs: List new GRANT_AUX_GROUP_SUBIDS option in shipped login.defs
+  * debian/NEWS: Mention new login behaviour regarding empty password field.
+    Also set PREVENT_NO_AUTH in shipped login.defs accordingly.
+  * debian/tests: Cherry-pick part of autopkgtest from Ubuntu.
+    Thanks to Michael Vogt for the more extensive suite in Ubuntu
+  * debian/login.defs: Set default subuid and subgid ranges
 
- -- Balint Reczey <balint@balintreczey.hu>  Sat, 22 Jan 2022 00:33:18 +0100
+ -- Balint Reczey <balint@balintreczey.hu>  Sat, 22 Jan 2022 21:03:44 +0100
 
 shadow (1:4.8.1-2) unstable; urgency=medium
 
