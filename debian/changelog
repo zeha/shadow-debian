@@ -1,8 +1,8 @@
-shadow (1:4.11.1+dfsg1-1) UNRELEASED; urgency=medium
+shadow (1:4.11.1+dfsg1-1) unstable; urgency=medium
 
   * debian/NEWS: Fix version and release of latest entry
 
- -- Balint Reczey <balint@balintreczey.hu>  Wed, 26 Jan 2022 17:59:59 +0100
+ -- Balint Reczey <balint@balintreczey.hu>  Mon, 31 Jan 2022 10:33:28 +0100
 
 shadow (1:4.11.1+dfsg1-0exp1) experimental; urgency=medium
 
