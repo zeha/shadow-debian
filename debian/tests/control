@@ -1,2 +1,2 @@
 Tests: smoke
-Restrictions: needs-root
+Restrictions: needs-root superficial
