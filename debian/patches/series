@@ -2,6 +2,7 @@
 #900_testsuite_groupmems
 #901_testsuite_gcov
 
+502_debian_useradd_defaults
 503_shadowconfig.8
 008_login_log_failure_in_FTMP
 429_login_FAILLOG_ENAB
