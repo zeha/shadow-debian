@@ -1,5 +1,6 @@
-shadow (1:4.11.1+dfsg1-2) UNRELEASED; urgency=medium
+shadow (1:4.11.1+dfsg1-2) unstable; urgency=medium
 
+  [ Balint Reczey ]
   * debian/README.source: Recommend submitting translations upstream
   * debian/tests/control: Mark smoke test as superficial
   * useradd: Restore defaults used up to 4.8.1 version.
@@ -11,7 +12,18 @@ shadow (1:4.11.1+dfsg1-2) UNRELEASED; urgency=medium
     - include HMAC_CRYPTO_ALGO key
     - Fix typo
 
- -- Balint Reczey <balint@balintreczey.hu>  Thu, 03 Mar 2022 18:15:38 +0100
+  [ Jenkins ]
+  * Trim trailing whitespace.
+    Changes-By: lintian-brush
+    Fixes: lintian: trailing-whitespace
+  * Use canonical URL in Vcs-Git.
+    Changes-By: lintian-brush
+    Fixes: lintian: vcs-field-not-canonical
+  * Fix day-of-week for changelog entry 1:4.1.4.2+svn3283-3.
+    Changes-By: lintian-brush
+    Fixes: lintian: debian-changelog-has-wrong-day-of-week
+
+ -- Balint Reczey <balint@balintreczey.hu>  Thu, 03 Mar 2022 20:41:41 +0100
 
 shadow (1:4.11.1+dfsg1-1) unstable; urgency=medium
 
