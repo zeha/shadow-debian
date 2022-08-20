@@ -54,7 +54,7 @@ Details:
  }
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
-@@ -651,12 +651,20 @@
+@@ -692,12 +692,20 @@
      </para>
  
      <para>
@@ -78,9 +78,9 @@ Details:
    </refsect1>
 --- a/man/groupadd.8.xml
 +++ b/man/groupadd.8.xml
-@@ -265,12 +265,18 @@
-    <refsect1 id='caveats'>
-      <title>CAVEATS</title>
+@@ -64,12 +64,18 @@
+       files as needed.
+     </para>
       <para>
 -       Groupnames must start with a lower case letter or an underscore,
 +       It is usually recommended to only use groupnames that begin with a lower case letter or an underscore,
@@ -97,4 +97,4 @@ Details:
 +     <para>
         Groupnames may only be up to &GROUP_NAME_MAX_LENGTH; characters long.
       </para>
-      <para>
+   </refsect1>
