@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2022-01-02 21:10-0600\n"
+"POT-Creation-Date: 2022-08-18 16:55-0500\n"
 "PO-Revision-Date: 2012-01-14 12:41+0000\n"
 "Last-Translator: Miguel Figueiredo <elmig@debianpt.org>\n"
 "Language-Team: Portuguese <traduz@debianpt.org>\n"
@@ -553,8 +553,9 @@ msgstr "%s: opção '%s' necessita de um argumento\n"
 msgid "%s: failed to drop privileges (%s)\n"
 msgstr "%s: falhou baixar privilégios (%s)\n"
 
-#, c-format
-msgid "%s: invalid chroot path '%s'\n"
+#, fuzzy, c-format
+#| msgid "%s: invalid chroot path '%s'\n"
+msgid "%s: invalid chroot path '%s', only absolute paths are supported.\n"
 msgstr "%s: caminho de chroot inválido: '%s'\n"
 
 #, c-format
@@ -1814,7 +1815,7 @@ msgstr ""
 
 #, fuzzy
 #| msgid "  -q, --quiet                   quiet mode\n"
-msgid "  -b, --badnames                allow bad names\n"
+msgid "  -b, --badname                 allow bad names\n"
 msgstr "  -q, --quiet                   modo silencioso\n"
 
 msgid "  -r, --system                  create system accounts\n"
@@ -1828,8 +1829,9 @@ msgstr "%s: o grupo '%s' é um grupo shadow, mas não existe em /etc/group\n"
 msgid "%s: invalid user ID '%s'\n"
 msgstr "%s: ID '%s' de utilizador inválido\n"
 
-#, c-format
-msgid "%s: invalid user name '%s'\n"
+#, fuzzy, c-format
+#| msgid "%s: invalid user name '%s'\n"
+msgid "%s: invalid user name '%s': use --badname to ignore\n"
 msgstr "%s: o nome de utilizador '%s' é inválido\n"
 
 #, c-format
@@ -2084,9 +2086,10 @@ msgstr "entrada no ficheiro de palavras-passe inválida"
 msgid "duplicate password entry"
 msgstr "entrada de palavra-passe duplicada"
 
-#, c-format
-msgid "invalid user name '%s'\n"
-msgstr "o nome de utilizador '%s' é inválido\n"
+#, fuzzy, c-format
+#| msgid "%s: invalid user name '%s'\n"
+msgid "invalid user name '%s': use --badname to ignore\n"
+msgstr "%s: o nome de utilizador '%s' é inválido\n"
 
 #, c-format
 msgid "invalid user ID '%lu'\n"
@@ -2379,7 +2382,7 @@ msgstr ""
 
 #, fuzzy
 #| msgid "  -s, --shadow                  edit shadow or gshadow database\n"
-msgid "      --badnames                do not check for bad names\n"
+msgid "      --badname                 do not check for bad names\n"
 msgstr ""
 "  -s, --shadow                  editar a base de dados shadow ou gshadow\n"
 
@@ -2417,6 +2420,11 @@ msgid ""
 msgstr ""
 "  -f, --inactiva INACTIVA       período de inactividade da palavra-passe "
 "para a nova conta\n"
+
+msgid ""
+"  -F, --add-subids-for-system   add entries to sub[ud]id even when adding a "
+"system user\n"
+msgstr ""
 
 msgid ""
 "  -g, --gid GROUP               name or ID of the primary group of the new\n"
@@ -2530,11 +2538,6 @@ msgid "%s: -Z requires SELinux enabled kernel\n"
 msgstr "%s: -Z necessita de um kernel com SELinux activo\n"
 
 #, fuzzy, c-format
-#| msgid "%s: invalid user name '%s'\n"
-msgid "%s: invalid user name '%s': use --badname to ignore\n"
-msgstr "%s: o nome de utilizador '%s' é inválido\n"
-
-#, fuzzy, c-format
 #| msgid "%s: failed to reset the faillog entry of UID %lu: %s\n"
 msgid "%s: failed to open the faillog file for UID %lu: %s\n"
 msgstr "%s: falhou apagar o registo faillog para o UID %lu: %s\n"
@@ -2636,9 +2639,7 @@ msgid "Setting mailbox file permissions"
 msgstr "A definir as permissões do ficheiro mailbox"
 
 #, c-format
-msgid ""
-"%s warning: %s's uid %d outside of the SYS_UID_MIN %d and SYS_UID_MAX %d "
-"range.\n"
+msgid "%s warning: %s's uid %d is greater than SYS_UID_MAX %d\n"
 msgstr ""
 
 #, c-format
@@ -2800,6 +2801,15 @@ msgstr ""
 "%s: aviso: falhou a remoção do mapeamento do nome de utilizador %s para "
 "utilizador SELinux.\n"
 
+msgid ""
+"  -a, --append                  append the user to the supplemental GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr ""
+"  -a, --append                  juntar o utilizador aos GRUPOS\n"
+"                                suplementares mencionados pela opção -G\n"
+"                                sem o/a remover dos outros grupos\n"
+
 msgid "  -c, --comment COMMENT         new value of the GECOS field\n"
 msgstr "  -c, --comment COMENTÁRIO      novo valor do campo GECOS\n"
 
@@ -2831,32 +2841,6 @@ msgstr ""
 msgid "  -G, --groups GROUPS           new list of supplementary GROUPS\n"
 msgstr "  -G, --groups GRUPOS           nova lista de grupos adicionais\n"
 
-msgid ""
-"  -a, --append                  append the user to the supplemental GROUPS\n"
-"                                mentioned by the -G option without removing\n"
-"                                the user from other groups\n"
-msgstr ""
-"  -a, --append                  juntar o utilizador aos GRUPOS\n"
-"                                suplementares mencionados pela opção -G\n"
-"                                sem o/a remover dos outros grupos\n"
-
-#, fuzzy
-#| msgid ""
-#| "  -a, --append                  append the user to the supplemental "
-#| "GROUPS\n"
-#| "                                mentioned by the -G option without "
-#| "removing\n"
-#| "                                the user from other groups\n"
-msgid ""
-"  -r, --remove                  remove the user from only the supplemental "
-"GROUPS\n"
-"                                mentioned by the -G option without removing\n"
-"                                the user from other groups\n"
-msgstr ""
-"  -a, --append                  juntar o utilizador aos GRUPOS\n"
-"                                suplementares mencionados pela opção -G\n"
-"                                sem o/a remover dos outros grupos\n"
-
 msgid "  -l, --login NEW_LOGIN         new value of the login name\n"
 msgstr "  -l, --login NEW_LOGIN         novo valor para o nome de login\n"
 
@@ -2881,6 +2865,23 @@ msgid ""
 msgstr ""
 "  -p, --password PALAVRA-PASSE  utilizar PALAVRA-PASSE encriptada para a\n"
 "                                nova palavra-passe\n"
+
+#, fuzzy
+#| msgid ""
+#| "  -a, --append                  append the user to the supplemental "
+#| "GROUPS\n"
+#| "                                mentioned by the -G option without "
+#| "removing\n"
+#| "                                the user from other groups\n"
+msgid ""
+"  -r, --remove                  remove the user from only the supplemental "
+"GROUPS\n"
+"                                mentioned by the -G option without removing\n"
+"                                the user from other groups\n"
+msgstr ""
+"  -a, --append                  juntar o utilizador aos GRUPOS\n"
+"                                suplementares mencionados pela opção -G\n"
+"                                sem o/a remover dos outros grupos\n"
 
 msgid "  -u, --uid UID                 new UID for the user account\n"
 msgstr "  -u, --uid UID                 novo UID para a conta do utilizador\n"
@@ -3116,11 +3117,21 @@ msgstr "%s: falhou encontrar o directório tcb para %s\n"
 #~ msgid "Usage: id\n"
 #~ msgstr "Utilização: id\n"
 
+#, c-format
 #~ msgid "Last login: %.19s on %s"
 #~ msgstr "Última entrada no sistema: %.19s em %s"
 
+#, c-format
+#~ msgid "%s: invalid user name '%s'\n"
+#~ msgstr "%s: o nome de utilizador '%s' é inválido\n"
+
+#, c-format
 #~ msgid "%s: password expiry information changed.\n"
 #~ msgstr "%s: informação de caducidade da palavra-passe alterada.\n"
+
+#, c-format
+#~ msgid "invalid user name '%s'\n"
+#~ msgstr "o nome de utilizador '%s' é inválido\n"
 
 #~ msgid "Username         Port     From             Latest"
 #~ msgstr "Utilizador       Porto    De               Último"
@@ -3705,8 +3716,8 @@ msgstr "%s: falhou encontrar o directório tcb para %s\n"
 #~ "                                utilizador\n"
 #~ "  -D, --defaults                mostrar ou gravar a configuração\n"
 #~ "                                pré-definida alterada do useradd\n"
-#~ "  -e, --expiredate EXPIRE_DATE  define para EXPIRE_DATE a data de \t\t\t"
-#~ "\t caducidade da conta\n"
+#~ "  -e, --expiredate EXPIRE_DATE  define para EXPIRE_DATE a data de "
+#~ "\t\t\t\t caducidade da conta\n"
 #~ "  -f, --inactive INACTIVA       definir para INACTIVA o número de dias "
 #~ "após\n"
 #~ "                                os quais uma palavra-passe caducada "
