@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: 1:4.0.18.2-1\n"
-"POT-Creation-Date: 2022-08-18 16:55-0500\n"
+"POT-Creation-Date: 2022-08-22 07:49-0500\n"
 "PO-Revision-Date: 2013-08-23 01:39+0200\n"
 "Last-Translator: Yuri Kozlov <yuray@komyakino.ru>\n"
 "Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
@@ -271,7 +271,7 @@ msgstr "shadow-utils"
 #: shadow.3.xml.out:37 shadow.5.xml.out:37 sg.1.xml.out:38 su.1.xml.out:54
 #: suauth.5.xml.out:37 useradd.8.xml.out:56 userdel.8.xml.out:43
 #: usermod.8.xml.out:44 vipw.8.xml.out:39
-msgid "4.12.2"
+msgid "4.12.3"
 msgstr ""
 
 # type: Content of: <refentry><refnamediv><refpurpose>
@@ -11407,7 +11407,7 @@ msgid ""
 "will be created for the user, with the same name as her loginname. If the "
 "variable is set to <_:replaceable-6/> (or <_:option-7/> is specified on the "
 "command line), useradd will set the primary group of the new user to the "
-"value specified by the <_:option-8/> variable in <_:filename-9/>, or 100 by "
+"value specified by the <_:option-8/> variable in <_:filename-9/>, or 1000 by "
 "default."
 msgstr ""
 "Если не указан, то поведение <command>useradd</command> зависит от "
