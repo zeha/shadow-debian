@@ -1,7 +1,13 @@
 shadow (1:4.12.3+dfsg1-1) UNRELEASED; urgency=medium
 
+  [ Balint Reczey ]
   * New upstream release
   * Refresh patches
+
+  [ Johannes Schauer Marin Rodrigues ]
+  * useradd: cherry-pick patch from upstream to avoid creating several GB worth
+    of sparse lastlog and faillog files for users with high uid values
+    (Closes: #1019245)
 
  -- Balint Reczey <balint@balintreczey.hu>  Sat, 20 Aug 2022 18:18:43 +0200
 

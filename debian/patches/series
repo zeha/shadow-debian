@@ -14,3 +14,5 @@
 463_login_delay_obeys_to_PAM
 505_useradd_recommend_adduser
 501_commonio_group_shadow
+
+301_lastlog_faillog_do_not_reset_non-existent_data
