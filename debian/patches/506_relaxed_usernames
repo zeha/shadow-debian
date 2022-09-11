@@ -54,7 +54,7 @@ Details:
  }
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
-@@ -692,12 +692,20 @@
+@@ -698,12 +698,20 @@
      </para>
  
      <para>

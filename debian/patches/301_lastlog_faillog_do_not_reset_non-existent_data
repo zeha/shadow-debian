@@ -13,7 +13,7 @@ high UIDs) in a lot of zeros ending up in containers and tarballs.
 
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -1997,8 +1997,9 @@ static void faillog_reset (uid_t uid)
+@@ -1996,8 +1996,9 @@ static void faillog_reset (uid_t uid)
  	struct faillog fl;
  	int fd;
  	off_t offset_uid = (off_t) (sizeof fl) * uid;
@@ -24,7 +24,7 @@ high UIDs) in a lot of zeros ending up in containers and tarballs.
  		return;
  	}
  
-@@ -2034,8 +2035,9 @@ static void lastlog_reset (uid_t uid)
+@@ -2033,8 +2034,9 @@ static void lastlog_reset (uid_t uid)
  	int fd;
  	off_t offset_uid = (off_t) (sizeof ll) * uid;
  	uid_t max_uid;
