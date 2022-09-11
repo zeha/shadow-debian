@@ -5,11 +5,17 @@ shadow (1:4.12.3+dfsg1-1) UNRELEASED; urgency=medium
   * Refresh patches
 
   [ Johannes Schauer Marin Rodrigues ]
+  * debian/shadowconfig: Support DPKG_ROOT without using chroot()
+    (Closes:  #1007758)
   * useradd: cherry-pick patch from upstream to avoid creating several GB worth
     of sparse lastlog and faillog files for users with high uid values
     (Closes: #1019245)
 
- -- Balint Reczey <balint@balintreczey.hu>  Sat, 20 Aug 2022 18:18:43 +0200
+  [ Debian Janitor ]
+  * Update renamed lintian tag names in lintian overrides.
+  * Update standards version to 4.6.1, no changes needed.
+
+ -- Balint Reczey <balint@balintreczey.hu>  Sun, 11 Sep 2022 21:57:37 +0200
 
 shadow (1:4.11.1+dfsg1-2) unstable; urgency=medium
 
