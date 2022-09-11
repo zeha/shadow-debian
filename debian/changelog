@@ -3,6 +3,7 @@ shadow (1:4.12.3+dfsg1-1) UNRELEASED; urgency=medium
   [ Balint Reczey ]
   * New upstream release
   * Refresh patches
+  * debian/patches: Reorder patches in series to make it look sane
 
   [ Johannes Schauer Marin Rodrigues ]
   * debian/shadowconfig: Support DPKG_ROOT without using chroot()
@@ -15,7 +16,7 @@ shadow (1:4.12.3+dfsg1-1) UNRELEASED; urgency=medium
   * Update renamed lintian tag names in lintian overrides.
   * Update standards version to 4.6.1, no changes needed.
 
- -- Balint Reczey <balint@balintreczey.hu>  Sun, 11 Sep 2022 21:57:37 +0200
+ -- Balint Reczey <balint@balintreczey.hu>  Sun, 11 Sep 2022 23:18:07 +0200
 
 shadow (1:4.11.1+dfsg1-2) unstable; urgency=medium
 
