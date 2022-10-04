@@ -1,2 +1,2 @@
-uidmap: elevated-privileges usr/bin/newgidmap 4755 root/root
-uidmap: elevated-privileges usr/bin/newuidmap 4755 root/root
+uidmap: elevated-privileges 4755 root/root [usr/bin/newgidmap]
+uidmap: elevated-privileges 4755 root/root [usr/bin/newuidmap]
