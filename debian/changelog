@@ -1,3 +1,10 @@
+shadow (1:4.12.3+dfsg1-2) UNRELEASED; urgency=medium
+
+  * Cherry-pick upstream patch to fix regression in expiration date handling
+    (Closes: #1021697)
+
+ -- Balint Reczey <balint@balintreczey.hu>  Sat, 22 Oct 2022 20:23:10 +0200
+
 shadow (1:4.12.3+dfsg1-1) unstable; urgency=medium
 
   [ Balint Reczey ]
