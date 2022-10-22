@@ -2,6 +2,7 @@
 #900_testsuite_groupmems
 #901_testsuite_gcov
 
+0001-chage-Fix-regression-in-print_date.patch
 008_login_log_failure_in_FTMP
 301_lastlog_faillog_do_not_reset_non-existent_data
 401_cppw_src.dpatch
