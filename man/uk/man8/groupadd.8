@@ -2,12 +2,12 @@
 .\"     Title: groupadd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 22/08/2022
+.\"      Date: 08/11/2022
 .\"    Manual: Команди керування системою
-.\"    Source: shadow-utils 4.12.3
+.\"    Source: shadow-utils 4.13
 .\"  Language: Ukrainian
 .\"
-.TH "groupadd" "8" "22/08/2022" "shadow\-utils 4\&.12\&.3" "Команди керування системою"
+.TH "groupadd" "8" "08/11/2022" "shadow\-utils 4\&.13" "Команди керування системою"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -38,7 +38,7 @@ groupadd \- створення нової групи
 \fBgroupadd\fR
 створює обліковий запис групи з використанням значень, які вказано у командному рядку, і типових для системи значень\&. Запис нової групи буде додано до файлів системи, якщо у цьому буде потреба\&.
 .PP
-Назви груп мають починатися із малої літери або символу підкреслення\&. Далі, можна використовувати малі літери латинки, цифри, символи підкреслення та дефіси\&. Назви можуть завершуватися символом долара\&. У термінах формальних виразів: [a\-z_][a\-z0\-9_\-]*[$]?
+Groupnames may contain only lower and upper case letters, digits, underscores, or dashes\&. They can end with a dollar sign\&. Dashes are not allowed at the beginning of the groupname\&. Fully numeric groupnames and groupnames \&. or \&.\&. are also disallowed\&.
 .PP
 Довжина назв груп не може перевищувати 32 символи\&.
 .SH "ПАРАМЕТРИ"
