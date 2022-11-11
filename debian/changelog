@@ -1,11 +1,18 @@
-shadow (1:4.13+dfsg1-1) UNRELEASED; urgency=medium
+shadow (1:4.13+dfsg1-1) unstable; urgency=medium
 
+  [ Balint Reczey ]
   * debian/watch: Make watch file work with new GitHub UI
   * debian/control: Mark libsubid-dev as Multi-Arch: same
   * New upstream version 4.13
+    - fix typo in useradd(8) (Closes: #1021380)
   * Refresh patches
 
- -- Balint Reczey <balint@balintreczey.hu>  Thu, 10 Nov 2022 16:38:17 +0100
+  [ Debian Janitor ]
+  * Remove constraints unnecessary since buster (oldstable)
+    * login: Drop versioned constraint on util-linux in Breaks.
+    Changes-By: deb-scrub-obsolete
+
+ -- Balint Reczey <balint@balintreczey.hu>  Fri, 11 Nov 2022 09:28:15 +0100
 
 shadow (1:4.12.3+dfsg1-3) unstable; urgency=medium
 
