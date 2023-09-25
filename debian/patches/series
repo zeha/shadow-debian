@@ -1,4 +1,5 @@
 0001-gpasswd-1-Fix-password-leak.patch
+0002-Added-control-character-check.patch
 
 # These patches are only for the testsuite:
 #900_testsuite_groupmems
