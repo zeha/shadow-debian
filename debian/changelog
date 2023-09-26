@@ -1,4 +1,4 @@
-shadow (1:4.13+dfsg1-2) UNRELEASED; urgency=medium
+shadow (1:4.13+dfsg1-2) unstable; urgency=medium
 
   [ Balint Reczey ]
   * debian/gitlab-ci.yml: Use sudo to fix reprotest test
@@ -18,7 +18,7 @@ shadow (1:4.13+dfsg1-2) UNRELEASED; urgency=medium
     called with `--disable-man`. (Closes: #1051827)
 
 
- -- Balint Reczey <balint@balintreczey.hu>  Mon, 25 Sep 2023 18:17:12 +0200
+ -- Balint Reczey <balint@balintreczey.hu>  Tue, 26 Sep 2023 22:01:52 +0200
 
 shadow (1:4.13+dfsg1-1) unstable; urgency=medium
 
