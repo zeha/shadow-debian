@@ -7,3 +7,4 @@ debian/Document-the-shadowconfig-utility.patch
 debian/Recommend-using-adduser-and-deluser.patch
 debian/Relax-usernames-groupnames-checking.patch
 upstream/tests-Support-run_some-from-exported-tarball.patch
+debian/tests-disable-su.patch
