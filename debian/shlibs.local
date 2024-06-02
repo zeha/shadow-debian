@@ -1,0 +1,1 @@
+deb: libsubid 4 libsubid4 (= ${binary:Version})
