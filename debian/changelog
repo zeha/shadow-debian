@@ -1,10 +1,15 @@
-shadow (1:4.13+dfsg1-4.1) UNRELEASED; urgency=medium
+shadow (1:4.13+dfsg1-5) unstable; urgency=medium
 
-  * Non-maintainer upload.
+  * Add myself to Uploaders, per discussion with Serge Hallyn
+  * Apply wrap-and-sort -kas style
+  * Use debputy to avoid Rules-Requires-Root: binary-targets
+  * libsubid4: tighten package-internal dependencies
+
+  [ Serge Hallyn ]
   * Drop pam_lastlog.so from config. (Closes: #1068229)
   * Stop installing lastlog binary.
 
- -- Chris Hofstaedtler <zeha@debian.org>  Thu, 30 May 2024 02:23:58 +0200
+ -- Chris Hofstaedtler <zeha@debian.org>  Sun, 02 Jun 2024 20:01:51 +0200
 
 shadow (1:4.13+dfsg1-4) unstable; urgency=medium
 
