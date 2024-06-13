@@ -21,11 +21,17 @@ DEB_CONFIGURE_EXTRA_FLAGS := \
 	--without-attr \
 	--without-su \
 	--without-tcb \
-	 SHELL=/bin/sh
+
+
+ifneq ($(DEB_HOST_ARCH_OS),linux)
+DEB_CONFIGURE_EXTRA_FLAGS += --enable-logind
+endif
 
 ifneq ($(filter nodoc,$(DEB_BUILD_PROFILES)),)
 DEB_CONFIGURE_EXTRA_FLAGS += --disable-man
 endif
+
+DEB_CONFIGURE_EXTRA_FLAGS += SHELL=/bin/sh
 
 # Set the default editor for vipw/vigr
 CFLAGS += -DDEFAULT_EDITOR="\"sensible-editor\""
