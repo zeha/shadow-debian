@@ -10,5 +10,5 @@
 502_debian_useradd_defaults.patch
 503_shadowconfig.8
 505_useradd_recommend_adduser
-506_relaxed_usernames
+506_relaxed_usernames.patch
 542_useradd-O_option
