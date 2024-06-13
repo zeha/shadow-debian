@@ -7,7 +7,7 @@
 402_cppw_selinux.patch
 463_login_delay_obeys_to_PAM.patch
 501_commonio_group_shadow.patch
-502_debian_useradd_defaults
+502_debian_useradd_defaults.patch
 503_shadowconfig.8
 505_useradd_recommend_adduser
 506_relaxed_usernames
