@@ -23,6 +23,7 @@ Build-Depends:
  libltdl-dev,
  libxml2-utils <!nodoc>,
  quilt,
+ pkgconf,
  systemd-dev [linux-any],
  xsltproc <!nodoc>
 Standards-Version: 4.6.1
