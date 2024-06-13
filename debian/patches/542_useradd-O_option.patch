@@ -5,9 +5,11 @@ Note: useradd.8 needs to be regenerated.
 Status wrt upstream: not included as this is just specific 
                      backward compatibility for Debian
 
---- a/man/useradd.8.xml
-+++ b/man/useradd.8.xml
-@@ -326,6 +326,11 @@
+Index: shadow/man/useradd.8.xml
+===================================================================
+--- shadow.orig/man/useradd.8.xml
++++ shadow/man/useradd.8.xml
+@@ -333,6 +333,11 @@
  	    =<replaceable>100</replaceable>&nbsp;<option>-K</option>&nbsp;
  	    <replaceable>UID_MAX</replaceable>=<replaceable>499</replaceable>
  	  </para>
@@ -19,9 +21,11 @@ Status wrt upstream: not included as this is just specific
  	  <!--para>
  	    Note: <option>-K</option>&nbsp;<replaceable>UID_MIN</replaceable>=<replaceable>10</replaceable>,<replaceable>UID_MAX</replaceable>=<replaceable>499</replaceable>
  	    doesn't work yet.
---- a/src/useradd.c
-+++ b/src/useradd.c
-@@ -1227,7 +1227,7 @@
+Index: shadow/src/useradd.c
+===================================================================
+--- shadow.orig/src/useradd.c
++++ shadow/src/useradd.c
+@@ -1218,7 +1218,7 @@ static void process_flags (int argc, cha
  			{NULL, 0, NULL, '\0'}
  		};
  		while ((c = getopt_long (argc, argv,
@@ -30,7 +34,7 @@ Status wrt upstream: not included as this is just specific
  #ifdef WITH_SELINUX
  		                         "Z:"
  #endif				/* WITH_SELINUX */
-@@ -1367,6 +1367,7 @@
+@@ -1358,6 +1358,7 @@ static void process_flags (int argc, cha
  				kflg = true;
  				break;
  			case 'K':

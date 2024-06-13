@@ -11,4 +11,4 @@
 503_shadowconfig.8
 505_useradd_recommend_adduser
 506_relaxed_usernames.patch
-542_useradd-O_option
+542_useradd-O_option.patch
