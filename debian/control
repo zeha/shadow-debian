@@ -20,6 +20,7 @@ Build-Depends:
  libselinux1-dev [linux-any],
  libsemanage-dev [linux-any],
  libsystemd-dev [linux-any],
+ libltdl-dev,
  libxml2-utils <!nodoc>,
  quilt,
  systemd-dev [linux-any],
