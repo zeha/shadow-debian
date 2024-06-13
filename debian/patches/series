@@ -2,7 +2,7 @@
 #900_testsuite_groupmems
 #901_testsuite_gcov
 
-401_cppw_src.dpatch
+401_cppw_src.patch
 # 402 should be merged in 401, but should be reviewed by SE Linux experts first
 402_cppw_selinux
 429_login_FAILLOG_ENAB
