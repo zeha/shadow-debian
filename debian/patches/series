@@ -8,7 +8,7 @@
 463_login_delay_obeys_to_PAM.patch
 501_commonio_group_shadow.patch
 502_debian_useradd_defaults.patch
-503_shadowconfig.8
-505_useradd_recommend_adduser
+503_shadowconfig.8.patch
+505_useradd_recommend_adduser.patch
 506_relaxed_usernames.patch
 542_useradd-O_option.patch
