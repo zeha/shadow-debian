@@ -324,7 +324,7 @@
 	    command line), useradd will set the primary group of the new
 	    user to the value specified by the <option>GROUP</option>
 	    variable in <filename>/etc/default/useradd</filename>, or
-	    1000 by default.
+	    100 by default.
 	  </para>
 	</listitem>
       </varlistentry>
