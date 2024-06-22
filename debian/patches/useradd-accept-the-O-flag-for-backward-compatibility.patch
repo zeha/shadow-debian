@@ -1,14 +1,22 @@
-Goal: accepts the -O flag for backward compatibility. (was used by adduser?)
+From: Shadow package maintainers <pkg-shadow-devel@lists.alioth.debian.org>
+Date: Sat, 22 Jun 2024 17:39:41 +0200
+Subject: useradd: accept the -O flag for backward compatibility
 
 Note: useradd.8 needs to be regenerated.
 
-Status wrt upstream: not included as this is just specific 
+Status wrt upstream: not included as this is just specific
                      backward compatibility for Debian
 
-Index: shadow/man/useradd.8.xml
-===================================================================
---- shadow.orig/man/useradd.8.xml
-+++ shadow/man/useradd.8.xml
+Gbp-Topic: debian
+---
+ man/useradd.8.xml | 5 +++++
+ src/useradd.c     | 3 ++-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/man/useradd.8.xml b/man/useradd.8.xml
+index 4fc95d1..c513e56 100644
+--- a/man/useradd.8.xml
++++ b/man/useradd.8.xml
 @@ -333,6 +333,11 @@
  	    =<replaceable>100</replaceable>&nbsp;<option>-K</option>&nbsp;
  	    <replaceable>UID_MAX</replaceable>=<replaceable>499</replaceable>
@@ -21,11 +29,11 @@ Index: shadow/man/useradd.8.xml
  	  <!--para>
  	    Note: <option>-K</option>&nbsp;<replaceable>UID_MIN</replaceable>=<replaceable>10</replaceable>,<replaceable>UID_MAX</replaceable>=<replaceable>499</replaceable>
  	    doesn't work yet.
-Index: shadow/src/useradd.c
-===================================================================
---- shadow.orig/src/useradd.c
-+++ shadow/src/useradd.c
-@@ -1218,7 +1218,7 @@ static void process_flags (int argc, cha
+diff --git a/src/useradd.c b/src/useradd.c
+index ac43edd..1cf3349 100644
+--- a/src/useradd.c
++++ b/src/useradd.c
+@@ -1215,7 +1215,7 @@ static void process_flags (int argc, char **argv)
  			{NULL, 0, NULL, '\0'}
  		};
  		while ((c = getopt_long (argc, argv,
@@ -34,7 +42,7 @@ Index: shadow/src/useradd.c
  #ifdef WITH_SELINUX
  		                         "Z:"
  #endif				/* WITH_SELINUX */
-@@ -1358,6 +1358,7 @@ static void process_flags (int argc, cha
+@@ -1355,6 +1355,7 @@ static void process_flags (int argc, char **argv)
  				kflg = true;
  				break;
  			case 'K':

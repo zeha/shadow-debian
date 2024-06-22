@@ -143,7 +143,7 @@ Copyright: 1991-1993, Chip Rosenthal
            2007-2009, Nicolas François
 License: BSD-3-clause
 
-Files: debian/patches/401_cppw_src.patch
+Files: debian/patches/cppw-Add-tool.patch
 Copyright: 1997, Guy Maor <maor@ece.utexas.edu>
            1999, Stephen Frost <sfrost@snowman.net>
 License: GPL-2+

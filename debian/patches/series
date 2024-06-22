@@ -1,14 +1,9 @@
-# These patches are only for the testsuite:
-#900_testsuite_groupmems
-#901_testsuite_gcov
-
-401_cppw_src.patch
-# 402 should be merged in 401, but should be reviewed by SE Linux experts first
-402_cppw_selinux.patch
-463_login_delay_obeys_to_PAM.patch
-501_commonio_group_shadow.patch
-502_debian_useradd_defaults.patch
-503_shadowconfig.8.patch
-505_useradd_recommend_adduser.patch
-506_relaxed_usernames.patch
-542_useradd-O_option.patch
+cppw-Add-tool.patch
+ccpw-add-selinux-support.patch
+Let-pam_unix-handle-login-failure-delays.patch
+Set-group-and-mode-for-g-shadow-files.patch
+Keep-using-Debian-adduser-defaults.patch
+Document-the-shadowconfig-utility.patch
+Recommend-using-adduser-and-deluser.patch
+Relax-usernames-groupnames-checking.patch
+useradd-accept-the-O-flag-for-backward-compatibility.patch

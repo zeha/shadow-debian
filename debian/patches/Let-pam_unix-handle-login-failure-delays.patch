@@ -1,5 +1,6 @@
-Goal: Do not hardcode pam_fail_delay and let pam_unix do its
-      job to set a delay...or not
+From: Shadow package maintainers <pkg-shadow-devel@lists.alioth.debian.org>
+Date: Sat, 22 Jun 2024 17:39:41 +0200
+Subject: Let pam_unix handle login failure delays
 
 Fixes: #87648
 
@@ -7,11 +8,29 @@ Status wrt upstream: Forwarded but not applied yet
 
 Note: If removed, FAIL_DELAY must be re-added to /etc/login.defs
 
-Index: shadow/src/login.c
-===================================================================
---- shadow.orig/src/login.c
-+++ shadow/src/login.c
-@@ -489,7 +489,6 @@ int main (int argc, char **argv)
+Gbp-Topic: debian
+---
+ lib/getdef.c |  1 -
+ src/login.c  | 19 +++++--------------
+ 2 files changed, 5 insertions(+), 15 deletions(-)
+
+diff --git a/lib/getdef.c b/lib/getdef.c
+index 30f54ba..21307bb 100644
+--- a/lib/getdef.c
++++ b/lib/getdef.c
+@@ -84,7 +84,6 @@ static struct itemdef def_table[] = {
+ 	{"ENV_PATH", NULL},
+ 	{"ENV_SUPATH", NULL},
+ 	{"ERASECHAR", NULL},
+-	{"FAIL_DELAY", NULL},
+ 	{"FAKE_SHELL", NULL},
+ 	{"GID_MAX", NULL},
+ 	{"GID_MIN", NULL},
+diff --git a/src/login.c b/src/login.c
+index 9fed7b3..a5512d1 100644
+--- a/src/login.c
++++ b/src/login.c
+@@ -490,7 +490,6 @@ int main (int argc, char **argv)
  	const char     *tmptty;
  	const char     *cp;
  	const char     *tmp;
@@ -19,7 +38,7 @@ Index: shadow/src/login.c
  	unsigned int   retries;
  	unsigned int   timeout;
  	struct passwd  *pwd = NULL;
-@@ -499,6 +498,7 @@ int main (int argc, char **argv)
+@@ -500,6 +499,7 @@ int main (int argc, char **argv)
  	char           *pam_user = NULL;
  	pid_t          child;
  #else
@@ -27,7 +46,7 @@ Index: shadow/src/login.c
  	bool is_console;
  	struct spwd *spwd = NULL;
  # if defined(ENABLE_LASTLOG)
-@@ -667,7 +667,6 @@ int main (int argc, char **argv)
+@@ -669,7 +669,6 @@ int main (int argc, char **argv)
  	}
  
  	environ = newenvp;	/* make new environment active */
@@ -35,7 +54,7 @@ Index: shadow/src/login.c
  	retries = getdef_unum ("LOGIN_RETRIES", RETRIES);
  
  #ifdef USE_PAM
-@@ -683,8 +682,7 @@ int main (int argc, char **argv)
+@@ -685,8 +684,7 @@ int main (int argc, char **argv)
  
  	/*
  	 * hostname & tty are either set to NULL or their correct values,
@@ -45,7 +64,7 @@ Index: shadow/src/login.c
  	 *
  	 * PAM_RHOST and PAM_TTY are used for authentication, only use
  	 * information coming from login or from the caller (e.g. no utmp)
-@@ -693,10 +691,6 @@ int main (int argc, char **argv)
+@@ -695,10 +693,6 @@ int main (int argc, char **argv)
  	PAM_FAIL_CHECK;
  	retcode = pam_set_item (pamh, PAM_TTY, tty);
  	PAM_FAIL_CHECK;
@@ -56,7 +75,7 @@ Index: shadow/src/login.c
  	/* if fflg, then the user has already been authenticated */
  	if (!fflg) {
  		char          hostn[256];
-@@ -734,12 +728,6 @@ int main (int argc, char **argv)
+@@ -736,12 +730,6 @@ int main (int argc, char **argv)
  			bool failed = false;
  
  			failcount++;
@@ -69,7 +88,7 @@ Index: shadow/src/login.c
  
  			retcode = pam_authenticate (pamh, 0);
  
-@@ -1029,14 +1017,17 @@ int main (int argc, char **argv)
+@@ -1032,14 +1020,17 @@ int main (int argc, char **argv)
  		free (username);
  		username = NULL;
  
@@ -87,15 +106,3 @@ Index: shadow/src/login.c
  
  		(void) puts (_("Login incorrect"));
  
-Index: shadow/lib/getdef.c
-===================================================================
---- shadow.orig/lib/getdef.c
-+++ shadow/lib/getdef.c
-@@ -83,7 +83,6 @@ static struct itemdef def_table[] = {
- 	{"ENV_PATH", NULL},
- 	{"ENV_SUPATH", NULL},
- 	{"ERASECHAR", NULL},
--	{"FAIL_DELAY", NULL},
- 	{"FAKE_SHELL", NULL},
- 	{"GID_MAX", NULL},
- 	{"GID_MIN", NULL},
