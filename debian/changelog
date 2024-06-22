@@ -1,3 +1,10 @@
+shadow (1:4.15.2-1) unstable; urgency=medium
+
+  * New upstream version 4.15.2
+    Includes fix for csrand_uniform().
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sat, 22 Jun 2024 17:37:34 +0200
+
 shadow (1:4.15.1-1) unstable; urgency=medium
 
   * New upstream version 4.15.1
