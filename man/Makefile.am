@@ -33,6 +33,7 @@ man_MANS = \
 	man8/pwck.8 \
 	man8/pwconv.8 \
 	man8/pwunconv.8 \
+	man8/shadowconfig.8 \
 	man1/sg.1 \
 	man3/shadow.3 \
 	man5/shadow.5 \
