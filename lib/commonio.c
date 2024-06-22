@@ -19,6 +19,7 @@
 #include <sys/stat.h>
 #include <stdlib.h>
 #include <utime.h>
+#include <grp.h>
 
 #include "alloc/malloc.h"
 #include "atoi/getnum.h"
@@ -895,12 +896,23 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
 		if (errors)
 			goto fail;
 	} else {
+		struct group *grp;
 		/*
 		 * Default permissions for new [g]shadow files.
 		 */
 		sb.st_mode = db->st_mode;
 		sb.st_uid = db->st_uid;
 		sb.st_gid = db->st_gid;
+
+		/*
+		 * Try to retrieve the shadow's GID, and fall back to GID 0.
+		 */
+		if (sb.st_gid == 0) {
+			if ((grp = getgrnam("shadow")) != NULL)
+				sb.st_gid = grp->gr_gid;
+			else
+				sb.st_gid = 0;
+		}
 	}
 
 	if (stprintf_a(tmpf, "%s.cioXXXXXX", db->filename) == -1)
