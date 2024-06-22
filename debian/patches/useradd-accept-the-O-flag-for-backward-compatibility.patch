@@ -14,7 +14,7 @@ Gbp-Topic: debian
  2 files changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/man/useradd.8.xml b/man/useradd.8.xml
-index 4fc95d1..c513e56 100644
+index c98b214..20618bc 100644
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
 @@ -333,6 +333,11 @@

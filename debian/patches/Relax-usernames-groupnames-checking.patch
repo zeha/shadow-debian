@@ -20,8 +20,8 @@ Gbp-Topic: debian
 ---
  lib/chkname.c      | 47 +++++++++++++++--------------------------------
  man/groupadd.8.xml |  6 ++++++
- man/useradd.8.xml  |  7 ++++++-
- 3 files changed, 27 insertions(+), 33 deletions(-)
+ man/useradd.8.xml  |  8 ++++++++
+ 3 files changed, 29 insertions(+), 32 deletions(-)
 
 diff --git a/lib/chkname.c b/lib/chkname.c
 index 995562f..d9678c6 100644
@@ -105,20 +105,21 @@ index 61a548f..d472bd0 100644
         Groupnames may only be up to &GROUP_NAME_MAX_LENGTH; characters long.
       </para>
 diff --git a/man/useradd.8.xml b/man/useradd.8.xml
-index 17987a6..4fc95d1 100644
+index 17987a6..c98b214 100644
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
-@@ -733,7 +733,12 @@
-       the <command>ls</command> output.
-     </para>
+@@ -735,6 +735,14 @@
      <para>
--      Usernames may only be up to 256 characters long.
+       Usernames may only be up to 256 characters long.
+     </para>
++    <para>
 +      On Debian, the only constraints are that usernames must neither start
 +      with a dash ('-') nor plus ('+') nor tilde ('~') nor contain a
 +      colon (':'), a comma (','), or a whitespace (space: ' ',
 +      end of line: '\n', tabulation: '\t', etc.). Note that using a slash
 +      ('/') may break the default algorithm for the definition of the
 +      user's home directory.
-     </para>
++    </para>
    </refsect1>
  
+   <refsect1 id='configuration'>
