@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.9\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2022-07-27 23:04+0800\n"
 "Last-Translator: Celeste Liu <coelacanthus@outlook.com>\n"
 "Language-Team: Chinese <chinese-l10n@googlegroups.com>\n"
@@ -80,9 +80,6 @@ msgstr "："
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr "libcrypt 不支援該加密方法？(%s)\n"
-
-msgid "Environment overflow\n"
-msgstr "環境溢位\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2247,10 +2244,6 @@ msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s：無法建立新的預設檔案\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s：無法建立新的預設檔案\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s：無法打開新的預設檔案\n"
 
@@ -3003,6 +2996,9 @@ msgstr "%s：無法復原 %s：%s (您的修改在 %s 中)\n"
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s：找不到 %s 的 tcb 目錄\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "環境溢位\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s：無法在 NIS 客戶端變更使用者「%s」。\n"
@@ -3022,6 +3018,10 @@ msgstr "%s：找不到 %s 的 tcb 目錄\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s：%s 群組是 NIS 群組\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s：無法建立新的預設檔案\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"

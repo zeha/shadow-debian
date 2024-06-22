@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.1.5.1-1\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2017-03-05 11:14+0300\n"
 "Last-Translator: Yuri Kozlov <yuray@komyakino.ru>\n"
 "Language-Team: Russian <debian-l10n-russian@lists.debian.org>\n"
@@ -86,9 +86,6 @@ msgstr ": "
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr "алгоритм шифрования не поддерживается libcrypt? (%s)\n"
-
-msgid "Environment overflow\n"
-msgstr "Слишком большое количество переменных окружения\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2372,10 +2369,6 @@ msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s: не удалось создать новый файл значений по умолчанию\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s: не удалось создать новый файл значений по умолчанию\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s: не удалось открыть новый файл значений по умолчанию\n"
 
@@ -3214,6 +3207,9 @@ msgstr "%s: не удалось восстановить %s: %s (ваши изм
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: не удалось найти каталог tcb для %s\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "Слишком большое количество переменных окружения\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s: невозможно изменить пользователя «%s» в клиенте NIS.\n"
@@ -3233,6 +3229,10 @@ msgstr "%s: не удалось найти каталог tcb для %s\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: группа %s является группой NIS\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s: не удалось создать новый файл значений по умолчанию\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"
