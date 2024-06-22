@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2008-03-29 20:31+0200\n"
 "Last-Translator: Mehmet Türker <mturker@innova.com.tr>\n"
 "Language-Team: Türkçe <tr@li.org>\n"
@@ -82,9 +82,6 @@ msgstr ""
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr "kripto medotu libcrypt tarafından desteklenmiyor? (%s)\n"
-
-msgid "Environment overflow\n"
-msgstr "Ortam taşması\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2194,10 +2191,6 @@ msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s: yeni varsayılanlar dosyası oluşturulamadı\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s: yeni varsayılanlar dosyası oluşturulamadı\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s: yeni varsayılanlar dosyası açılamadı\n"
 
@@ -2950,6 +2943,9 @@ msgstr "%s: %s geri yüklenemiyor: %s (değişiklikleriniz %s içinde)\n"
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: geçersiz ana dizin '%s'\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "Ortam taşması\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s: kullanıcı `%s' NIS istemcisinde değiştirilemedi.\n"
@@ -2969,6 +2965,10 @@ msgstr "%s: geçersiz ana dizin '%s'\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: grup %s bir NIS grubudur\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s: yeni varsayılanlar dosyası oluşturulamadı\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"

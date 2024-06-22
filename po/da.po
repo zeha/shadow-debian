@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2012-01-26 23:57+0100\n"
 "Last-Translator: Joe Hansen <joedalton2@yahoo.dk>\n"
 "Language-Team: Danish <debian-l10n-danish@lists.debian.org>\n"
@@ -93,9 +93,6 @@ msgstr ": "
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr "cryptmetode er ikke understøttet af libcrypt? (%s)\n"
-
-msgid "Environment overflow\n"
-msgstr "Miljøoverløb\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2334,10 +2331,6 @@ msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s: Kan ikke oprette ny standardværdifil\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s: Kan ikke oprette ny standardværdifil\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s: Kan ikke åbne ny standardværdifil\n"
 
@@ -3154,6 +3147,9 @@ msgstr "%s: Kan ikke gendanne %s: %s (dine ændringer er i %s)\n"
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: Kunne ikke finde tcb-mappe for %s\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "Miljøoverløb\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s: Kan ikke ændre brugeren »%s« på NIS-klienten.\n"
@@ -3173,6 +3169,10 @@ msgstr "%s: Kunne ikke finde tcb-mappe for %s\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: Gruppen %s er en NIS-gruppe\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s: Kan ikke oprette ny standardværdifil\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"

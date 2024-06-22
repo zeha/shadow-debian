@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadowutils\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2017-02-07 17:09+0500\n"
 "Last-Translator: Baurzhan Muftakhidinov <baurthefirst@gmail.com>\n"
 "Language-Team: Kazakh <kk_KZ@googlegroups.com>\n"
@@ -81,9 +81,6 @@ msgstr ": "
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr "шифрлеу тәсіліне libcrypt-тан қолдау жоқ па? (%s)\n"
-
-msgid "Environment overflow\n"
-msgstr "Орындалу орта айнымалыларының шектен көп саны\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2343,10 +2340,6 @@ msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s: жаңа defaults файлын жасау мүмкін емес\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s: жаңа defaults файлын жасау мүмкін емес\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s: жаңа defaults файлын ашу мүмкін емес\n"
 
@@ -3155,6 +3148,9 @@ msgstr "%s: %s қайтару мүмкін емес: %s (сіздің өзгер
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: %s үшін tcb бумасын табу сәтсіз\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "Орындалу орта айнымалыларының шектен көп саны\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s: NIS клиентінде '%s' пайдаланушыны ауыстыруға мүмкін емес.\n"
@@ -3174,6 +3170,10 @@ msgstr "%s: %s үшін tcb бумасын табу сәтсіз\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: %s тобы NIS тобы болып тұр\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s: жаңа defaults файлын жасау мүмкін емес\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"

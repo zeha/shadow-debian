@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.17\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2006-06-16 14:30+0545\n"
 "Last-Translator: Shiva Pokharel <pokharelshiva@hotmail.com>\n"
 "Language-Team: Nepali <info@mpp.org.np>\n"
@@ -80,9 +80,6 @@ msgstr ""
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr ""
-
-msgid "Environment overflow\n"
-msgstr "परिवेशको अतिप्रवाह\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2127,10 +2124,6 @@ msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s: नयाँ पूर्वनिर्धारित फाइल सिर्जना गर्न सकिएन\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s: नयाँ पूर्वनिर्धारित फाइल सिर्जना गर्न सकिएन\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s: नयाँ पूर्वनिर्धारित फाइल खोल्न सकिएन\n"
 
@@ -2835,6 +2828,9 @@ msgstr "%s: पुन:भण्डारण गर्न सकिदैन %s: 
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: अवैध डाइरेक्ट्री '%s'\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "परिवेशको अतिप्रवाह\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s: NIS ग्राहकमा प्रयोगकर्ता '%s' परिवर्तन गर्न सकिदैन ।\n"
@@ -2854,6 +2850,10 @@ msgstr "%s: अवैध डाइरेक्ट्री '%s'\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: समूह %s NIS समूह हो\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s: नयाँ पूर्वनिर्धारित फाइल सिर्जना गर्न सकिएन\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"

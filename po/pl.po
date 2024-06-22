@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow 4.0.18\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2007-11-25 20:53+0100\n"
 "Last-Translator: Tomasz Kłoczko <kloczek@pld.org.pl>\n"
 "Language-Team: Polish <translation-team-pl@lists.sourceforge.net>\n"
@@ -80,9 +80,6 @@ msgstr ""
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr ""
-
-msgid "Environment overflow\n"
-msgstr "Przepełnienie środowiska\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2144,10 +2141,6 @@ msgid "%s: cannot create directory for defaults file\n"
 msgstr "%s: nie można utworzyć nowego pliku z ustawieniami domyślnymi\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s: nie można utworzyć nowego pliku z ustawieniami domyślnymi\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s: nie można otworzyć nowego pliku z ustawieniami domyślnymi\n"
 
@@ -2857,6 +2850,9 @@ msgstr "%s: nie można odzyskać %s: %s (twoje zmiany są w %s)\n"
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: nieprawidłowy katalog bazowy '%s'\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "Przepełnienie środowiska\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s: nie można zmienić użytkownika '%s' na kliencie NIS.\n"
@@ -2876,6 +2872,10 @@ msgstr "%s: nieprawidłowy katalog bazowy '%s'\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: grupa %s jest grupą NIS\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s: nie można utworzyć nowego pliku z ustawieniami domyślnymi\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"

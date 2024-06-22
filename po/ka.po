@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow-utils\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-03-23 18:35-0500\n"
+"POT-Creation-Date: 2024-06-21 11:23+0200\n"
 "PO-Revision-Date: 2024-02-08 06:13+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <(nothing)>\n"
@@ -79,9 +79,6 @@ msgstr ": "
 #, c-format
 msgid "crypt method not supported by libcrypt? (%s)\n"
 msgstr "crypt-ის მეთოდი არაა მხარდაჭერილი libcrypt-ის მიერ? (%s)\n"
-
-msgid "Environment overflow\n"
-msgstr "გარემო გადავსებულია\n"
 
 #, c-format
 msgid "You may not change $%s\n"
@@ -2306,10 +2303,6 @@ msgstr ""
 "შეუძლებელია\n"
 
 #, c-format
-msgid "%s: cannot create new defaults file\n"
-msgstr "%s: ნაგულისხმები მნიშვნელობების შემცველი ფაილის შექმნის შეცდომა\n"
-
-#, c-format
 msgid "%s: cannot open new defaults file\n"
 msgstr "%s: ნაგულისხმები მნიშვნელობების შემცველი ფაილის გახსნის შეცდომა\n"
 
@@ -3099,6 +3092,9 @@ msgstr "%s: %s-ის აღდგენის შეცდომა: %s (თქ
 msgid "%s: failed to find tcb directory for %s\n"
 msgstr "%s: %s-სთვის tcb საქაღალდის პოვნის შეცდომა\n"
 
+#~ msgid "Environment overflow\n"
+#~ msgstr "გარემო გადავსებულია\n"
+
 #, c-format
 #~ msgid "%s: cannot change user '%s' on NIS client.\n"
 #~ msgstr "%s: მომხმარებლის '%s' შეცვლა NIS კლიენტზე შეუძლებელია.\n"
@@ -3118,6 +3114,10 @@ msgstr "%s: %s-სთვის tcb საქაღალდის პოვნ�
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: ჯგუფი '%s' NIS ჯგუფია\n"
+
+#, c-format
+#~ msgid "%s: cannot create new defaults file\n"
+#~ msgstr "%s: ნაგულისხმები მნიშვნელობების შემცველი ფაილის შექმნის შეცდომა\n"
 
 #, c-format
 #~ msgid "%s: group '%s' is a NIS group.\n"
