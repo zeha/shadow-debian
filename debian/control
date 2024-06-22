@@ -15,6 +15,7 @@ Build-Depends:
  gettext,
  itstool <!nodoc>,
  libaudit-dev [linux-any],
+ libbsd-dev,
  libcrypt-dev,
  libpam0g-dev,
  libselinux1-dev [linux-any],
