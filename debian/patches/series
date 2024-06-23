@@ -5,5 +5,4 @@ Set-group-and-mode-for-g-shadow-files.patch
 Keep-using-Debian-adduser-defaults.patch
 Document-the-shadowconfig-utility.patch
 Recommend-using-adduser-and-deluser.patch
-Relax-usernames-groupnames-checking.patch
 useradd-accept-the-O-flag-for-backward-compatibility.patch
