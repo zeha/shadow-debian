@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2024-06-21 11:23+0200\n"
+"POT-Creation-Date: 2024-06-18 16:40-0500\n"
 "PO-Revision-Date: 2004-06-03 21:41+0200\n"
 "Last-Translator: Håvard Korsvoll <korsvoll@skulelinux.no>\n"
 "Language-Team: Norwegian (Nynorsk) <i18n-nn@lister.ping.uio.no>\n"
@@ -1463,10 +1463,6 @@ msgid "       %s [-p] [-h host] [-f name]\n"
 msgstr "      %s [-p] [-h vert] [-f namn]\n"
 
 #, c-format
-msgid "       %s [-p] -r host\n"
-msgstr "      %s [-p] -r vert\n"
-
-#, c-format
 msgid "configuration error - cannot parse %s value: '%d'"
 msgstr ""
 
@@ -2831,6 +2827,10 @@ msgstr "%s: ugyldig startmappe «%s»\n"
 #, c-format
 #~ msgid "%s: group %s is a NIS group\n"
 #~ msgstr "%s: gruppe %s er ei NIS-gruppe\n"
+
+#, c-format
+#~ msgid "       %s [-p] -r host\n"
+#~ msgstr "      %s [-p] -r vert\n"
 
 #, c-format
 #~ msgid "%s: cannot create new defaults file\n"
