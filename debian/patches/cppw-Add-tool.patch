@@ -11,10 +11,10 @@ Gbp-Topic: debian
  create mode 100644 src/cppw.c
 
 diff --git a/po/POTFILES.in b/po/POTFILES.in
-index 9ff6100..a60c93e 100644
+index 6d2c052..1c7ffe3 100644
 --- a/po/POTFILES.in
 +++ b/po/POTFILES.in
-@@ -86,6 +86,7 @@ src/chfn.c
+@@ -85,6 +85,7 @@ src/chfn.c
  src/chgpasswd.c
  src/chpasswd.c
  src/chsh.c
