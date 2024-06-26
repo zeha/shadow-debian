@@ -1,2 +1,6 @@
 Tests: smoke
-Restrictions: needs-root superficial
+Restrictions: needs-root, superficial
+
+Tests: upstream
+Depends: @, @builddeps@, expect, procps
+Restrictions: needs-root, build-needed, breaks-testbed, allow-stderr, isolation-container
