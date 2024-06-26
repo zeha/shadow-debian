@@ -7,8 +7,6 @@ Fixes: #87648
 Status wrt upstream: Forwarded but not applied yet
 
 Note: If removed, FAIL_DELAY must be re-added to /etc/login.defs
-
-Gbp-Topic: debian
 ---
  lib/getdef.c |  1 -
  src/login.c  | 19 +++++--------------

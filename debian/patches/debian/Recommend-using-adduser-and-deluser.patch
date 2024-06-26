@@ -5,8 +5,6 @@ Subject: Recommend using adduser and deluser
 Fixes: #406046
 
 Status wrt upstream: Debian specific patch.
-
-Gbp-Topic: debian
 ---
  man/useradd.8.xml | 6 ++++++
  man/userdel.8.xml | 6 ++++++

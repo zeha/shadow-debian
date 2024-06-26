@@ -4,8 +4,6 @@ Subject: Document the shadowconfig utility
 
 Status wrt upstream: The shadowconfig utility is debian specific.
 Its man page also (but it used to be distributed)
-
-Gbp-Topic: debian
 ---
  man/Makefile.am            |  2 ++
  man/fr/Makefile.am         |  1 +

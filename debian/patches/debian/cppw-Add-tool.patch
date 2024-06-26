@@ -2,7 +2,6 @@ From: Nicolas FRANCOIS <nicolas.francois@centraliens.net>
 Date: Sat, 22 Jun 2024 17:39:41 +0200
 Subject: cppw: Add tool
 
-Gbp-Topic: debian
 ---
  po/POTFILES.in  |   1 +
  src/Makefile.am |   2 +

@@ -4,8 +4,6 @@ Subject: cppw: add selinux support
 
 Status wrt upstream: cppw is not available upstream.
 Needs to be reviewed by an SE-Linux aware person.
-
-Gbp-Topic: debian
 ---
  src/cppw.c | 28 ++++++++++++++++++++++++++++
  1 file changed, 28 insertions(+)

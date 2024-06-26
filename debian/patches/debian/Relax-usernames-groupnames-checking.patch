@@ -15,8 +15,6 @@ than '-' as the leading character).  Thus, the maintenance tools don't
 anymore.  closes: #79682, #166798, #171179
 
 Status wrt upstream: Debian specific. Not to be used upstream
-
-Gbp-Topic: debian
 ---
  lib/chkname.c      | 47 +++++++++++++++--------------------------------
  man/groupadd.8.xml |  6 ++++++

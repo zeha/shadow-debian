@@ -1,9 +1,9 @@
-cppw-Add-tool.patch
-cppw-add-selinux-support.patch
-Let-pam_unix-handle-login-failure-delays.patch
-Set-group-and-mode-for-g-shadow-files.patch
-Keep-using-Debian-adduser-defaults.patch
-Document-the-shadowconfig-utility.patch
-Recommend-using-adduser-and-deluser.patch
-Relax-usernames-groupnames-checking.patch
+debian/cppw-Add-tool.patch
+debian/cppw-add-selinux-support.patch
+debian/Let-pam_unix-handle-login-failure-delays.patch
+debian/Set-group-and-mode-for-g-shadow-files.patch
+debian/Keep-using-Debian-adduser-defaults.patch
+debian/Document-the-shadowconfig-utility.patch
+debian/Recommend-using-adduser-and-deluser.patch
+debian/Relax-usernames-groupnames-checking.patch
 upstream/tests-Support-run_some-from-exported-tarball.patch

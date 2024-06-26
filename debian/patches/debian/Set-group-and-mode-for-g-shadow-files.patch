@@ -5,8 +5,6 @@ Subject: Set group and mode for [g]shadow files
 Set group 'shadow' and mode 0400.
 
 Fixes: #166793
-
-Gbp-Topic: debian
 ---
  lib/commonio.c | 12 ++++++++++++
  lib/sgroupio.c |  2 +-

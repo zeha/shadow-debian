@@ -11,8 +11,6 @@ in 4.9 merged those values from upstream's default configuration file
 which is not shipped in Debian.
 This patch keeps the program's compiled in defaults in sync with the
 configuration files shipped in Debian (debian/default/useradd).
-
-Gbp-Topic: debian
 ---
  man/useradd.8.xml | 2 +-
  src/useradd.c     | 4 ++--
