@@ -1,3 +1,11 @@
+shadow (1:4.15.2-3) unstable; urgency=medium
+
+  * d/watch: add versionmangle for -rc
+  * Revert "Use upstream's restrictions on user- and group names again".
+    Breaks adduser's tests, see #1074306.
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Wed, 26 Jun 2024 12:40:34 +0200
+
 shadow (1:4.15.2-2) unstable; urgency=medium
 
   * useradd(8): Fix missing paragraph on username length
