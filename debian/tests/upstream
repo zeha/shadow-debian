@@ -3,7 +3,7 @@ useradd ubuntu
 
 export BUILD_BASE_DIR=$(pwd)
 
-cd tests/tests
+cd tests
 
 cleanup() {
   cp testsuite.log $AUTOPKGTEST_ARTIFACTS/
