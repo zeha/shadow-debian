@@ -53,6 +53,7 @@ lib/pwdcheck.c
 lib/pwio.c
 lib/pwmem.c
 lib/remove_tree.c
+lib/rlogin.c
 lib/root_flag.c
 lib/salt.c
 lib/selinux.c
