@@ -39,6 +39,7 @@ Package: passwd
 Architecture: any
 Multi-Arch: foreign
 Depends:
+ base-passwd (>= 3.6.4),
  libpam-modules,
  login
 Recommends:
