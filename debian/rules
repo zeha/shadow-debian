@@ -24,7 +24,7 @@ DEB_CONFIGURE_EXTRA_FLAGS := \
 	--without-tcb \
 
 
-ifneq ($(DEB_HOST_ARCH_OS),linux)
+ifeq ($(DEB_HOST_ARCH_OS),linux)
 DEB_CONFIGURE_EXTRA_FLAGS += --enable-logind
 DEB_CONFIGURE_EXTRA_FLAGS += --with-audit
 endif
