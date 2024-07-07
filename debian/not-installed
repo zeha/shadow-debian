@@ -1,5 +1,4 @@
 bin/groups
-etc/login.defs
 etc/pam.d/chfn
 etc/pam.d/chage
 etc/pam.d/chpasswd
