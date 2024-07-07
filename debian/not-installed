@@ -1,4 +1,6 @@
 bin/groups
+# Workaround debhelper complaining about login.defs, although we install it.
+etc/login.defs
 etc/pam.d/chfn
 etc/pam.d/chage
 etc/pam.d/chpasswd
