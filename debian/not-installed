@@ -17,6 +17,7 @@ etc/pam.d/usermod
 usr/bin/faillog
 usr/bin/sg
 usr/lib/*/libsubid.la
+usr/sbin/groupmems
 usr/sbin/logoutd
 usr/sbin/vigr
 usr/share/man/*/man1/groups.1
@@ -27,7 +28,9 @@ usr/share/man/*/man3/shadow.3
 usr/share/man/*/man5/faillog.5
 usr/share/man/*/man5/suauth.5
 usr/share/man/*/man8/faillog.8
+usr/share/man/*/man8/groupmems.8
 usr/share/man/*/man8/logoutd.8
+usr/share/man/man8/groupmems.8
 usr/share/man/man1/groups.1
 usr/share/man/man1/logoutd.1
 usr/share/man/man1/su.1
