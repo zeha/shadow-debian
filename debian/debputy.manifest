@@ -22,11 +22,6 @@ packages:
         path: usr/bin/expiry
         group: "shadow"
         mode: "u=rwx,go=rxs"
-  login:
-    transformations:
-    - path-metadata:
-        path: usr/bin/newgrp
-        mode: "u=rwxs,go=rx"
   uidmap:
     transformations:
     - path-metadata:
