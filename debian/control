@@ -41,7 +41,7 @@ Multi-Arch: foreign
 Depends:
  base-passwd (>= 3.6.4),
  libpam-modules,
- login
+ login.defs
 Recommends:
  sensible-utils
 Description: change and administer password and group data
@@ -63,11 +63,22 @@ Conflicts:
  python-4suite (<< 0.99cvs20060405-1)
 Replaces:
  hurd (<< 20140206~) [hurd-any]
+Pre-Depends:
+ login.defs (>= 1:4.16.0-1~)
 Description: system login tools
  This package provides support for console-based logins and for
  changing effective user or group IDs, including:
   * login, the program that invokes a user shell on a virtual terminal;
   * nologin, a dummy shell for disabled user accounts;
+
+Package: login.defs
+Architecture: all
+Multi-Arch: foreign
+Replaces:
+ login (<< 1:4.16.0-1~)
+Description: system user management configuration
+ This package provides the login.defs configuration file,
+ used by otherwise unrelated tools managing system users.
 
 Package: uidmap
 Architecture: any
@@ -77,7 +88,7 @@ Description: programs to help use subuids
  These programs help unprivileged users to create uid and gid mappings in
  user namespaces.
 
-Package: libsubid4
+Package: libsubid5
 Section: libs
 Priority: optional
 Architecture: any
@@ -92,10 +103,10 @@ Priority: optional
 Architecture: any
 Multi-Arch: same
 Depends:
- libsubid4 (= ${binary:Version})
+ libsubid5 (= ${binary:Version})
 Description: subordinate id handling library -- shared library
  The library provides an interface for querying, granding and ungranting
  subordinate user and group ids.
  .
  This package contains the C header files that are
- needed for applications to use the libsubid4 library.
+ needed for applications to use the libsubid library.
