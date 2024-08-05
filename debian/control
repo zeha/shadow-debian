@@ -56,7 +56,7 @@ Package: login.defs
 Architecture: all
 Multi-Arch: foreign
 Replaces:
- login (<< 1:4.16.0-1~)
+ login (<< 1:4.16.0-2~)
 Description: system user management configuration
  This package provides the login.defs configuration file,
  used by otherwise unrelated tools managing system users.
