@@ -7,8 +7,6 @@ man_MANS = \
 	man8/groupdel.8 \
 	man5/gshadow.5 \
 	man1/newgrp.1 \
-	man8/nologin.8 \
-	man1/sg.1 \
 	man8/vigr.8 \
 	man8/vipw.8
 

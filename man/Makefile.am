@@ -12,8 +12,6 @@ man_MANS = \
 	man8/chgpasswd.8 \
 	man8/chpasswd.8 \
 	man1/chsh.1 \
-	man5/faillog.5 \
-	man8/faillog.8 \
 	man3/getspnam.3 \
 	man1/gpasswd.1 \
 	man8/groupadd.8 \
@@ -23,18 +21,14 @@ man_MANS = \
 	man8/grpconv.8 \
 	man8/grpunconv.8 \
 	man5/gshadow.5 \
-	man1/login.1 \
 	man5/login.defs.5 \
-	man1/newgrp.1 \
 	man8/newusers.8 \
-	man8/nologin.8 \
 	man1/passwd.1 \
 	man5/passwd.5 \
 	man8/pwck.8 \
 	man8/pwconv.8 \
 	man8/pwunconv.8 \
 	man8/shadowconfig.8 \
-	man1/sg.1 \
 	man3/shadow.3 \
 	man5/shadow.5 \
 	man8/useradd.8 \
@@ -78,8 +72,6 @@ man_XMANS = \
 	chgpasswd.8.xml \
 	chpasswd.8.xml \
 	chsh.1.xml \
-	faillog.5.xml \
-	faillog.8.xml \
 	getsubids.1.xml \
 	gpasswd.1.xml \
 	groupadd.8.xml \
@@ -92,10 +84,8 @@ man_XMANS = \
 	login.access.5.xml \
 	login.defs.5.xml \
 	newgidmap.1.xml \
-	newgrp.1.xml \
 	newuidmap.1.xml \
 	newusers.8.xml \
-	nologin.8.xml \
 	passwd.1.xml \
 	passwd.5.xml \
 	porttime.5.xml \
@@ -103,9 +93,6 @@ man_XMANS = \
 	pwconv.8.xml \
 	shadow.3.xml \
 	shadow.5.xml \
-	sg.1.xml \
-	su.1.xml \
-	suauth.5.xml \
 	subgid.5.xml \
 	subuid.5.xml \
 	useradd.8.xml \

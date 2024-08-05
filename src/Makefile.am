@@ -26,8 +26,8 @@ AM_CFLAGS = $(LIBBSD_CFLAGS)
 # and installation would be much simpler (just two directories,
 # $prefix/bin and $prefix/sbin, no install-data hacks...)
 
-bin_PROGRAMS   = login
-sbin_PROGRAMS  = nologin
+bin_PROGRAMS   =
+sbin_PROGRAMS  =
 ubin_PROGRAMS  = faillog chage chfn chsh gpasswd newgrp passwd
 if ENABLE_SUBIDS
 ubin_PROGRAMS += newgidmap newuidmap
@@ -57,7 +57,7 @@ usbin_PROGRAMS = \
 	vipw
 
 # sulogin from sysvinit
-noinst_PROGRAMS = sulogin
+noinst_PROGRAMS =
 
 suidusbins     =
 suidbins       =
