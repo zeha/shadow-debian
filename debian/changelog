@@ -1,3 +1,11 @@
+shadow (1:4.16.0-3) unstable; urgency=medium
+
+  * Upload to unstable.
+  * Fix FTBFS on hurd.
+    DEB_HOST_ARCH_OS was unset.
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Mon, 05 Aug 2024 17:21:27 +0200
+
 shadow (1:4.16.0-2) experimental; urgency=medium
 
   * passwd: switch Depends from login to login.defs
