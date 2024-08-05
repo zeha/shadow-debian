@@ -5,14 +5,14 @@ Subject: upstream testsuite: disable su tests
 Debian uses su from util-linux, pointless/impossible to test shadow's su
 here.
 ---
- tests/run_some | 68 ----------------------------------------------------------
+ tests/tests/run_some | 68 ----------------------------------------------------
  1 file changed, 68 deletions(-)
 
-diff --git a/tests/run_some b/tests/run_some
-index c58f59b..46317eb 100755
---- a/tests/run_some
-+++ b/tests/run_some
-@@ -79,74 +79,6 @@ echo "-: test failed"
+diff --git a/tests/tests/run_some b/tests/tests/run_some
+index 91f5626..a1e6e11 100755
+--- a/tests/tests/run_some
++++ b/tests/tests/run_some
+@@ -63,74 +63,6 @@ echo "-: test failed"
  find "${build_path}" -name "*.gcda" -delete
  # ignore the result of the first test.  ~magic~
  run_test ./su/01/su_user.test ignore_failure
