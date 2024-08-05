@@ -7,3 +7,4 @@ upstream/tests-Support-run_some-from-exported-tarball.patch
 debian/tests-disable-su.patch
 debian/tests-libsubid-04_nss-fix-setting-basedir.patch
 debian/Adapt-login.defs-for-Debian.patch
+debian/0010-Define-LOGIN_NAME_MAX-on-HURD.patch
