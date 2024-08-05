@@ -1,5 +1,3 @@
-debian/cppw-Add-tool.patch
-debian/cppw-add-selinux-support.patch
 debian/Let-pam_unix-handle-login-failure-delays.patch
 debian/Set-group-and-mode-for-g-shadow-files.patch
 debian/Keep-using-Debian-adduser-defaults.patch
