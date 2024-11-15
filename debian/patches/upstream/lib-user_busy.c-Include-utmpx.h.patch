@@ -1,4 +1,3 @@
-From b2b37863a62af83deb21284ae156aa425bed0cb9 Mon Sep 17 00:00:00 2001
 From: Pino Toscano <toscano.pino@tiscali.it>
 Date: Tue, 10 Sep 2024 14:36:49 +0200
 Subject: [PATCH] lib/user_busy.c: Include <utmpx.h>
@@ -14,6 +13,8 @@ Signed-off-by: Pino Toscano <toscano.pino@tiscali.it>
  lib/user_busy.c | 1 +
  1 file changed, 1 insertion(+)
 
+diff --git a/lib/user_busy.c b/lib/user_busy.c
+index a622376..b559405 100644
 --- a/lib/user_busy.c
 +++ b/lib/user_busy.c
 @@ -17,6 +17,7 @@
