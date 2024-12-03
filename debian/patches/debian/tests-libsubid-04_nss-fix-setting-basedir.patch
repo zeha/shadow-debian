@@ -19,4 +19,4 @@ index 79c2fc9..bf2699f 100644
 +basedir := $(BUILD_BASE_DIR)
  
  test_nss: test_nss.c $(basedir)/lib/nss.c
- 	gcc -c -I$(basedir)/lib/ -I$(basedir)-o test_nss.o test_nss.c
+ 	gcc -c -I$(basedir)/lib/ -I$(basedir) -o test_nss.o test_nss.c
