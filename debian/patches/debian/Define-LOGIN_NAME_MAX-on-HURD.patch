@@ -7,11 +7,11 @@ Subject: Define LOGIN_NAME_MAX on HURD
  1 file changed, 6 insertions(+)
 
 diff --git a/lib/chkname.c b/lib/chkname.c
-index 9954410..751fdf0 100644
+index f71f9fe..412dcce 100644
 --- a/lib/chkname.c
 +++ b/lib/chkname.c
-@@ -26,6 +26,12 @@
- #include <stddef.h>
+@@ -31,6 +31,12 @@
+ #include <sys/param.h>
  #include <unistd.h>
  
 +#ifdef __GNU__

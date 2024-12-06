@@ -16,16 +16,16 @@ anymore.  closes: #79682, #166798, #171179
 
 Status wrt upstream: Debian specific. Not to be used upstream
 ---
- lib/chkname.c      | 47 +++++++++++++++--------------------------------
+ lib/chkname.c      | 50 ++++++++++++++------------------------------------
  man/groupadd.8.xml |  6 ++++++
  man/useradd.8.xml  |  8 ++++++++
- 3 files changed, 29 insertions(+), 32 deletions(-)
+ 3 files changed, 28 insertions(+), 36 deletions(-)
 
 diff --git a/lib/chkname.c b/lib/chkname.c
-index 995562f..9954410 100644
+index 8bde7a2..f71f9fe 100644
 --- a/lib/chkname.c
 +++ b/lib/chkname.c
-@@ -54,44 +54,27 @@ static bool is_valid_name (const char *name)
+@@ -60,51 +60,29 @@ is_valid_name(const char *name)
  	}
  
  	/*
@@ -46,7 +46,7 @@ index 995562f..9954410 100644
 -	      (*name >= 'A' && *name <= 'Z') ||
 -	      (*name >= '0' && *name <= '9') ||
 -	      *name == '_' ||
--	      *name == '.')) {
+-	      *name == '.'))
 +	 * POSIX indicate that usernames are composed of characters from the
 +	 * portable filename character set [A-Za-z0-9._-], and that the hyphen
 +	 * should not be used as the first character of a portable user name.
@@ -56,7 +56,9 @@ index 995562f..9954410 100644
 +	if (   ('\0' == *name)
 +	    || ('-'  == *name)
 +	    || ('~'  == *name)
-+	    || ('+'  == *name)) {
++	    || ('+'  == *name))
+ 	{
+ 		errno = EINVAL;
  		return false;
  	}
  
@@ -70,23 +72,27 @@ index 995562f..9954410 100644
 -		      *name == '.' ||
 -		      *name == '-' ||
 -		      (*name == '$' && name[1] == '\0')
--		     )) {
+-		     ))
 +	do {
-+		if ((':' == *name) || (',' == *name) || ('\\' == *name) || isspace(*name)) {
++		if ((':' == *name) || (',' == *name) || ('\\' == *name) || isspace(*name))
+ 		{
+ 			errno = EINVAL;
  			return false;
  		}
 -		numeric &= isdigit(*name);
 -	}
+-
+-	if (numeric) {
+-		errno = EINVAL;
+-		return false;
+-	}
 +		name++;
 +	} while ('\0' != *name);
  
--	return !numeric;
-+	return true;
+ 	return true;
  }
- 
- 
 diff --git a/man/groupadd.8.xml b/man/groupadd.8.xml
-index 61a548f..d472bd0 100644
+index 9abf159..06f8f7c 100644
 --- a/man/groupadd.8.xml
 +++ b/man/groupadd.8.xml
 @@ -71,6 +71,12 @@
