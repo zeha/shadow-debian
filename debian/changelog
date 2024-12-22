@@ -1,3 +1,12 @@
+shadow (1:4.17.0~rc1-2) experimental; urgency=medium
+
+  * Remove Debian patch to relax username checks.
+    Per discussion on d-devel, with upstream, and with the
+    adduser maintainer.
+    Thanks: Marc Haber
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sun, 22 Dec 2024 20:15:16 +0100
+
 shadow (1:4.17.0~rc1-1) experimental; urgency=medium
 
   * New upstream version 4.17.0~rc1
