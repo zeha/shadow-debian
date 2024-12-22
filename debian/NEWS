@@ -1,3 +1,10 @@
+shadow (1:4.17.0~rc1-1) unstable; urgency=medium
+
+  Username checking now once again follows the upstream rules, for
+  an ecosystem-wide ruleset and security.
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sun, 22 Dec 2024 20:12:35 +0100
+
 shadow (1:4.16.0-5) unstable; urgency=medium
 
   /var/log/faillog and the programs to read it are no longer part since
