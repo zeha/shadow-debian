@@ -22,28 +22,31 @@
 
 
 ATTR_STRING(1)
-inline int readlinknul(const char *restrict link, char *restrict buf,
+inline ssize_t readlinknul(const char *restrict link, char *restrict buf,
     size_t size);
 
 
 // Similar to readlink(2), but terminate the string.
-inline int
+inline ssize_t
 readlinknul(const char *restrict link, char *restrict buf, size_t size)
 {
-	ssize_t  len;
+	size_t   ulen;
+	ssize_t  slen;
 
-	len = readlink(link, buf, size);
-	if (len == -1)
+	slen = readlink(link, buf, size);
+	if (slen == -1)
 		return -1;
 
-	if (len == size) {
+	ulen = slen;
+	if (ulen == size) {
 		stpcpy(&buf[size-1], "");
 		errno = E2BIG;
 		return -1;
 	}
 
-	stpcpy(&buf[len], "");
-	return len;
+	stpcpy(&buf[ulen], "");
+
+	return slen;
 }
 
 
