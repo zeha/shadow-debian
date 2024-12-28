@@ -22,4 +22,4 @@ index 95fbe10..c36bcc9 100644
 +
  #include "defines.h"
  #include "chkname.h"
- 
+ #include "string/strcmp/streq.h"
