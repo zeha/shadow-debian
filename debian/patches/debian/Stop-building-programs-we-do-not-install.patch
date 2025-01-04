@@ -24,7 +24,7 @@ Subject: Stop building programs we do not install
  18 files changed, 3 insertions(+), 122 deletions(-)
 
 diff --git a/man/Makefile.am b/man/Makefile.am
-index 6f9dcd9..49dfc3d 100644
+index 0e88fea..18c012d 100644
 --- a/man/Makefile.am
 +++ b/man/Makefile.am
 @@ -13,8 +13,6 @@ man_MANS = \
@@ -81,8 +81,8 @@ index 6f9dcd9..49dfc3d 100644
  	passwd.1.xml \
  	passwd.5.xml \
  	porttime.5.xml \
-@@ -110,9 +97,6 @@ man_XMANS = \
- 	shadowconfig.8.xml \
+@@ -109,9 +96,6 @@ man_XMANS = \
+ 	pwconv.8.xml \
  	shadow.3.xml \
  	shadow.5.xml \
 -	sg.1.xml \

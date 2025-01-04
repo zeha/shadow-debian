@@ -30,7 +30,7 @@ index 001e7d1..4888100 100644
  	</listitem>
        </varlistentry>
 diff --git a/src/useradd.c b/src/useradd.c
-index 891fd14..7b150ea 100644
+index 7623dab..954b329 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
 @@ -96,14 +96,14 @@ static const char Prog[] = "useradd";

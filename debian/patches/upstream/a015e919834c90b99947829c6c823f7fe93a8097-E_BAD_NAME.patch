@@ -16,7 +16,7 @@ Bug-Debian: 1074306
  1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/src/useradd.c b/src/useradd.c
-index 7b150ea..00c86f6 100644
+index 954b329..92f8054 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
 @@ -201,6 +201,7 @@ static bool home_added = false;
