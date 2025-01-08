@@ -25,7 +25,6 @@ Build-Depends:
  libsemanage-dev [linux-any],
  libxml2-utils <!nodoc>,
  pkgconf,
- quilt,
  systemd-dev [linux-any],
  xsltproc <!nodoc>
 Standards-Version: 4.7.0
