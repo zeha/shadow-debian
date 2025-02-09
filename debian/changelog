@@ -1,3 +1,11 @@
+shadow (1:4.17.2-1) experimental; urgency=medium
+
+  * New upstream version 4.17.2
+  * Apply upstream match from Marc Haber to document E_BAD_NAME
+  * Refresh patches
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sun, 09 Feb 2025 18:14:51 +0100
+
 shadow (1:4.17.1-2) experimental; urgency=medium
 
   * Rewrite shadowconfig(8) manpage.
