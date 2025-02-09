@@ -1,0 +1,31 @@
+From: Marc Haber <mh+debian-packages@zugschlus.de>
+Date: Thu, 5 Dec 2024 18:54:17 +0100
+Subject: man/useradd.8.xml: Document new exit code 19 (E_BAD_NAME)
+
+Link: <https://github.com/shadow-maint/shadow/issues/1103>
+Link: <https://github.com/shadow-maint/shadow/pull/1141>
+Signed-off-by: Marc 'Zugschlus' Haber <mh+githubvisible@zugschlus.de>
+Cc: Chris Hofstaedtler <zeha@debian.org>
+Cc: Serge Hallyn <serge@hallyn.com>
+Signed-off-by: Alejandro Colomar <alx@kernel.org>
+---
+ man/useradd.8.xml | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/man/useradd.8.xml b/man/useradd.8.xml
+index 17987a6..dbdd9b1 100644
+--- a/man/useradd.8.xml
++++ b/man/useradd.8.xml
+@@ -898,6 +898,12 @@
+ 	    <para>can't update SELinux user mapping</para>
+ 	  </listitem>
+ 	</varlistentry>
++	<varlistentry>
++	  <term><replaceable>19</replaceable></term>
++	  <listitem>
++	    <para>invalid user or group name</para>
++	  </listitem>
++	</varlistentry>
+       </variablelist>
+     </para>
+   </refsect1>
