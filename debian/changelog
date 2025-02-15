@@ -1,7 +1,15 @@
+shadow (1:4.17.2-2) unstable; urgency=medium
+
+  * Upload to unstable.
+  * Apply upstream revert of "Use local time for human-readable dates"
+    (Closes: #1095430)
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sat, 15 Feb 2025 17:21:17 +0100
+
 shadow (1:4.17.2-1) experimental; urgency=medium
 
   * New upstream version 4.17.2
-  * Apply upstream match from Marc Haber to document E_BAD_NAME
+  * Apply upstream patch from Marc Haber to document E_BAD_NAME
   * Refresh patches
 
  -- Chris Hofstaedtler <zeha@debian.org>  Sun, 09 Feb 2025 18:14:51 +0100
