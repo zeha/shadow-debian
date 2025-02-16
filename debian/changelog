@@ -1,3 +1,9 @@
+shadow (1:4.17.2-3) unstable; urgency=medium
+
+  * Revert upstreams strtoday calculation "fix" (Closes: #1095430)
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sun, 16 Feb 2025 20:24:35 +0100
+
 shadow (1:4.17.2-2) unstable; urgency=medium
 
   * Upload to unstable.
