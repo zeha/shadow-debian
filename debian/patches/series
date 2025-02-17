@@ -10,3 +10,4 @@ upstream/a015e919834c90b99947829c6c823f7fe93a8097-E_BAD_NAME.patch
 upstream/man-useradd.8.xml-Document-new-exit-code-19-E_BAD_NAME.patch
 upstream/Revert-lib-src-Use-local-time-for-human-readable-dates.patch
 Revert-lib-strtoday.c-strtoday-Fix-calculation.patch
+Partially-revert-lib-src-Use-strsep-3-instead-of-its-patt.patch
