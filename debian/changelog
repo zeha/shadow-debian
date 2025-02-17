@@ -1,3 +1,9 @@
+shadow (1:4.17.2-4) unstable; urgency=medium
+
+  * Revert upstreams chfn.c strsep change (Closes: #1096187)
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Mon, 17 Feb 2025 12:28:56 +0100
+
 shadow (1:4.17.2-3) unstable; urgency=medium
 
   * Revert upstreams strtoday calculation "fix" (Closes: #1095430)
