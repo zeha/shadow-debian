@@ -176,10 +176,10 @@ index d3a6d6c..59602aa 100644
  	man8/userdel.8 \
  	man8/usermod.8 \
 diff --git a/man/fr/Makefile.am b/man/fr/Makefile.am
-index e175a15..d4cb276 100644
+index 2365e23..6cbaadc 100644
 --- a/man/fr/Makefile.am
 +++ b/man/fr/Makefile.am
-@@ -8,35 +8,25 @@ man_MANS = \
+@@ -8,34 +8,24 @@ man_MANS = \
  	man8/chpasswd.8 \
  	man1/chsh.1 \
  	man1/expiry.1 \
@@ -206,7 +206,6 @@ index e175a15..d4cb276 100644
  	man8/pwck.8 \
  	man8/pwconv.8 \
  	man8/pwunconv.8 \
- 	man8/shadowconfig.8 \
 -	man1/sg.1 \
  	man3/shadow.3 \
  	man5/shadow.5 \
@@ -283,7 +282,7 @@ index 736576c..3312232 100644
  	man8/userdel.8 \
  	man8/usermod.8 \
 diff --git a/man/ja/Makefile.am b/man/ja/Makefile.am
-index b9f1df0..07fa208 100644
+index b759726..1e22da2 100644
 --- a/man/ja/Makefile.am
 +++ b/man/ja/Makefile.am
 @@ -7,8 +7,6 @@ man_MANS = \
@@ -295,7 +294,7 @@ index b9f1df0..07fa208 100644
  	man1/gpasswd.1 \
  	man8/groupadd.8 \
  	man8/groupdel.8 \
-@@ -16,10 +14,7 @@ man_MANS = \
+@@ -16,20 +14,14 @@ man_MANS = \
  	man8/grpck.8 \
  	man8/grpconv.8 \
  	man8/grpunconv.8 \
@@ -306,10 +305,9 @@ index b9f1df0..07fa208 100644
  	man8/newusers.8 \
  	man1/passwd.1 \
  	man5/passwd.5 \
-@@ -27,10 +22,7 @@ man_MANS = \
+ 	man8/pwck.8 \
  	man8/pwconv.8 \
  	man8/pwunconv.8 \
- 	man8/shadowconfig.8 \
 -	man1/sg.1 \
  	man5/shadow.5 \
 -	man1/su.1 \
@@ -332,7 +330,7 @@ index 4f73651..0f17a17 100644
  	man8/vipw.8
  # newgrp.1 must be updated
 diff --git a/man/pl/Makefile.am b/man/pl/Makefile.am
-index 04093ec..ba91f47 100644
+index 2a015f3..02f4533 100644
 --- a/man/pl/Makefile.am
 +++ b/man/pl/Makefile.am
 @@ -6,17 +6,11 @@ man_MANS = \
@@ -350,9 +348,9 @@ index 04093ec..ba91f47 100644
 -	man8/logoutd.8 \
 -	man1/newgrp.1 \
 -	man1/sg.1 \
- 	man8/shadowconfig.8 \
  	man3/shadow.3 \
  	man8/userdel.8 \
+ 	man8/usermod.8 \
 diff --git a/man/ru/Makefile.am b/man/ru/Makefile.am
 index 845a603..9afcb22 100644
 --- a/man/ru/Makefile.am
