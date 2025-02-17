@@ -142,7 +142,7 @@ static void usage (int status)
 	                  "\n"
 	                  "Options:\n"),
 	                Prog);
-	(void) fputs (_("  -b, --badname                 allow bad names\n"), usageout);
+	(void) fputs (_("  -b, --badname                 allow bad names (DEPRECATED)\n"), usageout);
 #ifndef USE_PAM
 	(void) fprintf (usageout,
 	                _("  -c, --crypt-method METHOD     the crypt method (one of %s)\n"),
@@ -624,6 +624,9 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 		switch (c) {
 		case 'b':
 			bflg = true;
+			fprintf (stderr,
+					 _("%s: WARNING: -b and --badname are deprecated and will be removed\n"),
+					 Prog);
 			break;
 		case 'h':
 			usage (EXIT_SUCCESS);

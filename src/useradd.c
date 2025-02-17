@@ -942,7 +942,7 @@ static void usage (int status)
 	                  "\n"
 	                  "Options:\n"),
 	                Prog, Prog, Prog);
-	(void) fputs (_("      --badname                 do not check for bad names\n"), usageout);
+	(void) fputs (_("      --badname                 do not check for bad names (DEPRECATED)\n"), usageout);
 	(void) fputs (_("  -b, --base-dir BASE_DIR       base directory for the home directory of the\n"
 	                "                                new account\n"), usageout);
 #ifdef WITH_BTRFS
@@ -1209,6 +1209,9 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 				break;
 			case 201:
 				badnameflg = true;
+				fprintf (stderr,
+					     _("%s: WARNING: --badname is deprecated and will be removed\n"),
+					     Prog);
 				break;
 			case 'c':
 				if (!VALID (optarg)) {

@@ -147,7 +147,7 @@ usage (int status)
 		                  "Options:\n"),
 		                Prog);
 	}
-	(void) fputs (_("  -b, --badname                 allow bad names\n"), usageout);
+	(void) fputs (_("  -b, --badname                 allow bad names (DEPRECATED)\n"), usageout);
 	(void) fputs (_("  -h, --help                    display this help message and exit\n"), usageout);
 	(void) fputs (_("  -q, --quiet                   report errors only\n"), usageout);
 	(void) fputs (_("  -r, --read-only               display errors and warnings\n"
@@ -177,6 +177,9 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 		switch (c) {
 		case 'b':
 			bflg = true;
+			fprintf (stderr,
+					 _("%s: WARNING: --badname is deprecated and will be removed\n"),
+					 Prog);
 			break;
 		case 'h':
 			usage (E_SUCCESS);
