@@ -10,7 +10,7 @@ Forwarded: https://github.com/shadow-maint/shadow/issues/1224
  1 file changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/configure.ac b/configure.ac
-index 36c57d8..94fef7e 100644
+index 8a9c05a..b7cc59c 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -115,13 +115,7 @@ AC_DEFINE_UNQUOTED(LASTLOG_FILE, "$shadow_cv_logdir/lastlog",

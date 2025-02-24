@@ -7,6 +7,7 @@ debian/Adapt-login.defs-for-Debian.patch
 debian/Define-LOGIN_NAME_MAX-on-HURD.patch
 debian/Stop-building-programs-we-do-not-install.patch
 debian/Warn-when-badname-and-variants-are-given.patch
+debian/configure.ac-align-exec_prefix-with-prefix.patch
 debian/configure.ac-be-deterministic-about-passwd-location.patch
 upstream/Revert-lib-src-Use-local-time-for-human-readable-dates.patch
 upstream/src-chfn.c-Partially-revert-lib-src-Use-strsep-3-instead-.patch
