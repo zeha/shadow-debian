@@ -21,7 +21,7 @@ AC_SUBST([LIBSUBID_ABI_MICRO], [libsubid_abi_micro])
 
 dnl Some hacks...
 test "x$prefix" = "xNONE" && prefix="/usr"
-test "X$prefix" = "X/usr" && exec_prefix=""
+test "X$prefix" = "X/usr" && exec_prefix="/usr"
 
 AC_USE_SYSTEM_EXTENSIONS
 
