@@ -3,7 +3,7 @@ Date: Tue, 6 Aug 2024 00:27:13 +0200
 Subject: Stop building programs we do not install
 
 ---
- man/Makefile.am       | 16 ----------------
+ man/Makefile.am       | 15 ---------------
  man/cs/Makefile.am    |  9 ---------
  man/da/Makefile.am    |  3 ---
  man/de/Makefile.am    | 10 ----------
@@ -21,10 +21,10 @@ Subject: Stop building programs we do not install
  man/zh_CN/Makefile.am | 10 ----------
  man/zh_TW/Makefile.am |  2 --
  src/Makefile.am       |  7 +++----
- 18 files changed, 3 insertions(+), 122 deletions(-)
+ 18 files changed, 3 insertions(+), 121 deletions(-)
 
 diff --git a/man/Makefile.am b/man/Makefile.am
-index 0e88fea..18c012d 100644
+index 2523e84..05a0c86 100644
 --- a/man/Makefile.am
 +++ b/man/Makefile.am
 @@ -13,8 +13,6 @@ man_MANS = \
@@ -36,7 +36,7 @@ index 0e88fea..18c012d 100644
  	man3/getspnam.3 \
  	man1/gpasswd.1 \
  	man8/groupadd.8 \
-@@ -25,22 +23,16 @@ man_MANS = \
+@@ -25,19 +23,14 @@ man_MANS = \
  	man8/grpconv.8 \
  	man8/grpunconv.8 \
  	man5/gshadow.5 \
@@ -55,11 +55,8 @@ index 0e88fea..18c012d 100644
 -	man1/sg.1 \
  	man3/shadow.3 \
  	man5/shadow.5 \
--	man5/suauth.5 \
  	man8/useradd.8 \
- 	man8/userdel.8 \
- 	man8/usermod.8 \
-@@ -82,8 +74,6 @@ man_XMANS = \
+@@ -82,8 +75,6 @@ man_XMANS = \
  	chpasswd.8.xml \
  	chsh.1.xml \
  	expiry.1.xml \
@@ -68,7 +65,7 @@ index 0e88fea..18c012d 100644
  	getsubids.1.xml \
  	gpasswd.1.xml \
  	groupadd.8.xml \
-@@ -96,12 +86,9 @@ man_XMANS = \
+@@ -96,12 +87,9 @@ man_XMANS = \
  	login.1.xml \
  	login.access.5.xml \
  	login.defs.5.xml \
@@ -81,7 +78,7 @@ index 0e88fea..18c012d 100644
  	passwd.1.xml \
  	passwd.5.xml \
  	porttime.5.xml \
-@@ -109,9 +96,6 @@ man_XMANS = \
+@@ -109,9 +97,6 @@ man_XMANS = \
  	pwconv.8.xml \
  	shadow.3.xml \
  	shadow.5.xml \
@@ -531,7 +528,7 @@ index c36ed2c..6fb6a15 100644
  	man8/userdel.8 \
  	man8/usermod.8
 diff --git a/src/Makefile.am b/src/Makefile.am
-index d4e6f3a..78722ad 100644
+index 6981815..5ca78ed 100644
 --- a/src/Makefile.am
 +++ b/src/Makefile.am
 @@ -26,8 +26,8 @@ AM_CFLAGS = $(LIBBSD_CFLAGS)

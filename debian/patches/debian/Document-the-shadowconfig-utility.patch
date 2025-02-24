@@ -12,7 +12,7 @@ upstream.
  create mode 100644 man/man8/shadowconfig.8
 
 diff --git a/man/Makefile.am b/man/Makefile.am
-index 1405509..0e88fea 100644
+index f34ed7a..2523e84 100644
 --- a/man/Makefile.am
 +++ b/man/Makefile.am
 @@ -36,6 +36,7 @@ man_MANS = \

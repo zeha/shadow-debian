@@ -56,10 +56,10 @@ index b70e989..fe3308d 100644
  		return;
  	}
 diff --git a/src/chage.c b/src/chage.c
-index a7933e0..67e7e77 100644
+index aed8e5b..e2902a7 100644
 --- a/src/chage.c
 +++ b/src/chage.c
-@@ -243,7 +243,7 @@ print_day_as_date(long day)
+@@ -238,7 +238,7 @@ print_day_as_date(long day)
  		return;
  	}
  
