@@ -57,7 +57,7 @@ index b485a5a..e20be0f 100644
  		case 'h':
  			usage (E_SUCCESS);
 diff --git a/src/useradd.c b/src/useradd.c
-index 5e4eb2c..be9ec2e 100644
+index dd12cdf..ba0eb50 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
 @@ -895,7 +895,7 @@ static void usage (int status)
