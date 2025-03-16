@@ -1,3 +1,11 @@
+shadow (1:4.17.3-2) unstable; urgency=medium
+
+  * Do not warn about useradd --system with Debian-globally allocated uids
+    (Closes: #1100563)
+  * Refresh patches
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sun, 16 Mar 2025 13:39:58 +0100
+
 shadow (1:4.17.3-1) unstable; urgency=medium
 
   * New upstream version 4.17.3
