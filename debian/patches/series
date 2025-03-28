@@ -16,3 +16,4 @@ upstream/src-chfn.c-Use-stpsep-instead-of-its-pattern.patch
 upstream/src-chfn.c-Add-local-variable-to-refer-to-the-separated-f.patch
 upstream/src-chfn.c-copy_field-Rename-local-variable.patch
 upstream/lib-getdate.y-Ignore-time-zone-information-and-use-UTC.patch
+Accept-usr-sbin-nologin-as-an-alternate-to-sbin-nologin.patch
