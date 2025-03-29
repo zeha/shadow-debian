@@ -8,10 +8,10 @@ Bug: http://bugs.debian.org/1100563
  1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/src/useradd.c b/src/useradd.c
-index 5e4eb2c..dd12cdf 100644
+index dc65618..25a5920 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -2430,14 +2430,21 @@ static void create_mail (void)
+@@ -2382,14 +2382,21 @@ static void create_mail (void)
  #endif
  }
  

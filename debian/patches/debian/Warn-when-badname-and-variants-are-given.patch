@@ -57,10 +57,10 @@ index b485a5a..e20be0f 100644
  		case 'h':
  			usage (E_SUCCESS);
 diff --git a/src/useradd.c b/src/useradd.c
-index dd12cdf..ba0eb50 100644
+index 25a5920..7e9dbce 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -895,7 +895,7 @@ static void usage (int status)
+@@ -879,7 +879,7 @@ static void usage (int status)
  	                  "\n"
  	                  "Options:\n"),
  	                Prog, Prog, Prog);
@@ -69,7 +69,7 @@ index dd12cdf..ba0eb50 100644
  	(void) fputs (_("  -b, --base-dir BASE_DIR       base directory for the home directory of the\n"
  	                "                                new account\n"), usageout);
  #ifdef WITH_BTRFS
-@@ -1241,6 +1241,9 @@ static void process_flags (int argc, char **argv)
+@@ -1202,6 +1202,9 @@ static void process_flags (int argc, char **argv)
  				break;
  			case 201:
  				allow_bad_names = true;
@@ -80,7 +80,7 @@ index dd12cdf..ba0eb50 100644
  			case 'c':
  				if (!VALID (optarg)) {
 diff --git a/src/usermod.c b/src/usermod.c
-index 7ea1a72..3e9e046 100644
+index 22113da..9030883 100644
 --- a/src/usermod.c
 +++ b/src/usermod.c
 @@ -383,7 +383,7 @@ usage (int status)
@@ -92,7 +92,7 @@ index 7ea1a72..3e9e046 100644
  	(void) fputs (_("  -c, --comment COMMENT         new value of the GECOS field\n"), usageout);
  	(void) fputs (_("  -d, --home HOME_DIR           new home directory for the user account\n"), usageout);
  	(void) fputs (_("  -e, --expiredate EXPIRE_DATE  set account expiration date to EXPIRE_DATE\n"), usageout);
-@@ -1043,6 +1043,9 @@ process_flags(int argc, char **argv)
+@@ -1054,6 +1054,9 @@ process_flags(int argc, char **argv)
  				break;
  			case 'b':
  				allow_bad_names = true;

@@ -12,7 +12,7 @@ Fixes: #166793
  3 files changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/lib/commonio.c b/lib/commonio.c
-index b7c9a2d..309efa0 100644
+index fc8ad7a..24a3230 100644
 --- a/lib/commonio.c
 +++ b/lib/commonio.c
 @@ -21,6 +21,7 @@
@@ -23,7 +23,7 @@ index b7c9a2d..309efa0 100644
  
  #include "alloc/malloc.h"
  #include "alloc/reallocf.h"
-@@ -953,12 +954,23 @@ int commonio_close (struct commonio_db *db)
+@@ -944,12 +945,23 @@ int commonio_close (struct commonio_db *db)
  		if (errors)
  			goto fail;
  	} else {

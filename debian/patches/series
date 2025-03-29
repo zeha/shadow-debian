@@ -9,11 +9,4 @@ debian/Define-LOGIN_NAME_MAX-on-HURD.patch
 debian/Stop-building-programs-we-do-not-install.patch
 debian/Warn-when-badname-and-variants-are-given.patch
 debian/configure.ac-align-exec_prefix-with-prefix.patch
-debian/configure.ac-be-deterministic-about-passwd-location.patch
-upstream/Revert-lib-src-Use-local-time-for-human-readable-dates.patch
-upstream/src-chfn.c-Partially-revert-lib-src-Use-strsep-3-instead-.patch
-upstream/src-chfn.c-Use-stpsep-instead-of-its-pattern.patch
-upstream/src-chfn.c-Add-local-variable-to-refer-to-the-separated-f.patch
-upstream/src-chfn.c-copy_field-Rename-local-variable.patch
-upstream/lib-getdate.y-Ignore-time-zone-information-and-use-UTC.patch
-Accept-usr-sbin-nologin-as-an-alternate-to-sbin-nologin.patch
+upstream/Accept-usr-sbin-nologin-as-an-alternate-to-sbin-nologin.patch
