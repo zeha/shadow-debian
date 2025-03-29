@@ -1,3 +1,10 @@
+shadow (1:4.17.4-1) unstable; urgency=medium
+
+  * New upstream version 4.17.4
+  * Rebase patches
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Sat, 29 Mar 2025 13:28:35 +0100
+
 shadow (1:4.17.3-3) unstable; urgency=medium
 
   * Accept /usr/sbin/nologin as an alternate to /sbin/nologin.
