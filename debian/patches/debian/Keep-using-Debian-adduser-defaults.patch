@@ -17,10 +17,10 @@ configuration files shipped in Debian (debian/default/useradd).
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/man/useradd.8.xml b/man/useradd.8.xml
-index eda1fef..38f2c68 100644
+index fd9ff69..69126ee 100644
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
-@@ -248,7 +248,7 @@
+@@ -262,7 +262,7 @@
  	    command line), useradd will set the primary group of the new
  	    user to the value specified by the <option>GROUP</option>
  	    variable in <filename>/etc/default/useradd</filename>, or
@@ -30,10 +30,10 @@ index eda1fef..38f2c68 100644
  	</listitem>
        </varlistentry>
 diff --git a/src/useradd.c b/src/useradd.c
-index 6e744b0..dc65618 100644
+index 36b9b8f..9da533a 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -97,14 +97,14 @@ static const char Prog[] = "useradd";
+@@ -100,14 +100,14 @@ static const char Prog[] = "useradd";
  /*
   * These defaults are used if there is no defaults file.
   */

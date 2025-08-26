@@ -12,7 +12,7 @@ Fixes: #166793
  3 files changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/lib/commonio.c b/lib/commonio.c
-index fc8ad7a..24a3230 100644
+index 7304ec0..6b13f4a 100644
 --- a/lib/commonio.c
 +++ b/lib/commonio.c
 @@ -21,6 +21,7 @@
@@ -23,7 +23,7 @@ index fc8ad7a..24a3230 100644
  
  #include "alloc/malloc.h"
  #include "alloc/reallocf.h"
-@@ -944,12 +945,23 @@ int commonio_close (struct commonio_db *db)
+@@ -949,12 +950,23 @@ int commonio_close (struct commonio_db *db)
  		if (errors)
  			goto fail;
  	} else {
@@ -48,10 +48,10 @@ index fc8ad7a..24a3230 100644
  
  	if (SNPRINTF(buf, "%s+", db->filename) == -1)
 diff --git a/lib/sgroupio.c b/lib/sgroupio.c
-index 9805761..e3c0458 100644
+index ef82976..53e7ecd 100644
 --- a/lib/sgroupio.c
 +++ b/lib/sgroupio.c
-@@ -210,7 +210,7 @@ static struct commonio_db gshadow_db = {
+@@ -211,7 +211,7 @@ static struct commonio_db gshadow_db = {
  #ifdef WITH_SELINUX
  	NULL,			/* scontext */
  #endif
@@ -61,10 +61,10 @@ index 9805761..e3c0458 100644
  	0,                      /* st_gid */
  	NULL,			/* head */
 diff --git a/lib/shadowio.c b/lib/shadowio.c
-index d2c3b47..53dac0b 100644
+index 8b1c1d2..395d0c8 100644
 --- a/lib/shadowio.c
 +++ b/lib/shadowio.c
-@@ -85,7 +85,7 @@ static struct commonio_db shadow_db = {
+@@ -87,7 +87,7 @@ static struct commonio_db shadow_db = {
  #ifdef WITH_SELINUX
  	NULL,			/* scontext */
  #endif				/* WITH_SELINUX */
