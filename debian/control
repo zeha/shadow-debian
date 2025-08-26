@@ -6,7 +6,6 @@ Uploaders:
 Section: admin
 Priority: required
 Build-Depends:
- bison,
  debhelper-compat (= 13),
  dh-package-notes,
  dh-sequence-zz-debputy-rrr (>= 0.1.23~),
