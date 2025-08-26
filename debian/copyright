@@ -77,10 +77,6 @@ Files: man/po/fr.po
 Copyright: 2011-2013, Debian French l10n team <debian-l10n-french@lists.debian.org>
 License: BSD-3-clause
 
-Files: man/shadowconfig.8
-Copyright: 2025 Alejandro Colomar <alx@kernel.org>
-License: BSD-3-clause
-
 Files: man/zh_TW/man5/*
 Copyright: 1993, Michael Haardt <michael@moria.de>
            1993, Scorpio, www.linuxforum.net
@@ -88,10 +84,6 @@ License: GPL-2+
 
 Files: man/hu/man5/*
 Copyright: 1993, Michael Haardt <u31b3hs@pool.informatik.rwth-aachen.de>
-License: GPL-2+
-
-Files: contrib/adduser2.sh
-Copyright: 1996, Petri Mattila, Prihateam Networks <petri@prihateam.fi>
 License: GPL-2+
 
 Files: lib/subordinateio.h
