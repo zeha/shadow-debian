@@ -11,10 +11,10 @@ Upstream PR 1158 will remove them, probably in the forky timeframe.
  4 files changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/src/newusers.c b/src/newusers.c
-index 38cbddd..710c3e9 100644
+index e9353fd..9054373 100644
 --- a/src/newusers.c
 +++ b/src/newusers.c
-@@ -128,7 +128,7 @@ static void usage (int status)
+@@ -135,7 +135,7 @@ static void usage (int status)
  	                  "\n"
  	                  "Options:\n"),
  	                Prog);
@@ -23,7 +23,7 @@ index 38cbddd..710c3e9 100644
  #ifndef USE_PAM
  	(void) fprintf (usageout,
  	                _("  -c, --crypt-method METHOD     the crypt method (one of %s)\n"),
-@@ -661,6 +661,9 @@ static void process_flags (int argc, char **argv)
+@@ -668,6 +668,9 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
  		switch (c) {
  		case 'b':
  			allow_bad_names = true;
@@ -34,10 +34,10 @@ index 38cbddd..710c3e9 100644
  #ifndef USE_PAM
  		case 'c':
 diff --git a/src/pwck.c b/src/pwck.c
-index 6272839..a970e74 100644
+index c35f03e..81f4ccd 100644
 --- a/src/pwck.c
 +++ b/src/pwck.c
-@@ -134,7 +134,7 @@ usage (int status)
+@@ -139,7 +139,7 @@ usage (int status)
  		                  "Options:\n"),
  		                Prog);
  	}
@@ -46,7 +46,7 @@ index 6272839..a970e74 100644
  	(void) fputs (_("  -h, --help                    display this help message and exit\n"), usageout);
  	(void) fputs (_("  -q, --quiet                   report errors only\n"), usageout);
  	(void) fputs (_("  -r, --read-only               display errors and warnings\n"
-@@ -176,6 +176,9 @@ static void process_flags (int argc, char **argv)
+@@ -181,6 +181,9 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
  		switch (c) {
  		case 'b':
  			allow_bad_names = true;
@@ -57,10 +57,10 @@ index 6272839..a970e74 100644
  		case 'h':
  			usage (E_SUCCESS);
 diff --git a/src/useradd.c b/src/useradd.c
-index 2f5df5f..73bf307 100644
+index bbc9859..5446f35 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -874,7 +874,7 @@ static void usage (int status)
+@@ -877,7 +877,7 @@ static void usage (int status)
  	                  "\n"
  	                  "Options:\n"),
  	                Prog, Prog, Prog);
@@ -69,7 +69,7 @@ index 2f5df5f..73bf307 100644
  	(void) fputs (_("  -b, --base-dir BASE_DIR       base directory for the home directory of the\n"
  	                "                                new account\n"), usageout);
  #ifdef WITH_BTRFS
-@@ -1197,6 +1197,9 @@ static void process_flags (int argc, char **argv)
+@@ -1200,6 +1200,9 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
  				break;
  			case 201:
  				allow_bad_names = true;
@@ -80,10 +80,10 @@ index 2f5df5f..73bf307 100644
  			case 'c':
  				if (!VALID (optarg)) {
 diff --git a/src/usermod.c b/src/usermod.c
-index a0f4d7d..2e04b09 100644
+index e8c9da6..dc88776 100644
 --- a/src/usermod.c
 +++ b/src/usermod.c
-@@ -384,7 +384,7 @@ usage (int status)
+@@ -396,7 +396,7 @@ usage (int status)
  	(void) fputs (_("  -a, --append                  append the user to the supplemental GROUPS\n"
  	                "                                mentioned by the -G option without removing\n"
  	                "                                the user from other groups\n"), usageout);
@@ -92,7 +92,7 @@ index a0f4d7d..2e04b09 100644
  	(void) fputs (_("  -c, --comment COMMENT         new value of the GECOS field\n"), usageout);
  	(void) fputs (_("  -d, --home HOME_DIR           new home directory for the user account\n"), usageout);
  	(void) fputs (_("  -e, --expiredate EXPIRE_DATE  set account expiration date to EXPIRE_DATE\n"), usageout);
-@@ -1052,6 +1052,9 @@ process_flags(int argc, char **argv)
+@@ -1062,6 +1062,9 @@ process_flags(int argc, char **argv, struct option_flags *flags)
  				break;
  			case 'b':
  				allow_bad_names = true;

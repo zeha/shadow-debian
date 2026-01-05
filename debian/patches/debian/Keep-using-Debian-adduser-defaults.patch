@@ -17,7 +17,7 @@ configuration files shipped in Debian (debian/default/useradd).
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/man/useradd.8.xml b/man/useradd.8.xml
-index fd9ff69..69126ee 100644
+index e6db7f6..2e83b4f 100644
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
 @@ -262,7 +262,7 @@
@@ -30,10 +30,10 @@ index fd9ff69..69126ee 100644
  	</listitem>
        </varlistentry>
 diff --git a/src/useradd.c b/src/useradd.c
-index 36b9b8f..9da533a 100644
+index 899efe3..b3ab1c4 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -100,14 +100,14 @@ static const char Prog[] = "useradd";
+@@ -106,14 +106,14 @@ static const char Prog[] = "useradd";
  /*
   * These defaults are used if there is no defaults file.
   */

@@ -9,15 +9,15 @@ Reported as https://github.com/shadow-maint/shadow/issues/1229
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/configure.ac b/configure.ac
-index bacce98..8746683 100644
+index b3dd34d..bbda154 100644
 --- a/configure.ac
 +++ b/configure.ac
-@@ -18,7 +18,7 @@ AC_SUBST([LIBSUBID_ABI], [libsubid_abi])
+@@ -23,7 +23,7 @@ AC_SUBST([LIBSUBID_ABI], [libsubid_abi])
  
  dnl Some hacks...
- test "$prefix" = "NONE" && prefix="/usr"
--test "$prefix" = "/usr" && exec_prefix=""
-+test "$prefix" = "/usr" && exec_prefix="/usr"
+ test "x$prefix" = "xNONE" && prefix="/usr"
+-test "X$prefix" = "X/usr" && exec_prefix=""
++test "X$prefix" = "X/usr" && exec_prefix="/usr"
  
  AC_USE_SYSTEM_EXTENSIONS
  
