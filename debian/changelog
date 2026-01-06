@@ -1,3 +1,9 @@
+shadow (1:4.19.0-2) unstable; urgency=medium
+
+  * Disable logind integration on !linux
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Tue, 06 Jan 2026 02:38:50 +0100
+
 shadow (1:4.19.0-1) unstable; urgency=medium
 
   * New upstream version 4.19.0
