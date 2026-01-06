@@ -1,3 +1,13 @@
+shadow (1:4.19.0-1) unstable; urgency=medium
+
+  * New upstream version 4.19.0
+  * Refresh patches
+  * Drop upstream-applied patches
+  * Add new build-dependency on libsystemd-dev [linux-any]
+  * login.defs: Remove commented out USERDEL_CMD
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Tue, 06 Jan 2026 01:16:37 +0100
+
 shadow (1:4.18.0-2) unstable; urgency=medium
 
   [ Frans Spiesschaert ]
