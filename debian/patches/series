@@ -8,4 +8,5 @@ debian/Adapt-login.defs-for-Debian.patch
 debian/Stop-building-programs-we-do-not-install.patch
 debian/Warn-when-badname-and-variants-are-given.patch
 debian/configure.ac-align-exec_prefix-with-prefix.patch
-debian/chpasswd-Disable-broken-hash-check.patch
+upstream/lib-chkhash.c-is_valid_hash-Accept-a-leading.patch
+debian/lib-chkhash.c-is_valid_hash-Accept-as-the-hash.patch
