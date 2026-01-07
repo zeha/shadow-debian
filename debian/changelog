@@ -1,3 +1,9 @@
+shadow (1:4.19.0-3) unstable; urgency=medium
+
+  * chpasswd: Disable broken hash check, bug #1124835
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Wed, 07 Jan 2026 11:11:24 +0100
+
 shadow (1:4.19.0-2) unstable; urgency=medium
 
   * Disable logind integration on !linux
