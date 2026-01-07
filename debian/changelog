@@ -1,3 +1,9 @@
+shadow (1:4.19.0-4) unstable; urgency=medium
+
+  * Import upstream patches to fix hash check (Closes: #1124835)
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Thu, 08 Jan 2026 00:01:00 +0100
+
 shadow (1:4.19.0-3) unstable; urgency=medium
 
   * chpasswd: Disable broken hash check, bug #1124835
