@@ -80,7 +80,7 @@ index bbc9859..5446f35 100644
  			case 'c':
  				if (!VALID (optarg)) {
 diff --git a/src/usermod.c b/src/usermod.c
-index e8c9da6..dc88776 100644
+index e26f011..f0f6234 100644
 --- a/src/usermod.c
 +++ b/src/usermod.c
 @@ -396,7 +396,7 @@ usage (int status)

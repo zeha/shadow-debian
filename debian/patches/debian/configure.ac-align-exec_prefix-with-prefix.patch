@@ -9,7 +9,7 @@ Reported as https://github.com/shadow-maint/shadow/issues/1229
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/configure.ac b/configure.ac
-index b3dd34d..bbda154 100644
+index 7727d1c..b5114e8 100644
 --- a/configure.ac
 +++ b/configure.ac
 @@ -23,7 +23,7 @@ AC_SUBST([LIBSUBID_ABI], [libsubid_abi])
