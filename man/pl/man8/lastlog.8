@@ -2,12 +2,12 @@
 .\"     Title: lastlog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01/19/2026
+.\"      Date: 02/01/2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.2
+.\"    Source: shadow-utils 4.19.3
 .\"  Language: Polish
 .\"
-.TH "LASTLOG" "8" "01/19/2026" "shadow\-utils 4\&.19\&.2" "System Management Commands"
+.TH "LASTLOG" "8" "02/01/2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -122,6 +122,15 @@ users with a high UID)\&. You can display its real size with "\fBls \-s\fR"\&.
 The following configuration variables in
 /etc/login\&.defs
 change the behavior of this tool:
+.PP
+\fBLASTLOG_UID_MAX\fR (number)
+.RS 4
+Highest user ID number for which the lastlog entries should be updated\&. As higher user IDs are usually tracked by remote user identity and authentication services there is no need to create a huge sparse lastlog file for them\&.
+.sp
+No
+\fBLASTLOG_UID_MAX\fR
+option present in the configuration means that there is no user ID limit for writing lastlog entries\&.
+.RE
 .SH "PLIKI"
 .PP
 /var/log/lastlog

@@ -2,12 +2,12 @@
 .\"     Title: chsh
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 19-01-2026
+.\"      Date: 01-02-2026
 .\"    Manual: User Commands
-.\"    Source: shadow-utils 4.19.2
+.\"    Source: shadow-utils 4.19.3
 .\"  Language: Swedish
 .\"
-.TH "CHSH" "1" "19-01-2026" "shadow\-utils 4\&.19\&.2" "User Commands"
+.TH "CHSH" "1" "01-02-2026" "shadow\-utils 4\&.19\&.3" "User Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -84,6 +84,22 @@ is discouraged since accidentally changing to a restricted shell would prevent t
 The following configuration variables in
 /etc/login\&.defs
 change the behavior of this tool:
+.PP
+\fBCHSH_AUTH\fR (boolean)
+.RS 4
+If
+\fIyes\fR, the
+\fBchsh\fR
+program will require authentication before making any changes, unless run by the superuser\&.
+.RE
+.PP
+\fBLOGIN_STRING\fR (string)
+.RS 4
+The string used for prompting a password\&. The default is to use "Password: ", or a translation of that string\&. If you set this variable, the prompt will not be translated\&.
+.sp
+If the string contains
+\fI%s\fR, this will be replaced by the user\*(Aqs name\&.
+.RE
 .SH "FILER"
 .PP
 /etc/passwd
