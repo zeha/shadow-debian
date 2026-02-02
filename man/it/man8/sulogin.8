@@ -2,12 +2,12 @@
 .\"     Title: sulogin
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 19/01/2026
+.\"      Date: 01/02/2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.2
+.\"    Source: shadow-utils 4.19.3
 .\"  Language: Italian
 .\"
-.TH "SULOGIN" "8" "19/01/2026" "shadow\-utils 4\&.19\&.2" "System Management Commands"
+.TH "SULOGIN" "8" "01/02/2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -79,6 +79,25 @@ As complete an environment as possible is created\&. However, various devices ma
 The following configuration variables in
 /etc/login\&.defs
 change the behavior of this tool:
+.PP
+\fBENV_HZ\fR (string)
+.RS 4
+If set, it will be used to define the HZ environment variable when a user login\&. The value must be preceded by
+\fIHZ=\fR\&. A common value on Linux is
+\fIHZ=100\fR\&.
+.RE
+.PP
+\fBENV_TZ\fR (string)
+.RS 4
+If set, it will be used to define the TZ environment variable when a user login\&. The value can be the name of a timezone preceded by
+\fITZ=\fR
+(for example
+\fITZ=CST6CDT\fR), or the full path to the file containing the timezone specification (for example
+/etc/tzname)\&.
+.sp
+If a full path is specified but the file does not exist or cannot be read, the default is to use
+\fITZ=CST6CDT\fR\&.
+.RE
 .SH "FILE"
 .PP
 /etc/passwd
