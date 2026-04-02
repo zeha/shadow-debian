@@ -1,3 +1,10 @@
+shadow (1:4.19.3-2) unstable; urgency=medium
+
+  * Fix getsubids parsing of /etc/subgid.
+    Thanks to Aurelien Jarno (Closes: #1132509)
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Thu, 02 Apr 2026 19:44:38 +0200
+
 shadow (1:4.19.3-1) unstable; urgency=medium
 
   * New upstream version 4.19.3
