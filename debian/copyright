@@ -4,7 +4,9 @@ Source: https://github.com/shadow-maint/shadow
 
 Files: *
 Copyright: 1989-1994, Julianne Frances Haugh
-           2016-2024, Serge Hallyn <serge@hallyn.com>
+           2016-2026, Serge Hallyn <serge@hallyn.com>
+           2022-2026, Alejandro Colomar <alx@kernel.org>
+           2023-2026, Iker Pedrosa <ipedrosa@redhat.com>
 License: BSD-3-clause
 
 Files: man/po/da.po
