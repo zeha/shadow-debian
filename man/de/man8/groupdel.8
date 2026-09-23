@@ -2,12 +2,12 @@
 .\"     Title: groupdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01.02.2026
+.\"      Date: 08.08.2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: German
 .\"
-.TH "GROUPDEL" "8" "01.02.2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "GROUPDEL" "8" "08.08.2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -88,13 +88,13 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+Der Standardwert ist 0, was bedeutet, dass die Anzahl der Mitglieder einer Gruppe nicht begrenzt ist\&.
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+Das Aufteilen von Gruppen erm\(:oglicht es, L\(:angenvorgaben f\(:ur die Zeilen der Gruppendatei einzuhalten\&. Damit kann sichergestellt werden, dass die Zeilen f\(:ur NIS\-Gruppen nicht l\(:anger als 1024 Zeichen sind\&.
 .sp
-If you need to enforce such limit, you can use 25\&.
+Falls Sie eine solche Begrenzung ben\(:otigen, k\(:onnen Sie 25 verwenden\&.
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+Hinweis: Mit aufgeteilten Gruppen k\(:onnen m\(:oglicherweise nicht alle Hilfsprogramme (nicht einmal jene der Shadow\-Programmsammlung) umgehen\&. Sie sollten diese Variable nur setzen, wenn Sie sie wirklich ben\(:otigen\&.
 .RE
 .SH "DATEIEN"
 .PP

@@ -7,12 +7,8 @@
 
 #include "config.h"
 
-#ident "$Id$"
-
 #include <paths.h>
 #include <stdio.h>
-
-#include <assert.h>
 
 #include "atoi/getnum.h"
 #include "defines.h"
@@ -20,6 +16,7 @@
 /*@-exitarg@*/
 #include "exitcodes.h"
 #include "groupio.h"
+#include "io/fprintf.h"
 #include "pwio.h"
 #ifdef	SHADOWGRP
 #include "sgroupio.h"
@@ -34,7 +31,6 @@
 #include "string/sprintf/aprintf.h"
 #include "string/strcmp/streq.h"
 #include "string/strcmp/strprefix.h"
-#include "string/strerrno.h"
 
 
 static char *passwd_db_file = NULL;
@@ -95,9 +91,8 @@ extern const char* process_prefix_flag (const char* short_opt, int argc, char **
 		/* Drop privileges */
 		if (   (setregid (getgid (), getgid ()) != 0)
 		    || (setreuid (getuid (), getuid ()) != 0)) {
-			fprintf (log_get_logfd(),
-			         _("%s: failed to drop privileges (%s)\n"),
-			         log_get_progname(), strerrno());
+			fprinte(log_get_logfd(), _("%s: failed to drop privileges"),
+			        log_get_progname());
 			exit (EXIT_FAILURE);
 		}
 
@@ -154,7 +149,7 @@ extern struct group *prefix_getgrnam(const char *name)
 		FILE* fg;
 		struct group * grp = NULL;
 
-		fg = fopen(group_db_file, "rt");
+		fg = fopen(group_db_file, "r");
 		if (!fg)
 			return NULL;
 		while (NULL != (grp = fgetgrent(fg))) {
@@ -174,7 +169,7 @@ extern struct group *prefix_getgrgid(gid_t gid)
 		FILE* fg;
 		struct group * grp = NULL;
 
-		fg = fopen(group_db_file, "rt");
+		fg = fopen(group_db_file, "r");
 		if (!fg)
 			return NULL;
 		while (NULL != (grp = fgetgrent(fg))) {
@@ -194,7 +189,7 @@ extern struct passwd *prefix_getpwuid(uid_t uid)
 		FILE* fg;
 		struct passwd *pwd = NULL;
 
-		fg = fopen(passwd_db_file, "rt");
+		fg = fopen(passwd_db_file, "r");
 		if (!fg)
 			return NULL;
 		while (NULL != (pwd = fgetpwent(fg))) {
@@ -214,7 +209,7 @@ extern struct passwd *prefix_getpwnam(const char* name)
 		FILE* fg;
 		struct passwd *pwd = NULL;
 
-		fg = fopen(passwd_db_file, "rt");
+		fg = fopen(passwd_db_file, "r");
 		if (!fg)
 			return NULL;
 		while (NULL != (pwd = fgetpwent(fg))) {
@@ -236,7 +231,7 @@ extern int prefix_getpwnam_r(const char* name, struct passwd* pwd,
 		FILE* fg;
 		int ret = 0;
 
-		fg = fopen(passwd_db_file, "rt");
+		fg = fopen(passwd_db_file, "r");
 		if (!fg)
 			return errno;
 		while ((ret = fgetpwent_r(fg, pwd, buf, buflen, result)) == 0) {
@@ -257,7 +252,7 @@ extern struct spwd *prefix_getspnam(const char* name)
 		FILE* fg;
 		struct spwd *sp = NULL;
 
-		fg = fopen(spw_db_file, "rt");
+		fg = fopen(spw_db_file, "r");
 		if (!fg)
 			return NULL;
 		while (NULL != (sp = fgetspent(fg))) {
@@ -281,7 +276,7 @@ extern void prefix_setpwent(void)
 	if (fp_pwent)
 		fclose (fp_pwent);
 
-	fp_pwent = fopen(passwd_db_file, "rt");
+	fp_pwent = fopen(passwd_db_file, "r");
 	if (!fp_pwent)
 		return;
 }
@@ -315,7 +310,7 @@ extern void prefix_setgrent(void)
 	if (fp_grent)
 		fclose (fp_grent);
 
-	fp_grent = fopen(group_db_file, "rt");
+	fp_grent = fopen(group_db_file, "r");
 	if (!fp_grent)
 		return;
 }

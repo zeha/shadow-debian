@@ -2,12 +2,12 @@
 .\"     Title: chgpasswd
 .\"    Author: Thomas K\(/loczko <kloczek@pld.org.pl>
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01.02.2026
+.\"      Date: 08.08.2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: German
 .\"
-.TH "CHGPASSWD" "8" "01.02.2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "CHGPASSWD" "8" "08.08.2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -47,8 +47,8 @@ The default encryption algorithm can be defined for the system with the
 \fBENCRYPT_METHOD\fR
 variable of
 /etc/login\&.defs, and can be overwritten with the
-\fB\-e\fR,
-\fB\-m\fR, or
+\fB\-e\fR
+or
 \fB\-c\fR
 options\&.
 .PP
@@ -64,9 +64,8 @@ command are:
 definiert die Methode, mit der die Passw\(:orter verschl\(:usselt werden\&.
 .sp
 The available methods are
-\fIDES\fR,
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR
-and
+\fISHA256\fR,
+\fISHA512\fR, and
 \fINONE\fR
 if your libc supports these methods\&.
 .RE
@@ -79,11 +78,6 @@ Passw\(:orter werden verschl\(:usselt geliefert\&.
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
 zeigt die Hilfe an und beendet das Programm\&.
-.RE
-.PP
-\fB\-m\fR, \fB\-\-md5\fR
-.RS 4
-Zur Verschl\(:usselung MD5 anstelle von DES verwenden, wenn die Passw\(:orter unverschl\(:usselt geliefert werden\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
@@ -100,7 +94,8 @@ directory\&. Only absolute paths are supported\&. No SELINUX support\&.
 legt die Anzahl von Runden beim Verschl\(:usseln von Passw\(:ortern fest\&.
 .sp
 You can only use this option with crypt method:
-\fISHA256\fR \fISHA512\fR
+\fISHA256\fR
+\fISHA512\fR
 .sp
 By default, the number of rounds for SHA256 or SHA512 is defined by the SHA_CRYPT_MIN_ROUNDS and SHA_CRYPT_MAX_ROUNDS variables in
 /etc/login\&.defs\&.
@@ -125,15 +120,13 @@ change the behavior of this tool:
 This defines the system default encryption algorithm for encrypting passwords (if no algorithm is specified on the command line)\&.
 .sp
 It can take one of these values:
-\fIDES\fR
-(default),
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&. MD5 and DES should not be used for new hashes, see
+\fISHA256\fR,
+\fISHA512\fR
+(default), \&. See
 crypt(5)
 for recommendations\&.
 .sp
-Note: this parameter overrides the
-\fBMD5_CRYPT_ENAB\fR
-variable\&.
+History: This variable is used by other programs, which may still default to unsafe algorithms such as DES\&. To avoid using unsafe algorithms, the variable should always be specified\&.
 .RE
 .PP
 \fBMAX_MEMBERS_PER_GROUP\fR (number)
@@ -142,29 +135,13 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+Der Standardwert ist 0, was bedeutet, dass die Anzahl der Mitglieder einer Gruppe nicht begrenzt ist\&.
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+Das Aufteilen von Gruppen erm\(:oglicht es, L\(:angenvorgaben f\(:ur die Zeilen der Gruppendatei einzuhalten\&. Damit kann sichergestellt werden, dass die Zeilen f\(:ur NIS\-Gruppen nicht l\(:anger als 1024 Zeichen sind\&.
 .sp
-If you need to enforce such limit, you can use 25\&.
+Falls Sie eine solche Begrenzung ben\(:otigen, k\(:onnen Sie 25 verwenden\&.
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
-.RE
-.PP
-\fBMD5_CRYPT_ENAB\fR (boolean)
-.RS 4
-Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
-\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
-\fIno\fR
-if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
-\fIno\fR\&.
-.sp
-This variable is superseded by the
-\fBENCRYPT_METHOD\fR
-variable or by any command line option used to configure the encryption algorithm\&.
-.sp
-This variable is deprecated\&. You should use
-\fBENCRYPT_METHOD\fR\&.
+Hinweis: Mit aufgeteilten Gruppen k\(:onnen m\(:oglicherweise nicht alle Hilfsprogramme (nicht einmal jene der Shadow\-Programmsammlung) umgehen\&. Sie sollten diese Variable nur setzen, wenn Sie sie wirklich ben\(:otigen\&.
 .RE
 .PP
 \fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)
@@ -180,7 +157,7 @@ With a lot of rounds, it is more difficult to brute force the password\&. But no
 .sp
 If not specified, the libc will choose the default number of rounds (5000), which is orders of magnitude too low for modern hardware\&.
 .sp
-The values must be inside the 1000\-999,999,999 range\&.
+Die Werte m\(:ussen zwischen 1000 und 999\&.999\&.999 liegen\&.
 .sp
 If only one of the
 \fBSHA_CRYPT_MIN_ROUNDS\fR

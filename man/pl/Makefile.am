@@ -5,16 +5,13 @@ mandir = @mandir@/pl
 man_MANS = \
 	man1/chage.1 \
 	man1/chsh.1 \
-	man1/expiry.1 \
 	man5/faillog.5 \
 	man8/faillog.8 \
 	man3/getspnam.3 \
 	man8/groupadd.8 \
 	man8/groupdel.8 \
-	man8/groupmems.8 \
 	man8/groupmod.8 \
 	man8/grpck.8 \
-	man8/logoutd.8 \
 	man1/newgrp.1 \
 	man1/sg.1 \
 	man3/shadow.3 \

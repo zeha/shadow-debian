@@ -2,12 +2,12 @@
 .\"     Title: pwconv
 .\"    Author: Marek Michałkiewicz
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 02/01/2026
+.\"      Date: 08/08/2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: English
 .\"
-.TH "PWCONV" "8" "02/01/2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "PWCONV" "8" "08/08/2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -94,7 +94,6 @@ are similar\&. First, entries in the shadowed file which don\*(Aqt exist in the 
 .PP
 \fBpwconv\fR
 will use the values of
-\fIPASS_MIN_DAYS\fR,
 \fIPASS_MAX_DAYS\fR, and
 \fIPASS_WARN_AGE\fR
 from
@@ -169,11 +168,6 @@ change the behavior of
 \fBPASS_MAX_DAYS\fR (number)
 .RS 4
 The maximum number of days a password may be used\&. If the password is older than this, a password change will be forced\&. If not specified, \-1 will be assumed (which disables the restriction)\&.
-.RE
-.PP
-\fBPASS_MIN_DAYS\fR (number)
-.RS 4
-The minimum number of days allowed between password changes\&. Any password changes attempted sooner than this will be rejected\&. If not specified, 0 will be assumed (which disables the restriction)\&.
 .RE
 .PP
 \fBPASS_WARN_AGE\fR (number)

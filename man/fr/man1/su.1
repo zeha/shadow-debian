@@ -2,12 +2,12 @@
 .\"     Title: su
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01/02/2026
+.\"      Date: 08/08/2026
 .\"    Manual: User Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: French
 .\"
-.TH "SU" "1" "01/02/2026" "shadow\-utils 4\&.19\&.3" "User Commands"
+.TH "SU" "1" "08/08/2026" "shadow\-utils 4\&.20\&.2" "User Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -231,11 +231,11 @@ change the behavior of this tool:
 .PP
 \fBCONSOLE\fR (string)
 .RS 4
-If defined, either full pathname of a file containing device names (one per line) or a ":" delimited list of device names\&. Root logins will be allowed only upon these devices\&.
+Si d\('efinie, soit un chemin complet du fichier contenant les noms de p\('eriph\('eriques (un par ligne), soit une liste de noms du p\('eriph\('erique d\('elimit\('ee par des \(Fo\ \&:\ \&\(Fc\&. Les connexions d\*(Aqun administrateur ne seront autoris\('ees que depuis ces p\('eriph\('eriques\&.
 .sp
-If not defined, root will be allowed on any device\&.
+S\*(Aqil n\*(Aqest pas d\('efini, root pourra se connecter depuis n\*(Aqimporte quel p\('eriph\('erique\&.
 .sp
-The device should be specified without the /dev/ prefix\&.
+Le p\('eriph\('erique doit \(^etre pr\('ecis\('e sans le pr\('efixe /dev/\&.
 .RE
 .PP
 \fBCONSOLE_GROUPS\fR (string)
@@ -247,7 +247,7 @@ Use with caution \- it is possible for users to gain permanent access to these g
 .PP
 \fBDEFAULT_HOME\fR (boolean)
 .RS 4
-Indicate if login is allowed if we can\*(Aqt cd to the home directory\&. Default is no\&.
+Indiquer si la connexion est permise si on ne peut pas acc\('eder au r\('epertoire personnel\&. Le r\('eglage par d\('efaut est \(Fo\ \&no\ \&\(Fc\&.
 .sp
 If set to
 \fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
@@ -262,9 +262,9 @@ If set, it will be used to define the HZ environment variable when a user login\
 .PP
 \fBENVIRON_FILE\fR (string)
 .RS 4
-If this file exists and is readable, login environment will be read from it\&. Every line should be in the form name=value\&.
+Si ce fichier existe et est lisible, l\*(Aqenvironnement de connexion sera lu \(`a\ \& partir de lui\&. Chaque ligne doit \(^etre sous la forme nom=valeur\&.
 .sp
-Lines starting with a # are treated as comment lines and ignored\&.
+Les lignes commen\(,cant par un \(Fo\ \&#\ \&\(Fc sont consid\('er\('ees comme des commentaires, et sont ignor\('ees\&.
 .RE
 .PP
 \fBENV_PATH\fR (string)
@@ -297,7 +297,7 @@ If a full path is specified but the file does not exist or cannot be read, the d
 .PP
 \fBLOGIN_STRING\fR (string)
 .RS 4
-The string used for prompting a password\&. The default is to use "Password: ", or a translation of that string\&. If you set this variable, the prompt will not be translated\&.
+La cha\(^ine de caract\(`eres utilis\('ee pour l\*(Aqinvite de mot de passe\&. La valeur par d\('efaut est d\*(Aqutiliser "Password: " (\(Fo\ \&mot de passe\ \&:\ \&\(Fc), ou une traduction de cette cha\(^ine\&. Si vous d\('efinissez cette variable, l\*(Aqinvite ne sera pas traduite\&.
 .sp
 If the string contains
 \fI%s\fR, this will be replaced by the user\*(Aqs name\&.
@@ -305,9 +305,9 @@ If the string contains
 .PP
 \fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
-Enable checking and display of mailbox status upon login\&.
+Activer le contr\(^ole et l\*(Aqaffichage du statut de la bo\(^ite aux lettres durant la connexion\&.
 .sp
-You should disable it if the shell startup files already check for mail ("mailx \-e" or equivalent)\&.
+Vous devriez le d\('esactiver si les fichiers de d\('emarrage de l\*(Aqinterpr\('eteur de commandes v\('erifient d\('ej\(`a la pr\('esence de courriers (\(Fo\ \&mail \-e\ \&\(Fc ou \('equivalent)\&.
 .RE
 .PP
 \fBMAIL_DIR\fR (string)
@@ -319,7 +319,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+D\('efinir l\*(Aqemplacement des bo\(^ites aux lettres des utilisateurs relativement \(`a leur r\('epertoire personnel\&.
 .RE
 .PP
 The
@@ -348,12 +348,12 @@ and ulimit, umask, and niceness from the user\*(Aqs passwd gecos field\&.
 .PP
 \fBSULOG_FILE\fR (string)
 .RS 4
-If defined, all su activity is logged to this file\&.
+Si d\('efinie, les activit\('es de su seront enregistr\('ees dans le fichier\&.
 .RE
 .PP
 \fBSU_NAME\fR (string)
 .RS 4
-If defined, the command name to display when running "su \-"\&. For example, if this is defined as "su" then a "ps" will display the command is "\-su"\&. If not defined, then "ps" would display the name of the shell actually being run, e\&.g\&. something like "\-sh"\&.
+Si d\('efinie, le nom de la commande \(`a afficher lorsque \(Fo\ \&su \-\ \&\(Fc est ex\('ecut\('ee\&. Par exemple, si elle est d\('efinie \(`a \(Fo\ \&su\ \&\(Fc alors un \(Fo\ \&ps\ \&\(Fc affichera la commande comme \(Fo\ \&\-su\ \&\(Fc\&. Si non d\('efinie, alors \(Fo\ \&ps\ \&\(Fc affichera le nom du shell qui sera en fait ex\('ecut\('e, par exemple quelque chose comme \(Fo\ \&\-sh\ \&\(Fc\&.
 .RE
 .PP
 \fBSU_WHEEL_ONLY\fR (boolean)
@@ -379,7 +379,7 @@ activity \- in addition to sulog file logging\&.
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+Activer la mise en place de bits de masque de groupe (\(Fo\ \&umask group bits\ \&\(Fc) identiques \(`a ceux du propri\('etaire (exemple\ \&: 022 \-> 002, 077 \-> 007) pour les utilisateurs non privil\('egi\('es, si l\*(AqUID est identique au GID et que l\*(Aqidentifiant de connexion est identique au groupe principal\&.
 .sp
 If set to
 \fIyes\fR,

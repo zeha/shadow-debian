@@ -2,12 +2,12 @@
 .\"     Title: userdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01/02/2026
+.\"      Date: 08/08/2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: Ukrainian
 .\"
-.TH "userdel" "8" "01/02/2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "userdel" "8" "08/08/2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -105,7 +105,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+Визначає місце файлів буферів пошти користувачів відносно домашнього каталогу\&.
 .RE
 .PP
 The
@@ -131,60 +131,53 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+Типовий є значення 0, що означає, що обмеження на кількість учасників у групі не накладатимуться\&.
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+Ця можливість (поділ груп) призначено для обмеження довжини рядків у файлі груп\&. Це корисно для забезпечення того, щоб рядки у групах NIS не ставали довшими за 1024 символів\&.
 .sp
-If you need to enforce such limit, you can use 25\&.
+Якщо вам потрібно примусово встановити таке обмеження, ви можете скористатися значенням 25\&.
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+Зауваження: підтримку поділу груп не обов\*(Aqязково передбачено в усіх програмах (навіть у засобах комплексу Shadow)\&. Вам не слід користуватися цією змінною, якщо у ній немає потреби\&.
 .RE
 .PP
 \fBUSERDEL_CMD\fR (string)
 .RS 4
-If defined, this command is run when removing a user\&. It should remove any at/cron/print jobs etc\&. owned by the user to be removed (passed as the first argument)\&.
+Якщо визначено, цю команду буде запущено при вилученні користувача\&. Вона має вилучити усі завдання at, cron, друку тощо, власником яких є користувач, обліковий запис якого буде вилучено (буде передано як перший аргумент)\&.
 .sp
-The return code of the script is not taken into account\&.
+Код, повернутий скриптом, не буде взято до уваги\&.
 .sp
-Here is an example script, which removes the user\*(Aqs cron, at and print jobs:
+Ось приклад скрипту, який вилучає завдання cron, at і друку користувача:
 .sp
 .if n \{\
 .RS 4
 .\}
 .nf
 #! /bin/sh
-
-# Check for the required argument\&.
+# Перевіряємо обов\*(Aqязковий аргумент\&.
 if [ $# != 1 ]; then
-	echo "Usage: $0 username"
-	exit 1
+     echo "Usage: $0 username"
+     exit 1
 fi
-
-# Remove cron jobs\&.
+# Вилучити завдання cron\&.
 crontab \-r \-u $1
-
-# Remove at jobs\&.
-# Note that it will remove any jobs owned by the same UID,
-# even if it was shared by a different username\&.
+# Вилучити завдання at\&.
+# Зауважте, що буде вилучено усі завдання, власником яких є той самий UID,
+# навіть якщо вони є спільними із іншим користувачем\&.
 AT_SPOOL_DIR=/var/spool/cron/atjobs
 find $AT_SPOOL_DIR \-name "[^\&.]*" \-type f \-user $1 \-delete \e;
-
-# Remove print jobs\&.
+# Вилучити завдання друку\&.
 lprm $1
-
-# All done\&.
+# Готово\&.
 exit 0
-      
 .fi
 .if n \{\
 .RE
 .\}
-.sp
 .RE
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+Увімкнути встановлення бітів групи umask у таке саме значення, що і біти власника (приклади: 022 \-> 002, 077 \-> 007) для користувачів, відмінних від root, якщо uid збігається з gid, і ім\*(Aqя користувача збігається із назвою основної групи\&.
 .sp
 If set to
 \fIyes\fR,

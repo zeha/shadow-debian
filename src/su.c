@@ -53,14 +53,15 @@
 /*@-exitarg@*/
 #include "exitcodes.h"
 #include "getdef.h"
+#include "io/fprintf.h"
 #ifdef USE_PAM
 #include "pam_defs.h"
 #endif				/* USE_PAM */
+#include "io/fgets/fgets.h"
 #include "pwauth.h"
 #include "prototypes.h"
 #include "shadowlog.h"
 #include "string/sprintf/aprintf.h"
-#include "string/sprintf/snprintf.h"
 #include "string/strcmp/streq.h"
 #include "string/strcmp/strprefix.h"
 #include "string/strcpy/strtcpy.h"
@@ -94,12 +95,9 @@ static char caller_name[BUFSIZ];
 static bool change_environment = true;
 
 #ifdef USE_PAM
-static char kill_msg[256];
-static char wait_msg[256];
 static pam_handle_t *pamh = NULL;
-static int caught = 0;
-/* PID of the child, in case it needs to be killed */
-static pid_t pid_child = 0;
+static volatile sig_atomic_t caught = 0;
+static volatile sig_atomic_t timeout = 0;
 #endif
 
 /*
@@ -115,8 +113,9 @@ static void execve_shell (const char *shellname,
                           char *args[],
                           char *const envp[]);
 #ifdef USE_PAM
-static void kill_child(int);
+static void kill_child(MAYBE_UNUSED pid_t _1);
 static void prepare_pam_close_session (void);
+static void set_timeout(int);
 #else				/* !USE_PAM */
 static void die (int);
 static bool iswheel (const char *);
@@ -169,16 +168,19 @@ static bool iswheel (const char *username)
 	return is_on_list (grp->gr_mem, username);
 }
 #else				/* USE_PAM */
+NORETURN
 static void
-kill_child(int)
+kill_child(pid_t pid_child)
 {
-	if (0 != pid_child) {
-		(void) kill (-pid_child, SIGKILL);
-		(void) write_full(STDERR_FILENO, kill_msg, strlen(kill_msg));
-	} else {
-		(void) write_full(STDERR_FILENO, wait_msg, strlen(wait_msg));
-	}
-	_exit (255);
+	kill(-pid_child, SIGKILL);
+	fputs(_(" ...killed.\n"), stderr);
+	exit (255);
+}
+
+static void
+set_timeout(int)
+{
+	timeout = 1;
 }
 #endif				/* USE_PAM */
 
@@ -204,10 +206,10 @@ su_failure (const char *tty, bool su_to_root)
 {
 	sulog (tty, false, caller_name, name);	/* log failed attempt */
 	if (getdef_bool ("SYSLOG_SU_ENAB")) {
-		SYSLOG ((su_to_root ? LOG_NOTICE : LOG_INFO,
-		         "- %s %s:%s", tty,
-		         ('\0' != caller_name[0]) ? caller_name : "???",
-		         ('\0' != name[0]) ? name : "???"));
+		SYSLOG(su_to_root ? LOG_NOTICE : LOG_INFO,
+		       "- %s %s:%s", tty,
+		       ('\0' != caller_name[0]) ? caller_name : "???",
+		       ('\0' != name[0]) ? name : "???");
 	}
 	closelog ();
 
@@ -286,16 +288,15 @@ static void prepare_pam_close_session (void)
 	int status;
 	int ret;
 	struct sigaction action;
+	pid_t pid_child;
 
 	/* reset SIGCHLD handling to default */
 	action.sa_handler = SIG_DFL;
 	sigemptyset (&action.sa_mask);
 	action.sa_flags = 0;
 	if (0 == caught && sigaction (SIGCHLD, &action, NULL) != 0) {
-		fprintf (stderr,
-		         _("%s: signal masking malfunction\n"),
-		         Prog);
-		SYSLOG ((LOG_WARN, "Will not execute %s", shellstr));
+		eprintf(_("%s: signal masking malfunction\n"), Prog);
+		SYSLOG(LOG_WARN, "Will not execute %s", shellstr);
 		closelog ();
 		exit (1);
 		/* Only the child returns. See above. */
@@ -305,10 +306,8 @@ static void prepare_pam_close_session (void)
 	if (pid_child == 0) {	/* child shell */
 		return; /* Only the child will return from pam_create_session */
 	} else if ((pid_t)-1 == pid_child) {
-		(void) fprintf (stderr,
-		                _("%s: Cannot fork user shell\n"),
-		                Prog);
-		SYSLOG ((LOG_WARN, "Cannot execute %s", shellstr));
+		(void) eprintf(_("%s: Cannot fork user shell\n"), Prog);
+		SYSLOG(LOG_WARN, "Cannot execute %s", shellstr);
 		closelog ();
 		exit (1);
 		/* Only the child returns. See above. */
@@ -317,9 +316,7 @@ static void prepare_pam_close_session (void)
 	/* parent only */
 	sigfillset (&ourset);
 	if (sigprocmask (SIG_BLOCK, &ourset, NULL) != 0) {
-		(void) fprintf (stderr,
-		                _("%s: signal malfunction\n"),
-		                Prog);
+		(void) eprintf(_("%s: signal malfunction\n"), Prog);
 		caught = SIGTERM;
 	}
 	if (0 == caught) {
@@ -342,9 +339,7 @@ static void prepare_pam_close_session (void)
 		            || (sigaction (SIGTSTP,  &action, NULL) != 0)))
 		    || (sigprocmask (SIG_UNBLOCK, &ourset, NULL) != 0)
 		    ) {
-			fprintf (stderr,
-			         _("%s: signal masking malfunction\n"),
-			         Prog);
+			eprintf(_("%s: signal masking malfunction\n"), Prog);
 			caught = SIGTERM;
 		}
 	}
@@ -368,7 +363,7 @@ static void prepare_pam_close_session (void)
 			    && (EINTR == errno)
 			    && (SIGTSTP == caught)) {
 				caught = 0;
-				/* Except for SIGTSTP, which request to
+				/* Except for SIGTSTP, which requests to
 				 * stop the child.
 				 * We will SIGSTOP ourself on the next
 				 * waitpid round.
@@ -395,21 +390,18 @@ static void prepare_pam_close_session (void)
 		              stderr);
 		(void) kill (-pid_child, caught);
 
-		stprintf_a(kill_msg, _(" ...killed.\n"));
-		stprintf_a(wait_msg, _(" ...waiting for child to terminate.\n"));
-
 		/* Any signals other than SIGCHLD and SIGALRM will no longer have any effect,
 		 * so it's time to block all of them. */
 		sigfillset (&ourset);
 		if (sigprocmask (SIG_BLOCK, &ourset, NULL) != 0) {
-			fprintf (stderr, _("%s: signal masking malfunction\n"), Prog);
-			kill_child (0);
-			/* Never reach (_exit called). */
+			eprintf(_("%s: signal masking malfunction\n"), Prog);
+			kill_child(pid_child);
+			/* Never reached (exit called). */
 		}
 
 		/* Send SIGKILL to the child if it doesn't
 		 * exit within 2 seconds (after SIGTERM) */
-		(void) signal (SIGALRM, kill_child);
+		(void) signal (SIGALRM, set_timeout);
 		(void) signal (SIGCHLD, catch_signals);
 		(void) alarm (2);
 
@@ -418,6 +410,10 @@ static void prepare_pam_close_session (void)
 
 		while (0 == waitpid (pid_child, &status, WNOHANG)) {
 			sigsuspend (&ourset);
+			if (timeout) {
+				kill_child(pid_child);
+				/* Never reached (exit called). */
+			}
 		}
 		pid_child = 0;
 
@@ -426,9 +422,8 @@ static void prepare_pam_close_session (void)
 
 	ret = pam_close_session (pamh, 0);
 	if (PAM_SUCCESS != ret) {
-		SYSLOG ((LOG_ERR, "pam_close_session: %s",
-		         pam_strerror (pamh, ret)));
-		fprintf (stderr, _("%s: %s\n"), Prog, pam_strerror (pamh, ret));
+		SYSLOG(LOG_ERR, "pam_close_session: %s", pam_strerror(pamh, ret));
+		eprintf(_("%s: %s\n"), Prog, pam_strerror(pamh, ret));
 	}
 
 	(void) pam_setcred (pamh, PAM_DELETE_CRED);
@@ -446,19 +441,22 @@ static void prepare_pam_close_session (void)
 NORETURN
 static void usage (int status)
 {
-	(void)
-	fputs (_("Usage: su [options] [-] [username [args]]\n"
-	         "\n"
-	         "Options:\n"
-	         "  -c, --command COMMAND         pass COMMAND to the invoked shell\n"
-	         "  -h, --help                    display this help message and exit\n"
-	         "  -, -l, --login                make the shell a login shell\n"
-	         "  -m, -p,\n"
-	         "  --preserve-environment        do not reset environment variables, and\n"
-	         "                                keep the same shell\n"
-	         "  -s, --shell SHELL             use SHELL instead of the default in passwd\n"
-	         "\n"
-	         "If no username is given, assume root.\n"), (E_SUCCESS != status) ? stderr : stdout);
+	FILE  *stream;
+
+	stream = E_SUCCESS != status ? stderr : stdout;
+
+	fputs(_("Usage: su [options] [-] [username [args]]\n"
+	        "\n"
+	        "Options:\n"), stream);
+	fputs(_("  -c, --command COMMAND         pass COMMAND to the invoked shell\n"), stream);
+	fputs(_("  -h, --help                    display this help message and exit\n"), stream);
+	fputs(_("  -, -l, --login                make the shell a login shell\n"), stream);
+	fputs(_("  -m, -p,\n"
+	        "  --preserve-environment        do not reset environment variables, and\n"
+	        "                                keep the same shell\n"), stream);
+	fputs(_("  -s, --shell SHELL             use SHELL instead of the default in passwd\n"), stream);
+	fputs("\n", stream);
+	fputs(_("If no username is given, assume root.\n"), stream);
 	exit (status);
 }
 
@@ -468,9 +466,9 @@ static void check_perms_pam (const struct passwd *pw)
 	int ret;
 	ret = pam_authenticate (pamh, 0);
 	if (PAM_SUCCESS != ret) {
-		SYSLOG (((pw->pw_uid != 0)? LOG_NOTICE : LOG_WARN, "pam_authenticate: %s",
-		         pam_strerror (pamh, ret)));
-		fprintf (stderr, _("%s: %s\n"), Prog, pam_strerror (pamh, ret));
+		SYSLOG(pw->pw_uid ? LOG_NOTICE : LOG_WARN, "pam_authenticate: %s",
+		       pam_strerror(pamh, ret));
+		eprintf(_("%s: %s\n"), Prog, pam_strerror(pamh, ret));
 		(void) pam_end (pamh, ret);
 		su_failure (caller_tty, 0 == pw->pw_uid);
 	}
@@ -478,26 +476,21 @@ static void check_perms_pam (const struct passwd *pw)
 	ret = pam_acct_mgmt (pamh, 0);
 	if (PAM_SUCCESS != ret) {
 		if (caller_is_root) {
-			fprintf (stderr,
-			         _("%s: %s\n(Ignored)\n"),
+			eprintf(_("%s: %s\n(Ignored)\n"),
 			         Prog, pam_strerror (pamh, ret));
 		} else if (PAM_NEW_AUTHTOK_REQD == ret) {
 			ret = pam_chauthtok (pamh, PAM_CHANGE_EXPIRED_AUTHTOK);
 			if (PAM_SUCCESS != ret) {
-				SYSLOG ((LOG_ERR, "pam_chauthtok: %s",
-				         pam_strerror (pamh, ret)));
-				fprintf (stderr,
-				         _("%s: %s\n"),
+				SYSLOG(LOG_ERR, "pam_chauthtok: %s",
+				       pam_strerror(pamh, ret));
+				eprintf(_("%s: %s\n"),
 				         Prog, pam_strerror (pamh, ret));
 				(void) pam_end (pamh, ret);
 				su_failure (caller_tty, 0 == pw->pw_uid);
 			}
 		} else {
-			SYSLOG ((LOG_ERR, "pam_acct_mgmt: %s",
-			         pam_strerror (pamh, ret)));
-			fprintf (stderr,
-			         _("%s: %s\n"),
-			         Prog, pam_strerror (pamh, ret));
+			SYSLOG(LOG_ERR, "pam_acct_mgmt: %s", pam_strerror(pamh, ret));
+			eprintf(_("%s: %s\n"), Prog, pam_strerror(pamh, ret));
 			(void) pam_end (pamh, ret);
 			su_failure (caller_tty, 0 == pw->pw_uid);
 		}
@@ -521,11 +514,11 @@ static void check_perms_nopam (const struct passwd *pw)
 			prevent_no_auth = "superuser";
 		}
 		if (streq(prevent_no_auth, "yes")) {
-			fprintf(stderr, _("Password field is empty, this is forbidden for all accounts.\n"));
+			eprintf(_("Password field is empty, this is forbidden for all accounts.\n"));
 			exit(1);
 		} else if ((pw->pw_uid == 0)
 				&& streq(prevent_no_auth, "superuser")) {
-			fprintf(stderr, _("Password field is empty, this is forbidden for super-user.\n"));
+			eprintf(_("Password field is empty, this is forbidden for super-user.\n"));
 			exit(1);
 		}
 	}
@@ -551,9 +544,7 @@ static void check_perms_nopam (const struct passwd *pw)
 	if (   (0 == pw->pw_uid)
 	    && getdef_bool ("SU_WHEEL_ONLY")
 	    && !iswheel (caller_name)) {
-		fprintf (stderr,
-		         _("You are not authorized to su %s\n"),
-		         name);
+		eprintf(_("You are not authorized to su %s\n"), name);
 		exit (1);
 	}
 	spwd = getspnam (name); /* !USE_PAM, no need for xgetspnam */
@@ -575,9 +566,7 @@ static void check_perms_nopam (const struct passwd *pw)
 		password = caller_pass;
 		break;
 	default:	/* access denied (-1) or unexpected value */
-		fprintf (stderr,
-		         _("You are not authorized to su %s\n"),
-		         name);
+		eprintf(_("You are not authorized to su %s\n"), name);
 		exit (1);
 	}
 #endif				/* SU_ACCESS */
@@ -593,9 +582,9 @@ static void check_perms_nopam (const struct passwd *pw)
 	 * character.
 	 */
 	if (pw_auth(password, name) != 0) {
-		SYSLOG (((pw->pw_uid != 0)? LOG_NOTICE : LOG_WARN,
-		         "Authentication failed for %s", name));
-		fprintf(stderr, _("%s: Authentication failure\n"), Prog);
+		SYSLOG(pw->pw_uid ? LOG_NOTICE : LOG_WARN,
+		       "Authentication failed for %s", name);
+		eprintf(_("%s: Authentication failure\n"), Prog);
 		su_failure (caller_tty, 0 == pw->pw_uid);
 	}
 	(void) signal (SIGQUIT, oldsig);
@@ -616,11 +605,9 @@ static void check_perms_nopam (const struct passwd *pw)
 	 * the account.
 	 */
 	if (!isttytime (name, "SU", time (NULL))) {
-		SYSLOG (((0 != pw->pw_uid) ? LOG_WARN : LOG_CRIT,
-		         "SU by %s to restricted account %s",
-		         caller_name, name));
-		fprintf (stderr,
-		         _("%s: You are not authorized to su at that time\n"),
+		SYSLOG(pw->pw_uid ? LOG_WARN : LOG_CRIT,
+		       "SU by %s to restricted account %s", caller_name, name);
+		eprintf(_("%s: You are not authorized to su at that time\n"),
 		         Prog);
 		su_failure (caller_tty, 0 == pw->pw_uid);
 	}
@@ -661,9 +648,8 @@ static /*@only@*/struct passwd * do_check_perms (void)
 	 */
 	struct passwd *pw = xgetpwnam (name);
 	if (NULL == pw) {
-		(void) fprintf (stderr,
-		                _("No passwd entry for user '%s'\n"), name);
-		SYSLOG ((LOG_NOTICE, "No passwd entry for user '%s'", name));
+		(void) eprintf(_("No passwd entry for user '%s'\n"), name);
+		SYSLOG(LOG_NOTICE, "No passwd entry for user '%s'", name);
 		su_failure (caller_tty, true);
 	}
 
@@ -675,32 +661,27 @@ static /*@only@*/struct passwd * do_check_perms (void)
 	/* PAM authentication can request a change of account */
 	ret = pam_get_item(pamh, PAM_USER, &item);
 	if (ret != PAM_SUCCESS) {
-		SYSLOG((LOG_ERR, "pam_get_item: internal PAM error\n"));
-		(void) fprintf (stderr,
-		                "%s: Internal PAM error retrieving username\n",
+		SYSLOG(LOG_ERR, "pam_get_item: internal PAM error\n");
+		(void) eprintf("%s: Internal PAM error retrieving username\n",
 		                Prog);
 		(void) pam_end (pamh, ret);
 		su_failure (caller_tty, 0 == pw->pw_uid);
 	}
 	tmp_name = item;
 	if (!streq(name, tmp_name)) {
-		SYSLOG ((LOG_INFO,
-		         "Change user from '%s' to '%s' as requested by PAM",
-		         name, tmp_name));
+		SYSLOG(LOG_INFO,
+		       "Change user from '%s' to '%s' as requested by PAM",
+		       name, tmp_name);
 		if (strtcpy_a(name, tmp_name) == -1) {
-			fprintf (stderr, _("Overlong user name '%s'\n"),
-			         tmp_name);
-			SYSLOG ((LOG_NOTICE, "Overlong user name '%s'",
-			         tmp_name));
+			eprintf(_("Overlong user name '%s'\n"), tmp_name);
+			SYSLOG(LOG_NOTICE, "Overlong user name '%s'", tmp_name);
 			su_failure (caller_tty, true);
 		}
 		pw = xgetpwnam (name);
 		if (NULL == pw) {
-			(void) fprintf (stderr,
-			                _("No passwd entry for user '%s'\n"),
+			(void) eprintf(_("No passwd entry for user '%s'\n"),
 			                name);
-			SYSLOG ((LOG_NOTICE,
-			         "No passwd entry for user '%s'", name));
+			SYSLOG(LOG_NOTICE, "No passwd entry for user '%s'", name);
 			su_failure (caller_tty, true);
 		}
 	}
@@ -765,9 +746,7 @@ save_caller_context(void)
 		 * Be more paranoid, like su from SimplePAMApps.  --marekm
 		 */
 		if (!caller_is_root) {
-			fprintf (stderr,
-			         _("%s: must be run from a terminal\n"),
-			         Prog);
+			eprintf(_("%s: must be run from a terminal\n"), Prog);
 			exit (1);
 		}
 		caller_tty = "???";
@@ -779,11 +758,9 @@ save_caller_context(void)
 	 */
 	pw = get_my_pwent ();
 	if (NULL == pw) {
-		fprintf (stderr,
-		         _("%s: Cannot determine your user name.\n"),
-		         Prog);
-		SYSLOG ((LOG_WARN, "Cannot determine the user name of the caller (UID %lu)",
-		         (unsigned long) caller_uid));
+		eprintf(_("%s: Cannot determine your user name.\n"), Prog);
+		SYSLOG(LOG_WARN, "Cannot determine the user name of the caller (UID %lu)",
+		       (unsigned long) caller_uid);
 		su_failure (caller_tty, true); /* unknown target UID*/
 	}
 	strtcpy_a(caller_name, pw->pw_name);
@@ -871,7 +848,7 @@ static void process_flags (int argc, char **argv)
 		} else {
 			root_pw = getpwuid (0);
 			if (NULL == root_pw) {
-				SYSLOG ((LOG_CRIT, "There is no UID 0 user."));
+				SYSLOG(LOG_CRIT, "There is no UID 0 user.");
 				su_failure (caller_tty, true);
 			}
 			(void) strcpy (name, root_pw->pw_name);
@@ -996,6 +973,24 @@ static void set_environment (struct passwd *pw)
 
 }
 
+// See linux.git 83efeeeb3d04 (2022-10-22; "tty: Allow TIOCSTI to be disabled")
+static bool legacy_tiocsti_is_disabled(void)
+{
+	char buf[3];
+	FILE *fp;
+	void *ret;
+
+	fp = fopen("/proc/sys/dev/tty/legacy_tiocsti", "r");
+	if (NULL == fp)
+		return false;
+	ret = fgets_a(buf, fp);
+	fclose(fp);
+	if (ret == NULL)
+		return false;
+
+	return streq(buf, "0\n");
+}
+
 /*
  * su - switch user id
  *
@@ -1010,6 +1005,7 @@ int main (int argc, char **argv)
 {
 	const char *cp;
 	struct passwd *pw = NULL;
+	bool need_pty_prot;
 
 #ifdef USE_PAM
 	int ret;
@@ -1023,6 +1019,8 @@ int main (int argc, char **argv)
 
 	save_caller_context();
 
+	need_pty_prot = caller_is_root && !legacy_tiocsti_is_disabled();
+
 	OPENLOG (Prog);
 
 	process_flags (argc, argv);
@@ -1032,8 +1030,8 @@ int main (int argc, char **argv)
 #ifdef USE_PAM
 	ret = pam_start (Prog, name, &conv, &pamh);
 	if (PAM_SUCCESS != ret) {
-		SYSLOG((LOG_ERR, "pam_start: error %d", ret));
-		fprintf(stderr, _("%s: pam_start: error %d\n"), Prog, ret);
+		SYSLOG(LOG_ERR, "pam_start: error %d", ret);
+		eprintf(_("%s: pam_start: error %d\n"), Prog, ret);
 		exit (1);
 	}
 
@@ -1042,9 +1040,8 @@ int main (int argc, char **argv)
 		ret = pam_set_item (pamh, PAM_RUSER, caller_name);
 	}
 	if (PAM_SUCCESS != ret) {
-		SYSLOG ((LOG_ERR, "pam_set_item: %s",
-		         pam_strerror (pamh, ret)));
-		fprintf (stderr, _("%s: %s\n"), Prog, pam_strerror (pamh, ret));
+		SYSLOG(LOG_ERR, "pam_set_item: %s", pam_strerror(pamh, ret));
+		eprintf(_("%s: %s\n"), Prog, pam_strerror(pamh, ret));
 		pam_end (pamh, ret);
 		exit (1);
 	}
@@ -1086,9 +1083,9 @@ int main (int argc, char **argv)
 
 	sulog (caller_tty, true, caller_name, name);	/* save SU information */
 	if (getdef_bool ("SYSLOG_SU_ENAB")) {
-		SYSLOG ((LOG_INFO, "+ %s %s:%s", caller_tty,
-		         (!streq(caller_name, "")) ? caller_name : "???",
-		         (!streq(name, "")) ? name : "???"));
+		SYSLOG(LOG_INFO, "+ %s %s:%s", caller_tty,
+		       (!streq(caller_name, "")) ? caller_name : "???",
+		       (!streq(name, "")) ? name : "???");
 	}
 
 #ifdef USE_PAM
@@ -1104,17 +1101,16 @@ int main (int argc, char **argv)
 	 */
 	ret = pam_setcred (pamh, PAM_ESTABLISH_CRED);
 	if (PAM_SUCCESS != ret) {
-		SYSLOG ((LOG_ERR, "pam_setcred: %s", pam_strerror (pamh, ret)));
-		fprintf (stderr, _("%s: %s\n"), Prog, pam_strerror (pamh, ret));
+		SYSLOG(LOG_ERR, "pam_setcred: %s", pam_strerror(pamh, ret));
+		eprintf(_("%s: %s\n"), Prog, pam_strerror(pamh, ret));
 		(void) pam_end (pamh, ret);
 		exit (1);
 	}
 
 	ret = pam_open_session (pamh, 0);
 	if (PAM_SUCCESS != ret) {
-		SYSLOG ((LOG_ERR, "pam_open_session: %s",
-		         pam_strerror (pamh, ret)));
-		fprintf (stderr, _("%s: %s\n"), Prog, pam_strerror (pamh, ret));
+		SYSLOG(LOG_ERR, "pam_open_session: %s", pam_strerror(pamh, ret));
+		eprintf(_("%s: %s\n"), Prog, pam_strerror(pamh, ret));
 		pam_setcred (pamh, PAM_DELETE_CRED);
 		(void) pam_end (pamh, ret);
 		exit (1);
@@ -1154,7 +1150,7 @@ int main (int argc, char **argv)
 
 	set_environment (pw);
 
-	if (!doshell) {
+	if (!doshell || need_pty_prot) {
 		/* There is no need for a controlling terminal.
 		 * This avoids the callee to inject commands on
 		 * the caller's tty. */
@@ -1177,8 +1173,7 @@ int main (int argc, char **argv)
 #endif				/* USE_PAM */
 
 		if (-1 == err) {
-			(void) fprintf (stderr,
-			                _("%s: Cannot drop the controlling terminal\n"),
+			(void) eprintf(_("%s: Cannot drop the controlling terminal\n"),
 			                Prog);
 			exit (1);
 		}
@@ -1230,8 +1225,7 @@ int main (int argc, char **argv)
 		argv[-1] = const_cast(char *, cp);
 		execve_shell (shellstr, &argv[-1], environ);
 		err = errno;
-		(void) fprintf (stderr,
-		                _("Cannot execute %s\n"), shellstr);
+		(void) eprintf(_("Cannot execute %s\n"), shellstr);
 		errno = err;
 	} else {
 		(void) shell (shellstr, cp, environ);

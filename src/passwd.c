@@ -25,6 +25,7 @@
 #include "chkname.h"
 #include "defines.h"
 #include "getdef.h"
+#include "io/fprintf.h"
 #include "nscd.h"
 #include "prototypes.h"
 #include "pwauth.h"
@@ -34,11 +35,11 @@
 #include "sssd.h"
 #include "string/memset/memzero.h"
 #include "string/sprintf/aprintf.h"
+#include "string/sprintf/stprintf.h"
 #include "string/strcmp/streq.h"
 #include "string/strcmp/strprefix.h"
 #include "string/strcpy/strtcpy.h"
 #include "string/strdup/strdup.h"
-#include "string/strerrno.h"
 #include "time/day_to_str.h"
 
 
@@ -78,7 +79,6 @@ static bool
     iflg = false,			/* -i - set inactive days */
     kflg = false,			/* -k - change only if expired */
     lflg = false,			/* -l - lock the user's password */
-    nflg = false,			/* -n - set minimum days */
     qflg = false,			/* -q - quiet mode */
     Sflg = false,			/* -S - show password status */
     uflg = false,			/* -u - unlock the user's password */
@@ -92,7 +92,6 @@ static bool
  */
 static bool anyflag = false;
 
-static long age_min = 0;	/* Minimum days before change   */
 static long age_max = 0;	/* Maximum days until change     */
 static long warn = 0;		/* Warning days before change   */
 static long inact = 0;		/* Days without change before locked */
@@ -162,8 +161,6 @@ usage (int status)
 	(void) fputs (_("  -i, --inactive INACTIVE       set password inactive after expiration\n"
 	                "                                to INACTIVE\n"), usageout);
 	(void) fputs (_("  -l, --lock                    lock the password of the named account\n"), usageout);
-	(void) fputs (_("  -n, --mindays MIN_DAYS        set minimum number of days before password\n"
-	                "                                change to MIN_DAYS\n"), usageout);
 	(void) fputs (_("  -q, --quiet                   quiet mode\n"), usageout);
 	(void) fputs (_("  -r, --repository REPOSITORY   change password in REPOSITORY repository\n"), usageout);
 	(void) fputs (_("  -R, --root CHROOT_DIR         directory to chroot into\n"), usageout);
@@ -210,23 +207,20 @@ static int new_password (const struct passwd *pw)
 
 		if (NULL == cipher) {
 			erase_pass (clear);
-			fprintf (stderr,
-			         _("%s: failed to crypt password with previous salt: %s\n"),
-			         Prog, strerrno());
-			SYSLOG ((LOG_INFO,
-			         "Failed to crypt password with previous salt of user '%s'",
-			         pw->pw_name));
+			eprinte(_("%s: failed to crypt password with previous salt"),
+			        Prog);
+			SYSLOG(LOG_INFO,
+			       "Failed to crypt password with previous salt of user '%s'",
+			       pw->pw_name);
 			return -1;
 		}
 
 		if (!streq(cipher, crypt_passwd)) {
 			erase_pass (clear);
 			strzero (cipher);
-			SYSLOG ((LOG_WARN, "incorrect password for %s",
-			         pw->pw_name));
+			SYSLOG(LOG_WARN, "incorrect password for %s", pw->pw_name);
 			(void) sleep (1);
-			(void) fprintf (stderr,
-			                _("Incorrect password for %s.\n"),
+			(void) eprintf(_("Incorrect password for %s.\n"),
 			                pw->pw_name);
 			return -1;
 		}
@@ -244,20 +238,10 @@ static int new_password (const struct passwd *pw)
 	 * tests. This provides an escape for initial login passwords.
 	 */
 	if (!qflg && !sflg) {
-		int pass_max_len, pass_min_len;
-
-		obscure_get_range(&pass_min_len, &pass_max_len);
-		if (pass_max_len == -1) {
-			(void) printf (_(
-"Enter the new password (minimum of %d characters)\n"
+		printf(_(
+"Enter the new password (minimum of %zu characters)\n"
 "Please use a combination of upper and lower case letters and numbers.\n"),
-				pass_min_len);
-		} else {
-			(void) printf (_(
-"Enter the new password (minimum of %d, maximum of %d characters)\n"
-"Please use a combination of upper and lower case letters and numbers.\n"),
-				pass_min_len, pass_max_len);
-		}
+		       pass_min_len());
 	}
 
 	if (sflg) {
@@ -343,9 +327,8 @@ static int new_password (const struct passwd *pw)
 	memzero_a(pass);
 
 	if (NULL == cp) {
-		fprintf (stderr,
-		         _("%s: failed to crypt password with salt '%s': %s\n"),
-		         Prog, salt, strerrno());
+		eprinte(_("%s: failed to crypt password with salt '%s'"),
+		        Prog, salt);
 		return -1;
 	}
 
@@ -382,42 +365,16 @@ static void check_password (const struct passwd *pw, const struct spwd *sp, bool
 
 	/*
 	 * Expired accounts cannot be changed ever. Passwords which are
-	 * locked may not be changed. Passwords where min > max may not be
-	 * changed. Passwords which have been inactive too long cannot be
-	 * changed.
+	 * locked may not be changed.
+	 * Passwords which have been inactive too long cannot be changed.
 	 */
 	if (   strprefix(sp->sp_pwdp, "!")
-	    || (exp_status > 1)
-	    || (   (sp->sp_max >= 0)
-	        && (sp->sp_min > sp->sp_max))) {
-		(void) fprintf (stderr,
-		                _("The password for %s cannot be changed.\n"),
+	    || (exp_status > 1)) {
+		eprintf(_("The password for %s cannot be changed.\n"),
 		                sp->sp_namp);
-		SYSLOG ((LOG_WARN, "password locked for '%s'", sp->sp_namp));
+		SYSLOG(LOG_WARN, "password locked for '%s'", sp->sp_namp);
 		closelog ();
 		fail_exit(E_NOPERM, process_selinux);
-	}
-
-	/*
-	 * Passwords may only be changed after sp_min time is up.
-	 */
-	if (sp->sp_lstchg > 0) {
-		long now, ok;
-		now = time(NULL) / DAY;
-		ok = sp->sp_lstchg;
-		if (   (sp->sp_min > 0)
-		    && __builtin_add_overflow(ok, sp->sp_min, &ok)) {
-			ok = LONG_MAX;
-		}
-
-		if (now < ok) {
-			(void) fprintf (stderr,
-			                _("The password for %s cannot be changed yet.\n"),
-			                sp->sp_namp);
-			SYSLOG ((LOG_WARN, "now < minimum age for '%s'", sp->sp_namp));
-			closelog ();
-			fail_exit(E_NOPERM, process_selinux);
-		}
 	}
 }
 
@@ -443,11 +400,10 @@ static void print_status (const struct passwd *pw)
 	sp = prefix_getspnam (pw->pw_name); /* local, no need for xprefix_getspnam */
 	if (NULL != sp) {
 		day_to_str_a(date, sp->sp_lstchg);
-		(void) printf ("%s %s %s %ld %ld %ld %ld\n",
+		(void) printf ("%s %s %s -1 %ld %ld %ld\n",
 		               pw->pw_name,
 		               pw_status (sp->sp_pwdp),
 		               date,
-		               sp->sp_min,
 		               sp->sp_max,
 		               sp->sp_warn,
 		               sp->sp_inact);
@@ -455,7 +411,7 @@ static void print_status (const struct passwd *pw)
 		(void) printf ("%s %s\n",
 		               pw->pw_name, pw_status (pw->pw_passwd));
 	} else {
-		(void) fprintf(stderr, _("%s: malformed password data obtained for user %s\n"),
+		(void) eprintf(_("%s: malformed password data obtained for user %s\n"),
 		               Prog, pw->pw_name);
 	}
 }
@@ -467,16 +423,16 @@ fail_exit (int status, bool process_selinux)
 {
 	if (spw_locked) {
 		if (spw_unlock (process_selinux) == 0) {
-			(void) fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", spw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
 			/* continue */
 		}
 	}
 
 	if (pw_locked) {
 		if (pw_unlock (process_selinux) == 0) {
-			(void) fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, pw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
 			/* continue */
 		}
 	}
@@ -488,7 +444,7 @@ NORETURN
 static void
 oom (bool process_selinux)
 {
-	(void) fprintf (stderr, _("%s: out of memory\n"), Prog);
+	eprintf(_("%s: out of memory\n"), Prog);
 	fail_exit (E_FAILURE, process_selinux);
 }
 
@@ -500,34 +456,26 @@ oom (bool process_selinux)
 static void open_files(bool process_selinux)
 {
 	if (pw_lock () == 0) {
-		(void) fprintf (stderr,
-		                _("%s: cannot lock %s; try again later.\n"),
-		                Prog, pw_dbname ());
+		eprintf(_("%s: cannot lock %s; try again later.\n"), Prog, pw_dbname());
 		exit (E_PWDBUSY);
 	}
 	pw_locked = true;
 	if (pw_open (O_CREAT | O_RDWR) == 0) {
-		(void) fprintf (stderr,
-		                _("%s: cannot open %s\n"),
-		                Prog, pw_dbname ());
-		SYSLOG ((LOG_WARN, "cannot open %s", pw_dbname ()));
+		eprintf(_("%s: cannot open %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_WARN, "cannot open %s", pw_dbname());
 		fail_exit (E_MISSING, process_selinux);
 	}
 
 	if (!spw_file_present ())
 		return;
 	if (spw_lock () == 0) {
-		(void) fprintf (stderr,
-		                _("%s: cannot lock %s; try again later.\n"),
-		                Prog, spw_dbname ());
+		eprintf(_("%s: cannot lock %s; try again later.\n"), Prog, spw_dbname());
 		fail_exit (E_PWDBUSY, process_selinux);
 	}
 	spw_locked = true;
 	if (spw_open (O_CREAT | O_RDWR) == 0) {
-		(void) fprintf (stderr,
-		                _("%s: cannot open %s\n"),
-		                Prog, spw_dbname ());
-		SYSLOG ((LOG_WARN, "cannot open %s", spw_dbname ()));
+		eprintf(_("%s: cannot open %s\n"), Prog, spw_dbname());
+		SYSLOG(LOG_WARN, "cannot open %s", spw_dbname());
 		fail_exit (E_FAILURE, process_selinux);
 	}
 }
@@ -542,33 +490,25 @@ static void close_files(bool process_selinux)
 {
 	if (spw_locked) {
 		if (spw_close (process_selinux) == 0) {
-			(void) fprintf (stderr,
-			                _("%s: failure while writing changes to %s\n"),
-			                Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failure while writing changes to %s", spw_dbname ()));
+			eprintf(_("%s: failure while writing changes to %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failure while writing changes to %s", spw_dbname());
 			fail_exit (E_FAILURE, process_selinux);
 		}
 		if (spw_unlock (process_selinux) == 0) {
-			(void) fprintf (stderr,
-			                _("%s: failed to unlock %s\n"),
-			                Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", spw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
 			/* continue */
 		}
 		spw_locked = false;
 	}
 	if (pw_close (process_selinux) == 0) {
-		(void) fprintf (stderr,
-		                _("%s: failure while writing changes to %s\n"),
-		                Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failure while writing changes to %s", pw_dbname ()));
+		eprintf(_("%s: failure while writing changes to %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_ERR, "failure while writing changes to %s", pw_dbname());
 		fail_exit (E_FAILURE, process_selinux);
 	}
 	if (pw_unlock (process_selinux) == 0) {
-		(void) fprintf (stderr,
-		                _("%s: failed to unlock %s\n"),
-		                Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
+		eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
 		/* continue */
 	}
 	pw_locked = false;
@@ -588,9 +528,8 @@ static char *update_crypt_pw (char *cp, bool process_selinux)
 
 	if (uflg && strprefix(cp, "!")) {
 		if (cp[1] == '\0') {
-			(void) fprintf (stderr,
-			                _("%s: unlocking the password would result in a passwordless account.\n"
-			                  "You should set a password with usermod -p to unlock the password of this account.\n"),
+			(void) eprintf(_("%s: unlocking the password would result in a passwordless account.\n"
+			                 "You should set a password with usermod -p to unlock the password of this account.\n"),
 			                Prog);
 			fail_exit (E_FAILURE, process_selinux);
 		} else {
@@ -618,11 +557,11 @@ static void update_noshadow(bool process_selinux)
 {
 	const struct passwd *pw;
 	struct passwd *npw;
+	int ret;
 
 	pw = pw_locate (name);
 	if (NULL == pw) {
-		(void) fprintf (stderr,
-		                _("%s: user '%s' does not exist in %s\n"),
+		(void) eprintf(_("%s: user '%s' does not exist in %s\n"),
 		                Prog, name, pw_dbname ());
 		fail_exit (E_NOPERM, process_selinux);
 	}
@@ -632,9 +571,29 @@ static void update_noshadow(bool process_selinux)
 		oom (process_selinux);
 	}
 	npw->pw_passwd = update_crypt_pw (npw->pw_passwd, process_selinux);
-	if (pw_update (npw) == 0) {
-		(void) fprintf (stderr,
-		                _("%s: failed to prepare the new %s entry '%s'\n"),
+	ret = pw_update(npw);
+#ifdef WITH_AUDIT
+	if (lflg) {
+		audit_logger(AUDIT_ACCT_LOCK,
+		             "locked-password",
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+	if (uflg) {
+		audit_logger(AUDIT_ACCT_UNLOCK,
+		             "unlocked-password",
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+	if (dflg) {
+		audit_logger(AUDIT_USER_CHAUTHTOK,
+		             "deleted-password",
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+#endif /* WITH_AUDIT */
+	if (ret == 0) {
+		(void) eprintf(_("%s: failed to prepare the new %s entry '%s'\n"),
 		                Prog, pw_dbname (), npw->pw_name);
 		fail_exit (E_FAILURE, process_selinux);
 	}
@@ -642,9 +601,18 @@ static void update_noshadow(bool process_selinux)
 
 static void update_shadow(bool process_selinux)
 {
-	const struct passwd pw = { .pw_passwd = SHADOW_PASSWD_STRING };
+	const struct passwd *pw;
 	const struct spwd *sp;
 	struct spwd *nsp;
+	int ret;
+
+	pw = pw_locate(name);
+	if (NULL == pw) {
+		fprintf(stderr,
+		        _("%s: user '%s' does not exist in %s\n"),
+		        Prog, name, pw_dbname ());
+		fail_exit (E_NOPERM, process_selinux);
+	}
 
 	sp = spw_locked ? spw_locate(name) : NULL;
 	if (NULL == sp) {
@@ -652,7 +620,7 @@ static void update_shadow(bool process_selinux)
 		update_noshadow (process_selinux);
 		return;
 	}
-	check_password(&pw, sp, process_selinux);
+	check_password(pw, sp, process_selinux);
 	nsp = __spw_dup (sp);
 	if (NULL == nsp) {
 		oom (process_selinux);
@@ -660,9 +628,6 @@ static void update_shadow(bool process_selinux)
 	nsp->sp_pwdp = update_crypt_pw (nsp->sp_pwdp, process_selinux);
 	if (xflg) {
 		nsp->sp_max = age_max;
-	}
-	if (nflg) {
-		nsp->sp_min = age_min;
 	}
 	if (wflg) {
 		nsp->sp_warn = warn;
@@ -691,9 +656,46 @@ static void update_shadow(bool process_selinux)
 		nsp->sp_lstchg = 0;
 	}
 
-	if (spw_update (nsp) == 0) {
-		(void) fprintf (stderr,
-		                _("%s: failed to prepare the new %s entry '%s'\n"),
+	ret = spw_update(nsp);
+#ifdef WITH_AUDIT
+	if (lflg) {
+		audit_logger(AUDIT_ACCT_LOCK,
+		             "locked-password",
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+	if (uflg) {
+		audit_logger(AUDIT_ACCT_UNLOCK,
+		             "unlocked-password",
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+	if (dflg) {
+		audit_logger(AUDIT_USER_CHAUTHTOK,
+		             "deleted-password",
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+	if (eflg) {
+		audit_logger(AUDIT_USER_MGMT,
+		             "expired-password",
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+	/* Audit aging parameter changes if any were modified */
+	if (xflg || wflg || iflg) {
+		char aging_msg[256];
+		stprintf_a(aging_msg,
+		           "changed-password-aging min=%ld max=%ld warn=%ld inact=%ld",
+		           nsp->sp_min, nsp->sp_max, nsp->sp_warn, nsp->sp_inact);
+		audit_logger(AUDIT_USER_MGMT,
+		             aging_msg,
+		             NULL, pw->pw_uid,
+		             ret ? SHADOW_AUDIT_SUCCESS : SHADOW_AUDIT_FAILURE);
+	}
+#endif /* WITH_AUDIT */
+	if (ret == 0) {
+		(void) eprintf(_("%s: failed to prepare the new %s entry '%s'\n"),
 		                Prog, spw_dbname (), nsp->sp_namp);
 		fail_exit (E_FAILURE, process_selinux);
 	}
@@ -712,7 +714,6 @@ static void update_shadow(bool process_selinux)
  *	-i #	set sp_inact to # days (*)
  *	-k	change password only if expired
  *	-l	lock the password of the named account (*)
- *	-n #	set sp_min to # days (*)
  *	-r #	change password in # repository
  *	-S	show password status of named account
  *	-u	unlock the password of the named account (*)
@@ -755,6 +756,10 @@ main(int argc, char **argv)
 		do_update_age = true;
 	}
 
+#ifdef WITH_AUDIT
+	audit_help_open();
+#endif /* WITH_AUDIT */
+
 	/*
 	 * The program behaves differently when executed by root than when
 	 * executed by a normal user.
@@ -776,7 +781,6 @@ main(int argc, char **argv)
 			{"inactive",    required_argument, NULL, 'i'},
 			{"keep-tokens", no_argument,       NULL, 'k'},
 			{"lock",        no_argument,       NULL, 'l'},
-			{"mindays",     required_argument, NULL, 'n'},
 			{"quiet",       no_argument,       NULL, 'q'},
 			{"repository",  required_argument, NULL, 'r'},
 			{"root",        required_argument, NULL, 'R'},
@@ -810,8 +814,7 @@ main(int argc, char **argv)
 				if (a2sl(&inact, optarg, NULL, 0, -1, LONG_MAX)
 				    == -1)
 				{
-					fprintf (stderr,
-					         _("%s: invalid numeric argument '%s'\n"),
+					eprintf(_("%s: invalid numeric argument '%s'\n"),
 					         Prog, optarg);
 					usage (E_BAD_ARG);
 				}
@@ -826,18 +829,6 @@ main(int argc, char **argv)
 				lflg = true;
 				anyflag = true;
 				break;
-			case 'n':
-				if (a2sl(&age_min, optarg, NULL, 0, -1, LONG_MAX)
-				    == -1)
-				{
-					fprintf (stderr,
-					         _("%s: invalid numeric argument '%s'\n"),
-					         Prog, optarg);
-					usage (E_BAD_ARG);
-				}
-				nflg = true;
-				anyflag = true;
-				break;
 			case 'q':
 				qflg = true;	/* ok for users */
 				break;
@@ -845,8 +836,7 @@ main(int argc, char **argv)
 				/* -r repository (files|nis|nisplus) */
 				/* only "files" supported for now */
 				if (!streq(optarg, "files")) {
-					fprintf (stderr,
-					         _("%s: repository %s not supported\n"),
+					eprintf(_("%s: repository %s not supported\n"),
 						 Prog, optarg);
 					exit (E_BAD_ARG);
 				}
@@ -868,8 +858,7 @@ main(int argc, char **argv)
 				if (a2sl(&warn, optarg, NULL, 0, -1, LONG_MAX)
 				    == -1)
 				{
-					(void) fprintf (stderr,
-					                _("%s: invalid numeric argument '%s'\n"),
+					(void) eprintf(_("%s: invalid numeric argument '%s'\n"),
 					                Prog, optarg);
 					usage (E_BAD_ARG);
 				}
@@ -880,8 +869,7 @@ main(int argc, char **argv)
 				if (a2sl(&age_max, optarg, NULL, 0, -1, LONG_MAX)
 				    == -1)
 				{
-					(void) fprintf (stderr,
-					                _("%s: invalid numeric argument '%s'\n"),
+					(void) eprintf(_("%s: invalid numeric argument '%s'\n"),
 					                Prog, optarg);
 					usage (E_BAD_ARG);
 				}
@@ -890,8 +878,7 @@ main(int argc, char **argv)
 				break;
 			case 's':
 				if (!amroot) {
-					(void) fprintf (stderr,
-					                _("%s: only root can use --stdin/-s option\n"),
+					(void) eprintf(_("%s: only root can use --stdin/-s option\n"),
 					                Prog);
 					usage (E_BAD_ARG);
 				}
@@ -911,17 +898,15 @@ main(int argc, char **argv)
 	 */
 	pw = get_my_pwent ();
 	if (NULL == pw) {
-		(void) fprintf (stderr,
-		                _("%s: Cannot determine your user name.\n"),
-		                Prog);
-		SYSLOG ((LOG_WARN, "Cannot determine the user name of the caller (UID %lu)",
-		         (unsigned long) getuid ()));
+		(void) eprintf(_("%s: Cannot determine your user name.\n"), Prog);
+		SYSLOG(LOG_WARN, "Cannot determine the user name of the caller (UID %lu)",
+		       (unsigned long) getuid());
 		exit (E_NOPERM);
 	}
 	myname = xstrdup (pw->pw_name);
 	if (optind < argc) {
-		if (!is_valid_user_name (argv[optind])) {
-			fprintf (stderr, _("%s: Provided user name is not a valid name\n"), Prog);
+		if (!is_valid_user_name(argv[optind], true) && !is_valid_upn(argv[optind], true)) {
+			eprintf(_("%s: Provided user name is not a valid name\n"), Prog);
 			fail_exit (E_NOPERM, process_selinux);
 		}
 		name = argv[optind];
@@ -945,9 +930,7 @@ main(int argc, char **argv)
 			usage (E_USAGE);
 		}
 		if (!amroot) {
-			(void) fprintf (stderr,
-			                _("%s: Permission denied.\n"),
-			                Prog);
+			(void) eprintf(_("%s: Permission denied.\n"), Prog);
 			exit (E_NOPERM);
 		}
 		prefix_setpwent ();
@@ -987,26 +970,35 @@ main(int argc, char **argv)
 	}
 
 	if (anyflag && !amroot) {
-		(void) fprintf (stderr, _("%s: Permission denied.\n"), Prog);
+#ifdef WITH_AUDIT
+		audit_logger(AUDIT_USER_CHAUTHTOK,
+		             "attempted-to-change-password-attribute",
+		             NULL, getuid(),
+		             SHADOW_AUDIT_FAILURE);
+#endif /* WITH_AUDIT */
+		(void) eprintf(_("%s: Permission denied.\n"), Prog);
 		exit (E_NOPERM);
 	}
 
 	pw = xprefix_getpwnam (name);
 	if (NULL == pw) {
-		(void) fprintf (stderr,
-		                _("%s: user '%s' does not exist\n"),
-		                Prog, name);
+		(void) eprintf(_("%s: user '%s' does not exist\n"), Prog, name);
 		exit (E_NOPERM);
 	}
 #ifdef WITH_SELINUX
 	/* only do this check when getuid()==0 because it's a pre-condition for
 	   changing a password without entering the old one */
 	if (amroot && (check_selinux_permit (Prog) != 0)) {
-		SYSLOG ((LOG_ALERT,
-		         "root is not authorized by SELinux to change the password of %s",
-		         name));
-		(void) fprintf(stderr,
-		               _("%s: root is not authorized by SELinux to change the password of %s\n"),
+#ifdef WITH_AUDIT
+		audit_logger(AUDIT_USER_CHAUTHTOK,
+		             "attempted-to-change-password",
+		             NULL, pw->pw_uid,
+		             SHADOW_AUDIT_FAILURE);
+#endif /* WITH_AUDIT */
+		SYSLOG(LOG_ALERT,
+		       "root is not authorized by SELinux to change the password of %s",
+		       name);
+		(void) eprintf(_("%s: root is not authorized by SELinux to change the password of %s\n"),
 		               Prog, name);
 		exit (E_NOPERM);
 	}
@@ -1017,12 +1009,17 @@ main(int argc, char **argv)
 	 * check if I'm root.
 	 */
 	if (!amroot && (pw->pw_uid != getuid ())) {
-		(void) fprintf (stderr,
-		                _("%s: You may not view or modify password information for %s.\n"),
+#ifdef WITH_AUDIT
+		audit_logger(AUDIT_USER_CHAUTHTOK,
+		             "attempted-to-change-password",
+		             NULL, pw->pw_uid,
+		             SHADOW_AUDIT_FAILURE);
+#endif /* WITH_AUDIT */
+		(void) eprintf(_("%s: You may not view or modify password information for %s.\n"),
 		                Prog, name);
-		SYSLOG ((LOG_WARN,
-		         "can't view or modify password information for %s",
-		         name));
+		SYSLOG(LOG_WARN,
+		       "can't view or modify password information for %s",
+		       name);
 		closelog ();
 		exit (E_NOPERM);
 	}
@@ -1039,8 +1036,7 @@ main(int argc, char **argv)
 		sp = prefix_getspnam (name); /* !use_pam, no need for xprefix_getspnam */
 		if (NULL == sp) {
 			if (errno == EACCES) {
-				(void) fprintf (stderr,
-				                _("%s: Permission denied.\n"),
+				(void) eprintf(_("%s: Permission denied.\n"),
 				                Prog);
 				exit (E_NOPERM);
 			}
@@ -1069,8 +1065,7 @@ main(int argc, char **argv)
 			}
 
 			if (new_password (pw) != 0) {
-				(void) fprintf (stderr,
-				                _("The password for %s is unchanged.\n"),
+				(void) eprintf(_("The password for %s is unchanged.\n"),
 				                name);
 				closelog ();
 				exit (E_NOPERM);
@@ -1108,7 +1103,7 @@ main(int argc, char **argv)
 #endif				/* USE_PAM */
 	if (setuid (0) != 0) {
 		(void) fputs (_("Cannot change ID to root.\n"), stderr);
-		SYSLOG ((LOG_ERR, "can't setuid(0)"));
+		SYSLOG(LOG_ERR, "can't setuid(0)");
 		closelog ();
 		exit (E_NOPERM);
 	}
@@ -1120,7 +1115,7 @@ main(int argc, char **argv)
 	nscd_flush_cache ("group");
 	sssd_flush_cache (SSSD_DB_PASSWD | SSSD_DB_GROUP);
 
-	SYSLOG ((LOG_INFO, "password for '%s' changed by '%s'", name, myname));
+	SYSLOG(LOG_INFO, "password for '%s' changed by '%s'", name, myname);
 	closelog ();
 	if (!qflg) {
 		if (!anyflag) {

@@ -25,17 +25,18 @@
 #include "atoi/a2i.h"
 #include "chkhash.h"
 #include "defines.h"
+#include "getdef.h"
+#include "io/fprintf.h"
 #include "nscd.h"
 #include "sssd.h"
-#include "getdef.h"
 #include "prototypes.h"
 #include "pwio.h"
 #include "shadowio.h"
 /*@-exitarg@*/
 #include "exitcodes.h"
+#include "io/fgets/fgets.h"
 #include "shadowlog.h"
 #include "string/strcmp/streq.h"
-#include "string/strerrno.h"
 #include "string/strtok/stpsep.h"
 
 
@@ -51,16 +52,11 @@ struct option_flags {
  */
 static const char Prog[] = "chpasswd";
 static bool eflg   = false;
-static bool md5flg = false;
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
 static bool sflg   = false;
-#endif
 
 static /*@null@*//*@observer@*/const char *crypt_method = NULL;
 #define cflg (NULL != crypt_method)
-#ifdef USE_SHA_CRYPT
 static long sha_rounds = 5000;
-#endif
 #ifdef USE_BCRYPT
 static long bcrypt_rounds = 13;
 #endif
@@ -79,7 +75,6 @@ NORETURN static void fail_exit (int code, bool process_selinux);
 NORETURN static void usage (int status);
 static void process_flags (int argc, char **argv, struct option_flags *flags);
 static void check_flags (void);
-static void check_perms (void);
 static void open_files(const struct option_flags *flags);
 static void close_files(const struct option_flags *flags);
 
@@ -90,16 +85,16 @@ static void fail_exit (int code, bool process_selinux)
 {
 	if (pw_locked) {
 		if (pw_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, pw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
 			/* continue */
 		}
 	}
 
 	if (spw_locked) {
 		if (spw_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", spw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
 			/* continue */
 		}
 	}
@@ -122,10 +117,7 @@ usage (int status)
 	                Prog);
 	(void) fprintf (usageout,
 	                _("  -c, --crypt-method METHOD     the crypt method (one of %s)\n"),
-	                "NONE DES MD5"
-#if defined(USE_SHA_CRYPT)
-	                " SHA256 SHA512"
-#endif
+	                "NONE SHA256 SHA512"
 #if defined(USE_BCRYPT)
 	                " BCRYPT"
 #endif
@@ -135,16 +127,11 @@ usage (int status)
 	               );
 	(void) fputs (_("  -e, --encrypted               supplied passwords are encrypted\n"), usageout);
 	(void) fputs (_("  -h, --help                    display this help message and exit\n"), usageout);
-	(void) fputs (_("  -m, --md5                     encrypt the clear text password using\n"
-	                "                                the MD5 algorithm\n"),
-	              usageout);
 	(void) fputs (_("  -R, --root CHROOT_DIR         directory to chroot into\n"), usageout);
 	(void) fputs (_("  -P, --prefix PREFIX_DIR       directory prefix\n"), usageout);
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
 	(void) fputs (_("  -s, --sha-rounds              number of rounds for the SHA, BCRYPT\n"
 	                "                                or YESCRYPT crypt algorithms\n"),
 	              usageout);
-#endif				/* USE_SHA_CRYPT || USE_BCRYPT || USE_YESCRYPT */
 	(void) fputs ("\n", usageout);
 
 	exit (status);
@@ -158,29 +145,19 @@ usage (int status)
 static void process_flags (int argc, char **argv, struct option_flags *flags)
 {
 	int c;
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
 	int bad_s;
-#endif				/* USE_SHA_CRYPT || USE_BCRYPT || USE_YESCRYPT */
 	static struct option long_options[] = {
 		{"crypt-method", required_argument, NULL, 'c'},
 		{"encrypted",    no_argument,       NULL, 'e'},
 		{"help",         no_argument,       NULL, 'h'},
-		{"md5",          no_argument,       NULL, 'm'},
 		{"root",         required_argument, NULL, 'R'},
 		{"prefix",       required_argument, NULL, 'P'},
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
 		{"sha-rounds",   required_argument, NULL, 's'},
-#endif				/* USE_SHA_CRYPT || USE_BCRYPT || USE_YESCRYPT */
 		{NULL, 0, NULL, '\0'}
 	};
 
-	while ((c = getopt_long (argc, argv,
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
-	                         "c:ehmR:P:s:",
-#else
-	                         "c:ehmR:P:",
-#endif
-	                         long_options, NULL)) != -1) {
+	while (-1 != (c = getopt_long(argc, argv, "c:ehR:P:s:", long_options, NULL)))
+	{
 		switch (c) {
 		case 'c':
 			crypt_method = optarg;
@@ -191,25 +168,19 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 		case 'h':
 			usage (E_SUCCESS);
 			/*@notreached@*/break;
-		case 'm':
-			md5flg = true;
-			break;
 		case 'R': /* no-op, handled in process_root_flag () */
 			flags->chroot = true;
 			break;
 		case 'P': /* no-op, handled in process_prefix_flag () */
 			flags->prefix = true;
 			break;
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
 		case 's':
 			sflg = true;
 			bad_s = 0;
-#if defined(USE_SHA_CRYPT)
 			if ((IS_CRYPT_METHOD("SHA256") || IS_CRYPT_METHOD("SHA512"))
 			    && (-1 == str2sl(&sha_rounds, optarg))) {
 				bad_s = 1;
 			}
-#endif				/* USE_SHA_CRYPT */
 #if defined(USE_BCRYPT)
 			if (IS_CRYPT_METHOD("BCRYPT")
 			    && (-1 == str2sl(&bcrypt_rounds, optarg))) {
@@ -223,14 +194,11 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 			}
 #endif				/* USE_YESCRYPT */
 			if (bad_s != 0) {
-				fprintf (stderr,
-				         _("%s: invalid numeric argument '%s'\n"),
+				eprintf(_("%s: invalid numeric argument '%s'\n"),
 				         Prog, optarg);
 				usage (E_USAGE);
 			}
 			break;
-#endif				/* USE_SHA_CRYPT || USE_BCRYPT || USE_YESCRYPT */
-
 		default:
 			usage (E_USAGE);
 			/*@notreached@*/break;
@@ -248,31 +216,21 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
  */
 static void check_flags (void)
 {
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
 	if (sflg && !cflg) {
-		fprintf (stderr,
-		         _("%s: %s flag is only allowed with the %s flag\n"),
+		eprintf(_("%s: %s flag is only allowed with the %s flag\n"),
 		         Prog, "-s", "-c");
 		usage (E_USAGE);
 	}
-#endif
 
-	if ((eflg && (md5flg || cflg)) ||
-	    (md5flg && cflg)) {
-		fprintf (stderr,
-		         _("%s: the -c, -e, and -m flags are exclusive\n"),
-		         Prog);
+	if (eflg && cflg) {
+		eprintf(_("%s: the -c and -e flags are exclusive\n"), Prog);
 		usage (E_USAGE);
 	}
 
 	if (cflg) {
-		if ((!IS_CRYPT_METHOD("DES"))
-		    &&(!IS_CRYPT_METHOD("MD5"))
-		    &&(!IS_CRYPT_METHOD("NONE"))
-#ifdef USE_SHA_CRYPT
+		if (!IS_CRYPT_METHOD("NONE")
 		    &&(!IS_CRYPT_METHOD("SHA256"))
 		    &&(!IS_CRYPT_METHOD("SHA512"))
-#endif				/* USE_SHA_CRYPT */
 #ifdef USE_BCRYPT
 		    &&(!IS_CRYPT_METHOD("BCRYPT"))
 #endif				/* USE_BCRYPT */
@@ -280,66 +238,11 @@ static void check_flags (void)
 		    &&(!IS_CRYPT_METHOD("YESCRYPT"))
 #endif				/* USE_YESCRYPT */
 		    ) {
-			fprintf (stderr,
-			         _("%s: unsupported crypt method: %s\n"),
+			eprintf(_("%s: unsupported crypt method: %s\n"),
 			         Prog, crypt_method);
 			usage (E_USAGE);
 		}
 	}
-}
-
-/*
- * check_perms - check if the caller is allowed to add a group
- *
- *	With PAM support, the setuid bit can be set on chpasswd to allow
- *	non-root users to groups.
- *	Without PAM support, only users who can write in the group databases
- *	can add groups.
- *
- *	It will not return if the user is not allowed.
- */
-static void check_perms (void)
-{
-#ifdef USE_PAM
-#ifdef ACCT_TOOLS_SETUID
-	/* If chpasswd uses PAM and is SUID, check the permissions,
-	 * otherwise, the permissions are enforced by the access to the
-	 * passwd and shadow files.
-	 */
-	pam_handle_t *pamh = NULL;
-	int retval;
-	struct passwd *pampw;
-
-	pampw = getpwuid (getuid ()); /* local, no need for xgetpwuid */
-	if (NULL == pampw) {
-		fprintf (stderr,
-		         _("%s: Cannot determine your user name.\n"),
-		         Prog);
-		exit (1);
-	}
-
-	retval = pam_start (Prog, pampw->pw_name, &conv, &pamh);
-
-	if (PAM_SUCCESS == retval) {
-		retval = pam_authenticate (pamh, 0);
-	}
-
-	if (PAM_SUCCESS == retval) {
-		retval = pam_acct_mgmt (pamh, 0);
-	}
-
-	if (PAM_SUCCESS != retval) {
-		fprintf (stderr, _("%s: PAM: %s\n"),
-		         Prog, pam_strerror (pamh, retval));
-		SYSLOG((LOG_ERR, "%s", pam_strerror (pamh, retval)));
-		if (NULL != pamh) {
-			(void) pam_end (pamh, retval);
-		}
-		exit (1);
-	}
-	(void) pam_end (pamh, retval);
-#endif				/* ACCT_TOOLS_SETUID */
-#endif				/* USE_PAM */
 }
 
 /*
@@ -356,31 +259,26 @@ static void open_files(const struct option_flags *flags)
 	 * will bring all of the entries into memory where they may be updated.
 	 */
 	if (pw_lock () == 0) {
-		fprintf (stderr,
-		         _("%s: cannot lock %s; try again later.\n"),
+		eprintf(_("%s: cannot lock %s; try again later.\n"),
 		         Prog, pw_dbname ());
 		fail_exit (1, process_selinux);
 	}
 	pw_locked = true;
 	if (pw_open (O_CREAT | O_RDWR) == 0) {
-		fprintf (stderr,
-		         _("%s: cannot open %s\n"), Prog, pw_dbname ());
+		eprintf(_("%s: cannot open %s\n"), Prog, pw_dbname());
 		fail_exit (1, process_selinux);
 	}
 
 	/* Do the same for the shadowed database, if it exist */
 	if (is_shadow_pwd) {
 		if (spw_lock () == 0) {
-			fprintf (stderr,
-			         _("%s: cannot lock %s; try again later.\n"),
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
 			         Prog, spw_dbname ());
 			fail_exit (1, process_selinux);
 		}
 		spw_locked = true;
 		if (spw_open (O_CREAT | O_RDWR) == 0) {
-			fprintf (stderr,
-			         _("%s: cannot open %s\n"),
-			         Prog, spw_dbname ());
+			eprintf(_("%s: cannot open %s\n"), Prog, spw_dbname());
 			fail_exit (1, process_selinux);
 		}
 	}
@@ -397,30 +295,28 @@ static void close_files(const struct option_flags *flags)
 
 	if (is_shadow_pwd) {
 		if (spw_close (process_selinux) == 0) {
-			fprintf (stderr,
-			         _("%s: failure while writing changes to %s\n"),
+			eprintf(_("%s: failure while writing changes to %s\n"),
 			         Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failure while writing changes to %s", spw_dbname ()));
+			SYSLOG(LOG_ERR, "failure while writing changes to %s", spw_dbname());
 			fail_exit (1, process_selinux);
 		}
 		if (spw_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", spw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
 			/* continue */
 		}
 		spw_locked = false;
 	}
 
 	if (pw_close (process_selinux) == 0) {
-		fprintf (stderr,
-		         _("%s: failure while writing changes to %s\n"),
+		eprintf(_("%s: failure while writing changes to %s\n"),
 		         Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failure while writing changes to %s", pw_dbname ()));
+		SYSLOG(LOG_ERR, "failure while writing changes to %s", pw_dbname());
 		fail_exit (1, process_selinux);
 	}
 	if (pw_unlock (process_selinux) == 0) {
-		fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
+		eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
 		/* continue */
 	}
 	pw_locked = false;
@@ -434,16 +330,10 @@ static const char *get_salt(void)
 		return NULL;
 	}
 
-	if (md5flg) {
-		crypt_method = "MD5";
-	}
-#if defined(USE_SHA_CRYPT) || defined(USE_BCRYPT) || defined(USE_YESCRYPT)
 	if (sflg) {
-#if defined(USE_SHA_CRYPT)
 		if (IS_CRYPT_METHOD("SHA256") || IS_CRYPT_METHOD("SHA512")) {
 			arg = &sha_rounds;
 		}
-#endif				/* USE_SHA_CRYPT */
 #if defined(USE_BCRYPT)
 		if (IS_CRYPT_METHOD("BCRYPT")) {
 			arg = &bcrypt_rounds;
@@ -455,7 +345,6 @@ static const char *get_salt(void)
 		}
 #endif				/* USE_YESCRYPT */
 	}
-#endif
 	return crypt_make_salt (crypt_method, arg);
 }
 
@@ -496,14 +385,12 @@ int main (int argc, char **argv)
 	prefix = process_prefix_flag ("-P", argc, argv);
 
 #ifdef USE_PAM
-	if (md5flg || eflg || cflg || prefix[0]) {
+	if (eflg || cflg || prefix[0]) {
 		use_pam = false;
 	}
 #endif				/* USE_PAM */
 
 	OPENLOG (Prog);
-
-	check_perms ();
 
 #ifdef USE_PAM
 	if (!use_pam)
@@ -522,20 +409,19 @@ int main (int argc, char **argv)
 	 * last change date is set in the age only if aging information is
 	 * present.
 	 */
-	while (fgets(buf, sizeof(buf), stdin) != NULL) {
+	while (fgets_a(buf, stdin) != NULL) {
 		char  *cp;
 
 		line++;
 		if (stpsep(buf, "\n") == NULL) {
 			if (feof (stdin) == 0) {
 				// Drop all remaining characters on this line.
-				while (fgets(buf, sizeof(buf), stdin) != NULL) {
+				while (fgets_a(buf, stdin) != NULL) {
 					if (strchr(buf, '\n'))
 						break;
 				}
 
-				fprintf (stderr,
-				         _("%s: line %jd: line too long\n"),
+				eprintf(_("%s: line %jd: line too long\n"),
 				         Prog, line);
 				errors = true;
 				continue;
@@ -554,8 +440,7 @@ int main (int argc, char **argv)
 		name = buf;
 		cp = stpsep(name, ":");
 		if (cp == NULL) {
-			fprintf (stderr,
-			         _("%s: line %jd: missing new password\n"),
+			eprintf(_("%s: line %jd: missing new password\n"),
 			         Prog, line);
 			errors = true;
 			continue;
@@ -565,8 +450,7 @@ int main (int argc, char **argv)
 #ifdef USE_PAM
 		if (use_pam) {
 			if (do_pam_passwd_non_interactive (Prog, name, newpwd) != 0) {
-				fprintf (stderr,
-				         _("%s: (line %jd, user %s) password not changed\n"),
+				eprintf(_("%s: (line %jd, user %s) password not changed\n"),
 				         Prog, line, name);
 				errors = true;
 			}
@@ -576,7 +460,7 @@ int main (int argc, char **argv)
 
 		/*
 		 * Prevent adding a non valid hash to /etc/shadow and
-		 * potentialy lock account
+		 * potentially lock account
 		 */
 
 		if (eflg) {
@@ -596,9 +480,8 @@ int main (int argc, char **argv)
 		if (salt) {
 			cp = pw_encrypt (newpwd, salt);
 			if (NULL == cp) {
-				fprintf (stderr,
-				         _("%s: failed to crypt password with salt '%s': %s\n"),
-				        Prog, salt, strerrno());
+				eprinte(_("%s: failed to crypt password with salt '%s'"),
+				        Prog, salt);
 				fail_exit (1, process_selinux);
 			}
 		}
@@ -609,8 +492,7 @@ int main (int argc, char **argv)
 		 */
 		pw = pw_locate (name);
 		if (NULL == pw) {
-			fprintf (stderr,
-			         _("%s: line %jd: user '%s' does not exist\n"), Prog,
+			eprintf(_("%s: line %jd: user '%s' does not exist\n"), Prog,
 			         line, name);
 			errors = true;
 			continue;
@@ -634,7 +516,7 @@ int main (int argc, char **argv)
 				newsp.sp_namp  = name;
 				/* newsp.sp_pwdp  = NULL; will be set later */
 				/* newsp.sp_lstchg= 0;    will be set later */
-				newsp.sp_min   = getdef_num ("PASS_MIN_DAYS", -1);
+				newsp.sp_min   = -1;
 				newsp.sp_max   = getdef_num ("PASS_MAX_DAYS", -1);
 				newsp.sp_warn  = getdef_num ("PASS_WARN_AGE", -1);
 				newsp.sp_inact = -1;
@@ -675,8 +557,7 @@ int main (int argc, char **argv)
 		 */
 		if (NULL != sp) {
 			if (spw_update (&newsp) == 0) {
-				fprintf (stderr,
-				         _("%s: line %jd: failed to prepare the new %s entry '%s'\n"),
+				eprintf(_("%s: line %jd: failed to prepare the new %s entry '%s'\n"),
 				         Prog, line, spw_dbname (), newsp.sp_namp);
 				errors = true;
 				continue;
@@ -685,8 +566,7 @@ int main (int argc, char **argv)
 		if (   (NULL == sp)
 		    || !streq(pw->pw_passwd, SHADOW_PASSWD_STRING)) {
 			if (pw_update (&newpw) == 0) {
-				fprintf (stderr,
-				         _("%s: line %jd: failed to prepare the new %s entry '%s'\n"),
+				eprintf(_("%s: line %jd: failed to prepare the new %s entry '%s'\n"),
 				         Prog, line, pw_dbname (), newpw.pw_name);
 				errors = true;
 				continue;
@@ -710,8 +590,7 @@ int main (int argc, char **argv)
 		if (!use_pam)
 #endif				/* USE_PAM */
 		{
-			fprintf (stderr,
-			         _("%s: error detected, changes ignored\n"),
+			eprintf(_("%s: error detected, changes ignored\n"),
 			         Prog);
 		}
 		fail_exit (1, process_selinux);

@@ -2,12 +2,12 @@
 .\"     Title: chage
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 2026-02-01
+.\"      Date: 2026-08-08
 .\"    Manual: User Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: Chinese Simplified
 .\"
-.TH "CHAGE" "1" "2026-02-01" "shadow\-utils 4\&.19\&.3" "User Commands"
+.TH "CHAGE" "1" "2026-08-08" "shadow\-utils 4\&.20\&.2" "User Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -109,12 +109,6 @@ will remove an account\*(Aqs inactivity\&.
 显示账户年龄信息。
 .RE
 .PP
-\fB\-m\fR, \fB\-\-mindays\fR\ \&\fIMIN_DAYS\fR
-.RS 4
-Set the minimum number of days between password changes to
-\fIMIN_DAYS\fR\&. A value of zero for this field indicates that the user may change their password at any time\&.
-.RE
-.PP
 \fB\-M\fR, \fB\-\-maxdays\fR\ \&\fIMAX_DAYS\fR
 .RS 4
 Set the maximum number of days during which a password is valid\&. When
@@ -178,11 +172,6 @@ The
 command is restricted to the root user, except for the
 \fB\-l\fR
 option, which may be used by an unprivileged user to determine when their password or account is due to expire\&.
-.SH "配置文件"
-.PP
-The following configuration variables in
-/etc/login\&.defs
-change the behavior of this tool:
 .SH "文件"
 .PP
 /etc/passwd

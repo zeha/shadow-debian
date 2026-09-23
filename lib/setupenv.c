@@ -13,19 +13,17 @@
 
 #include "config.h"
 
-#ident "$Id$"
-
-#include <assert.h>
+#include <ctype.h>
+#include <pwd.h>
 #include <stddef.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <stdio.h>
-#include <ctype.h>
 
 #include "prototypes.h"
 #include "defines.h"
-#include <pwd.h>
 #include "getdef.h"
+#include "io/fgets/fgets.h"
 #include "shadowlog.h"
 #include "string/sprintf/aprintf.h"
 #include "string/strcmp/streq.h"
@@ -56,7 +54,7 @@ static void read_env_file (const char *filename)
 	if (NULL == fp) {
 		return;
 	}
-	while (fgets(buf, sizeof(buf), fp) != NULL) {
+	while (fgets_a(buf, fp) != NULL) {
 		if (stpsep(buf, "\n") == NULL)
 			break;
 
@@ -76,82 +74,6 @@ static void read_env_file (const char *filename)
 			continue;
 		if (strpbrk(name, " \t"))
 			continue;
-#if 0				/* XXX untested, and needs rewrite with fewer goto's :-) */
-/*
- (state, char_type) -> (state, action)
-
- state: unquoted, single_quoted, double_quoted, escaped, double_quoted_escaped
- char_type: normal, white, backslash, single, double
- action: remove_curr, remove_curr_skip_next, remove_prev, finish XXX
-*/
-	      no_quote:
-		if (*cp == '\\') {
-			/* remove the backslash */
-			remove_char (cp);
-			/* skip over the next character */
-			if (*cp)
-				cp++;
-			goto no_quote;
-		} else if (*cp == '\'') {
-			/* remove the quote */
-			remove_char (cp);
-			/* now within single quotes */
-			goto s_quote;
-		} else if (*cp == '"') {
-			/* remove the quote */
-			remove_char (cp);
-			/* now within double quotes */
-			goto d_quote;
-		} else if (*cp == '\0') {
-			/* end of string */
-			goto finished;
-		} else if (isspace (*cp)) {
-			/* unescaped whitespace - end of string */
-			stpcpy(cp, "");
-			goto finished;
-		} else {
-			cp++;
-			goto no_quote;
-		}
-	      s_quote:
-		if (*cp == '\'') {
-			/* remove the quote */
-			remove_char (cp);
-			/* unquoted again */
-			goto no_quote;
-		} else if (*cp == '\0') {
-			/* end of string */
-			goto finished;
-		} else {
-			/* preserve everything within single quotes */
-			cp++;
-			goto s_quote;
-		}
-	      d_quote:
-		if (*cp == '\"') {
-			/* remove the quote */
-			remove_char (cp);
-			/* unquoted again */
-			goto no_quote;
-		} else if (*cp == '\\') {
-			cp++;
-			/* if backslash followed by double quote, remove backslash
-			   else skip over the backslash and following char */
-			if (*cp == '"')
-				remove_char (cp - 1);
-			else if (*cp)
-				cp++;
-			goto d_quote;
-		}
-		else if (*cp == '\0') {
-			/* end of string */
-			goto finished;
-		} else {
-			/* preserve everything within double quotes */
-			goto d_quote;
-		}
-	      finished:
-#endif				/* 0 */
 		/*
 		 * XXX - should handle quotes, backslash escapes, etc.
 		 * like the shell does.
@@ -191,9 +113,9 @@ void setup_env (struct passwd *info)
 		if (!getdef_bool ("DEFAULT_HOME") || chdir ("/") == -1) {
 			fprintf (log_get_logfd(), _("Unable to cd to '%s'\n"),
 				 info->pw_dir);
-			SYSLOG ((LOG_WARN,
-				 "unable to cd to `%s' for user `%s'\n",
-				 info->pw_dir, info->pw_name));
+			SYSLOG(LOG_WARN,
+				"unable to cd to `%s' for user `%s'\n",
+				info->pw_dir, info->pw_name);
 			closelog ();
 			exit (EXIT_FAILURE);
 		}

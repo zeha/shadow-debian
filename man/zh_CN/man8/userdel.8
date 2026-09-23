@@ -2,12 +2,12 @@
 .\"     Title: userdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 2026-02-01
+.\"      Date: 2026-08-08
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: Chinese Simplified
 .\"
-.TH "USERDEL" "8" "2026-02-01" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "USERDEL" "8" "2026-08-08" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -105,7 +105,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+定义用户邮箱文件的位置(相对于主目录)。
 .RE
 .PP
 The
@@ -131,20 +131,20 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+默认值是 0，意味着组中的成员数没有限制。
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+此功能(分割组)允许限制组文件中的行长度。这对于确保 NIS 组的行比长于 1024 字符。
 .sp
-If you need to enforce such limit, you can use 25\&.
+如果要强制这个限制，可以使用 25。
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+注意：分割组可能不受所有工具的支持(甚至在 Shadow 工具集中)。您不应该使用这个变量，除非真的需要。
 .RE
 .PP
 \fBUSERDEL_CMD\fR (string)
 .RS 4
-If defined, this command is run when removing a user\&. It should remove any at/cron/print jobs etc\&. owned by the user to be removed (passed as the first argument)\&.
+如果定义了，这是删除账户时执行的命令。它应该移除所有属于此用户的的 at/cron/print 等作业(作为第一个参数传递)。
 .sp
-The return code of the script is not taken into account\&.
+这个脚本的返回值并不被带到账户中去。
 .sp
 Here is an example script, which removes the user\*(Aqs cron, at and print jobs:
 .sp
@@ -184,7 +184,7 @@ exit 0
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+如果 uid 和 gid 相同，用户名和主用户名也相同，使非 root 组的组掩码位和属主位相同 (如：022 \-> 002, 077 \-> 007)。
 .sp
 If set to
 \fIyes\fR,

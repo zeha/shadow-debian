@@ -15,7 +15,6 @@
 #include "getdef.h"
 
 #include <utmpx.h>
-#include <assert.h>
 #include <paths.h>
 #include <sys/param.h>
 #include <sys/types.h>
@@ -30,16 +29,19 @@
 #include "alloc/calloc.h"
 #include "alloc/malloc.h"
 #include "attr.h"
+#include "io/syslog.h"
 #include "sizeof.h"
 #include "string/strchr/strnul.h"
 #include "string/strcmp/streq.h"
 #include "string/strcmp/strneq.h"
 #include "string/strcmp/strprefix.h"
 #include "string/strcpy/strncpy.h"
+#include "string/strdup/memdup.h"
 #include "string/strdup/strdup.h"
 #include "string/strdup/strndup.h"
 
-#ident "$Id$"
+#undef NDEBUG
+#include <assert.h>
 
 
 #define UTX_LINESIZE  countof(memberof(struct utmpx, ut_line))
@@ -101,9 +103,9 @@ failtmp(const char *username, const struct utmpx *failent)
 	fd = open (ftmp, O_WRONLY | O_APPEND);
 	if (-1 == fd) {
 		if (errno != ENOENT) {
-			SYSLOG ((LOG_WARN,
-			        "Can't append failure of user %s to %s: %m",
-			        username, ftmp));
+			SYSLOGE(LOG_WARN,
+			        "Can't append failure of user %s to %s",
+			        username, ftmp);
 		}
 		return;
 	}
@@ -129,9 +131,7 @@ err_write:
 		errno = saved_errno;
 	}
 err_close:
-	SYSLOG ((LOG_WARN,
-	         "Can't append failure of user %s to %s: %m",
-	         username, ftmp));
+	SYSLOGE(LOG_WARN, "Can't append failure of user %s to %s", username, ftmp);
 }
 
 
@@ -182,13 +182,8 @@ get_current_utmp(pid_t main_pid)
 	if (NULL == ut)
 		ut = ut_by_pid ?: ut_by_line;
 
-	if (NULL != ut) {
-		struct utmpx  *ut_copy;
-
-		ut_copy = xmalloc_T(1, struct utmpx);
-		memcpy(ut_copy, ut, sizeof(*ut));
-		ut = ut_copy;
-	}
+	if (NULL != ut)
+		ut = memdup_T(ut, struct utmpx);
 
 	free(ut_by_line);
 	free(ut_by_pid);

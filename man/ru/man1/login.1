@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 02/01/2026
+.\"      Date: 08/08/2026
 .\"    Manual: User Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: Russian
 .\"
-.TH "login" "1" "02/01/2026" "shadow\-utils 4\&.19\&.3" "User Commands"
+.TH "login" "1" "08/08/2026" "shadow\-utils 4\&.20\&.2" "User Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -152,11 +152,11 @@ change the behavior of this tool:
 .PP
 \fBCONSOLE\fR (string)
 .RS 4
-If defined, either full pathname of a file containing device names (one per line) or a ":" delimited list of device names\&. Root logins will be allowed only upon these devices\&.
+Если определена, то значение равно или полному пути к файлу с именами устройств (одно на строку), или списку имён устройств, перечисленных через \(Fo:\(Fc\&. Вход суперпользователя будет разрешён только с этих устройств\&.
 .sp
-If not defined, root will be allowed on any device\&.
+Если не определена, то суперпользователь может входить в систему с любого устройства\&.
 .sp
-The device should be specified without the /dev/ prefix\&.
+Устройства должны указываться без начального префикса /dev/\&.
 .RE
 .PP
 \fBCONSOLE_GROUPS\fR (string)
@@ -168,7 +168,7 @@ Use with caution \- it is possible for users to gain permanent access to these g
 .PP
 \fBDEFAULT_HOME\fR (boolean)
 .RS 4
-Indicate if login is allowed if we can\*(Aqt cd to the home directory\&. Default is no\&.
+Определяет, можно ли войти в систему, если нельзя выполнить cd в домашний каталог\&. По умолчанию \(Fono\(Fc\&.
 .sp
 If set to
 \fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
@@ -211,9 +211,9 @@ If a full path is specified but the file does not exist or cannot be read, the d
 .PP
 \fBENVIRON_FILE\fR (string)
 .RS 4
-If this file exists and is readable, login environment will be read from it\&. Every line should be in the form name=value\&.
+Если этот файл существует и доступ для чтения, то из него читает регистрационное окружение\&. Каждая строка должна иметь формат: имя=значение\&.
 .sp
-Lines starting with a # are treated as comment lines and ignored\&.
+Строки, начинающиеся с #, считаются комментарием и игнорируются\&.
 .RE
 .PP
 \fBERASECHAR\fR (number)
@@ -223,12 +223,12 @@ Terminal ERASE character (\fI010\fR
 \fI0177\fR
 = DEL)\&.
 .sp
-The value can be prefixed "0" for an octal value, or "0x" for an hexadecimal value\&.
+Значение может начинаться с \(Fo0\(Fc при указании значения в восьмеричной системе счисления или \(Fo0x\(Fc при указании значения в шестнадцатеричной системе счисления\&.
 .RE
 .PP
 \fBFAIL_DELAY\fR (number)
 .RS 4
-Delay in seconds before being allowed another attempt after a login failure\&.
+Задержка в секундах перед повторной попыткой после неудачного входа\&.
 .RE
 .PP
 \fBFAILLOG_ENAB\fR (boolean)
@@ -248,17 +248,17 @@ will execute this shell instead of the users\*(Aq shell specified in
 .PP
 \fBFTMP_FILE\fR (string)
 .RS 4
-If defined, login failures will be logged in this file in a utmp format\&.
+Если определена, то неудачные попытки входа будут протоколироваться в этот файл в формате utmp\&.
 .RE
 .PP
 \fBHUSHLOGIN_FILE\fR (string)
 .RS 4
-If defined, this file can inhibit all the usual chatter during the login sequence\&. If a full pathname is specified, then hushed mode will be enabled if the user\*(Aqs name or shell are found in the file\&. If not a full pathname, then hushed mode will be enabled if the file exists in the user\*(Aqs home directory\&.
+Если определена, то этот файл может заблокировать все обычные переговоры (chatter) при входе\&. Если указан полный путь к файлу, то будет включён сокращённый (hushed) режим, если в этом файле указано имя пользователя или оболочка\&. Если указан не полный путь, то будет включён сокращённый (hushed) режим, если файл находится в домашнем каталоге пользователя\&.
 .RE
 .PP
 \fBISSUE_FILE\fR (string)
 .RS 4
-If defined, this file will be displayed before each login prompt\&.
+Если определена, то этот файл будет показан перед каждым появлением приглашения на вход\&.
 .RE
 .PP
 \fBKILLCHAR\fR (number)
@@ -266,22 +266,22 @@ If defined, this file will be displayed before each login prompt\&.
 Terminal KILL character (\fI025\fR
 = CTRL/U)\&.
 .sp
-The value can be prefixed "0" for an octal value, or "0x" for an hexadecimal value\&.
+Значение может начинаться с \(Fo0\(Fc при указании значения в восьмеричной системе счисления или \(Fo0x\(Fc при указании значения в шестнадцатеричной системе счисления\&.
 .RE
 .PP
 \fBLASTLOG_ENAB\fR (boolean)
 .RS 4
-Enable logging and display of /var/log/lastlog login time info\&.
+Включить протоколирование и показ информации о времени входа из /var/log/lastlog\&.
 .RE
 .PP
 \fBLOGIN_RETRIES\fR (number)
 .RS 4
-Maximum number of login retries in case of bad password\&.
+Максимальное количество попыток входа при вводе неверного пароля\&.
 .RE
 .PP
 \fBLOGIN_STRING\fR (string)
 .RS 4
-The string used for prompting a password\&. The default is to use "Password: ", or a translation of that string\&. If you set this variable, the prompt will not be translated\&.
+Строка\-приглашение к вводу пароля\&. Значение по умолчанию: \(FoPassword:\(Fc или перевод этой строки на разные языки\&. Если вы измените эту переменную, то перевод будет отсутствовать\&.
 .sp
 If the string contains
 \fI%s\fR, this will be replaced by the user\*(Aqs name\&.
@@ -289,26 +289,26 @@ If the string contains
 .PP
 \fBLOGIN_TIMEOUT\fR (number)
 .RS 4
-Max time in seconds for login\&.
+Максимальное время в секундах, отведённое на вход\&.
 .RE
 .PP
 \fBLOG_OK_LOGINS\fR (boolean)
 .RS 4
-Enable logging of successful logins\&.
+Включить протоколирование успешных входов\&.
 .RE
 .PP
 \fBLOG_UNKFAIL_ENAB\fR (boolean)
 .RS 4
-Enable display of unknown usernames when login failures are recorded\&.
+Включить показ неизвестных имён пользователей при записи неудачных попыток входа\&.
 .sp
-Note: logging unknown usernames may be a security issue if an user enter her password instead of her login name\&.
+Замечание: протоколирование неизвестных имён пользователя может привести к проблемам с безопасностью, если пользователь введёт свой пароль вместо своего имени\&.
 .RE
 .PP
 \fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
-Enable checking and display of mailbox status upon login\&.
+Включает проверку и показ состояния почтового ящика при входе\&.
 .sp
-You should disable it if the shell startup files already check for mail ("mailx \-e" or equivalent)\&.
+Вы должны выключить это, если почтовый ящик проверяется из файлов автозапуска оболочки (\(Fomailx \-e\(Fc или похожей командой)\&.
 .RE
 .PP
 \fBMAIL_DIR\fR (string)
@@ -320,7 +320,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+Определяет расположение почтовых файлов пользователя относительно домашнего каталога\&.
 .RE
 .PP
 The
@@ -342,12 +342,12 @@ environment variable\&.
 .PP
 \fBMOTD_FILE\fR (string)
 .RS 4
-If defined, ":" delimited list of "message of the day" files to be displayed upon login\&.
+Если определена, то при входе будет показано \(Foсообщение дня\(Fc из файла со списком значений, разделённых \(Fo:\(Fc\&.
 .RE
 .PP
 \fBNOLOGINS_FILE\fR (string)
 .RS 4
-If defined, name of file whose presence will inhibit non\-root logins\&. The contents of this file should be a message indicating why logins are inhibited\&.
+Если определена, значение равно имени файла, чьё существование запретит вход для не суперпользователей\&. В файле должно содержаться сообщение, описывающее почему запрещён вход\&.
 .RE
 .PP
 \fBPORTTIME_CHECKS_ENAB\fR (boolean)
@@ -383,7 +383,7 @@ program which is "setgid" to a special group which owns the terminals, define TT
 .PP
 \fBTTYTYPE_FILE\fR (string)
 .RS 4
-If defined, file which maps tty line to TERM environment parameter\&. Each line of the file is in a format something like "vt100 tty01"\&.
+Если определена, то в ней указывается имя файла, в котором описано соответствие между линией tty и параметром окружения TERM\&. Каждая строка файла имеет формат вида \(Fovt100 tty01\(Fc\&.
 .RE
 .PP
 \fBULIMIT\fR (number)
@@ -395,7 +395,7 @@ value\&.
 .PP
 \fBUMASK\fR (number)
 .RS 4
-The file mode creation mask is initialized to this value\&. If not specified, the mask will be initialized to 022\&.
+Задаёт начальное значение маски доступа для создаваемых файлов\&. Если не указано, то маска устанавливается в 022\&.
 .sp
 \fBuseradd\fR
 and
@@ -416,7 +416,7 @@ identifier in
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+Включает установку группы битов umask равной битам владельца (пример: 022 \-> 002, 077 \-> 007) для не суперпользователей, если uid равен gid и имя пользователя совпадает с именем первичной группы\&.
 .sp
 If set to
 \fIyes\fR,

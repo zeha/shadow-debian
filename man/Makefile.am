@@ -12,14 +12,12 @@ man_MANS = \
 	man8/chgpasswd.8 \
 	man8/chpasswd.8 \
 	man1/chsh.1 \
-	man1/expiry.1 \
 	man5/faillog.5 \
 	man8/faillog.8 \
 	man3/getspnam.3 \
 	man1/gpasswd.1 \
 	man8/groupadd.8 \
 	man8/groupdel.8 \
-	man8/groupmems.8 \
 	man8/groupmod.8 \
 	man8/grpck.8 \
 	man8/grpconv.8 \
@@ -27,7 +25,6 @@ man_MANS = \
 	man5/gshadow.5 \
 	man1/login.1 \
 	man5/login.defs.5 \
-	man8/logoutd.8 \
 	man1/newgrp.1 \
 	man8/newusers.8 \
 	man8/nologin.8 \
@@ -80,14 +77,12 @@ man_XMANS = \
 	chgpasswd.8.xml \
 	chpasswd.8.xml \
 	chsh.1.xml \
-	expiry.1.xml \
 	faillog.5.xml \
 	faillog.8.xml \
 	getsubids.1.xml \
 	gpasswd.1.xml \
 	groupadd.8.xml \
 	groupdel.8.xml \
-	groupmems.8.xml \
 	groupmod.8.xml \
 	grpck.8.xml \
 	gshadow.5.xml \
@@ -95,7 +90,6 @@ man_XMANS = \
 	login.1.xml \
 	login.access.5.xml \
 	login.defs.5.xml \
-	logoutd.8.xml \
 	newgidmap.1.xml \
 	newgrp.1.xml \
 	newuidmap.1.xml \
@@ -158,7 +152,6 @@ login_defs_v = \
 	MAIL_CHECK_ENAB.xml \
 	MAIL_DIR.xml \
 	MAX_MEMBERS_PER_GROUP.xml \
-	MD5_CRYPT_ENAB.xml \
 	MOTD_FILE.xml \
 	NOLOGINS_FILE.xml \
 	NONEXISTENT.xml \
@@ -166,8 +159,7 @@ login_defs_v = \
 	PASS_ALWAYS_WARN.xml \
 	PASS_CHANGE_TRIES.xml \
 	PASS_MAX_DAYS.xml \
-	PASS_MAX_LEN.xml \
-	PASS_MIN_DAYS.xml \
+	PASS_MIN_LEN.xml \
 	PASS_WARN_AGE.xml \
 	PORTTIME_CHECKS_ENAB.xml \
 	QUOTAS_ENAB.xml \
@@ -188,7 +180,9 @@ login_defs_v = \
 	USERGROUPS_ENAB.xml \
 	USE_TCB.xml \
 	SUB_GID_COUNT.xml \
+	SUB_GID_STORE_BY_UID.xml \
 	SUB_UID_COUNT.xml \
+	SUB_UID_STORE_BY_UID.xml \
 	SYS_GID_MAX.xml \
 	SYS_UID_MAX.xml \
 	YESCRYPT_COST_FACTOR.xml

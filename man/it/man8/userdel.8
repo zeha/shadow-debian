@@ -2,12 +2,12 @@
 .\"     Title: userdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01/02/2026
+.\"      Date: 08/08/2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: Italian
 .\"
-.TH "USERDEL" "8" "01/02/2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "USERDEL" "8" "08/08/2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -105,7 +105,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+Imposta la posizione delle caselle di posta degli utenti relative alla loro directory home\&.
 .RE
 .PP
 The
@@ -131,20 +131,20 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+Il valore predefinito \(`e 0, che non pone nessun limite al numero di membri per gruppo\&.
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+Questa opzione (dividi gruppo) permette di limitare la lunghezza delle righe nel file \(Fogroup\(Fc\&. Questo \(`e utile per essere certi che le righe per gruppi NIS non eccedano i 1024 caratteri\&.
 .sp
-If you need to enforce such limit, you can use 25\&.
+Se si deve impostare questo limite, si pu\(`o usare 25\&.
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+Nota: la divisione dei gruppi potrebbe non essere supportata da ogni strumento (anche all\*(Aqinterno del pacchetto Shadow)\&. Non si dovrebbe utilizzare questa variabile a meno di esserci forzati\&.
 .RE
 .PP
 \fBUSERDEL_CMD\fR (string)
 .RS 4
-If defined, this command is run when removing a user\&. It should remove any at/cron/print jobs etc\&. owned by the user to be removed (passed as the first argument)\&.
+Se definito, questo comando viene eseguito quando si cancella un utente\&. Dovrebbe rimuovere tutti i compiti di stampa/cron/at di propriet\(`a dell\*(Aqutente da cancellare (passato come primo argomento)\&.
 .sp
-The return code of the script is not taken into account\&.
+Il codice d\*(Aquscita restituito dallo script non \(`e preso in considerazione\&.
 .sp
 Here is an example script, which removes the user\*(Aqs cron, at and print jobs:
 .sp
@@ -184,7 +184,7 @@ exit 0
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+Abilita l\*(Aqimpostazione dei bit di gruppo di umask in modo che siano gli stessi dei bit del proprietario (esempio: 022 \-> 002, 077 \-> 007) per utenti non root a condizione che uid e gid siano identici e che il nome utente sia lo stesso del gruppo primario\&.
 .sp
 If set to
 \fIyes\fR,

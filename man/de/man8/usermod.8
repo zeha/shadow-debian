@@ -2,12 +2,12 @@
 .\"     Title: usermod
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01.02.2026
+.\"      Date: 08.08.2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: German
 .\"
-.TH "USERMOD" "8" "01.02.2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "USERMOD" "8" "08.08.2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -305,6 +305,13 @@ No checks will be performed with regard to
 from /etc/login\&.defs\&.
 .RE
 .PP
+\fB\-S\fR, \fB\-\-add\-subids\fR
+.RS 4
+Add subordinate uids and gids to the user\*(Aqs account\&.
+.sp
+An appropriate uid and gid range is automatically selected from /etc/login\&.defs defaults\&.
+.RE
+.PP
 \fB\-Z\fR, \fB\-\-selinux\-user\fR\ \&\fISEUSER\fR
 .RS 4
 defines the SELinux user to be mapped with
@@ -343,7 +350,11 @@ change the behavior of this tool:
 .PP
 \fBLASTLOG_UID_MAX\fR (number)
 .RS 4
-Highest user ID number for which the lastlog entries should be updated\&. As higher user IDs are usually tracked by remote user identity and authentication services there is no need to create a huge sparse lastlog file for them\&.
+Die h\(:ochste Benutzerkennung, die
+\fBlastlog\fR
+bei den Aufzeichnungen ber\(:ucksichtigen soll\&. Da gew\(:ohnlich spezielle Dienste die Identit\(:at und Authentizit\(:at von Benutzern an entfernten Systemen protokollieren, gibt es keinen Grund, ihretwegen eine riesige Sparse\-Datei
+lastlog
+anzulegen\&.
 .sp
 No
 \fBLASTLOG_UID_MAX\fR
@@ -359,7 +370,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+legt fest, wo sich die Dateien der Mail\-Warteschlange des Benutzers relativ zu seinem pers\(:onlichen Verzeichnis befinden\&.
 .RE
 .PP
 The
@@ -385,13 +396,13 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+Der Standardwert ist 0, was bedeutet, dass die Anzahl der Mitglieder einer Gruppe nicht begrenzt ist\&.
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+Das Aufteilen von Gruppen erm\(:oglicht es, L\(:angenvorgaben f\(:ur die Zeilen der Gruppendatei einzuhalten\&. Damit kann sichergestellt werden, dass die Zeilen f\(:ur NIS\-Gruppen nicht l\(:anger als 1024 Zeichen sind\&.
 .sp
-If you need to enforce such limit, you can use 25\&.
+Falls Sie eine solche Begrenzung ben\(:otigen, k\(:onnen Sie 25 verwenden\&.
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+Hinweis: Mit aufgeteilten Gruppen k\(:onnen m\(:oglicherweise nicht alle Hilfsprogramme (nicht einmal jene der Shadow\-Programmsammlung) umgehen\&. Sie sollten diese Variable nur setzen, wenn Sie sie wirklich ben\(:otigen\&.
 .RE
 .PP
 \fBSUB_GID_MIN\fR (number), \fBSUB_GID_MAX\fR (number), \fBSUB_GID_COUNT\fR (number)
@@ -417,6 +428,174 @@ The default values for
 are respectively 100000, 600100000 and 65536\&.
 .RE
 .PP
+\fBSUB_GID_DETERMINISTIC\fR (boolean)
+.RS 4
+If set to
+\fIyes\fR, the commands
+\fBuseradd\fR,
+\fBusermod\fR, and
+\fBnewusers\fR
+will calculate subordinate GID ranges deterministically based on the user\*(Aqs UID instead of searching for the next free range\&. The formula used is:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      start = SUB_GID_MIN + ((UID \- UID_MIN) * SUB_GID_COUNT)
+      end   = start + SUB_GID_COUNT \- 1
+    
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This ensures the same UID always receives the same subordinate GID range on every system, making it suitable for environments with centralized user management (LDAP, NIS, etc\&.) or synchronized UIDs across systems\&.
+.sp
+If
+\fBSUB_GID_DETERMINISTIC\fR
+is enabled, you can use
+\fBusermod \-\-add\-subgids \-S\fR
+to produce deterministic subgids\&.
+.sp
+\fBWARNING\fR: Because
+\fBUID_MIN\fR
+is used to calculate the ranges, any change of
+\fBUID_MIN\fR
+will change the ranges calculated\&.
+\fBSUB_GID_COUNT\fR
+is used to calculate the ranges, any change of
+\fBSUB_GID_COUNT\fR
+will change the ranges calculated\&. Users with identities less than
+\fBUID_MIN\fR
+are incompatible with
+\fBSUB_GID_DETERMINISTIC\fR, but can still be set manually\&.
+.sp
+\fBWARNING\fR: Do not mix deterministic and linear (default) allocation on the same system or across systems sharing
+/etc/subgid
+via network storage (NFS, etc\&.)\&. Mixing allocation methods
+\fB will cause subordinate ID range conflicts and overlaps \fR\&.
+.sp
+The default value for
+\fBSUB_GID_DETERMINISTIC\fR
+is
+\fIno\fR\&.
+.SS "Range Calculation Examples"
+With default configuration (\fBUID_MIN\fR=1000,
+\fBSUB_GID_MIN\fR=100000,
+\fBSUB_GID_COUNT\fR=65536):
+.TS
+allbox tab(:);
+lB lB lB.
+T{
+UID
+T}:T{
+Calculation
+T}:T{
+Subordinate GID Range
+T}
+.T&
+l l l
+l l l
+l l l
+l l l.
+T{
+1000
+T}:T{
+100000 + ((1000\-1000) * 65536)
+T}:T{
+100000\-165535
+T}
+T{
+1001
+T}:T{
+100000 + ((1001\-1000) * 65536)
+T}:T{
+165536\-231071
+T}
+T{
+1002
+T}:T{
+100000 + ((1002\-1000) * 65536)
+T}:T{
+231072\-296607
+T}
+T{
+1100
+T}:T{
+100000 + ((1100\-1000) * 65536)
+T}:T{
+6653600\-6719135
+T}
+.TE
+.sp 1
+.SS "Subordinate ID Space Planning"
+When planning subordinate ID allocation, calculate the maximum number of users the space can accommodate:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      capacity = (SUB_GID_MAX \- SUB_GID_MIN) / SUB_GID_COUNT
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+With default values: (600100000 \- 100000) / 65536 ≈ 9155 users\&.
+.sp
+For high\-density environments with many users and smaller allocations:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+        SUB_GID_COUNT  4096
+        SUB_GID_MIN    100000
+        SUB_GID_MAX    10000000
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This gives: (10000000 \- 100000) / 4096 ≈ 2417 users\&.
+.RE
+.PP
+\fBUNSAFE_SUB_GID_DETERMINISTIC_WRAP\fR (boolean)
+.RS 4
+\fB WARNING: SECURITY RISK \- MAY CAUSE RANGE OVERLAPS AND PRIVILEGE ESCALATION! \fR
+.sp
+Only effective when
+\fBSUB_GID_DETERMINISTIC\fR
+is set to
+\fIyes\fR\&.
+.sp
+When set to
+\fIyes\fR
+(WRAP MODE), allows the deterministic range calculation to wrap around using modulo arithmetic when a UID would overflow the configured subordinate ID space\&. The subordinate ID space is treated as a ring buffer\&.
+.sp
+\fBWARNING\fR: Range overlaps can lead to container escapes and privilege escalation\&. For example, with
+\fBSUB_GID_MIN\fR=100000,
+\fBSUB_GID_MAX\fR=200000,
+\fBSUB_GID_COUNT\fR=65536, User A (UID 1000) gets range [100000, 165535] and User B (UID 1001) wraps and overlaps with User A\&. User B\*(Aqs container can now access files from User A\*(Aqs containers\&.
+.sp
+Use
+\fBonly\fR
+in development, testing, or tightly constrained lab environments\&.
+.sp
+When set to
+\fIno\fR
+(default), any arithmetic overflow or range exceeding
+\fBSUB_GID_MAX\fR
+is a hard error\&. This guarantees non\-overlapping, monotonic allocation\&.
+.sp
+The default value for
+\fBUNSAFE_SUB_GID_DETERMINISTIC_WRAP\fR
+is
+\fIno\fR\&.
+.RE
+.PP
 \fBSUB_UID_MIN\fR (number), \fBSUB_UID_MAX\fR (number), \fBSUB_UID_COUNT\fR (number)
 .RS 4
 If
@@ -438,6 +617,174 @@ The default values for
 \fBSUB_UID_MAX\fR,
 \fBSUB_UID_COUNT\fR
 are respectively 100000, 600100000 and 65536\&.
+.RE
+.PP
+\fBSUB_UID_DETERMINISTIC\fR (boolean)
+.RS 4
+If set to
+\fIyes\fR, the commands
+\fBuseradd\fR,
+\fBusermod\fR, and
+\fBnewusers\fR
+will calculate subordinate UID ranges deterministically based on the user\*(Aqs UID instead of searching for the next free range\&. The formula used is:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      start = SUB_UID_MIN + ((UID \- UID_MIN) * SUB_UID_COUNT)
+      end   = start + SUB_UID_COUNT \- 1
+    
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This ensures the same UID always receives the same subordinate UID range on every system, making it suitable for environments with centralized user management (LDAP, NIS, etc\&.) or synchronized UIDs across systems\&.
+.sp
+If
+\fBSUB_UID_DETERMINISTIC\fR
+is enabled, you can use
+\fBusermod \-\-add\-subuids \-S\fR
+to produce deterministic subuids\&.
+.sp
+\fBWARNING\fR: Because
+\fBUID_MIN\fR
+is used to calculate the ranges, any change of
+\fBUID_MIN\fR
+will change the ranges calculated\&.
+\fBSUB_UID_COUNT\fR
+is used to calculate the ranges, any change of
+\fBSUB_UID_COUNT\fR
+will change the ranges calculated\&. Users with identities less than
+\fBUID_MIN\fR
+are incompatible with
+\fBSUB_UID_DETERMINISTIC\fR, but can still be set manually\&.
+.sp
+\fBWARNING\fR: Do not mix deterministic and linear (default) allocation on the same system or across systems sharing
+/etc/subuid
+via network storage (NFS, etc\&.)\&. Mixing allocation methods
+\fB will cause subordinate ID range conflicts and overlaps \fR\&.
+.sp
+The default value for
+\fBSUB_UID_DETERMINISTIC\fR
+is
+\fIno\fR\&.
+.SS "Range Calculation Examples"
+With default configuration (\fBUID_MIN\fR=1000,
+\fBSUB_UID_MIN\fR=100000,
+\fBSUB_UID_COUNT\fR=65536):
+.TS
+allbox tab(:);
+lB lB lB.
+T{
+UID
+T}:T{
+Calculation
+T}:T{
+Subordinate UID Range
+T}
+.T&
+l l l
+l l l
+l l l
+l l l.
+T{
+1000
+T}:T{
+100000 + ((1000\-1000) * 65536)
+T}:T{
+100000\-165535
+T}
+T{
+1001
+T}:T{
+100000 + ((1001\-1000) * 65536)
+T}:T{
+165536\-231071
+T}
+T{
+1002
+T}:T{
+100000 + ((1002\-1000) * 65536)
+T}:T{
+231072\-296607
+T}
+T{
+1100
+T}:T{
+100000 + ((1100\-1000) * 65536)
+T}:T{
+6653600\-6719135
+T}
+.TE
+.sp 1
+.SS "Subordinate ID Space Planning"
+When planning subordinate ID allocation, calculate the maximum number of users the space can accommodate:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      capacity = (SUB_UID_MAX \- SUB_UID_MIN) / SUB_UID_COUNT
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+With default values: (600100000 \- 100000) / 65536 ≈ 9155 users\&.
+.sp
+For high\-density environments with many users and smaller allocations:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+        SUB_UID_COUNT  4096
+        SUB_UID_MIN    100000
+        SUB_UID_MAX    10000000
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This gives: (10000000 \- 100000) / 4096 ≈ 2417 users\&.
+.RE
+.PP
+\fBUNSAFE_SUB_UID_DETERMINISTIC_WRAP\fR (boolean)
+.RS 4
+\fB WARNING: SECURITY RISK \- MAY CAUSE RANGE OVERLAPS AND PRIVILEGE ESCALATION! \fR
+.sp
+Only effective when
+\fBSUB_UID_DETERMINISTIC\fR
+is set to
+\fIyes\fR\&.
+.sp
+When set to
+\fIyes\fR
+(WRAP MODE), allows the deterministic range calculation to wrap around using modulo arithmetic when a UID would overflow the configured subordinate ID space\&. The subordinate ID space is treated as a ring buffer\&.
+.sp
+\fBWARNING\fR: Range overlaps can lead to container escapes and privilege escalation\&. For example, with
+\fBSUB_UID_MIN\fR=100000,
+\fBSUB_UID_MAX\fR=200000,
+\fBSUB_UID_COUNT\fR=65536, User A (UID 1000) gets range [100000, 165535] and User B (UID 1001) wraps and overlaps with User A\&. User B\*(Aqs container can now access files from User A\*(Aqs containers\&.
+.sp
+Use
+\fBonly\fR
+in development, testing, or tightly constrained lab environments\&.
+.sp
+When set to
+\fIno\fR
+(default), any arithmetic overflow or range exceeding
+\fBSUB_UID_MAX\fR
+is a hard error\&. This guarantees non\-overlapping, monotonic allocation\&.
+.sp
+The default value for
+\fBUNSAFE_SUB_UID_DETERMINISTIC_WRAP\fR
+is
+\fIno\fR\&.
 .RE
 .SH "DATEIEN"
 .PP

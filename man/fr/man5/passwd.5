@@ -2,12 +2,12 @@
 .\"     Title: passwd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01/02/2026
+.\"      Date: 08/08/2026
 .\"    Manual: File Formats and Configuration Files
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: French
 .\"
-.TH "PASSWD" "5" "01/02/2026" "shadow\-utils 4\&.19\&.3" "File Formats and Configuration"
+.TH "PASSWD" "5" "08/08/2026" "shadow\-utils 4\&.20\&.2" "File Formats and Configuration"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -178,6 +178,9 @@ Fichier de sauvegarde de /etc/passwd\&.
 .sp
 Notez que ce fichier est utilis\('e par les outils de la suite d\*(Aqoutils shadow, mais pas par tous les outils de gestion d\*(Aqutilisateurs et de mot de passes\&.
 .RE
+.SH "AVERTISSEMENTS"
+.PP
+Unprivileged users may write arbitrary non\-ASCII characters in the GECOS field, notably including C1 control characters\&. When reading this file, use the C locale\&. Otherwise, the contents may look different than they are\&.
 .SH "VOIR AUSSI"
 .PP
 \fBcrypt\fR(3),

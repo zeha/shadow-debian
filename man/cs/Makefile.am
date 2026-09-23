@@ -2,7 +2,6 @@
 mandir = @mandir@/cs
 
 man_MANS = \
-	man1/expiry.1 \
 	man5/faillog.5 \
 	man8/faillog.8 \
 	man1/gpasswd.1 \
@@ -21,7 +20,4 @@ if ENABLE_LASTLOG
 man_MANS += man8/lastlog.8
 endif
 
-EXTRA_DIST = $(man_MANS) \
-	man8/groupmems.8 \
-	man8/logoutd.8
-
+EXTRA_DIST = $(man_MANS)

@@ -7,14 +7,12 @@ man_MANS = \
 	man8/chgpasswd.8 \
 	man8/chpasswd.8 \
 	man1/chsh.1 \
-	man1/expiry.1 \
 	man5/faillog.5 \
 	man8/faillog.8 \
 	man3/getspnam.3 \
 	man1/gpasswd.1 \
 	man8/groupadd.8 \
 	man8/groupdel.8 \
-	man8/groupmems.8 \
 	man8/groupmod.8 \
 	man8/grpck.8 \
 	man8/grpconv.8 \
@@ -22,7 +20,6 @@ man_MANS = \
 	man5/gshadow.5 \
 	man1/login.1 \
 	man5/login.defs.5 \
-	man8/logoutd.8 \
 	man1/newgrp.1 \
 	man8/newusers.8 \
 	man8/nologin.8 \

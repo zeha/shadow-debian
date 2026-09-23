@@ -13,9 +13,9 @@
 
 #include "atoi/a2i.h"
 #include "defines.h"
+#include "io/fprintf.h"
 #include "prototypes.h"
 #include "shadowlog.h"
-#include "string/strerrno.h"
 
 
 /*
@@ -29,7 +29,6 @@
 gettime(void)
 {
 	char    *source_date_epoch;
-	FILE    *shadow_logfd = log_get_logfd();
 	time_t  fallback, epoch;
 
 	fallback = time (NULL);
@@ -39,9 +38,9 @@ gettime(void)
 		return fallback;
 
 	if (a2i(time_t, &epoch, source_date_epoch, NULL, 10, 0, fallback) == -1) {
-		fprintf(shadow_logfd,
-		        _("Environment variable $SOURCE_DATE_EPOCH: a2i(\"%s\"): %s"),
-		        source_date_epoch, strerrno());
+		fprinte(log_get_logfd(),
+		        _("Environment variable $SOURCE_DATE_EPOCH: a2i(\"%s\")"),
+		        source_date_epoch);
 		return fallback;
 	}
 	return epoch;

@@ -2,12 +2,12 @@
 .\"     Title: shadow
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01.02.2026
+.\"      Date: 08.08.2026
 .\"    Manual: File Formats and Configuration Files
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: German
 .\"
-.TH "SHADOW" "5" "01.02.2026" "shadow\-utils 4\&.19\&.3" "File Formats and Configuration"
+.TH "SHADOW" "5" "08.08.2026" "shadow\-utils 4\&.20\&.2" "File Formats and Configuration"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -50,7 +50,10 @@ If the password field is empty, the user can log in without a password\&. Howeve
 file might block access if the password field is empty\&.
 .sp
 If the password field begins with an exclamation mark
-\fI!\fR, the password is locked\&. The remaining characters on the line represent the password field before the password was locked\&.
+\fI!\fR, the password is locked\&. The remaining characters on the line represent the password hash\&.
+.sp
+If the password hash consists of a star
+\fI*\fR, password access is effectively disallowed; this is because no password can produce a hash like this\&.
 .sp
 Refer to
 \fBcrypt\fR(3)
@@ -71,9 +74,7 @@ Ein leeres Feld bedeutet, dass das Passwort nicht ablaufen soll\&.
 .PP
 \fBminimum password age\fR
 .RS 4
-The minimum password age is the number of days the user must wait before they can change their password again\&.
-.sp
-An empty field and value 0 mean that there is no minimum password age\&.
+This deprecated field should be empty, and is ignored\&.
 .RE
 .PP
 \fBmaximum password age\fR

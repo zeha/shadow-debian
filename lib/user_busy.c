@@ -9,9 +9,6 @@
 
 #include "config.h"
 
-#ident "$Id: $"
-
-#include <assert.h>
 #include <stddef.h>
 #include <stdio.h>
 #include <sys/types.h>
@@ -23,19 +20,23 @@
 #include "atoi/getnum.h"
 #include "defines.h"
 #include "fs/readlink/readlinknul.h"
+#include "io/fgets/fgets.h"
 #include "prototypes.h"
 #ifdef ENABLE_SUBIDS
 #include "subordinateio.h"
 #endif				/* ENABLE_SUBIDS */
 #include "shadowlog.h"
-#include "string/sprintf/snprintf.h"
+#include "string/sprintf/stprintf.h"
 #include "string/strcmp/streq.h"
 #include "string/strcmp/strneq.h"
 #include "string/strcmp/strprefix.h"
 
+#undef NDEBUG
+#include <assert.h>
+
 
 #ifdef __linux__
-static int check_status (const char *name, const char *sname, uid_t uid);
+static int check_status (const char *name, uid_t uid, pid_t pid, pid_t tid);
 static int user_busy_processes (const char *name, uid_t uid);
 #else				/* !__linux__ */
 static int user_busy_utmp (const char *name);
@@ -93,13 +94,13 @@ user_busy_utmp(const char *name)
 #ifdef __linux__
 #ifdef ENABLE_SUBIDS
 #define in_parentuid_range(uid) ((uid) >= parentuid && (uid) < parentuid + range)
-static int different_namespace (const char *sname)
+static int different_namespace (pid_t pid, pid_t tid)
 {
 	/* 41: /proc/xxxxxxxxxx/task/xxxxxxxxxx/ns/user + \0 */
 	char     path[41];
 	char     buf[512], buf2[512];
 
-	stprintf_a(path, "/proc/%s/ns/user", sname);
+	stprintf_a(path, "/proc/%d/task/%d/ns/user", pid, tid);
 
 	if (readlinknul_a(path, buf) == -1)
 		return 0;
@@ -115,20 +116,20 @@ static int different_namespace (const char *sname)
 #endif                          /* ENABLE_SUBIDS */
 
 
-static int check_status (const char *name, const char *sname, uid_t uid)
+static int check_status (const char *name, uid_t uid, pid_t pid, pid_t tid)
 {
 	/* 40: /proc/xxxxxxxxxx/task/xxxxxxxxxx/status + \0 */
 	char  status[40];
 	char  line[1024];
 	FILE  *sfile;
 
-	stprintf_a(status, "/proc/%s/status", sname);
+	stprintf_a(status, "/proc/%d/task/%d/status", pid, tid);
 
 	sfile = fopen (status, "r");
 	if (NULL == sfile) {
 		return 0;
 	}
-	while (fgets(line, sizeof(line), sfile) != NULL) {
+	while (fgets_a(line, sfile) != NULL) {
 		if (strprefix(line, "Uid:\t")) {
 			unsigned long ruid, euid, suid;
 
@@ -143,7 +144,7 @@ static int check_status (const char *name, const char *sname, uid_t uid)
 					return 1;
 				}
 #ifdef ENABLE_SUBIDS
-				if (    different_namespace (sname)
+				if (    different_namespace (pid, tid)
 				     && (   have_sub_uids(name, ruid, 1)
 				         || have_sub_uids(name, euid, 1)
 				         || have_sub_uids(name, suid, 1))
@@ -215,7 +216,7 @@ static int user_busy_processes (const char *name, uid_t uid)
 		}
 
 		/* Check if the process is in our chroot */
-		stprintf_a(root_path, "/proc/%lu/root", (unsigned long) pid);
+		stprintf_a(root_path, "/proc/%d/root", pid);
 		if (stat (root_path, &sbroot_process) != 0) {
 			continue;
 		}
@@ -224,7 +225,7 @@ static int user_busy_processes (const char *name, uid_t uid)
 			continue;
 		}
 
-		if (check_status (name, tmp_d_name, uid) != 0) {
+		if (check_status (name, uid, pid, pid) != 0) {
 			(void) closedir (proc);
 #ifdef ENABLE_SUBIDS
 			sub_uid_close(true);
@@ -235,7 +236,7 @@ static int user_busy_processes (const char *name, uid_t uid)
 			return 1;
 		}
 
-		stprintf_a(task_path, "/proc/%lu/task", (unsigned long) pid);
+		stprintf_a(task_path, "/proc/%d/task", pid);
 		task_dir = opendir (task_path);
 		if (task_dir != NULL) {
 			while (NULL != (ent = readdir(task_dir))) {
@@ -246,7 +247,7 @@ static int user_busy_processes (const char *name, uid_t uid)
 				if (tid == pid) {
 					continue;
 				}
-				if (check_status (name, task_path+6, uid) != 0) {
+				if (check_status (name, uid, pid, tid) != 0) {
 					(void) closedir (proc);
 					(void) closedir (task_dir);
 #ifdef ENABLE_SUBIDS
@@ -271,4 +272,3 @@ static int user_busy_processes (const char *name, uid_t uid)
 	return 0;
 }
 #endif				/* __linux__ */
-

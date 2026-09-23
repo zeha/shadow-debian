@@ -6,10 +6,7 @@
 
 #include "config.h"
 
-#ident "$Id:$"
-
 #ifdef USE_PAM
-#include <assert.h>
 #include <string.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,11 +20,15 @@
 #include "shadowlog.h"
 #include "string/memset/memzero.h"
 
+#undef NDEBUG
+#include <assert.h>
+
+
 /*@null@*/ /*@only@*/static const char *non_interactive_password = NULL;
 static int ni_conv (int num_msg,
                     const struct pam_message **msg,
                     struct pam_response **resp,
-                    void *);
+                    MAYBE_UNUSED void *_1);
 static const struct pam_conv non_interactive_pam_conv = {
 	ni_conv,
 	NULL
@@ -38,7 +39,7 @@ static const struct pam_conv non_interactive_pam_conv = {
 static int ni_conv (int num_msg,
                     const struct pam_message **msg,
                     struct pam_response **resp,
-                    void *)
+                    MAYBE_UNUSED void *_1)
 {
 	struct pam_response *responses;
 	int count;

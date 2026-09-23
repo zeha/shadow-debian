@@ -2,12 +2,12 @@
 .\"     Title: login
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01.02.2026
+.\"      Date: 08.08.2026
 .\"    Manual: User Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: German
 .\"
-.TH "LOGIN" "1" "01.02.2026" "shadow\-utils 4\&.19\&.3" "User Commands"
+.TH "LOGIN" "1" "08.08.2026" "shadow\-utils 4\&.20\&.2" "User Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -152,11 +152,11 @@ change the behavior of this tool:
 .PP
 \fBCONSOLE\fR (string)
 .RS 4
-If defined, either full pathname of a file containing device names (one per line) or a ":" delimited list of device names\&. Root logins will be allowed only upon these devices\&.
+falls angegeben, entweder der volle Pfad zu einer Datei, in der pro Zeile je ein Ger\(:atename steht, oder eine durch \(Fc:\(Fo getrennte Liste von Ger\(:atenamen\&. Nur an diesen Ger\(:aten kann sich ein Systemadministrator anmelden\&.
 .sp
-If not defined, root will be allowed on any device\&.
+ist die Variable nicht gesetzt, kann sich der Systemadministrator auf jedem Ger\(:at anmelden\&.
 .sp
-The device should be specified without the /dev/ prefix\&.
+Das Ger\(:at soll ohne vorangestelltes /dev/ angegeben werden\&.
 .RE
 .PP
 \fBCONSOLE_GROUPS\fR (string)
@@ -168,7 +168,8 @@ Use with caution \- it is possible for users to gain permanent access to these g
 .PP
 \fBDEFAULT_HOME\fR (boolean)
 .RS 4
-Indicate if login is allowed if we can\*(Aqt cd to the home directory\&. Default is no\&.
+Legt fest, ob eine Anmeldung erlaubt ist, wenn nicht in das pers\(:onliche Verzeichnis gewechselt werden kann\&. Voreingestellt ist
+\fIno\fR\&.
 .sp
 If set to
 \fIyes\fR, the user will login in the root (/) directory if it is not possible to cd to her home directory\&.
@@ -211,9 +212,9 @@ If a full path is specified but the file does not exist or cannot be read, the d
 .PP
 \fBENVIRON_FILE\fR (string)
 .RS 4
-If this file exists and is readable, login environment will be read from it\&. Every line should be in the form name=value\&.
+Wenn diese Datei vorhanden und lesbar ist, wird ihr die Anmeldeumgebung entnommen\&. Jede Zeile sollte die Form Name=Wert haben\&.
 .sp
-Lines starting with a # are treated as comment lines and ignored\&.
+Zeilen, die mit einem # beginnen, werden als Kommentare behandelt und ignoriert\&.
 .RE
 .PP
 \fBERASECHAR\fR (number)
@@ -223,12 +224,12 @@ Terminal ERASE character (\fI010\fR
 \fI0177\fR
 = DEL)\&.
 .sp
-The value can be prefixed "0" for an octal value, or "0x" for an hexadecimal value\&.
+Wenn der Wert mit \(Fc0\(Fo beginnt, wird er als Oktalzahl gewertet, wenn er mit \(Fc0x\(Fo beginnt, als Hexadezimalzahl\&.
 .RE
 .PP
 \fBFAIL_DELAY\fR (number)
 .RS 4
-Delay in seconds before being allowed another attempt after a login failure\&.
+Wartezeit nach einem Anmeldefehlschlag in Sekunden, ehe ein neuer Versuch unternommen werden kann\&.
 .RE
 .PP
 \fBFAILLOG_ENAB\fR (boolean)
@@ -248,17 +249,17 @@ will execute this shell instead of the users\*(Aq shell specified in
 .PP
 \fBFTMP_FILE\fR (string)
 .RS 4
-If defined, login failures will be logged in this file in a utmp format\&.
+Falls angegeben, werden fehlgeschlagene Anmeldeversuche in dieser Datei im Format utmp protokolliert\&.
 .RE
 .PP
 \fBHUSHLOGIN_FILE\fR (string)
 .RS 4
-If defined, this file can inhibit all the usual chatter during the login sequence\&. If a full pathname is specified, then hushed mode will be enabled if the user\*(Aqs name or shell are found in the file\&. If not a full pathname, then hushed mode will be enabled if the file exists in the user\*(Aqs home directory\&.
+Falls angegeben, kann diese Datei die nach Anmeldung \(:ubliche Anzeige von Informationen unterbinden\&. Der Modus ohne Anmeldeinformationen (\(Fchushed login mode\(Fo) ist eingestellt, wenn ein vollst\(:andiger Pfad angegeben ist und in dieser Datei der Name oder die Shell des Benutzers genannt ist\&. Wenn kein vollst\(:andiger Pfad angegeben ist, aber diese Datei im pers\(:onlichen Verzeichnis des Benutzers existiert, wird ebenfalls dieser Modus aktiviert\&.
 .RE
 .PP
 \fBISSUE_FILE\fR (string)
 .RS 4
-If defined, this file will be displayed before each login prompt\&.
+Falls angegeben, wird diese Datei vor der Anmeldeaufforderung angezeigt\&.
 .RE
 .PP
 \fBKILLCHAR\fR (number)
@@ -266,22 +267,23 @@ If defined, this file will be displayed before each login prompt\&.
 Terminal KILL character (\fI025\fR
 = CTRL/U)\&.
 .sp
-The value can be prefixed "0" for an octal value, or "0x" for an hexadecimal value\&.
+Wenn der Wert mit \(Fc0\(Fo beginnt, wird er als Oktalzahl gewertet, wenn er mit \(Fc0x\(Fo beginnt, als Hexadezimalzahl\&.
 .RE
 .PP
 \fBLASTLOG_ENAB\fR (boolean)
 .RS 4
-Enable logging and display of /var/log/lastlog login time info\&.
+Aktiviert die Protokollierung und die Anzeige der Zeit der letzten Anmeldung in
+/var/log/lastlog\&.
 .RE
 .PP
 \fBLOGIN_RETRIES\fR (number)
 .RS 4
-Maximum number of login retries in case of bad password\&.
+Die maximale Anzahl von Versuchen, wenn zur Anmeldung falsche Passw\(:orter eingegeben werden\&.
 .RE
 .PP
 \fBLOGIN_STRING\fR (string)
 .RS 4
-The string used for prompting a password\&. The default is to use "Password: ", or a translation of that string\&. If you set this variable, the prompt will not be translated\&.
+Diese Zeichenkette wird als Aufforderung (prompt) zur Eingabe des Passworts verwendet\&. Standardm\(:a\(ssig wird \(FcPassword: \(Fo oder eine \(:Ubersetzung davon benutzt\&. Wenn Sie diese Variable definieren, wird die Eingabeaufforderung nicht \(:ubersetzt\&.
 .sp
 If the string contains
 \fI%s\fR, this will be replaced by the user\*(Aqs name\&.
@@ -289,26 +291,26 @@ If the string contains
 .PP
 \fBLOGIN_TIMEOUT\fR (number)
 .RS 4
-Max time in seconds for login\&.
+H\(:ochstdauer f\(:ur einen Anmeldeversuch in Sekunden
 .RE
 .PP
 \fBLOG_OK_LOGINS\fR (boolean)
 .RS 4
-Enable logging of successful logins\&.
+Aktiviert die Protokollierung erfolgreicher Anmeldungen\&.
 .RE
 .PP
 \fBLOG_UNKFAIL_ENAB\fR (boolean)
 .RS 4
-Enable display of unknown usernames when login failures are recorded\&.
+Aktiviert die Anzeige unbekannter Benutzernamen, wenn fehlgeschlagene Anmeldeversuche aufgezeichnet werden\&.
 .sp
-Note: logging unknown usernames may be a security issue if an user enter her password instead of her login name\&.
+Hinweis: Das Protokollieren unbekannter Benutzernamen kann ein Sicherheitsproblem darstellen, wenn ein Benutzer sein Passwort anstelle seines Anmeldenamens eingibt\&.
 .RE
 .PP
 \fBMAIL_CHECK_ENAB\fR (boolean)
 .RS 4
-Enable checking and display of mailbox status upon login\&.
+aktiviert die Pr\(:ufung und Anzeige des Status des Postfaches bei der Anmeldung\&.
 .sp
-You should disable it if the shell startup files already check for mail ("mailx \-e" or equivalent)\&.
+Sie sollten dies abschalten, wenn beim Start der Shell schon auf E\-Mails gepr\(:uft wird (\(Fcmailx \-e\(Fo oder \(:ahnliches)\&.
 .RE
 .PP
 \fBMAIL_DIR\fR (string)
@@ -320,7 +322,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+legt fest, wo sich die Dateien der Mail\-Warteschlange des Benutzers relativ zu seinem pers\(:onlichen Verzeichnis befinden\&.
 .RE
 .PP
 The
@@ -342,12 +344,12 @@ environment variable\&.
 .PP
 \fBMOTD_FILE\fR (string)
 .RS 4
-If defined, ":" delimited list of "message of the day" files to be displayed upon login\&.
+Falls angegeben, eine durch \(Fc:\(Fo getrennte Aufz\(:ahlung von Dateien, welche die bei der Anmeldung anzuzeigenden \(FcNachrichten des Tages\(Fo enthalten\&.
 .RE
 .PP
 \fBNOLOGINS_FILE\fR (string)
 .RS 4
-If defined, name of file whose presence will inhibit non\-root logins\&. The contents of this file should be a message indicating why logins are inhibited\&.
+Falls angegeben, der Name einer Datei, die verhindert, dass andere Benutzer als der Systemadministrator sich anmelden k\(:onnen\&. Diese Datei sollte den Meldungstext enthalten, weshalb Anmeldungen verhindert werden\&.
 .RE
 .PP
 \fBPORTTIME_CHECKS_ENAB\fR (boolean)
@@ -383,7 +385,7 @@ program which is "setgid" to a special group which owns the terminals, define TT
 .PP
 \fBTTYTYPE_FILE\fR (string)
 .RS 4
-If defined, file which maps tty line to TERM environment parameter\&. Each line of the file is in a format something like "vt100 tty01"\&.
+Falls angegeben, eine Datei, die jedem Terminal einen Umgebungsparameter TERM zugeweist\&. Die Datei w\(:urde Zeilen folgenden Aufbaus enthalten: \(Fcvt100 tty01\(Fo\&.
 .RE
 .PP
 \fBULIMIT\fR (number)
@@ -395,7 +397,8 @@ value\&.
 .PP
 \fBUMASK\fR (number)
 .RS 4
-The file mode creation mask is initialized to this value\&. If not specified, the mask will be initialized to 022\&.
+Die Maske zum Berechtigungsmodus neu erstellter Dateien, siehe
+\fBumask\fR(2)Falls nicht angegeben, wird 022 verwendet\&. Somit werden die Dateien und Verzeichnisse des Benutzers mit dem Modus 755 beziehungsweise dem Zugriffsmuster rwxr\-wr\-x angelegt\&.
 .sp
 \fBuseradd\fR
 and
@@ -416,7 +419,7 @@ identifier in
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+F\(:uhrt bei Benutzern, die nicht Systemadministrator sind, dazu, dass der Gruppe die gleichen Zugriffsrechte wie dem Eigent\(:umer einger\(:aumt werden\&. Die Objekte erhielten als Umask\-Muster beispielsweise 002 statt 022 und 007 statt 077\&. Hierf\(:ur m\(:ussen Benutzerkennung und Gruppenkennung sowie der Benutzername und der der prim\(:aren Gruppe \(:ubereinstimmen\&.
 .sp
 If set to
 \fIyes\fR,

@@ -5,13 +5,11 @@ XMLFILES = \
 	$(top_srcdir)/man/chgpasswd.8.xml \
 	$(top_srcdir)/man/chpasswd.8.xml \
 	$(top_srcdir)/man/chsh.1.xml \
-	$(top_srcdir)/man/expiry.1.xml \
 	$(top_srcdir)/man/faillog.5.xml \
 	$(top_srcdir)/man/faillog.8.xml \
 	$(top_srcdir)/man/gpasswd.1.xml \
 	$(top_srcdir)/man/groupadd.8.xml \
 	$(top_srcdir)/man/groupdel.8.xml \
-	$(top_srcdir)/man/groupmems.8.xml \
 	$(top_srcdir)/man/groupmod.8.xml \
 	$(top_srcdir)/man/grpck.8.xml \
 	$(top_srcdir)/man/gshadow.5.xml \
@@ -20,7 +18,6 @@ XMLFILES = \
 	$(top_srcdir)/man/login.1.xml \
 	$(top_srcdir)/man/login.access.5.xml \
 	$(top_srcdir)/man/login.defs.5.xml \
-	$(top_srcdir)/man/logoutd.8.xml \
 	$(top_srcdir)/man/newgrp.1.xml \
 	$(top_srcdir)/man/newusers.8.xml \
 	$(top_srcdir)/man/nologin.8.xml \

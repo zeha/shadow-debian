@@ -2,12 +2,12 @@
 .\"     Title: userdel
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01.02.2026
+.\"      Date: 08.08.2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: German
 .\"
-.TH "USERDEL" "8" "01.02.2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "USERDEL" "8" "08.08.2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -105,7 +105,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+legt fest, wo sich die Dateien der Mail\-Warteschlange des Benutzers relativ zu seinem pers\(:onlichen Verzeichnis befinden\&.
 .RE
 .PP
 The
@@ -131,20 +131,20 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+Der Standardwert ist 0, was bedeutet, dass die Anzahl der Mitglieder einer Gruppe nicht begrenzt ist\&.
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+Das Aufteilen von Gruppen erm\(:oglicht es, L\(:angenvorgaben f\(:ur die Zeilen der Gruppendatei einzuhalten\&. Damit kann sichergestellt werden, dass die Zeilen f\(:ur NIS\-Gruppen nicht l\(:anger als 1024 Zeichen sind\&.
 .sp
-If you need to enforce such limit, you can use 25\&.
+Falls Sie eine solche Begrenzung ben\(:otigen, k\(:onnen Sie 25 verwenden\&.
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+Hinweis: Mit aufgeteilten Gruppen k\(:onnen m\(:oglicherweise nicht alle Hilfsprogramme (nicht einmal jene der Shadow\-Programmsammlung) umgehen\&. Sie sollten diese Variable nur setzen, wenn Sie sie wirklich ben\(:otigen\&.
 .RE
 .PP
 \fBUSERDEL_CMD\fR (string)
 .RS 4
-If defined, this command is run when removing a user\&. It should remove any at/cron/print jobs etc\&. owned by the user to be removed (passed as the first argument)\&.
+falls angegeben, wird dieser Befehl ausgef\(:uhrt, wenn ein Benutzer entfernt wird\&. Damit k\(:onnen At\-, Cron\- und Druckauftr\(:age etc\&. des Benutzers (sein Name ist als erstes Argument zu \(:ubergeben) gel\(:oscht werden\&.
 .sp
-The return code of the script is not taken into account\&.
+Der R\(:uckgabewert des Skripts bleibt unber\(:ucksichtigt\&.
 .sp
 Here is an example script, which removes the user\*(Aqs cron, at and print jobs:
 .sp
@@ -184,7 +184,7 @@ exit 0
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+F\(:uhrt bei Benutzern, die nicht Systemadministrator sind, dazu, dass der Gruppe die gleichen Zugriffsrechte wie dem Eigent\(:umer einger\(:aumt werden\&. Die Objekte erhielten als Umask\-Muster beispielsweise 002 statt 022 und 007 statt 077\&. Hierf\(:ur m\(:ussen Benutzerkennung und Gruppenkennung sowie der Benutzername und der der prim\(:aren Gruppe \(:ubereinstimmen\&.
 .sp
 If set to
 \fIyes\fR,

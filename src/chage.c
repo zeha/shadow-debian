@@ -24,15 +24,15 @@
 #include "atoi/a2i.h"
 #include "defines.h"
 #include "fields.h"
+#include "io/fprintf.h"
 #include "prototypes.h"
 #include "pwio.h"
 #include "shadowio.h"
 #include "shadowlog.h"
 #include "string/memset/memzero.h"
-#include "string/sprintf/snprintf.h"
+#include "string/sprintf/stprintf.h"
 #include "string/strcmp/streq.h"
 #include "string/strcpy/strtcpy.h"
-#include "string/strerrno.h"
 #include "string/strftime.h"
 #include "time/day_to_str.h"
 /*@-exitarg@*/
@@ -58,7 +58,6 @@ static bool
     iflg = false,		/* set iso8601 date formatting */
     Iflg = false,		/* set password inactive after expiration */
     lflg = false,		/* show account aging information */
-    mflg = false,		/* set minimum number of days before password change */
     Mflg = false,		/* set maximum number of days before password change */
     Wflg = false;		/* set expiration warning days */
 static bool amroot = false;
@@ -71,7 +70,6 @@ static bool spw_locked = false;	/* Indicate if the shadow file is locked */
 static char user_name[BUFSIZ] = "";
 static uid_t user_uid = -1;
 
-static long mindays;
 static long maxdays;
 static long lstchgdate;
 static long warndays;
@@ -99,15 +97,15 @@ fail_exit (int code, bool process_selinux)
 {
 	if (spw_locked) {
 		if (spw_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", spw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
 			/* continue */
 		}
 	}
 	if (pw_locked) {
 		if (pw_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, pw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
 			/* continue */
 		}
 	}
@@ -143,8 +141,6 @@ usage (int status)
 	(void) fputs (_("  -I, --inactive INACTIVE       set password inactive after expiration\n"
 	                "                                to INACTIVE\n"), usageout);
 	(void) fputs (_("  -l, --list                    show account aging information\n"), usageout);
-	(void) fputs (_("  -m, --mindays MIN_DAYS        set minimum number of days before password\n"
-	                "                                change to MIN_DAYS\n"), usageout);
 	(void) fputs (_("  -M, --maxdays MAX_DAYS        set maximum number of days before password\n"
 	                "                                change to MAX_DAYS\n"), usageout);
 	(void) fputs (_("  -R, --root CHROOT_DIR         directory to chroot into\n"), usageout);
@@ -169,11 +165,6 @@ static int new_fields (void)
 
 	(void) puts (_("Enter the new value, or press ENTER for the default"));
 	(void) puts ("");
-
-	stprintf_a(buf, "%ld", mindays);
-	change_field(buf, sizeof(buf), _("Minimum Password Age"));
-	if (a2sl(&mindays, buf, NULL, 0, -1, LONG_MAX) == -1)
-		return 0;
 
 	stprintf_a(buf, "%ld", maxdays);
 	change_field(buf, sizeof(buf), _("Maximum Password Age"));
@@ -320,15 +311,6 @@ static void list_fields (void)
 	(void) fputs (_("Account expires\t\t\t\t\t\t: "), stdout);
 	print_day_as_date(expdate);
 
-	/*
-	 * Start with the easy numbers - the number of days before the
-	 * password can be changed, the number of days after which the
-	 * password must be changed, the number of days before the password
-	 * expires that the user is told, and the number of days after the
-	 * password expires that the account becomes unusable.
-	 */
-	printf (_("Minimum number of days between password change\t\t: %ld\n"),
-	        mindays);
 	printf (_("Maximum number of days between password change\t\t: %ld\n"),
 	        maxdays);
 	printf (_("Number of days of warning before password expires\t: %ld\n"),
@@ -352,7 +334,6 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 		{"help",       no_argument,       NULL, 'h'},
 		{"inactive",   required_argument, NULL, 'I'},
 		{"list",       no_argument,       NULL, 'l'},
-		{"mindays",    required_argument, NULL, 'm'},
 		{"maxdays",    required_argument, NULL, 'M'},
 		{"root",       required_argument, NULL, 'R'},
 		{"prefix",     required_argument, NULL, 'P'},
@@ -368,8 +349,7 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 			dflg = true;
 			lstchgdate = strtoday (optarg);
 			if (lstchgdate < -1) {
-				fprintf (stderr,
-				         _("%s: invalid date '%s'\n"),
+				eprintf(_("%s: invalid date '%s'\n"),
 				         Prog, optarg);
 				usage (E_USAGE);
 			}
@@ -378,8 +358,7 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 			Eflg = true;
 			expdate = strtoday (optarg);
 			if (expdate < -1) {
-				fprintf (stderr,
-				         _("%s: invalid date '%s'\n"),
+				eprintf(_("%s: invalid date '%s'\n"),
 				         Prog, optarg);
 				usage (E_USAGE);
 			}
@@ -393,8 +372,7 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 		case 'I':
 			Iflg = true;
 			if (a2sl(&inactdays, optarg, NULL, 0, -1, LONG_MAX) == -1) {
-				fprintf (stderr,
-				         _("%s: invalid numeric argument '%s'\n"),
+				eprintf(_("%s: invalid numeric argument '%s'\n"),
 				         Prog, optarg);
 				usage (E_USAGE);
 			}
@@ -402,20 +380,10 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 		case 'l':
 			lflg = true;
 			break;
-		case 'm':
-			mflg = true;
-			if (a2sl(&mindays, optarg, NULL, 0, -1, LONG_MAX) == -1) {
-				fprintf (stderr,
-				         _("%s: invalid numeric argument '%s'\n"),
-				         Prog, optarg);
-				usage (E_USAGE);
-			}
-			break;
 		case 'M':
 			Mflg = true;
 			if (a2sl(&maxdays, optarg, NULL, 0, -1, LONG_MAX) == -1) {
-				fprintf (stderr,
-				         _("%s: invalid numeric argument '%s'\n"),
+				eprintf(_("%s: invalid numeric argument '%s'\n"),
 				         Prog, optarg);
 				usage (E_USAGE);
 			}
@@ -429,8 +397,7 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
 		case 'W':
 			Wflg = true;
 			if (a2sl(&warndays, optarg, NULL, 0, -1, LONG_MAX) == -1) {
-				fprintf (stderr,
-				         _("%s: invalid numeric argument '%s'\n"),
+				eprintf(_("%s: invalid numeric argument '%s'\n"),
 				         Prog, optarg);
 				usage (E_USAGE);
 			}
@@ -459,10 +426,8 @@ static void check_flags (int argc, int opt_index)
 		usage (E_USAGE);
 	}
 
-	if (lflg && (mflg || Mflg || dflg || Wflg || Iflg || Eflg)) {
-		fprintf (stderr,
-		         _("%s: do not include \"l\" with other flags\n"),
-		         Prog);
+	if (lflg && (Mflg || dflg || Wflg || Iflg || Eflg)) {
+		eprintf(_("%s: do not include \"l\" with other flags\n"), Prog);
 		usage (E_USAGE);
 	}
 }
@@ -489,7 +454,7 @@ static void check_perms(const struct option_flags *flags)
 	 */
 
 	if (!amroot && !lflg) {
-		fprintf (stderr, _("%s: Permission denied.\n"), Prog);
+		eprintf(_("%s: Permission denied.\n"), Prog);
 		fail_exit (E_NOPERM, process_selinux);
 	}
 }
@@ -513,16 +478,15 @@ static void open_files(bool readonly, const struct option_flags *flags)
 	 */
 	if (!readonly) {
 		if (pw_lock () == 0) {
-			fprintf (stderr,
-			         _("%s: cannot lock %s; try again later.\n"),
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
 			         Prog, pw_dbname ());
 			fail_exit (E_NOPERM, process_selinux);
 		}
 		pw_locked = true;
 	}
 	if (pw_open (readonly ? O_RDONLY: O_CREAT | O_RDWR) == 0) {
-		fprintf (stderr, _("%s: cannot open %s\n"), Prog, pw_dbname ());
-		SYSLOG ((LOG_WARN, "cannot open %s", pw_dbname ()));
+		eprintf(_("%s: cannot open %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_WARN, "cannot open %s", pw_dbname());
 		fail_exit (E_NOPERM, process_selinux);
 	}
 
@@ -534,17 +498,15 @@ static void open_files(bool readonly, const struct option_flags *flags)
 	 */
 	if (!readonly) {
 		if (spw_lock () == 0) {
-			fprintf (stderr,
-			         _("%s: cannot lock %s; try again later.\n"),
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
 			         Prog, spw_dbname ());
 			fail_exit (E_NOPERM, process_selinux);
 		}
 		spw_locked = true;
 	}
 	if (spw_open (readonly ? O_RDONLY: O_CREAT | O_RDWR) == 0) {
-		fprintf (stderr,
-		         _("%s: cannot open %s\n"), Prog, spw_dbname ());
-		SYSLOG ((LOG_WARN, "cannot open %s", spw_dbname ()));
+		eprintf(_("%s: cannot open %s\n"), Prog, spw_dbname());
+		SYSLOG(LOG_WARN, "cannot open %s", spw_dbname());
 		fail_exit (E_NOPERM, process_selinux);
 	}
 }
@@ -563,9 +525,8 @@ static void close_files(const struct option_flags *flags)
 	 * entries to be re-written.
 	 */
 	if (spw_close (process_selinux) == 0) {
-		fprintf (stderr,
-		         _("%s: failure while writing changes to %s\n"), Prog, spw_dbname ());
-		SYSLOG ((LOG_ERR, "failure while writing changes to %s", spw_dbname ()));
+		eprintf(_("%s: failure while writing changes to %s\n"), Prog, spw_dbname());
+		SYSLOG(LOG_ERR, "failure while writing changes to %s", spw_dbname());
 		fail_exit (E_NOPERM, process_selinux);
 	}
 
@@ -574,19 +535,19 @@ static void close_files(const struct option_flags *flags)
 	 * will be re-written.
 	 */
 	if (pw_close (process_selinux) == 0) {
-		fprintf (stderr, _("%s: failure while writing changes to %s\n"), Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failure while writing changes to %s", pw_dbname ()));
+		eprintf(_("%s: failure while writing changes to %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_ERR, "failure while writing changes to %s", pw_dbname());
 		fail_exit (E_NOPERM, process_selinux);
 	}
 	if (spw_unlock (process_selinux) == 0) {
-		fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, spw_dbname ());
-		SYSLOG ((LOG_ERR, "failed to unlock %s", spw_dbname ()));
+		eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+		SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
 		/* continue */
 	}
 	spw_locked = false;
 	if (pw_unlock (process_selinux) == 0) {
-		fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
+		eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
 		/* continue */
 	}
 	pw_locked = false;
@@ -618,8 +579,7 @@ static void update_age (/*@null@*/const struct spwd *sp,
 
 		pwent.pw_passwd = SHADOW_PASSWD_STRING;	/* XXX warning: const */
 		if (pw_update (&pwent) == 0) {
-			fprintf (stderr,
-			         _("%s: failed to prepare the new %s entry '%s'\n"), Prog, pw_dbname (), pwent.pw_name);
+			eprintf(_("%s: failed to prepare the new %s entry '%s'\n"), Prog, pw_dbname(), pwent.pw_name);
 			fail_exit (E_NOPERM, process_selinux);
 		}
 	} else {
@@ -634,15 +594,14 @@ static void update_age (/*@null@*/const struct spwd *sp,
 	 * password files will commit any changes that have been made.
 	 */
 	spwent.sp_max = maxdays;
-	spwent.sp_min = mindays;
+	spwent.sp_min = -1;
 	spwent.sp_lstchg = lstchgdate;
 	spwent.sp_warn = warndays;
 	spwent.sp_inact = inactdays;
 	spwent.sp_expire = expdate;
 
 	if (spw_update (&spwent) == 0) {
-		fprintf (stderr,
-		         _("%s: failed to prepare the new %s entry '%s'\n"), Prog, spw_dbname (), spwent.sp_namp);
+		eprintf(_("%s: failed to prepare the new %s entry '%s'\n"), Prog, spw_dbname(), spwent.sp_namp);
 		fail_exit (E_NOPERM, process_selinux);
 	}
 
@@ -660,9 +619,6 @@ static void get_defaults (/*@null@*/const struct spwd *sp)
 	if (NULL != sp) {
 		if (!Mflg) {
 			maxdays = sp->sp_max;
-		}
-		if (!mflg) {
-			mindays = sp->sp_min;
 		}
 		if (!dflg) {
 			lstchgdate = sp->sp_lstchg;
@@ -683,9 +639,6 @@ static void get_defaults (/*@null@*/const struct spwd *sp)
 		 */
 		if (!Mflg) {
 			maxdays = -1;
-		}
-		if (!mflg) {
-			mindays = -1;
 		}
 		if (!dflg) {
 			lstchgdate = -1;
@@ -714,7 +667,6 @@ static void get_defaults (/*@null@*/const struct spwd *sp)
  *	-I	set password inactive after expiration (*)
  *	-l	show account aging information
  *	-M	set maximum number of days before password change (*)
- *	-m	set minimum number of days before password change (*)
  *	-W	set expiration warning days (*)
  *
  *	(*) requires root permission to execute.
@@ -765,10 +717,8 @@ int main (int argc, char **argv)
 	check_perms (&flags);
 
 	if (!spw_file_present ()) {
-		fprintf (stderr,
-		         _("%s: the shadow password file is not present\n"),
-		         Prog);
-		SYSLOG ((LOG_WARN, "can't find the shadow password file"));
+		eprintf(_("%s: the shadow password file is not present\n"), Prog);
+		SYSLOG(LOG_WARN, "can't find the shadow password file");
 		closelog ();
 		exit (E_SHADOW_NOTFOUND);
 	}
@@ -777,14 +727,13 @@ int main (int argc, char **argv)
 	/* Drop privileges */
 	if (lflg && (   (setregid (rgid, rgid) != 0)
 	             || (setreuid (ruid, ruid) != 0))) {
-		fprintf (stderr, _("%s: failed to drop privileges (%s)\n"),
-		         Prog, strerrno());
+		eprinte(_("%s: failed to drop privileges"), Prog);
 		fail_exit (E_NOPERM, process_selinux);
 	}
 
 	pw = pw_locate (argv[optind]);
 	if (NULL == pw) {
-		fprintf (stderr, _("%s: user '%s' does not exist in %s\n"),
+		eprintf(_("%s: user '%s' does not exist in %s\n"),
 		         Prog, argv[optind], pw_dbname ());
 		closelog ();
 		fail_exit (E_NOPERM, process_selinux);
@@ -807,7 +756,7 @@ int main (int argc, char **argv)
 	 */
 	if (lflg) {
 		if (!amroot && (ruid != user_uid)) {
-			fprintf (stderr, _("%s: Permission denied.\n"), Prog);
+			eprintf(_("%s: Permission denied.\n"), Prog);
 			fail_exit (E_NOPERM, process_selinux);
 		}
 		/* Displaying fields is not of interest to audit */
@@ -819,12 +768,11 @@ int main (int argc, char **argv)
 	 * If none of the fields were changed from the command line, let the
 	 * user interactively change them.
 	 */
-	if (!mflg && !Mflg && !dflg && !Wflg && !Iflg && !Eflg) {
+	if (!Mflg && !dflg && !Wflg && !Iflg && !Eflg) {
 		printf (_("Changing the aging information for %s\n"),
 		        user_name);
 		if (new_fields () == 0) {
-			fprintf (stderr, _("%s: error changing fields\n"),
-			         Prog);
+			eprintf(_("%s: error changing fields\n"), Prog);
 			fail_exit (E_NOPERM, process_selinux);
 		}
 #ifdef WITH_AUDIT
@@ -839,10 +787,6 @@ int main (int argc, char **argv)
 		if (Mflg) {
 			audit_logger (AUDIT_USER_MGMT,
 			              "change-max-age", user_name, user_uid, SHADOW_AUDIT_SUCCESS);
-		}
-		if (mflg) {
-			audit_logger (AUDIT_USER_MGMT,
-			              "change-min-age", user_name, user_uid, 1);
 		}
 		if (dflg) {
 			audit_logger (AUDIT_USER_MGMT,
@@ -871,7 +815,7 @@ int main (int argc, char **argv)
 
 	close_files (&flags);
 
-	SYSLOG ((LOG_INFO, "changed password expiry for %s", user_name));
+	SYSLOG(LOG_INFO, "changed password expiry for %s", user_name);
 
 	closelog ();
 	exit (E_SUCCESS);

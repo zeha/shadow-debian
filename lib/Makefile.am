@@ -103,6 +103,12 @@ libshadow_la_SOURCES = \
 	hushed.c \
 	idmapping.h \
 	idmapping.c \
+	io/fgets/fgets.c \
+	io/fgets/fgets.h \
+	io/fprintf.c \
+	io/fprintf.h \
+	io/syslog.c \
+	io/syslog.h \
 	isexpired.c \
 	limits.c \
 	list.c \
@@ -171,6 +177,8 @@ libshadow_la_SOURCES = \
 	shadow/gshadow/sgetsgent.h \
 	shadow/gshadow/sgrp.c \
 	shadow/gshadow/sgrp.h \
+	shadow/passwd/getpw.c \
+	shadow/passwd/getpw.h \
 	shadow/passwd/sgetpwent.c \
 	shadow/passwd/sgetpwent.h \
 	shadow/shadow/sgetspent.c \
@@ -179,29 +187,24 @@ libshadow_la_SOURCES = \
 	shadowio.h \
 	shadowlog.c \
 	shadowlog.h \
-	shadowlog_internal.h \
 	shadowmem.c \
 	shell.c \
 	sizeof.h \
 	spawn.c \
 	sssd.c \
 	sssd.h \
-	string/ctype/strchrisascii/strchriscntrl.c \
-	string/ctype/strchrisascii/strchriscntrl.h \
-	string/ctype/strisascii/strisdigit.c \
-	string/ctype/strisascii/strisdigit.h \
-	string/ctype/strisascii/strisprint.c \
-	string/ctype/strisascii/strisprint.h \
-	string/ctype/strtoascii/strtolower.c \
-	string/ctype/strtoascii/strtolower.h \
+	string/ctype/isascii.c \
+	string/ctype/isascii.h \
+	string/ctype/toascii.c \
+	string/ctype/toascii.h \
 	string/memset/memzero.c \
 	string/memset/memzero.h \
 	string/sprintf/aprintf.c \
 	string/sprintf/aprintf.h \
-	string/sprintf/snprintf.c \
-	string/sprintf/snprintf.h \
-	string/sprintf/stpeprintf.c \
-	string/sprintf/stpeprintf.h \
+	string/sprintf/seprintf.c \
+	string/sprintf/seprintf.h \
+	string/sprintf/stprintf.c \
+	string/sprintf/stprintf.h \
 	string/strchr/strchrcnt.c \
 	string/strchr/strchrcnt.h \
 	string/strchr/strchrscnt.c \
@@ -226,14 +229,14 @@ libshadow_la_SOURCES = \
 	string/strcpy/strncpy.h \
 	string/strcpy/strtcpy.c \
 	string/strcpy/strtcpy.h \
+	string/strdup/memdup.c \
+	string/strdup/memdup.h \
 	string/strdup/strdup.c \
 	string/strdup/strdup.h \
 	string/strdup/strndupa.c \
 	string/strdup/strndupa.h \
 	string/strdup/strndup.c \
 	string/strdup/strndup.h \
-	string/strerrno.c \
-	string/strerrno.h \
 	string/strftime.c \
 	string/strftime.h \
 	string/strspn/stpspn.c \
@@ -259,6 +262,8 @@ libshadow_la_SOURCES = \
 	subordinateio.h \
 	subordinateio.c \
 	sulog.c \
+	sysconf.c \
+	sysconf.h \
 	time/day_to_str.c \
 	time/day_to_str.h \
 	ttytype.c \
@@ -281,7 +286,7 @@ libshadow_la_SOURCES += tcbfuncs.c tcbfuncs.h
 endif
 
 if WITH_BTRFS
-libshadow_la_SOURCES += btrfs.c
+libshadow_la_SOURCES += btrfs.c btrfs.h
 endif
 
 if ENABLE_LASTLOG

@@ -2,12 +2,12 @@
 .\"     Title: passwd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 02/01/2026
+.\"      Date: 08/08/2026
 .\"    Manual: User Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: English
 .\"
-.TH "PASSWD" "1" "02/01/2026" "shadow\-utils 4\&.19\&.3" "User Commands"
+.TH "PASSWD" "1" "08/08/2026" "shadow\-utils 4\&.20\&.2" "User Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -54,10 +54,8 @@ Then, the password is tested for complexity\&.
 rejects passwords that do not meet the complexity requirements\&. Do not include the system default erase or kill characters\&.
 .SS "Hints for user passwords"
 .PP
-The security of a password depends on the strength of the encryption algorithm and the size of the key space\&. The legacy
-\fIUNIX\fR
-System encryption method is based on the NBS DES algorithm\&. More recent methods are now recommended (see
-\fBENCRYPT_METHOD\fR)\&. The size of the key space depends on the randomness of the selected password\&.
+The security of a password depends on the strength of the hashing method and the size of the key space\&. The hashing method can be selected with
+\fBENCRYPT_METHOD\fR\&. The size of the key space depends on the randomness of the selected password\&.
 .PP
 Compromises in password security normally result from careless password selection or handling\&. For this reason, you should not select a password which appears in a dictionary or one that must be written down\&. The password should also not be a proper name, your license number, birth date, or street address\&. Any of these may be used as guesses to violate system security\&.
 .PP
@@ -113,12 +111,6 @@ Note that this does not disable the account\&. The user may still be able to log
 (this sets the account\*(Aqs expire date to 1970\-01\-02)\&.
 .sp
 Users with a locked password are not allowed to change their password\&.
-.RE
-.PP
-\fB\-n\fR, \fB\-\-mindays\fR\ \&\fIMIN_DAYS\fR
-.RS 4
-Set the minimum number of days between password changes to
-\fIMIN_DAYS\fR\&. A value of zero for this field indicates that the user may change their password at any time\&.
 .RE
 .PP
 \fB\-q\fR, \fB\-\-quiet\fR
@@ -199,31 +191,13 @@ change the behavior of this tool:
 This defines the system default encryption algorithm for encrypting passwords (if no algorithm is specified on the command line)\&.
 .sp
 It can take one of these values:
-\fIDES\fR
-(default),
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&. MD5 and DES should not be used for new hashes, see
+\fISHA256\fR,
+\fISHA512\fR
+(default), \&. See
 crypt(5)
 for recommendations\&.
 .sp
-Note: this parameter overrides the
-\fBMD5_CRYPT_ENAB\fR
-variable\&.
-.RE
-.PP
-\fBMD5_CRYPT_ENAB\fR (boolean)
-.RS 4
-Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
-\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
-\fIno\fR
-if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
-\fIno\fR\&.
-.sp
-This variable is superseded by the
-\fBENCRYPT_METHOD\fR
-variable or by any command line option used to configure the encryption algorithm\&.
-.sp
-This variable is deprecated\&. You should use
-\fBENCRYPT_METHOD\fR\&.
+History: This variable is used by other programs, which may still default to unsafe algorithms such as DES\&. To avoid using unsafe algorithms, the variable should always be specified\&.
 .RE
 .PP
 \fBOBSCURE_CHECKS_ENAB\fR (boolean)
@@ -241,31 +215,9 @@ Warn about weak passwords (but still allow them) if you are root\&.
 Maximum number of attempts to change password if rejected (too easy)\&.
 .RE
 .PP
-\fBPASS_MAX_LEN\fR (number), \fBPASS_MIN_LEN\fR (number)
+\fBPASS_MIN_LEN\fR (number)
 .RS 4
-Number of significant characters in the password for crypt()\&.
-.sp
-\fBPASS_MAX_LEN\fR
-is 8 by default\&. Don\*(Aqt change unless your crypt() is better\&.
-.sp
-\fBPASS_MAX_LEN\fR
-is only used for DES\&. It is ignored if an encryption algorithm other than DES is used, either because
-\fBMD5_CRYPT_ENAB\fR
-set to
-\fIyes\fR
-or
-\fBENCRYPT_METHOD\fR
-set to an algorithm other than
-\fIDES\fR\&.
-.sp
-In addition,
-\fBPASS_MAX_LEN\fR
-is only used if
-\fBOBSCURE_CHECKS_ENAB\fR
-set to
-\fIyes\fR\&.
-.sp
-Note: This only affects the generation of user passwords\&. Group password lengths are not checked\&.
+Minimum allowed length of a password\&.
 .RE
 .PP
 \fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)

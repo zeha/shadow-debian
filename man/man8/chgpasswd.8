@@ -2,12 +2,12 @@
 .\"     Title: chgpasswd
 .\"    Author: Thomas Kłoczko <kloczek@pld.org.pl>
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 02/01/2026
+.\"      Date: 08/08/2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: English
 .\"
-.TH "CHGPASSWD" "8" "02/01/2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "CHGPASSWD" "8" "08/08/2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -47,8 +47,8 @@ The default encryption algorithm can be defined for the system with the
 \fBENCRYPT_METHOD\fR
 variable of
 /etc/login\&.defs, and can be overwritten with the
-\fB\-e\fR,
-\fB\-m\fR, or
+\fB\-e\fR
+or
 \fB\-c\fR
 options\&.
 .PP
@@ -64,9 +64,8 @@ command are:
 Use the specified method to encrypt the passwords\&.
 .sp
 The available methods are
-\fIDES\fR,
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR
-and
+\fISHA256\fR,
+\fISHA512\fR, and
 \fINONE\fR
 if your libc supports these methods\&.
 .RE
@@ -79,11 +78,6 @@ Supplied passwords are in encrypted form\&.
 \fB\-h\fR, \fB\-\-help\fR
 .RS 4
 Display help message and exit\&.
-.RE
-.PP
-\fB\-m\fR, \fB\-\-md5\fR
-.RS 4
-Use MD5 encryption instead of DES when the supplied passwords are not encrypted\&.
 .RE
 .PP
 \fB\-R\fR, \fB\-\-root\fR\ \&\fICHROOT_DIR\fR
@@ -100,7 +94,8 @@ directory\&. Only absolute paths are supported\&. No SELINUX support\&.
 Use the specified number of rounds to encrypt the passwords\&.
 .sp
 You can only use this option with crypt method:
-\fISHA256\fR \fISHA512\fR
+\fISHA256\fR
+\fISHA512\fR
 .sp
 By default, the number of rounds for SHA256 or SHA512 is defined by the SHA_CRYPT_MIN_ROUNDS and SHA_CRYPT_MAX_ROUNDS variables in
 /etc/login\&.defs\&.
@@ -123,15 +118,13 @@ change the behavior of this tool:
 This defines the system default encryption algorithm for encrypting passwords (if no algorithm is specified on the command line)\&.
 .sp
 It can take one of these values:
-\fIDES\fR
-(default),
-\fIMD5\fR, \fISHA256\fR, \fISHA512\fR\&. MD5 and DES should not be used for new hashes, see
+\fISHA256\fR,
+\fISHA512\fR
+(default), \&. See
 crypt(5)
 for recommendations\&.
 .sp
-Note: this parameter overrides the
-\fBMD5_CRYPT_ENAB\fR
-variable\&.
+History: This variable is used by other programs, which may still default to unsafe algorithms such as DES\&. To avoid using unsafe algorithms, the variable should always be specified\&.
 .RE
 .PP
 \fBMAX_MEMBERS_PER_GROUP\fR (number)
@@ -147,22 +140,6 @@ This feature (split group) permits to limit the length of lines in the group fil
 If you need to enforce such limit, you can use 25\&.
 .sp
 Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
-.RE
-.PP
-\fBMD5_CRYPT_ENAB\fR (boolean)
-.RS 4
-Indicate if passwords must be encrypted using the MD5\-based algorithm\&. If set to
-\fIyes\fR, new passwords will be encrypted using the MD5\-based algorithm compatible with the one used by recent releases of FreeBSD\&. It supports passwords of unlimited length and longer salt strings\&. Set to
-\fIno\fR
-if you need to copy encrypted passwords to other systems which don\*(Aqt understand the new algorithm\&. Default is
-\fIno\fR\&.
-.sp
-This variable is superseded by the
-\fBENCRYPT_METHOD\fR
-variable or by any command line option used to configure the encryption algorithm\&.
-.sp
-This variable is deprecated\&. You should use
-\fBENCRYPT_METHOD\fR\&.
 .RE
 .PP
 \fBSHA_CRYPT_MIN_ROUNDS\fR (number), \fBSHA_CRYPT_MAX_ROUNDS\fR (number)

@@ -2,12 +2,12 @@
 .\"     Title: useradd
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 2026-02-01
+.\"      Date: 2026-08-08
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: Chinese Simplified
 .\"
-.TH "USERADD" "8" "2026-02-01" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "USERADD" "8" "2026-08-08" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -80,6 +80,48 @@ variable in
 by default\&.
 .RE
 .PP
+\fB\-\-btrfs\-subvolume\-home\fR
+.RS 4
+Create the user\*(Aqs home directory as a Btrfs subvolume\&.
+.sp
+If this option is not specified,
+\fBuseradd\fR
+will follow the default behavior defined by the
+\fBBTRFS_SUBVOLUME_HOME\fR
+variable in
+/etc/default/useradd\&. If this variable is not set, the default value is no\&.
+.sp
+When the
+\fB\-\-btrfs\-subvolume\-home\fR
+command\-line option is specified, a Btrfs subvolume is created regardless of any configuration file settings\&.
+.sp
+Subvolumes are only created for regular users, whose UID is within the
+\fBUID_MIN\fR\-\fBUID_MAX\fR
+range defined in
+/etc/login\&.defs\&. System users get a regular home directory instead\&. Set the
+\fBBTRFS_SUBVOLUME_SYSTEM\fR
+variable in
+/etc/default/useradd
+to
+\fIyes\fR
+to create subvolumes for system users as well\&. If this variable is not set, the default value is no\&.
+.sp
+If the parent directory of the user\*(Aqs home directory is
+\fInot\fR
+on a Btrfs filesystem,
+\fBuseradd\fR
+will
+\fInot\fR
+create a subvolume\&. Instead, it creates a regular directory, prints a warning to standard error, and logs the event via syslog at level
+\fBLOG_WARN\fR\&. The user account is still created successfully\&.
+.sp
+If the filesystem type cannot be determined (e\&.g\&., because of insufficient permissions, an I/O error, or a
+\fBstatfs\fR(2)
+failure),
+\fBuseradd\fR
+treats this as a fatal error: the home directory is not created, the command exits with a non\-zero status (E_HOMEDIR, 12), and an error message is printed\&.
+.RE
+.PP
 \fB\-c\fR, \fB\-\-comment\fR\ \&\fICOMMENT\fR
 .RS 4
 Any text string\&. It is generally a short description of the account, and is currently used as the field for the user\*(Aqs full name\&.
@@ -97,7 +139,7 @@ and use that as the login directory name\&. The directory
 \fIHOME_DIR\fR
 is not created by default\&. However it will be created for non\-system users if either the
 \fB\-m\fR
-flag is specifed or
+flag is specified or
 \fICREATE_HOME\fR
 in
 login\&.defs
@@ -493,7 +535,7 @@ Similarly, if the username already exists in an external user database such as N
 \fBuseradd\fR
 will deny the user account creation request\&.
 .PP
-Usernames may contain only lower and upper case letters, digits, underscores, or dashes\&. They can end with a dollar sign\&. Dashes are not allowed at the beginning of the username\&. Fully numeric usernames and usernames \&. or \&.\&. are also disallowed\&. It is not recommended to use usernames beginning with \&. character as their home directories will be hidden in the
+Usernames may contain only lower and upper case letters, digits, underscores, dashes, or dots\&. They can end with a dollar sign\&. Dashes are not allowed at the beginning of the username\&. Fully numeric usernames and usernames \&. or \&.\&. are also disallowed\&. It is not recommended to use usernames beginning with \&. character as their home directories will be hidden in the
 \fBls\fR
 output\&.
 .PP
@@ -506,9 +548,9 @@ change the behavior of this tool:
 .PP
 \fBCREATE_HOME\fR (boolean)
 .RS 4
-Indicate if a home directory should be created by default for new users\&.
+指示是否应该为新用户默认创建主目录。
 .sp
-This setting does not apply to system users, and can be overridden on the command line\&.
+此设置并不应用到系统用户，并且可以使用命令行覆盖。
 .RE
 .PP
 \fBGID_MAX\fR (number), \fBGID_MIN\fR (number)
@@ -554,7 +596,7 @@ determines whether the mail spool should be created\&.
 .PP
 \fBMAIL_FILE\fR (string)
 .RS 4
-Defines the location of the users mail spool files relatively to their home directory\&.
+定义用户邮箱文件的位置(相对于主目录)。
 .RE
 .PP
 The
@@ -580,23 +622,18 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+默认值是 0，意味着组中的成员数没有限制。
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+此功能(分割组)允许限制组文件中的行长度。这对于确保 NIS 组的行比长于 1024 字符。
 .sp
-If you need to enforce such limit, you can use 25\&.
+如果要强制这个限制，可以使用 25。
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+注意：分割组可能不受所有工具的支持(甚至在 Shadow 工具集中)。您不应该使用这个变量，除非真的需要。
 .RE
 .PP
 \fBPASS_MAX_DAYS\fR (number)
 .RS 4
-The maximum number of days a password may be used\&. If the password is older than this, a password change will be forced\&. If not specified, \-1 will be assumed (which disables the restriction)\&.
-.RE
-.PP
-\fBPASS_MIN_DAYS\fR (number)
-.RS 4
-The minimum number of days allowed between password changes\&. Any password changes attempted sooner than this will be rejected\&. If not specified, 0 will be assumed (which disables the restriction)\&.
+一个密码可以使用的最大天数。如果密码比这旧，将会强迫更改密码。如果不指定，就假定为 \-1，这会禁用这个限制。
 .RE
 .PP
 \fBPASS_WARN_AGE\fR (number)
@@ -627,6 +664,174 @@ The default values for
 are respectively 100000, 600100000 and 65536\&.
 .RE
 .PP
+\fBSUB_GID_DETERMINISTIC\fR (boolean)
+.RS 4
+If set to
+\fIyes\fR, the commands
+\fBuseradd\fR,
+\fBusermod\fR, and
+\fBnewusers\fR
+will calculate subordinate GID ranges deterministically based on the user\*(Aqs UID instead of searching for the next free range\&. The formula used is:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      start = SUB_GID_MIN + ((UID \- UID_MIN) * SUB_GID_COUNT)
+      end   = start + SUB_GID_COUNT \- 1
+    
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This ensures the same UID always receives the same subordinate GID range on every system, making it suitable for environments with centralized user management (LDAP, NIS, etc\&.) or synchronized UIDs across systems\&.
+.sp
+If
+\fBSUB_GID_DETERMINISTIC\fR
+is enabled, you can use
+\fBusermod \-\-add\-subgids \-S\fR
+to produce deterministic subgids\&.
+.sp
+\fBWARNING\fR: Because
+\fBUID_MIN\fR
+is used to calculate the ranges, any change of
+\fBUID_MIN\fR
+will change the ranges calculated\&.
+\fBSUB_GID_COUNT\fR
+is used to calculate the ranges, any change of
+\fBSUB_GID_COUNT\fR
+will change the ranges calculated\&. Users with identities less than
+\fBUID_MIN\fR
+are incompatible with
+\fBSUB_GID_DETERMINISTIC\fR, but can still be set manually\&.
+.sp
+\fBWARNING\fR: Do not mix deterministic and linear (default) allocation on the same system or across systems sharing
+/etc/subgid
+via network storage (NFS, etc\&.)\&. Mixing allocation methods
+\fB will cause subordinate ID range conflicts and overlaps \fR\&.
+.sp
+The default value for
+\fBSUB_GID_DETERMINISTIC\fR
+is
+\fIno\fR\&.
+.SS "Range Calculation Examples"
+With default configuration (\fBUID_MIN\fR=1000,
+\fBSUB_GID_MIN\fR=100000,
+\fBSUB_GID_COUNT\fR=65536):
+.TS
+allbox tab(:);
+lB lB lB.
+T{
+UID
+T}:T{
+Calculation
+T}:T{
+Subordinate GID Range
+T}
+.T&
+l l l
+l l l
+l l l
+l l l.
+T{
+1000
+T}:T{
+100000 + ((1000\-1000) * 65536)
+T}:T{
+100000\-165535
+T}
+T{
+1001
+T}:T{
+100000 + ((1001\-1000) * 65536)
+T}:T{
+165536\-231071
+T}
+T{
+1002
+T}:T{
+100000 + ((1002\-1000) * 65536)
+T}:T{
+231072\-296607
+T}
+T{
+1100
+T}:T{
+100000 + ((1100\-1000) * 65536)
+T}:T{
+6653600\-6719135
+T}
+.TE
+.sp 1
+.SS "Subordinate ID Space Planning"
+When planning subordinate ID allocation, calculate the maximum number of users the space can accommodate:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      capacity = (SUB_GID_MAX \- SUB_GID_MIN) / SUB_GID_COUNT
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+With default values: (600100000 \- 100000) / 65536 ≈ 9155 users\&.
+.sp
+For high\-density environments with many users and smaller allocations:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+        SUB_GID_COUNT  4096
+        SUB_GID_MIN    100000
+        SUB_GID_MAX    10000000
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This gives: (10000000 \- 100000) / 4096 ≈ 2417 users\&.
+.RE
+.PP
+\fBUNSAFE_SUB_GID_DETERMINISTIC_WRAP\fR (boolean)
+.RS 4
+\fB WARNING: SECURITY RISK \- MAY CAUSE RANGE OVERLAPS AND PRIVILEGE ESCALATION! \fR
+.sp
+Only effective when
+\fBSUB_GID_DETERMINISTIC\fR
+is set to
+\fIyes\fR\&.
+.sp
+When set to
+\fIyes\fR
+(WRAP MODE), allows the deterministic range calculation to wrap around using modulo arithmetic when a UID would overflow the configured subordinate ID space\&. The subordinate ID space is treated as a ring buffer\&.
+.sp
+\fBWARNING\fR: Range overlaps can lead to container escapes and privilege escalation\&. For example, with
+\fBSUB_GID_MIN\fR=100000,
+\fBSUB_GID_MAX\fR=200000,
+\fBSUB_GID_COUNT\fR=65536, User A (UID 1000) gets range [100000, 165535] and User B (UID 1001) wraps and overlaps with User A\&. User B\*(Aqs container can now access files from User A\*(Aqs containers\&.
+.sp
+Use
+\fBonly\fR
+in development, testing, or tightly constrained lab environments\&.
+.sp
+When set to
+\fIno\fR
+(default), any arithmetic overflow or range exceeding
+\fBSUB_GID_MAX\fR
+is a hard error\&. This guarantees non\-overlapping, monotonic allocation\&.
+.sp
+The default value for
+\fBUNSAFE_SUB_GID_DETERMINISTIC_WRAP\fR
+is
+\fIno\fR\&.
+.RE
+.PP
 \fBSUB_UID_MIN\fR (number), \fBSUB_UID_MAX\fR (number), \fBSUB_UID_COUNT\fR (number)
 .RS 4
 If
@@ -648,6 +853,174 @@ The default values for
 \fBSUB_UID_MAX\fR,
 \fBSUB_UID_COUNT\fR
 are respectively 100000, 600100000 and 65536\&.
+.RE
+.PP
+\fBSUB_UID_DETERMINISTIC\fR (boolean)
+.RS 4
+If set to
+\fIyes\fR, the commands
+\fBuseradd\fR,
+\fBusermod\fR, and
+\fBnewusers\fR
+will calculate subordinate UID ranges deterministically based on the user\*(Aqs UID instead of searching for the next free range\&. The formula used is:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      start = SUB_UID_MIN + ((UID \- UID_MIN) * SUB_UID_COUNT)
+      end   = start + SUB_UID_COUNT \- 1
+    
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This ensures the same UID always receives the same subordinate UID range on every system, making it suitable for environments with centralized user management (LDAP, NIS, etc\&.) or synchronized UIDs across systems\&.
+.sp
+If
+\fBSUB_UID_DETERMINISTIC\fR
+is enabled, you can use
+\fBusermod \-\-add\-subuids \-S\fR
+to produce deterministic subuids\&.
+.sp
+\fBWARNING\fR: Because
+\fBUID_MIN\fR
+is used to calculate the ranges, any change of
+\fBUID_MIN\fR
+will change the ranges calculated\&.
+\fBSUB_UID_COUNT\fR
+is used to calculate the ranges, any change of
+\fBSUB_UID_COUNT\fR
+will change the ranges calculated\&. Users with identities less than
+\fBUID_MIN\fR
+are incompatible with
+\fBSUB_UID_DETERMINISTIC\fR, but can still be set manually\&.
+.sp
+\fBWARNING\fR: Do not mix deterministic and linear (default) allocation on the same system or across systems sharing
+/etc/subuid
+via network storage (NFS, etc\&.)\&. Mixing allocation methods
+\fB will cause subordinate ID range conflicts and overlaps \fR\&.
+.sp
+The default value for
+\fBSUB_UID_DETERMINISTIC\fR
+is
+\fIno\fR\&.
+.SS "Range Calculation Examples"
+With default configuration (\fBUID_MIN\fR=1000,
+\fBSUB_UID_MIN\fR=100000,
+\fBSUB_UID_COUNT\fR=65536):
+.TS
+allbox tab(:);
+lB lB lB.
+T{
+UID
+T}:T{
+Calculation
+T}:T{
+Subordinate UID Range
+T}
+.T&
+l l l
+l l l
+l l l
+l l l.
+T{
+1000
+T}:T{
+100000 + ((1000\-1000) * 65536)
+T}:T{
+100000\-165535
+T}
+T{
+1001
+T}:T{
+100000 + ((1001\-1000) * 65536)
+T}:T{
+165536\-231071
+T}
+T{
+1002
+T}:T{
+100000 + ((1002\-1000) * 65536)
+T}:T{
+231072\-296607
+T}
+T{
+1100
+T}:T{
+100000 + ((1100\-1000) * 65536)
+T}:T{
+6653600\-6719135
+T}
+.TE
+.sp 1
+.SS "Subordinate ID Space Planning"
+When planning subordinate ID allocation, calculate the maximum number of users the space can accommodate:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+      capacity = (SUB_UID_MAX \- SUB_UID_MIN) / SUB_UID_COUNT
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+With default values: (600100000 \- 100000) / 65536 ≈ 9155 users\&.
+.sp
+For high\-density environments with many users and smaller allocations:
+.sp
+.if n \{\
+.RS 4
+.\}
+.nf
+        SUB_UID_COUNT  4096
+        SUB_UID_MIN    100000
+        SUB_UID_MAX    10000000
+      
+.fi
+.if n \{\
+.RE
+.\}
+.sp
+This gives: (10000000 \- 100000) / 4096 ≈ 2417 users\&.
+.RE
+.PP
+\fBUNSAFE_SUB_UID_DETERMINISTIC_WRAP\fR (boolean)
+.RS 4
+\fB WARNING: SECURITY RISK \- MAY CAUSE RANGE OVERLAPS AND PRIVILEGE ESCALATION! \fR
+.sp
+Only effective when
+\fBSUB_UID_DETERMINISTIC\fR
+is set to
+\fIyes\fR\&.
+.sp
+When set to
+\fIyes\fR
+(WRAP MODE), allows the deterministic range calculation to wrap around using modulo arithmetic when a UID would overflow the configured subordinate ID space\&. The subordinate ID space is treated as a ring buffer\&.
+.sp
+\fBWARNING\fR: Range overlaps can lead to container escapes and privilege escalation\&. For example, with
+\fBSUB_UID_MIN\fR=100000,
+\fBSUB_UID_MAX\fR=200000,
+\fBSUB_UID_COUNT\fR=65536, User A (UID 1000) gets range [100000, 165535] and User B (UID 1001) wraps and overlaps with User A\&. User B\*(Aqs container can now access files from User A\*(Aqs containers\&.
+.sp
+Use
+\fBonly\fR
+in development, testing, or tightly constrained lab environments\&.
+.sp
+When set to
+\fIno\fR
+(default), any arithmetic overflow or range exceeding
+\fBSUB_UID_MAX\fR
+is a hard error\&. This guarantees non\-overlapping, monotonic allocation\&.
+.sp
+The default value for
+\fBUNSAFE_SUB_UID_DETERMINISTIC_WRAP\fR
+is
+\fIno\fR\&.
 .RE
 .PP
 \fBSYS_GID_MAX\fR (number), \fBSYS_GID_MIN\fR (number)
@@ -693,7 +1066,7 @@ The default value for
 .PP
 \fBUMASK\fR (number)
 .RS 4
-The file mode creation mask is initialized to this value\&. If not specified, the mask will be initialized to 022\&.
+文件模式创建掩码初始化为此值。如果没有指定，掩码初始化为 022。
 .sp
 \fBuseradd\fR
 and
@@ -714,7 +1087,7 @@ identifier in
 .PP
 \fBUSERGROUPS_ENAB\fR (boolean)
 .RS 4
-Enable setting of the umask group bits to be the same as owner bits (examples: 022 \-> 002, 077 \-> 007) for non\-root users, if the uid is the same as gid, and username is the same as the primary group name\&.
+如果 uid 和 gid 相同，用户名和主用户名也相同，使非 root 组的组掩码位和属主位相同 (如：022 \-> 002, 077 \-> 007)。
 .sp
 If set to
 \fIyes\fR,
