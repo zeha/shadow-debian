@@ -17,10 +17,10 @@ configuration files shipped in Debian (debian/default/useradd).
  2 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/man/useradd.8.xml b/man/useradd.8.xml
-index e6db7f6..2e83b4f 100644
+index 9e15763..a500192 100644
 --- a/man/useradd.8.xml
 +++ b/man/useradd.8.xml
-@@ -262,7 +262,7 @@
+@@ -324,7 +324,7 @@
  	    command line), useradd will set the primary group of the new
  	    user to the value specified by the <option>GROUP</option>
  	    variable in <filename>/etc/default/useradd</filename>, or
@@ -30,7 +30,7 @@ index e6db7f6..2e83b4f 100644
  	</listitem>
        </varlistentry>
 diff --git a/src/useradd.c b/src/useradd.c
-index 899efe3..b3ab1c4 100644
+index 5404b46..030a59e 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
 @@ -106,14 +106,14 @@ static const char Prog[] = "useradd";
@@ -47,6 +47,6 @@ index 899efe3..b3ab1c4 100644
  static const char *def_usrtemplate = USRSKELDIR;
 -static const char *def_create_mail_spool = "yes";
 +static const char *def_create_mail_spool = "no";
+ static const char *def_btrfs_subvolume_home = "no";
+ static const char *def_btrfs_subvolume_system = "no";
  static const char *def_log_init = "yes";
- 
- static long def_inactive = -1;

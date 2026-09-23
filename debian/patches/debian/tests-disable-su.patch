@@ -9,7 +9,7 @@ here.
  1 file changed, 68 deletions(-)
 
 diff --git a/tests/run_some b/tests/run_some
-index c58f59b..46317eb 100755
+index 213cfc0..a2b9e8e 100755
 --- a/tests/run_some
 +++ b/tests/run_some
 @@ -79,74 +79,6 @@ echo "-: test failed"

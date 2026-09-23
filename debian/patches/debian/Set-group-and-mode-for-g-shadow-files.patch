@@ -12,10 +12,10 @@ Fixes: #166793
  3 files changed, 14 insertions(+), 2 deletions(-)
 
 diff --git a/lib/commonio.c b/lib/commonio.c
-index 2c6a1a2..860efb9 100644
+index da530ef..57e9f67 100644
 --- a/lib/commonio.c
 +++ b/lib/commonio.c
-@@ -22,6 +22,7 @@
+@@ -19,6 +19,7 @@
  #include <sys/stat.h>
  #include <stdlib.h>
  #include <utime.h>
@@ -23,7 +23,7 @@ index 2c6a1a2..860efb9 100644
  
  #include "alloc/malloc.h"
  #include "atoi/getnum.h"
-@@ -931,12 +932,23 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
+@@ -895,12 +896,23 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
  		if (errors)
  			goto fail;
  	} else {
@@ -46,7 +46,7 @@ index 2c6a1a2..860efb9 100644
 +		}
  	}
  
- 	if (stprintf_a(buf, "%s+", db->filename) == -1)
+ 	if (stprintf_a(tmpf, "%s.cioXXXXXX", db->filename) == -1)
 diff --git a/lib/sgroupio.c b/lib/sgroupio.c
 index ad3adc3..527f5be 100644
 --- a/lib/sgroupio.c

@@ -8,10 +8,10 @@ Bug: http://bugs.debian.org/1100563
  1 file changed, 9 insertions(+), 2 deletions(-)
 
 diff --git a/src/useradd.c b/src/useradd.c
-index b3ab1c4..bbc9859 100644
+index 030a59e..5b5edbc 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -2406,14 +2406,21 @@ static void create_mail(const struct option_flags *flags)
+@@ -2380,14 +2380,21 @@ static void create_mail(const struct option_flags *flags)
  #endif
  }
  
@@ -21,17 +21,17 @@ index b3ab1c4..bbc9859 100644
 +#define DEBIAN_GLOBAL_UID_MIN ((uid_t)60000)
 +#define DEBIAN_GLOBAL_UID_MAX ((uid_t)64999)
 +
- static void check_uid_range(int rflg, uid_t user_id)
+ static void check_uid_range(bool sys_user, uid_t uid)
  {
  	uid_t uid_min ;
  	uid_t uid_max ;
- 	if (rflg) {
+ 	if (sys_user) {
  		uid_max = getdef_ulong("SYS_UID_MAX",getdef_ulong("UID_MIN",1000UL)-1);
--		if (user_id > uid_max) {
--			fprintf(stderr, _("%s warning: %s's uid %d is greater than SYS_UID_MAX %d\n"), Prog, user_name, user_id, uid_max);
-+		if (user_id > uid_max
-+			&& (!(user_id >= DEBIAN_GLOBAL_UID_MIN && user_id <= DEBIAN_GLOBAL_UID_MAX))) {
-+				fprintf(stderr, _("%s warning: %s's uid %d is greater than SYS_UID_MAX %d\n"), Prog, user_name, user_id, uid_max);
+-		if (uid > uid_max) {
+-			eprintf(_("%s warning: %s's uid %d is greater than SYS_UID_MAX %d\n"), Prog, user_name, uid, uid_max);
++		if (uid > uid_max
++			&& (!(uid >= DEBIAN_GLOBAL_UID_MIN && uid <= DEBIAN_GLOBAL_UID_MAX))) {
++				fprintf(stderr, _("%s warning: %s's uid %d is greater than SYS_UID_MAX %d\n"), Prog, user_name, uid, uid_max);
  		}
  	}else{
  		uid_min = getdef_ulong("UID_MIN", 1000UL);
