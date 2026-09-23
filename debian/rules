@@ -22,7 +22,6 @@ DEB_CONFIGURE_EXTRA_FLAGS := \
 	--disable-account-tools-setuid \
 	--with-group-name-max-length=32 \
 	--with-acl \
-	--with-attr \
 	--without-su \
 	--without-tcb \
 
