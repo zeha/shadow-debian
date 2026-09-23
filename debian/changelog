@@ -1,3 +1,13 @@
+shadow (1:4.20.2-1) experimental; urgency=medium
+
+  * New upstream version 4.20.2
+  * Rebase patches
+  * Rename libsubid5 to libsubid6 (soname bump), target experimental
+  * Remove now unused libattr1-dev dependency
+  * Stop installing upstream-removed "expiry" tool
+
+ -- Chris Hofstaedtler <zeha@debian.org>  Wed, 23 Sep 2026 09:32:14 +0200
+
 shadow (1:4.19.3-2) unstable; urgency=medium
 
   * Fix getsubids parsing of /etc/subgid.
