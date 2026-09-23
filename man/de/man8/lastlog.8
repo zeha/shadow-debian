@@ -2,12 +2,12 @@
 .\"     Title: lastlog
 .\"    Author: Julianne Frances Haugh
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01.02.2026
+.\"      Date: 08.08.2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: German
 .\"
-.TH "LASTLOG" "8" "01.02.2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "LASTLOG" "8" "08.08.2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -125,7 +125,11 @@ change the behavior of this tool:
 .PP
 \fBLASTLOG_UID_MAX\fR (number)
 .RS 4
-Highest user ID number for which the lastlog entries should be updated\&. As higher user IDs are usually tracked by remote user identity and authentication services there is no need to create a huge sparse lastlog file for them\&.
+Die h\(:ochste Benutzerkennung, die
+\fBlastlog\fR
+bei den Aufzeichnungen ber\(:ucksichtigen soll\&. Da gew\(:ohnlich spezielle Dienste die Identit\(:at und Authentizit\(:at von Benutzern an entfernten Systemen protokollieren, gibt es keinen Grund, ihretwegen eine riesige Sparse\-Datei
+lastlog
+anzulegen\&.
 .sp
 No
 \fBLASTLOG_UID_MAX\fR

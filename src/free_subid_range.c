@@ -5,10 +5,9 @@
 #include <unistd.h>
 
 #include "atoi/a2i.h"
+#include "io/fprintf.h"
 #include "subid.h"
 #include "stdlib.h"
-#include "prototypes.h"
-#include "shadowlog.h"
 
 
 /* Test program for the subid freeing routine */
@@ -17,8 +16,8 @@ static const char Prog[] = "free_subid_range";
 
 static void usage(void)
 {
-	fprintf(stderr, "Usage: %s [-g] user start count\n", Prog);
-	fprintf(stderr, "    Release a user's subuid (or with -g, subgid) range\n");
+	eprintf("Usage: %s [-g] user start count\n", Prog);
+	eprintf("    Release a user's subuid (or with -g, subgid) range\n");
 	exit(EXIT_FAILURE);
 }
 
@@ -29,8 +28,8 @@ int main(int argc, char *argv[])
 	struct subordinate_range range;
 	bool group = false;   // get subuids by default
 
-	log_set_progname(Prog);
-	log_set_logfd(stderr);
+	if (!subid_init(Prog, stderr))
+		eprinte("subid_init");
 	while ((c = getopt(argc, argv, "g")) != EOF) {
 		switch(c) {
 		case 'g': group = true; break;
@@ -50,7 +49,7 @@ int main(int argc, char *argv[])
 		ok = subid_ungrant_uid_range(&range);
 
 	if (!ok) {
-		fprintf(stderr, "Failed freeing id range\n");
+		eprintf("Failed freeing id range\n");
 		exit(EXIT_FAILURE);
 	}
 

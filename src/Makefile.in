@@ -93,25 +93,23 @@ host_triplet = @host@
 bin_PROGRAMS = login$(EXEEXT) $(am__EXEEXT_1) $(am__EXEEXT_2)
 sbin_PROGRAMS = nologin$(EXEEXT)
 ubin_PROGRAMS = faillog$(EXEEXT) chage$(EXEEXT) chfn$(EXEEXT) \
-	chsh$(EXEEXT) expiry$(EXEEXT) gpasswd$(EXEEXT) newgrp$(EXEEXT) \
-	passwd$(EXEEXT) $(am__EXEEXT_4) $(am__EXEEXT_5)
+	chsh$(EXEEXT) gpasswd$(EXEEXT) newgrp$(EXEEXT) passwd$(EXEEXT) \
+	$(am__EXEEXT_4) $(am__EXEEXT_5)
 @ENABLE_SUBIDS_TRUE@am__append_1 = newgidmap newuidmap
 @ENABLE_LASTLOG_TRUE@am__append_2 = lastlog
 @WITH_SU_TRUE@am__append_3 = su
 usbin_PROGRAMS = chgpasswd$(EXEEXT) chpasswd$(EXEEXT) \
-	groupadd$(EXEEXT) groupdel$(EXEEXT) groupmems$(EXEEXT) \
-	groupmod$(EXEEXT) grpck$(EXEEXT) grpconv$(EXEEXT) \
-	grpunconv$(EXEEXT) logoutd$(EXEEXT) newusers$(EXEEXT) \
-	pwck$(EXEEXT) pwconv$(EXEEXT) pwunconv$(EXEEXT) \
-	useradd$(EXEEXT) userdel$(EXEEXT) usermod$(EXEEXT) \
-	vipw$(EXEEXT)
+	groupadd$(EXEEXT) groupdel$(EXEEXT) groupmod$(EXEEXT) \
+	grpck$(EXEEXT) grpconv$(EXEEXT) grpunconv$(EXEEXT) \
+	newusers$(EXEEXT) pwck$(EXEEXT) pwconv$(EXEEXT) \
+	pwunconv$(EXEEXT) useradd$(EXEEXT) userdel$(EXEEXT) \
+	usermod$(EXEEXT) vipw$(EXEEXT)
 noinst_PROGRAMS = sulogin$(EXEEXT) $(am__EXEEXT_3)
 @WITH_SU_TRUE@am__append_4 = su
 @WITH_TCB_FALSE@am__append_5 = passwd
-@ACCT_TOOLS_SETUID_TRUE@am__append_6 = chgpasswd chpasswd groupadd groupdel groupmod newusers useradd userdel usermod
-@ENABLE_SUBIDS_TRUE@@FCAPS_FALSE@am__append_7 = newgidmap newuidmap
-@ENABLE_SUBIDS_TRUE@am__append_8 = getsubids
-@ENABLE_SUBIDS_TRUE@am__append_9 = get_subid_owners \
+@ENABLE_SUBIDS_TRUE@@FCAPS_FALSE@am__append_6 = newgidmap newuidmap
+@ENABLE_SUBIDS_TRUE@am__append_7 = getsubids
+@ENABLE_SUBIDS_TRUE@am__append_8 = get_subid_owners \
 @ENABLE_SUBIDS_TRUE@					new_subid_range \
 @ENABLE_SUBIDS_TRUE@					free_subid_range \
 @ENABLE_SUBIDS_TRUE@					check_subid_range
@@ -182,10 +180,9 @@ chfn_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 chgpasswd_SOURCES = chgpasswd.c
 chgpasswd_OBJECTS = chgpasswd.$(OBJEXT)
-@ACCT_TOOLS_SETUID_TRUE@am__DEPENDENCIES_5 = $(am__DEPENDENCIES_1)
-chgpasswd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_5) \
+chgpasswd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
+	$(am__DEPENDENCIES_1)
 chpasswd_SOURCES = chpasswd.c
 chpasswd_OBJECTS = chpasswd.$(OBJEXT)
 chpasswd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
@@ -197,9 +194,6 @@ chsh_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_3) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
-expiry_SOURCES = expiry.c
-expiry_OBJECTS = expiry.$(OBJEXT)
-expiry_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1)
 faillog_SOURCES = faillog.c
 faillog_OBJECTS = faillog.$(OBJEXT)
 faillog_LDADD = $(LDADD)
@@ -232,24 +226,16 @@ gpasswd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
 groupadd_SOURCES = groupadd.c
 groupadd_OBJECTS = groupadd.$(OBJEXT)
-groupadd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_5) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1)
+groupadd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 groupdel_SOURCES = groupdel.c
 groupdel_OBJECTS = groupdel.$(OBJEXT)
-groupdel_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_5) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1)
-groupmems_SOURCES = groupmems.c
-groupmems_OBJECTS = groupmems.$(OBJEXT)
-groupmems_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1)
+groupdel_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 groupmod_SOURCES = groupmod.c
 groupmod_OBJECTS = groupmod.$(OBJEXT)
-groupmod_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_5) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1)
+groupmod_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
+	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 grpck_SOURCES = grpck.c
 grpck_OBJECTS = grpck.$(OBJEXT)
 grpck_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
@@ -272,11 +258,6 @@ login_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_3) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
-logoutd_SOURCES = logoutd.c
-logoutd_OBJECTS = logoutd.$(OBJEXT)
-logoutd_LDADD = $(LDADD)
-logoutd_DEPENDENCIES = $(am__DEPENDENCIES_1) \
-	$(top_builddir)/lib/libshadow.la $(am__DEPENDENCIES_1)
 new_subid_range_SOURCES = new_subid_range.c
 new_subid_range_OBJECTS = new_subid_range-new_subid_range.$(OBJEXT)
 @ENABLE_SUBIDS_TRUE@new_subid_range_DEPENDENCIES =  \
@@ -332,19 +313,17 @@ sulogin_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1)
 useradd_SOURCES = useradd.c
 useradd_OBJECTS = useradd.$(OBJEXT)
-useradd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_5) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
+useradd_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 userdel_SOURCES = userdel.c
 userdel_OBJECTS = userdel.$(OBJEXT)
-userdel_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_5) \
+userdel_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
+	$(am__DEPENDENCIES_1)
 usermod_SOURCES = usermod.c
 usermod_OBJECTS = usermod.$(OBJEXT)
-usermod_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_5) \
-	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
+usermod_DEPENDENCIES = $(am__DEPENDENCIES_2) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1) \
 	$(am__DEPENDENCIES_1) $(am__DEPENDENCIES_1)
 vipw_SOURCES = vipw.c
@@ -370,16 +349,15 @@ am__depfiles_remade = ./$(DEPDIR)/chage.Po \
 	./$(DEPDIR)/check_subid_range-check_subid_range.Po \
 	./$(DEPDIR)/chfn.Po ./$(DEPDIR)/chgpasswd.Po \
 	./$(DEPDIR)/chpasswd.Po ./$(DEPDIR)/chsh.Po \
-	./$(DEPDIR)/expiry.Po ./$(DEPDIR)/faillog.Po \
+	./$(DEPDIR)/faillog.Po \
 	./$(DEPDIR)/free_subid_range-free_subid_range.Po \
 	./$(DEPDIR)/get_subid_owners-get_subid_owners.Po \
 	./$(DEPDIR)/getsubids-getsubids.Po ./$(DEPDIR)/gpasswd.Po \
 	./$(DEPDIR)/groupadd.Po ./$(DEPDIR)/groupdel.Po \
-	./$(DEPDIR)/groupmems.Po ./$(DEPDIR)/groupmod.Po \
-	./$(DEPDIR)/grpck.Po ./$(DEPDIR)/grpconv.Po \
-	./$(DEPDIR)/grpunconv.Po ./$(DEPDIR)/lastlog.Po \
-	./$(DEPDIR)/login.Po ./$(DEPDIR)/login_nopam.Po \
-	./$(DEPDIR)/logoutd.Po \
+	./$(DEPDIR)/groupmod.Po ./$(DEPDIR)/grpck.Po \
+	./$(DEPDIR)/grpconv.Po ./$(DEPDIR)/grpunconv.Po \
+	./$(DEPDIR)/lastlog.Po ./$(DEPDIR)/login.Po \
+	./$(DEPDIR)/login_nopam.Po \
 	./$(DEPDIR)/new_subid_range-new_subid_range.Po \
 	./$(DEPDIR)/newgidmap.Po ./$(DEPDIR)/newgrp.Po \
 	./$(DEPDIR)/newuidmap.Po ./$(DEPDIR)/newusers.Po \
@@ -409,21 +387,20 @@ am__v_CCLD_ = $(am__v_CCLD_@AM_DEFAULT_V@)
 am__v_CCLD_0 = @echo "  CCLD    " $@;
 am__v_CCLD_1 = 
 SOURCES = chage.c check_subid_range.c chfn.c chgpasswd.c chpasswd.c \
-	chsh.c expiry.c faillog.c free_subid_range.c \
-	get_subid_owners.c getsubids.c gpasswd.c groupadd.c groupdel.c \
-	groupmems.c groupmod.c grpck.c grpconv.c grpunconv.c lastlog.c \
-	$(login_SOURCES) logoutd.c new_subid_range.c newgidmap.c \
-	newgrp.c newuidmap.c newusers.c nologin.c passwd.c pwck.c \
-	pwconv.c pwunconv.c $(su_SOURCES) sulogin.c useradd.c \
-	userdel.c usermod.c vipw.c
+	chsh.c faillog.c free_subid_range.c get_subid_owners.c \
+	getsubids.c gpasswd.c groupadd.c groupdel.c groupmod.c grpck.c \
+	grpconv.c grpunconv.c lastlog.c $(login_SOURCES) \
+	new_subid_range.c newgidmap.c newgrp.c newuidmap.c newusers.c \
+	nologin.c passwd.c pwck.c pwconv.c pwunconv.c $(su_SOURCES) \
+	sulogin.c useradd.c userdel.c usermod.c vipw.c
 DIST_SOURCES = chage.c check_subid_range.c chfn.c chgpasswd.c \
-	chpasswd.c chsh.c expiry.c faillog.c free_subid_range.c \
+	chpasswd.c chsh.c faillog.c free_subid_range.c \
 	get_subid_owners.c getsubids.c gpasswd.c groupadd.c groupdel.c \
-	groupmems.c groupmod.c grpck.c grpconv.c grpunconv.c lastlog.c \
-	$(login_SOURCES) logoutd.c new_subid_range.c newgidmap.c \
-	newgrp.c newuidmap.c newusers.c nologin.c passwd.c pwck.c \
-	pwconv.c pwunconv.c $(su_SOURCES) sulogin.c useradd.c \
-	userdel.c usermod.c vipw.c
+	groupmod.c grpck.c grpconv.c grpunconv.c lastlog.c \
+	$(login_SOURCES) new_subid_range.c newgidmap.c newgrp.c \
+	newuidmap.c newusers.c nologin.c passwd.c pwck.c pwconv.c \
+	pwunconv.c $(su_SOURCES) sulogin.c useradd.c userdel.c \
+	usermod.c vipw.c
 am__can_run_installinfo = \
   case $$AM_UPDATE_INFO_DIR in \
     n|no|NO) false;; \
@@ -501,7 +478,6 @@ LIBADD_DL = @LIBADD_DL@
 LIBADD_DLD_LINK = @LIBADD_DLD_LINK@
 LIBADD_DLOPEN = @LIBADD_DLOPEN@
 LIBADD_SHL_LOAD = @LIBADD_SHL_LOAD@
-LIBATTR = @LIBATTR@
 LIBAUDIT = @LIBAUDIT@
 LIBBSD = @LIBBSD@
 LIBBSD_CFLAGS = @LIBBSD_CFLAGS@
@@ -517,7 +493,6 @@ LIBS = @LIBS@
 LIBSELINUX = @LIBSELINUX@
 LIBSEMANAGE = @LIBSEMANAGE@
 LIBSKEY = @LIBSKEY@
-LIBSUBID_ABI = @LIBSUBID_ABI@
 LIBSUBID_ABI_MAJOR = @LIBSUBID_ABI_MAJOR@
 LIBSUBID_ABI_MICRO = @LIBSUBID_ABI_MICRO@
 LIBSUBID_ABI_MINOR = @LIBSUBID_ABI_MINOR@
@@ -641,32 +616,28 @@ AM_CPPFLAGS = \
 	$(ECONF_CPPFLAGS)
 
 AM_CFLAGS = $(LIBBSD_CFLAGS)
-suidusbins = $(am__append_6)
+suidusbins = 
 suidbins = $(am__append_4)
-suidubins = chage chfn chsh expiry gpasswd newgrp $(am__append_5) \
-	$(am__append_7)
+suidubins = chage chfn chsh gpasswd newgrp $(am__append_5) \
+	$(am__append_6)
 @WITH_TCB_TRUE@shadowsgidubins = passwd
 LDADD = $(INTLLIBS) \
 		 $(top_builddir)/lib/libshadow.la \
 		 $(LIBTCB)
 
-@ACCT_TOOLS_SETUID_FALSE@LIBPAM_SUID = 
-@ACCT_TOOLS_SETUID_TRUE@LIBPAM_SUID = $(LIBPAM)
 @USE_PAM_FALSE@LIBCRYPT_NOPAM = $(LIBCRYPT)
 @USE_PAM_TRUE@LIBCRYPT_NOPAM = 
 chage_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF) -ldl
 newuidmap_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBCAP) $(LIBECONF) -ldl
 newgidmap_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBCAP) $(LIBECONF) -ldl
 chfn_LDADD = $(LDADD) $(LIBPAM) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT_NOPAM) $(LIBSKEY) $(LIBMD) $(LIBECONF)
-chgpasswd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT) $(LIBECONF)
+chgpasswd_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT) $(LIBECONF)
 chsh_LDADD = $(LDADD) $(LIBPAM) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT_NOPAM) $(LIBSKEY) $(LIBMD) $(LIBECONF)
 chpasswd_LDADD = $(LDADD) $(LIBPAM) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT) $(LIBECONF) -ldl
-expiry_LDADD = $(LDADD) $(LIBECONF)
 gpasswd_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT) $(LIBECONF)
-groupadd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF) -ldl
-groupdel_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF) -ldl
-groupmems_LDADD = $(LDADD) $(LIBPAM) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF)
-groupmod_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF) -ldl
+groupadd_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF) -ldl
+groupdel_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF) -ldl
+groupmod_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF) -ldl
 grpck_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF)
 grpconv_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF)
 grpunconv_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF)
@@ -689,9 +660,9 @@ su_SOURCES = \
 
 su_LDADD = $(LDADD) $(LIBPAM) $(LIBAUDIT) $(LIBCRYPT_NOPAM) $(LIBSKEY) $(LIBMD) $(LIBECONF) $(LIBSELINUX)
 sulogin_LDADD = $(LDADD) $(LIBCRYPT) $(LIBECONF)
-useradd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX) $(LIBSEMANAGE) $(LIBACL) $(LIBATTR) $(LIBECONF) -ldl
-userdel_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX) $(LIBSEMANAGE) $(LIBECONF) -ldl
-usermod_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX) $(LIBSEMANAGE) $(LIBACL) $(LIBATTR) $(LIBECONF) -ldl
+useradd_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBSEMANAGE) $(LIBACL) $(LIBECONF) -ldl
+userdel_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBSEMANAGE) $(LIBECONF) -ldl
+usermod_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBSEMANAGE) $(LIBACL) $(LIBECONF) -ldl
 vipw_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBECONF)
 @ENABLE_SUBIDS_TRUE@MISCLIBS = \
 @ENABLE_SUBIDS_TRUE@	$(LIBAUDIT) \
@@ -990,10 +961,6 @@ chsh$(EXEEXT): $(chsh_OBJECTS) $(chsh_DEPENDENCIES) $(EXTRA_chsh_DEPENDENCIES)
 	@rm -f chsh$(EXEEXT)
 	$(AM_V_CCLD)$(LINK) $(chsh_OBJECTS) $(chsh_LDADD) $(LIBS)
 
-expiry$(EXEEXT): $(expiry_OBJECTS) $(expiry_DEPENDENCIES) $(EXTRA_expiry_DEPENDENCIES) 
-	@rm -f expiry$(EXEEXT)
-	$(AM_V_CCLD)$(LINK) $(expiry_OBJECTS) $(expiry_LDADD) $(LIBS)
-
 faillog$(EXEEXT): $(faillog_OBJECTS) $(faillog_DEPENDENCIES) $(EXTRA_faillog_DEPENDENCIES) 
 	@rm -f faillog$(EXEEXT)
 	$(AM_V_CCLD)$(LINK) $(faillog_OBJECTS) $(faillog_LDADD) $(LIBS)
@@ -1022,10 +989,6 @@ groupdel$(EXEEXT): $(groupdel_OBJECTS) $(groupdel_DEPENDENCIES) $(EXTRA_groupdel
 	@rm -f groupdel$(EXEEXT)
 	$(AM_V_CCLD)$(LINK) $(groupdel_OBJECTS) $(groupdel_LDADD) $(LIBS)
 
-groupmems$(EXEEXT): $(groupmems_OBJECTS) $(groupmems_DEPENDENCIES) $(EXTRA_groupmems_DEPENDENCIES) 
-	@rm -f groupmems$(EXEEXT)
-	$(AM_V_CCLD)$(LINK) $(groupmems_OBJECTS) $(groupmems_LDADD) $(LIBS)
-
 groupmod$(EXEEXT): $(groupmod_OBJECTS) $(groupmod_DEPENDENCIES) $(EXTRA_groupmod_DEPENDENCIES) 
 	@rm -f groupmod$(EXEEXT)
 	$(AM_V_CCLD)$(LINK) $(groupmod_OBJECTS) $(groupmod_LDADD) $(LIBS)
@@ -1049,10 +1012,6 @@ lastlog$(EXEEXT): $(lastlog_OBJECTS) $(lastlog_DEPENDENCIES) $(EXTRA_lastlog_DEP
 login$(EXEEXT): $(login_OBJECTS) $(login_DEPENDENCIES) $(EXTRA_login_DEPENDENCIES) 
 	@rm -f login$(EXEEXT)
 	$(AM_V_CCLD)$(LINK) $(login_OBJECTS) $(login_LDADD) $(LIBS)
-
-logoutd$(EXEEXT): $(logoutd_OBJECTS) $(logoutd_DEPENDENCIES) $(EXTRA_logoutd_DEPENDENCIES) 
-	@rm -f logoutd$(EXEEXT)
-	$(AM_V_CCLD)$(LINK) $(logoutd_OBJECTS) $(logoutd_LDADD) $(LIBS)
 
 new_subid_range$(EXEEXT): $(new_subid_range_OBJECTS) $(new_subid_range_DEPENDENCIES) $(EXTRA_new_subid_range_DEPENDENCIES) 
 	@rm -f new_subid_range$(EXEEXT)
@@ -1130,7 +1089,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/chgpasswd.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/chpasswd.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/chsh.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/expiry.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/faillog.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/free_subid_range-free_subid_range.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/get_subid_owners-get_subid_owners.Po@am__quote@ # am--include-marker
@@ -1138,7 +1096,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/gpasswd.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/groupadd.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/groupdel.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/groupmems.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/groupmod.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/grpck.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/grpconv.Po@am__quote@ # am--include-marker
@@ -1146,7 +1103,6 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/lastlog.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/login.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/login_nopam.Po@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/logoutd.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/new_subid_range-new_subid_range.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/newgidmap.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/newgrp.Po@am__quote@ # am--include-marker
@@ -1403,7 +1359,6 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/chgpasswd.Po
 	-rm -f ./$(DEPDIR)/chpasswd.Po
 	-rm -f ./$(DEPDIR)/chsh.Po
-	-rm -f ./$(DEPDIR)/expiry.Po
 	-rm -f ./$(DEPDIR)/faillog.Po
 	-rm -f ./$(DEPDIR)/free_subid_range-free_subid_range.Po
 	-rm -f ./$(DEPDIR)/get_subid_owners-get_subid_owners.Po
@@ -1411,7 +1366,6 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/gpasswd.Po
 	-rm -f ./$(DEPDIR)/groupadd.Po
 	-rm -f ./$(DEPDIR)/groupdel.Po
-	-rm -f ./$(DEPDIR)/groupmems.Po
 	-rm -f ./$(DEPDIR)/groupmod.Po
 	-rm -f ./$(DEPDIR)/grpck.Po
 	-rm -f ./$(DEPDIR)/grpconv.Po
@@ -1419,7 +1373,6 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/lastlog.Po
 	-rm -f ./$(DEPDIR)/login.Po
 	-rm -f ./$(DEPDIR)/login_nopam.Po
-	-rm -f ./$(DEPDIR)/logoutd.Po
 	-rm -f ./$(DEPDIR)/new_subid_range-new_subid_range.Po
 	-rm -f ./$(DEPDIR)/newgidmap.Po
 	-rm -f ./$(DEPDIR)/newgrp.Po
@@ -1488,7 +1441,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/chgpasswd.Po
 	-rm -f ./$(DEPDIR)/chpasswd.Po
 	-rm -f ./$(DEPDIR)/chsh.Po
-	-rm -f ./$(DEPDIR)/expiry.Po
 	-rm -f ./$(DEPDIR)/faillog.Po
 	-rm -f ./$(DEPDIR)/free_subid_range-free_subid_range.Po
 	-rm -f ./$(DEPDIR)/get_subid_owners-get_subid_owners.Po
@@ -1496,7 +1448,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/gpasswd.Po
 	-rm -f ./$(DEPDIR)/groupadd.Po
 	-rm -f ./$(DEPDIR)/groupdel.Po
-	-rm -f ./$(DEPDIR)/groupmems.Po
 	-rm -f ./$(DEPDIR)/groupmod.Po
 	-rm -f ./$(DEPDIR)/grpck.Po
 	-rm -f ./$(DEPDIR)/grpconv.Po
@@ -1504,7 +1455,6 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/lastlog.Po
 	-rm -f ./$(DEPDIR)/login.Po
 	-rm -f ./$(DEPDIR)/login_nopam.Po
-	-rm -f ./$(DEPDIR)/logoutd.Po
 	-rm -f ./$(DEPDIR)/new_subid_range-new_subid_range.Po
 	-rm -f ./$(DEPDIR)/newgidmap.Po
 	-rm -f ./$(DEPDIR)/newgrp.Po

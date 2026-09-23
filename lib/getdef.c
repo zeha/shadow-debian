@@ -25,8 +25,10 @@
 #include "atoi/a2i.h"
 #include "defines.h"
 #include "getdef.h"
+#include "io/fgets/fgets.h"
+#include "io/syslog.h"
 #include "prototypes.h"
-#include "shadowlog_internal.h"
+#include "shadowlog.h"
 #include "sizeof.h"
 #include "string/sprintf/aprintf.h"
 #include "string/strcmp/strcaseeq.h"
@@ -63,7 +65,6 @@ struct itemdef {
 	{"OBSCURE_CHECKS_ENAB", NULL},		\
 	{"PASS_ALWAYS_WARN", NULL},		\
 	{"PASS_CHANGE_TRIES", NULL},		\
-	{"PASS_MAX_LEN", NULL},			\
 	{"PASS_MIN_LEN", NULL},			\
 	{"PORTTIME_CHECKS_ENAB", NULL},		\
 	{"QUOTAS_ENAB", NULL},			\
@@ -79,6 +80,7 @@ struct itemdef {
 	{"LOGIN_ENV_SAFELIST", NULL},		\
 	{"LOGIN_KEEP_USERNAME", NULL},		\
 	{"LOGIN_PLAIN_PROMPT", NULL},		\
+	{"LOGIN_SHELL_FALLBACK", NULL},		\
 	{"MOTD_FIRSTONLY", NULL},		\
 
 
@@ -107,15 +109,12 @@ static struct itemdef def_table[] = {
 	{"MAIL_DIR", NULL},
 	{"MAIL_FILE", NULL},
 	{"MAX_MEMBERS_PER_GROUP", NULL},
-	{"MD5_CRYPT_ENAB", NULL},
 	{"NONEXISTENT", NULL},
 	{"PASS_MAX_DAYS", NULL},
 	{"PASS_MIN_DAYS", NULL},
 	{"PASS_WARN_AGE", NULL},
-#ifdef USE_SHA_CRYPT
 	{"SHA_CRYPT_MAX_ROUNDS", NULL},
 	{"SHA_CRYPT_MIN_ROUNDS", NULL},
-#endif
 #ifdef USE_BCRYPT
 	{"BCRYPT_MAX_ROUNDS", NULL},
 	{"BCRYPT_MIN_ROUNDS", NULL},
@@ -126,9 +125,13 @@ static struct itemdef def_table[] = {
 	{"SUB_GID_COUNT", NULL},
 	{"SUB_GID_MAX", NULL},
 	{"SUB_GID_MIN", NULL},
+	{"SUB_GID_DETERMINISTIC", NULL},
+	{"SUB_GID_STORE_BY_UID", NULL},
 	{"SUB_UID_COUNT", NULL},
 	{"SUB_UID_MAX", NULL},
 	{"SUB_UID_MIN", NULL},
+	{"SUB_UID_DETERMINISTIC", NULL},
+	{"SUB_UID_STORE_BY_UID", NULL},
 	{"SULOG_FILE", NULL},
 	{"SU_NAME", NULL},
 	{"SYS_GID_MAX", NULL},
@@ -141,6 +144,8 @@ static struct itemdef def_table[] = {
 	{"UID_MAX", NULL},
 	{"UID_MIN", NULL},
 	{"UMASK", NULL},
+	{"UNSAFE_SUB_GID_DETERMINISTIC_WRAP", NULL},
+	{"UNSAFE_SUB_UID_DETERMINISTIC_WRAP", NULL},
 	{"USERDEL_CMD", NULL},
 	{"USERGROUPS_ENAB", NULL},
 #ifndef USE_PAM
@@ -255,7 +260,7 @@ getdef_num(const char *item, int dflt)
 	}
 
 	if (a2si(&val, d->value, NULL, 0, -1, INT_MAX) == -1) {
-		fprintf (shadow_logfd,
+		fprintf (log_get_logfd(),
 		         _("configuration error - cannot parse %s value: '%s'"),
 		         item, d->value);
 		return dflt;
@@ -289,7 +294,7 @@ getdef_unum(const char *item, unsigned int dflt)
 	}
 
 	if (a2ui(&val, d->value, NULL, 0, 0, UINT_MAX) == -1) {
-		fprintf (shadow_logfd,
+		fprintf (log_get_logfd(),
 		         _("configuration error - cannot parse %s value: '%s'"),
 		         item, d->value);
 		return dflt;
@@ -322,7 +327,7 @@ long getdef_long (const char *item, long dflt)
 	}
 
 	if (a2sl(&val, d->value, NULL, 0, -1, LONG_MAX) == -1) {
-		fprintf (shadow_logfd,
+		fprintf (log_get_logfd(),
 		         _("configuration error - cannot parse %s value: '%s'"),
 		         item, d->value);
 		return dflt;
@@ -354,7 +359,7 @@ unsigned long getdef_ulong (const char *item, unsigned long dflt)
 	}
 
 	if (str2ul(&val, d->value) == -1) {
-		fprintf (shadow_logfd,
+		fprintf (log_get_logfd(),
 		         _("configuration error - cannot parse %s value: '%s'"),
 		         item, d->value);
 		return dflt;
@@ -391,8 +396,8 @@ int putdef_str (const char *name, const char *value, const char *srcfile)
 	cp = strdup (value);
 	if (NULL == cp) {
 		(void) fputs (_("Could not allocate space for config info.\n"),
-		              shadow_logfd);
-		SYSLOG ((LOG_ERR, "could not allocate space for config info"));
+		              log_get_logfd());
+		SYSLOG(LOG_ERR, "could not allocate space for config info");
 		return -1;
 	}
 
@@ -435,11 +440,11 @@ static /*@observer@*/ /*@null@*/struct itemdef *def_find (const char *name, cons
 			goto out;
 		}
 	}
-	fprintf (shadow_logfd,
+	fprintf (log_get_logfd(),
 	         _("configuration error - unknown item '%s' (notify administrator)\n"),
 	         name);
 	if (srcfile != NULL)
-		SYSLOG ((LOG_CRIT, "shadow: unknown configuration item '%s' in '%s'", name, srcfile));
+		SYSLOG(LOG_CRIT, "shadow: unknown configuration item '%s' in '%s'", name, srcfile);
 
 out:
 	return NULL;
@@ -488,14 +493,14 @@ static void def_load (void)
 		if (error == ECONF_NOFILE)
 			return;
 
-		SYSLOG ((LOG_CRIT, "cannot open login definitions [%s]",
-			econf_errString(error)));
+		SYSLOG(LOG_CRIT, "cannot open login definitions [%s]",
+			econf_errString(error));
 		exit (EXIT_FAILURE);
 	}
 
 	if ((error = econf_getKeys(defs_file, NULL, &key_number, &keys))) {
-		SYSLOG ((LOG_CRIT, "cannot read login definitions [%s]",
-			econf_errString(error)));
+		SYSLOG(LOG_CRIT, "cannot read login definitions [%s]",
+			econf_errString(error));
 		exit (EXIT_FAILURE);
 	}
 
@@ -504,8 +509,8 @@ static void def_load (void)
 
 		error = econf_getStringValue(defs_file, NULL, keys[i], &value);
 		if (error) {
-			SYSLOG ((LOG_CRIT, "failed reading key %zu from econf [%s]",
-				i, econf_errString(error)));
+			SYSLOG(LOG_CRIT, "failed reading key %zu from econf [%s]",
+				i, econf_errString(error));
 			exit (EXIT_FAILURE);
 		}
 
@@ -544,16 +549,14 @@ static void def_load (void)
 		if (errno == ENOENT)
 			return;
 
-		int err = errno;
-		SYSLOG ((LOG_CRIT, "cannot open login definitions %s [%s]",
-		         def_fname, strerror (err)));
+		SYSLOGE(LOG_CRIT, "cannot open login definitions %s", def_fname);
 		exit (EXIT_FAILURE);
 	}
 
 	/*
 	 * Go through all of the lines in the file.
 	 */
-	while (fgets(buf, sizeof(buf), fp) != NULL) {
+	while (fgets_a(buf, fp) != NULL) {
 
 		/*
 		 * Trim trailing whitespace.
@@ -585,9 +588,7 @@ static void def_load (void)
 	}
 
 	if (ferror (fp) != 0) {
-		int err = errno;
-		SYSLOG ((LOG_CRIT, "cannot read login definitions %s [%s]",
-		         def_fname, strerror (err)));
+		SYSLOGE(LOG_CRIT, "cannot read login definitions %s", def_fname);
 		exit (EXIT_FAILURE);
 	}
 

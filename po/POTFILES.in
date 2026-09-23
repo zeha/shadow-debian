@@ -79,12 +79,10 @@ src/chfn.c
 src/chgpasswd.c
 src/chpasswd.c
 src/chsh.c
-src/expiry.c
 src/faillog.c
 src/gpasswd.c
 src/groupadd.c
 src/groupdel.c
-src/groupmems.c
 src/groupmod.c
 src/grpck.c
 src/grpconv.c
@@ -92,7 +90,6 @@ src/grpunconv.c
 src/lastlog.c
 src/login.c
 src/login_nopam.c
-src/logoutd.c
 src/newgidmap.c
 src/newgrp.c
 src/newuidmap.c

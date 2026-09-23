@@ -14,18 +14,26 @@
 #include "getdef.h"
 #include "../libsubid/subid.h"
 #include <sys/types.h>
+#include <sys/param.h>
 #include <pwd.h>
 #include <ctype.h>
 #include <fcntl.h>
+#include <stdint.h>
 #include <string.h>
 
 #include "alloc/malloc.h"
 #include "alloc/reallocf.h"
 #include "atoi/a2i.h"
-#include "string/ctype/strisascii/strisdigit.h"
-#include "string/sprintf/snprintf.h"
+#include "atoi/getnum.h"
+#include "shadow/passwd/getpw.h"
+#include "string/ctype/isascii.h"
+#include "string/sprintf/stprintf.h"
 #include "string/strcmp/streq.h"
 #include "string/strtok/strsep2arr.h"
+#include "typetraits.h"
+
+#undef NDEBUG
+#include <assert.h>
 
 
 #define ID_SIZE 31
@@ -106,10 +114,13 @@ subordinate_parse(const char *line)
 	if (streq(fields[2], ""))
 		return NULL;
 	range.owner = fields[0];
-	if (str2ul(&range.start, fields[1]) == -1)
+	if (a2ul(&range.start, fields[1], NULL, 0, 0, maxof(id_t)) == -1)
 		return NULL;
-	if (str2ul(&range.count, fields[2]) == -1)
+	if (a2ul(&range.count, fields[2], NULL, 0, 0,
+	         MIN(maxof(id_t) + 1LL - range.start, maxof(id_t))) == -1)
+	{
 		return NULL;
+	}
 
 	return &range;
 }
@@ -142,6 +153,27 @@ static struct commonio_ops subordinate_ops = {
 	NULL,			/* close_hook */
 };
 
+// is_same_user: test whether two strings identify the same user.
+static bool
+is_same_user(const char *a, const char *b)
+{
+	uid_t                uid_a;
+	uid_t                uid_b;
+	const struct passwd  *pw;
+
+	pw = getpw_uid_or_nam(a);
+	if (NULL == pw)
+		return false;
+	uid_a = pw->pw_uid;
+
+	pw = getpw_uid_or_nam(b);
+	if (NULL == pw)
+		return false;
+	uid_b = pw->pw_uid;
+
+	return uid_a == uid_b;
+}
+
 /*
  * range_exists: check whether @owner owns any ranges
  *
@@ -155,7 +187,7 @@ static bool range_exists(struct commonio_db *db, const char *owner)
 	const struct subordinate_range *range;
 	commonio_rewind(db);
 	while (NULL != (range = commonio_next(db))) {
-		if (streq(range->owner, owner))
+		if (is_same_user(range->owner, owner))
 			return true;
 	}
 	return false;
@@ -190,6 +222,9 @@ static const struct subordinate_range *find_range(struct commonio_db *db,
 		unsigned long first = range->start;
 		unsigned long last = first + range->count - 1;
 
+		if (range->count == 0)
+			continue;
+
 		if (!streq(range->owner, owner))
 			continue;
 
@@ -211,58 +246,21 @@ static const struct subordinate_range *find_range(struct commonio_db *db,
 	 * (It may be specified as literal UID or as another username which
 	 * has the same UID as the username we are looking for.)
 	 */
-	char           owner_uid_string[33];
-	uid_t          owner_uid;
-	struct passwd  *pwd;
-
-
-	/* Get UID of the username we are looking for */
-	pwd = getpwnam(owner);
-	if (NULL == pwd) {
-		/* Username not defined in /etc/passwd, or error occurred during lookup */
-		return NULL;
-	}
-	owner_uid = pwd->pw_uid;
-	if (stprintf_a(owner_uid_string, "%lu", (unsigned long) owner_uid) == -1)
-		return NULL;
 
 	commonio_rewind(db);
 	while (NULL != (range = commonio_next(db))) {
 		unsigned long first = range->start;
 		unsigned long last = first + range->count - 1;
 
+		if (range->count == 0)
+			continue;
+
 		/* For performance reasons check range before using getpwnam() */
 		if ((val < first) || (val > last)) {
 			continue;
 		}
 
-		/*
-		 * Range matches. Check if range owner is specified
-		 * as numeric UID and if it matches.
-		 */
-		if (streq(range->owner, owner_uid_string)) {
-			return range;
-		}
-
-		/*
-		 * Ok, this range owner is not specified as numeric UID
-		 * we are looking for. It may be specified as another
-		 * UID or as a literal username.
-		 *
-		 * If specified as another UID, the call to getpwnam()
-		 * will return NULL.
-		 *
-		 * If specified as literal username, we will get its
-		 * UID and compare that to UID we are looking for.
-		 */
-		const struct passwd *range_owner_pwd;
-
-		range_owner_pwd = getpwnam(range->owner);
-		if (NULL == range_owner_pwd) {
-			continue;
-		}
-
-		if (owner_uid == range_owner_pwd->pw_uid) {
+		if (is_same_user(range->owner, owner)) {
 			return range;
 		}
 	}
@@ -344,18 +342,21 @@ static int subordinate_range_cmp (const void *p1, const void *p2)
  * @max: the highest uid to find
  * @count: the number of uids needed
  *
- * Return the lowest new uid, or ULONG_MAX on failure.
+ * Return the lowest new uid, or -1 on failure.
  */
-static unsigned long find_free_range(struct commonio_db *db,
-				     unsigned long min, unsigned long max,
-				     unsigned long count)
+static id_t
+find_free_range(struct commonio_db *db, id_t min, id_t max, unsigned long count)
 {
-	const struct subordinate_range *range;
-	unsigned long low, high;
+	static_assert(sizeof(long long) > sizeof(id_t), "");
 
-	/* When given invalid parameters fail */
-	if ((count == 0) || (max < min))
-		goto fail;
+	intmax_t                       n, low, high;
+	const struct subordinate_range *range;
+
+	n = count;
+	if (n == 0 || max < min || n > max - min + 1LL) {
+		errno = ERANGE;
+		return -1;
+	}
 
 	/* Sort by range then by owner */
 	commonio_sort (db, subordinate_range_cmp);
@@ -363,19 +364,24 @@ static unsigned long find_free_range(struct commonio_db *db,
 
 	low = min;
 	while (NULL != (range = commonio_next(db))) {
-		unsigned long first = range->start;
-		unsigned long last = first + range->count - 1;
+		intmax_t  first, last;
+
+		if (range->count == 0)
+			continue;
+
+		first = range->start;
+		last = first - 1LL + range->count;
 
 		/* Find the top end of the hole before this range */
 		high = first;
 
 		/* Don't allocate IDs after max (included) */
-		if (high > max + 1) {
-			high = max + 1;
+		if (high > max + 1LL) {
+			high = max + 1LL;
 		}
 
 		/* Is the hole before this range large enough? */
-		if ((high > low) && ((high - low) >= count))
+		if ((high > low) && ((high - low) >= n))
 			return low;
 
 		/* Compute the low end of the next hole */
@@ -386,10 +392,11 @@ static unsigned long find_free_range(struct commonio_db *db,
 	}
 
 	/* Is the remaining unclaimed area large enough? */
-	if (((max - low) + 1) >= count)
+	if (max - low >= n - 1)
 		return low;
 fail:
-	return ULONG_MAX;
+	errno = EUSERS;
+	return -1;
 }
 
 /*
@@ -456,7 +463,7 @@ static int remove_range (struct commonio_db *db,
 		last = first + range->count - 1;
 
 		/* Skip entries with a different owner */
-		if (!streq(range->owner, owner)) {
+		if (!is_same_user(range->owner, owner)) {
 			continue;
 		}
 
@@ -651,7 +658,21 @@ int sub_uid_add (const char *owner, uid_t start, unsigned long count)
 		errno = EOPNOTSUPP;
 		return 0;
 	}
-	return add_range (&subordinate_uid_db, owner, start, count);
+	if (getdef_bool("SUB_UID_STORE_BY_UID")) {
+		char                 uid_string[ID_SIZE];
+		const struct passwd  *pw;
+
+		pw = getpw_uid_or_nam(owner);
+		if (NULL == pw)
+			return 0;
+
+		if (stprintf_a(uid_string, "%u", pw->pw_uid) == -1)
+			return 0;
+
+		return add_range(&subordinate_uid_db, uid_string, start, count);
+	} else {
+		return add_range(&subordinate_uid_db, owner, start, count);
+	}
 }
 
 /* Return 1 on success.  on failure, return 0 and set errno appropriately */
@@ -676,9 +697,7 @@ int sub_uid_unlock (bool process_selinux)
 
 uid_t sub_uid_find_free_range(uid_t min, uid_t max, unsigned long count)
 {
-	unsigned long start;
-	start = find_free_range (&subordinate_uid_db, min, max, count);
-	return start == ULONG_MAX ? (uid_t) -1 : start;
+	return find_free_range(&subordinate_uid_db, min, max, count);
 }
 
 
@@ -789,7 +808,21 @@ int sub_gid_add (const char *owner, gid_t start, unsigned long count)
 		errno = EOPNOTSUPP;
 		return 0;
 	}
-	return add_range (&subordinate_gid_db, owner, start, count);
+	if (getdef_bool("SUB_GID_STORE_BY_UID")) {
+		char                 uid_string[ID_SIZE];
+		const struct passwd  *pw;
+
+		pw = getpw_uid_or_nam(owner);
+		if (NULL == pw)
+			return 0;
+
+		if (stprintf_a(uid_string, "%u", pw->pw_uid) == -1)
+			return 0;
+
+		return add_range(&subordinate_gid_db, uid_string, start, count);
+	} else {
+		return add_range(&subordinate_gid_db, owner, start, count);
+	}
 }
 
 /* Return 1 on success.  on failure, return 0 and set errno appropriately */
@@ -814,43 +847,7 @@ int sub_gid_unlock (bool process_selinux)
 
 gid_t sub_gid_find_free_range(gid_t min, gid_t max, unsigned long count)
 {
-	unsigned long start;
-	start = find_free_range (&subordinate_gid_db, min, max, count);
-	return start == ULONG_MAX ? (gid_t) -1 : start;
-}
-
-static bool get_owner_id(const char *owner, enum subid_type id_type, char *id)
-{
-	struct passwd *pw;
-	struct group *gr;
-	int ret = 0;
-
-	switch (id_type) {
-	case ID_TYPE_UID:
-		pw = getpwnam(owner);
-		if (pw == NULL) {
-			return false;
-		}
-		ret = snprintf(id, ID_SIZE, "%u", pw->pw_uid);
-		if (ret < 0 || ret >= ID_SIZE) {
-			return false;
-		}
-		break;
-	case ID_TYPE_GID:
-		gr = getgrnam(owner);
-		if (gr == NULL) {
-			return false;
-		}
-		ret = snprintf(id, ID_SIZE, "%u", gr->gr_gid);
-		if (ret < 0 || ret >= ID_SIZE) {
-			return false;
-		}
-		break;
-	default:
-		return false;
-	}
-
-	return true;
+	return find_free_range(&subordinate_gid_db, min, max, count);
 }
 
 /*
@@ -871,15 +868,12 @@ static bool get_owner_id(const char *owner, enum subid_type id_type, char *id)
  */
 int list_owner_ranges(const char *owner, enum subid_type id_type, struct subid_range **in_ranges)
 {
-	// TODO - need to handle owner being either uid or username
 	struct subid_range *ranges = NULL;
 	const struct subordinate_range *range;
 	struct commonio_db *db;
 	enum subid_status status;
 	int count = 0;
 	struct subid_nss_ops *h;
-	char id[ID_SIZE];
-	bool have_owner_id;
 
 	*in_ranges = NULL;
 
@@ -908,13 +902,9 @@ int list_owner_ranges(const char *owner, enum subid_type id_type, struct subid_r
 		return -1;
 	}
 
-	have_owner_id = get_owner_id(owner, id_type, id);
-
 	commonio_rewind(db);
 	while (NULL != (range = commonio_next(db))) {
-		if (   streq(range->owner, owner)
-		    || (have_owner_id && streq(range->owner, id)))
-		{
+		if (is_same_user(range->owner, owner)) {
 			ranges = append_range(ranges, range, count++);
 			if (ranges == NULL) {
 				count = -1;
@@ -938,7 +928,7 @@ static int append_uids(uid_t **uids, const char *owner, int n)
 	int    i;
 	uid_t  owner_uid;
 
-	if (strisdigit(owner)) {
+	if (strisdigit_c(owner)) {
 		i = sscanf(owner, "%d", &owner_uid);
 		if (i != 1) {
 			// should not happen
@@ -1025,6 +1015,7 @@ int find_subid_owners(unsigned long id, enum subid_type id_type, uid_t **uids)
 
 bool new_subid_range(struct subordinate_range *range, enum subid_type id_type, bool reuse)
 {
+	id_t               start;
 	struct commonio_db *db;
 	const struct subordinate_range *r;
 	bool ret;
@@ -1064,8 +1055,7 @@ bool new_subid_range(struct subordinate_range *range, enum subid_type id_type, b
 	commonio_rewind(db);
 	if (reuse) {
 		while (NULL != (r = commonio_next(db))) {
-			// TODO account for username vs uid_t
-			if (!streq(r->owner, range->owner))
+			if (!is_same_user(r->owner, range->owner))
 				continue;
 			if (r->count >= range->count) {
 				range->count = r->count;
@@ -1075,12 +1065,12 @@ bool new_subid_range(struct subordinate_range *range, enum subid_type id_type, b
 		}
 	}
 
-	range->start = find_free_range(db, range->start, ULONG_MAX, range->count);
-
-	if (range->start == ULONG_MAX) {
+	start = find_free_range(db, range->start, maxof(id_t), range->count);
+	if (start == -1) {
 		ret = false;
 		goto out;
 	}
+	range->start = start;
 
 	ret = add_range(db, range->owner, range->start, range->count) == 1;
 

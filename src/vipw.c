@@ -30,6 +30,7 @@
 #include "defines.h"
 #include "getdef.h"
 #include "groupio.h"
+#include "io/fprintf.h"
 #include "nscd.h"
 #include "prototypes.h"
 #include "pwio.h"
@@ -43,10 +44,10 @@
 #endif				/* WITH_TCB */
 #include "shadowlog.h"
 #include "sssd.h"
+#include "fs/mkstemp/fmkomstemp.h"
 #include "string/sprintf/aprintf.h"
-#include "string/sprintf/snprintf.h"
+#include "string/sprintf/stprintf.h"
 #include "string/strcmp/streq.h"
-#include "string/strerrno.h"
 
 
 #define MSG_WARN_EDIT_OTHER_FILE _( \
@@ -72,7 +73,7 @@ static bool tcb_mode = false;
 
 /* local function prototypes */
 static void usage (int status);
-static int create_backup_file (FILE *, const char *, struct stat *);
+static int create_backup_file (FILE *, char *, struct stat *);
 static void vipwexit (const char *msg, int syserr, int ret);
 static void vipwedit (const char *, int (*)(void), int (*)(bool));
 
@@ -103,16 +104,13 @@ static void usage (int status)
 /*
  *
  */
-static int create_backup_file (FILE * fp, const char *backup, struct stat *sb)
+static int create_backup_file (FILE * fp, char *backup, struct stat *sb)
 {
 	struct utimbuf ub;
 	FILE *bkfp;
 	int c;
-	mode_t mask;
 
-	mask = umask (077);
-	bkfp = fopen (backup, "w");
-	(void) umask (mask);
+	bkfp = fmkomstemp(backup, 0, 0600);
 	if (NULL == bkfp) {
 		return -1;
 	}
@@ -134,16 +132,18 @@ static int create_backup_file (FILE * fp, const char *backup, struct stat *sb)
 		unlink (backup);
 		return -1;
 	}
-	if (fclose (bkfp) != 0) {
-		unlink (backup);
-		return -1;
-	}
 
 	ub.actime = sb->st_atime;
 	ub.modtime = sb->st_mtime;
 	if (   (utime (backup, &ub) != 0)
-	    || (chmod (backup, sb->st_mode) != 0)
-	    || (chown (backup, sb->st_uid, sb->st_gid) != 0)) {
+	    || (fchown(fileno(bkfp), sb->st_uid, sb->st_gid) != 0)
+	    || (fchmod(fileno(bkfp), sb->st_mode) != 0)) {
+		fclose(bkfp);
+		unlink (backup);
+		return -1;
+	}
+
+	if (fclose (bkfp) != 0) {
 		unlink (backup);
 		return -1;
 	}
@@ -159,22 +159,22 @@ static void vipwexit (const char *msg, int syserr, int ret)
 
 	if (createedit) {
 		if (unlink (fileeditname) != 0) {
-			fprintf (stderr, _("%s: failed to remove %s\n"), Prog, fileeditname);
+			eprintf(_("%s: failed to remove %s\n"), Prog, fileeditname);
 			/* continue */
 		}
 	}
 	if (filelocked) {
 		if ((*unlock) (true) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, fileeditname);
-			SYSLOG ((LOG_ERR, "failed to unlock %s", fileeditname));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, fileeditname);
+			SYSLOG(LOG_ERR, "failed to unlock %s", fileeditname);
 			/* continue */
 		}
 	}
 	if (NULL != msg) {
-		fprintf (stderr, "%s: %s", Prog, msg);
+		eprintf("%s: %s", Prog, msg);
 	}
 	if (0 != syserr) {
-		fprintf (stderr, ": %s", strerror (err));
+		eprintf(": %s", strerror(err));
 	}
 	if (   (NULL != msg)
 	    || (0 != syserr)) {
@@ -217,11 +217,11 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 			vipwexit (_("failed to drop privileges"), errno, 1);
 		}
 		stprintf_a(fileedit,
-		         TCB_DIR "/" SHADOWTCB_SCRATCHDIR "/.vipw.shadow.%s",
-		         user);
+		         TCB_DIR "/" SHADOWTCB_SCRATCHDIR "/.%s.shadow.%s.XXXXXX",
+		         Prog, user);
 	} else {
 #endif				/* WITH_TCB */
-		stprintf_a(fileedit, "%s.edit", file);
+		stprintf_a(fileedit, "/etc/.%s.XXXXXX", Prog);
 #ifdef WITH_TCB
 	}
 #endif				/* WITH_TCB */
@@ -291,6 +291,9 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 
 	orig_pgrp = tcgetpgrp(STDIN_FILENO);
 
+	/* set SIGCHLD to default for waitpid */
+	signal(SIGCHLD, SIG_DFL);
+
 	pid = fork ();
 	if (-1 == pid) {
 		vipwexit ("fork", 1, 1);
@@ -311,16 +314,16 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 
 		status = system (buf);
 		if (-1 == status) {
-			fprintf(stderr, _("%s: %s: %s\n"), Prog, editor, strerrno());
+			eprinte("%s: %s", Prog, editor);
 			exit (1);
 		} else if (   WIFEXITED (status)
 		           && (WEXITSTATUS (status) != 0)) {
-			fprintf (stderr, _("%s: %s returned with status %d\n"),
-			         Prog, editor, WEXITSTATUS (status));
+			eprintf("%s: %s: WEXITSTATUS(): %d\n",
+			        Prog, editor, WEXITSTATUS(status));
 			exit (WEXITSTATUS (status));
 		} else if (WIFSIGNALED (status)) {
-			fprintf (stderr, _("%s: %s killed by signal %d\n"),
-			         Prog, editor, WTERMSIG (status));
+			eprintf("%s: %s: WTERMSIG(): %d\n",
+			        Prog, editor, WTERMSIG(status));
 			exit (1);
 		} else {
 			exit (0);
@@ -338,9 +341,6 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 		sigprocmask(SIG_BLOCK, &mask, &omask);
 	}
 
-	/* set SIGCHLD to default for waitpid */
-	signal(SIGCHLD, SIG_DFL);
-
 	for (;;) {
 		pid = waitpid (pid, &status, WUNTRACED);
 		if ((pid != -1) && (WIFSTOPPED (status) != 0)) {
@@ -349,20 +349,17 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 			if (orig_pgrp != -1) {
 				editor_pgrp = tcgetpgrp(STDIN_FILENO);
 				if (editor_pgrp == -1) {
-					fprintf (stderr, "%s: %s: %s", Prog,
-						"tcgetpgrp", strerrno());
+					eprinte("%s: %s", Prog, "tcgetpgrp");
 				}
 				if (tcsetpgrp(STDIN_FILENO, orig_pgrp) == -1) {
-					fprintf (stderr, "%s: %s: %s", Prog,
-						"tcsetpgrp", strerrno());
+					eprinte("%s: %s", Prog, "tcsetpgrp");
 				}
 			}
 			kill (getpid (), SIGSTOP);
 			/* wake child when resumed */
 			if (editor_pgrp != -1) {
 				if (tcsetpgrp(STDIN_FILENO, editor_pgrp) == -1) {
-					fprintf (stderr, "%s: %s: %s", Prog,
-						"tcsetpgrp", strerrno());
+					eprinte("%s: %s", Prog, "tcsetpgrp");
 				}
 			}
 			killpg (pid, SIGCONT);
@@ -374,7 +371,7 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 	if (orig_pgrp != -1) {
 		 /* Restore terminal pgrp after editing. */
 		if (tcsetpgrp(STDIN_FILENO, orig_pgrp) == -1) {
-			fprintf(stderr, "%s: %s: %s", Prog, "tcsetpgrp", strerrno());
+			eprinte("%s: %s", Prog, "tcsetpgrp");
 		}
 		sigprocmask(SIG_SETMASK, &omask, NULL);
 	}
@@ -385,7 +382,7 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 	           && (WEXITSTATUS (status) != 0)) {
 		vipwexit (NULL, 0, WEXITSTATUS (status));
 	} else if (WIFSIGNALED (status)) {
-		fprintf (stderr, _("%s: %s killed by signal %d\n"),
+		eprintf(_("%s: %s killed by signal %d\n"),
 		         Prog, editor, WTERMSIG(status));
 		vipwexit (NULL, 0, 1);
 	}
@@ -426,7 +423,7 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 		if (stat (file, &st1) != 0) {
 			vipwexit (_("failed to stat edited file"), errno, 1);
 		}
-		to_rename = aprintf("%s+", file);
+		to_rename = aprintf("%s,XXXXXX", file);
 		if (to_rename == NULL)
 			vipwexit (_("aprintf() failed"), errno, 1);
 
@@ -444,9 +441,8 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 	unlink (filebackup);
 	link (file, filebackup);
 	if (rename (to_rename, file) == -1) {
-		fprintf (stderr,
-		         _("%s: can't restore %s: %s (your changes are in %s)\n"),
-		        Prog, file, strerrno(), to_rename);
+		eprinte(_("%s: can't restore %s (your changes are in %s)"),
+		        Prog, file, to_rename);
 #ifdef WITH_TCB
 		if (tcb_mode) {
 			free(to_rename);
@@ -465,11 +461,11 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
 #endif				/* WITH_TCB */
 
 	if ((*file_unlock) (true) == 0) {
-		fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, fileeditname);
-		SYSLOG ((LOG_ERR, "failed to unlock %s", fileeditname));
+		eprintf(_("%s: failed to unlock %s\n"), Prog, fileeditname);
+		SYSLOG(LOG_ERR, "failed to unlock %s", fileeditname);
 		/* continue */
 	}
-	SYSLOG ((LOG_INFO, "file %s edited", fileeditname));
+	SYSLOG(LOG_INFO, "file %s edited", fileeditname);
 }
 
 int main (int argc, char **argv)
@@ -573,8 +569,7 @@ int main (int argc, char **argv)
 #ifdef WITH_TCB
 			if (getdef_bool ("USE_TCB") && (NULL != user)) {
 				if (shadowtcb_set_user (user) == SHADOWTCB_FAILURE) {
-					fprintf (stderr,
-					         _("%s: failed to find tcb directory for %s\n"),
+					eprintf(_("%s: failed to find tcb directory for %s\n"),
 					         Prog, user);
 					return E_SHADOW_NOTFOUND;
 				}

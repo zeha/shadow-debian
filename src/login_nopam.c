@@ -58,11 +58,14 @@
 #include <unistd.h>
 
 #include "defines.h"
+#include "io/fgets/fgets.h"
+#include "io/syslog.h"
 #include "prototypes.h"
 #include "sizeof.h"
 #include "string/strcmp/strcaseeq.h"
 #include "string/strcmp/streq.h"
 #include "string/strcmp/strprefix.h"
+#include "string/strspn/strrspn.h"
 #include "string/strspn/stprspn.h"
 #include "string/strtok/stpsep.h"
 
@@ -100,15 +103,15 @@ login_access(const char *user, const char *from)
 	if (NULL != fp) {
 		intmax_t lineno = 0;	/* for diagnostics */
 		while (   !match
-		       && (fgets(line, sizeof(line), fp) != NULL))
+		       && (fgets_a(line, fp) != NULL))
 		{
 			char  *p;
 
 			lineno++;
 			if (stpsep(line, "\n") == NULL) {
-				SYSLOG ((LOG_ERR,
-					 "%s: line %jd: missing newline or line too long",
-					 TABLE, lineno));
+				SYSLOG(LOG_ERR,
+					"%s: line %jd: missing newline or line too long",
+					TABLE, lineno);
 				continue;
 			}
 			if (strprefix(line, "#")) {
@@ -123,15 +126,13 @@ login_access(const char *user, const char *from)
 			users = strsep(&p, ":");
 			froms = strsep(&p, ":");
 			if (froms == NULL || p != NULL) {
-				SYSLOG ((LOG_ERR,
-					 "%s: line %jd: bad field count",
-					 TABLE, lineno));
+				SYSLOG(LOG_ERR, "%s: line %jd: bad field count",
+				       TABLE, lineno);
 				continue;
 			}
 			if (perm[0] != '+' && perm[0] != '-') {
-				SYSLOG ((LOG_ERR,
-					 "%s: line %jd: bad first field",
-					 TABLE, lineno));
+				SYSLOG(LOG_ERR, "%s: line %jd: bad first field",
+					TABLE, lineno);
 				continue;
 			}
 			match = (   list_match (froms, from, from_match)
@@ -139,8 +140,7 @@ login_access(const char *user, const char *from)
 		}
 		(void) fclose (fp);
 	} else if (errno != ENOENT) {
-		int err = errno;
-		SYSLOG ((LOG_ERR, "cannot open %s: %s", TABLE, strerror (err)));
+		SYSLOGE(LOG_ERR, "cannot open %s", TABLE);
 	}
 	return (!match || strprefix(line, "+"))?1:0;
 }
@@ -270,7 +270,7 @@ static const char *resolve_hostname (const char *string)
 
 	gai_err = getaddrinfo(string, NULL, NULL, &addrs);
 	if (gai_err != 0) {
-		SYSLOG ((LOG_ERR, "getaddrinfo(%s): %s", string, gai_strerror(gai_err)));
+		SYSLOG(LOG_ERR, "getaddrinfo(%s): %s", string, gai_strerror(gai_err));
 		return string;
 	}
 
@@ -278,7 +278,7 @@ static const char *resolve_hostname (const char *string)
 	gai_err = getnameinfo(addrs[0].ai_addr, addrs[0].ai_addrlen,
 	                      host, countof(host), NULL, 0, NI_NUMERICHOST);
 	if (gai_err != 0) {
-		SYSLOG ((LOG_ERR, "getnameinfo(%s): %s", string, gai_strerror(gai_err)));
+		SYSLOG(LOG_ERR, "getnameinfo(%s): %s", string, gai_strerror(gai_err));
 		addr_str = string;
 	}
 
@@ -317,7 +317,7 @@ static bool from_match (char *tok, const char *string)
 	} else if (strcaseeq(tok, "LOCAL")) {	/* LOCAL: no dots */
 		if (!strchr(string, '.'))
 			return true;
-	} else if (   (!streq(tok, "") && tok[strlen(tok) - 1] == '.') /* network */
+	} else if (   strrspn_(tok, ".")  /* network */
 		   && strprefix(resolve_hostname(string), tok)) {
 		return true;
 	}

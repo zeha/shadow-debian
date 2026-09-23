@@ -2,12 +2,12 @@
 .\"     Title: pwconv
 .\"    Author: Marek Micha\(/lkiewicz
 .\" Generator: DocBook XSL Stylesheets vsnapshot <http://docbook.sf.net/>
-.\"      Date: 01/02/2026
+.\"      Date: 08/08/2026
 .\"    Manual: System Management Commands
-.\"    Source: shadow-utils 4.19.3
+.\"    Source: shadow-utils 4.20.2
 .\"  Language: Ukrainian
 .\"
-.TH "pwconv" "8" "01/02/2026" "shadow\-utils 4\&.19\&.3" "System Management Commands"
+.TH "pwconv" "8" "08/08/2026" "shadow\-utils 4\&.20\&.2" "System Management Commands"
 .\" -----------------------------------------------------------------
 .\" * Define some portability stuff
 .\" -----------------------------------------------------------------
@@ -94,7 +94,6 @@ are similar\&. First, entries in the shadowed file which don\*(Aqt exist in the 
 .PP
 \fBpwconv\fR
 will use the values of
-\fIPASS_MIN_DAYS\fR,
 \fIPASS_MAX_DAYS\fR, and
 \fIPASS_WARN_AGE\fR
 from
@@ -152,13 +151,13 @@ Maximum members per group entry\&. When the maximum is reached, a new group entr
 /etc/group
 (with the same name, same password, and same GID)\&.
 .sp
-The default value is 0, meaning that there are no limits in the number of members in a group\&.
+Типовий є значення 0, що означає, що обмеження на кількість учасників у групі не накладатимуться\&.
 .sp
-This feature (split group) permits to limit the length of lines in the group file\&. This is useful to make sure that lines for NIS groups are not larger than 1024 characters\&.
+Ця можливість (поділ груп) призначено для обмеження довжини рядків у файлі груп\&. Це корисно для забезпечення того, щоб рядки у групах NIS не ставали довшими за 1024 символів\&.
 .sp
-If you need to enforce such limit, you can use 25\&.
+Якщо вам потрібно примусово встановити таке обмеження, ви можете скористатися значенням 25\&.
 .sp
-Note: split groups may not be supported by all tools (even in the Shadow toolsuite)\&. You should not use this variable unless you really need it\&.
+Зауваження: підтримку поділу груп не обов\*(Aqязково передбачено в усіх програмах (навіть у засобах комплексу Shadow)\&. Вам не слід користуватися цією змінною, якщо у ній немає потреби\&.
 .RE
 .PP
 The following configuration variables in
@@ -168,12 +167,7 @@ change the behavior of
 .PP
 \fBPASS_MAX_DAYS\fR (number)
 .RS 4
-The maximum number of days a password may be used\&. If the password is older than this, a password change will be forced\&. If not specified, \-1 will be assumed (which disables the restriction)\&.
-.RE
-.PP
-\fBPASS_MIN_DAYS\fR (number)
-.RS 4
-The minimum number of days allowed between password changes\&. Any password changes attempted sooner than this will be rejected\&. If not specified, 0 will be assumed (which disables the restriction)\&.
+Максимальна кількість днів, протягом яких можна користуватися паролем\&. Якщо вік пароля перевищить вказаний, система вимагатиме від користувача змінити пароль\&. Якщо значення не вказано, буде використано значення \-1 (обмеження вимкнено)\&.
 .RE
 .PP
 \fBPASS_WARN_AGE\fR (number)

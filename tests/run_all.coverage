@@ -152,7 +152,6 @@ run_test ./chage/12_chsh_usage-l_invalid_user2/chage.test
 run_test ./chage/13_chsh_locked_passwd/chage.test
 run_test ./chage/14_chsh_locked_shadow/chage.test
 run_test ./chage/15_chage-I_no_shadow_entry/chage.test
-run_test ./chage/16_chage-m_no_shadow_entry/chage.test
 run_test ./chage/17_chage-M_no_shadow_entry/chage.test
 run_test ./chage/18_chage-d_no_shadow_entry/chage.test
 run_test ./chage/19_chage-W_no_shadow_entry/chage.test
@@ -257,17 +256,12 @@ run_test ./grouptools/chgpasswd/04_chgpasswd_no_gshadow_entry/chgpasswd.test
 run_test ./grouptools/chgpasswd/05_chgpasswd_error_no_password/chgpasswd.test
 run_test ./grouptools/chgpasswd/06_chgpasswd_usage/chgpasswd.test
 run_test ./grouptools/chgpasswd/07_chgpasswd_usage_bad_option/chgpasswd.test
-run_test ./grouptools/chgpasswd/08_chgpasswd_usage-e-m_exclusive/chgpasswd.test
 run_test ./grouptools/chgpasswd/09_chgpasswd_usage-e-c_exclusive/chgpasswd.test
-run_test ./grouptools/chgpasswd/10_chgpasswd_usage-m-c_exclusive/chgpasswd.test
 run_test ./grouptools/chgpasswd/11_chgpasswd_usage-s_without-c/chgpasswd.test
 run_test ./grouptools/chgpasswd/12_chgpasswd_usage-s_invalid/chgpasswd.test
 run_test ./grouptools/chgpasswd/13_chgpasswd_usage-c_invalid/chgpasswd.test
 run_test ./grouptools/chgpasswd/14_chgpasswd_password_encrypted/chgpasswd.test
-run_test ./grouptools/chgpasswd/15_chgpasswd_password_md5/chgpasswd.test
 run_test ./grouptools/chgpasswd/16_chgpasswd_password_NONE/chgpasswd.test
-run_test ./grouptools/chgpasswd/17_chgpasswd_password_MD5/chgpasswd.test
-run_test ./grouptools/chgpasswd/18_chgpasswd_password_DES/chgpasswd.test
 run_test ./grouptools/chgpasswd/19_chgpasswd_password_SHA256/chgpasswd.test
 run_test ./grouptools/chgpasswd/20_chgpasswd_password_SHA256_rounds_900/chgpasswd.test
 run_test ./grouptools/chgpasswd/21_chgpasswd_password_SHA256_rounds_9000/chgpasswd.test
@@ -390,66 +384,6 @@ run_test ./grouptools/groupdel/08_groupdel_delete_group_error_no_group_parameter
 run_test ./grouptools/groupdel/09_groupdel_delete_group_error_two_group_parameter/groupdel.test
 run_test ./grouptools/groupdel/10_groupdel_usage/groupdel.test
 run_test ./grouptools/groupdel/11_groupdel_invalid_option/groupdel.test
-run_test ./grouptools/groupmems/01_groupmems_root_add_user/groupmems.test
-run_test ./grouptools/groupmems/02_groupmems_root_del_user/groupmems.test
-run_test ./grouptools/groupmems/03_groupmems_root_del_user_admin/groupmems.test
-run_test ./grouptools/groupmems/04_groupmems_root_del_user_admin_and_user/groupmems.test
-run_test ./grouptools/groupmems/05_groupmems_root_add_user_with_other_users/groupmems.test
-run_test ./grouptools/groupmems/06_groupmems_root_add_user_with_other_users_admin/groupmems.test
-run_test ./grouptools/groupmems/07_groupmems_root_del_user_with_other_users/groupmems.test
-run_test ./grouptools/groupmems/08_groupmems_root_del_user_with_other_users_admin/groupmems.test
-run_test ./grouptools/groupmems/09_groupmems_root_purge_user/groupmems.test
-run_test ./grouptools/groupmems/10_groupmems_root_purge_user_with_other_users/groupmems.test
-run_test ./grouptools/groupmems/11_groupmems_root_purge_user_with_other_users_admin/groupmems.test
-run_test ./grouptools/groupmems/12_groupmems_user_add_user/groupmems.test
-run_test ./grouptools/groupmems/13_groupmems_user_del_user/groupmems.test
-run_test ./grouptools/groupmems/14_groupmems_user_del_user_admin/groupmems.test
-run_test ./grouptools/groupmems/15_groupmems_user_del_user_admin_and_user/groupmems.test
-run_test ./grouptools/groupmems/16_groupmems_user_add_user_with_other_users/groupmems.test
-run_test ./grouptools/groupmems/17_groupmems_user_add_user_with_other_users_admin/groupmems.test
-run_test ./grouptools/groupmems/18_groupmems_user_del_user_with_other_users/groupmems.test
-run_test ./grouptools/groupmems/19_groupmems_user_del_user_with_other_users_admin/groupmems.test
-run_test ./grouptools/groupmems/20_groupmems_user_purge_user/groupmems.test
-run_test ./grouptools/groupmems/21_groupmems_user_purge_user_with_other_users/groupmems.test
-run_test ./grouptools/groupmems/22_groupmems_user_purge_user_with_other_users_admin/groupmems.test
-run_test ./grouptools/groupmems/23_groupmems_user_add_user-not_in_groups/groupmems.test
-run_test ./grouptools/groupmems/24_groupmems_user_add_user-not_primary_group/groupmems.test
-run_test ./grouptools/groupmems/25_groupmems_user_add_user-not_user_group/groupmems.test
-run_test ./grouptools/groupmems/26_groupmems_user_add_user-already_member/groupmems.test
-run_test ./grouptools/groupmems/27_groupmems_user_add_user-already_member_in_group/groupmems.test
-run_test ./grouptools/groupmems/28_groupmems_user_add_user-already_member_in_gshadow/groupmems.test
-run_test ./grouptools/groupmems/29_groupmems_user_add_user-user_does_not_exist/groupmems.test
-run_test ./grouptools/groupmems/30_groupmems_user_add_user-no_gshadow_group/groupmems.test
-run_test ./grouptools/groupmems/31_groupmems_user_add_user-no_gshadow_file/groupmems.test
-run_test ./grouptools/groupmems/32_groupmems_user_del_user-not_member/groupmems.test
-run_test ./grouptools/groupmems/33_groupmems_user_del_user-not_member_in_gshadow/groupmems.test
-run_test ./grouptools/groupmems/34_groupmems_user_del_user-user_does_not_exist/groupmems.test
-run_test ./grouptools/groupmems/35_groupmems_user_del_user-no_gshadow_group/groupmems.test
-run_test ./grouptools/groupmems/36_groupmems_user_del_user-no_gshadow_file/groupmems.test
-run_test ./grouptools/groupmems/37_groupmems_user_purge_user-empty_group/groupmems.test
-run_test ./grouptools/groupmems/38_groupmems_user_purge_user-no_gshadow_group/groupmems.test
-run_test ./grouptools/groupmems/39_groupmems_user_purge_user-no_gshadow_file/groupmems.test
-run_test ./grouptools/groupmems/40_groupmems_user_del_user-not_primary_group/groupmems.test
-run_test ./grouptools/groupmems/41_groupmems_user_purge_user-not_primary_group/groupmems.test
-run_test ./grouptools/groupmems/42_groupmems_user_list_users/groupmems.test
-run_test ./grouptools/groupmems/43_groupmems_user_list_users-gshadow_ignored/groupmems.test
-run_test ./grouptools/groupmems/44_groupmems_user_list_users-another_group/groupmems.test
-run_test ./grouptools/groupmems/45_groupmems_user_list_users-group_locked/groupmems.test
-run_test ./grouptools/groupmems/46_groupmems_user_list_users-gshadow_locked/groupmems.test
-run_test ./grouptools/groupmems/47_groupmems_user_add_user-group_locked/groupmems.test
-run_test ./grouptools/groupmems/48_groupmems_user_add_user-gshadow_locked/groupmems.test
-run_test ./grouptools/groupmems/49_groupmems_user_del_user-group_locked/groupmems.test
-run_test ./grouptools/groupmems/50_groupmems_user_del_user-gshadow_locked/groupmems.test
-run_test ./grouptools/groupmems/51_groupmems_user_purge_user-group_locked/groupmems.test
-run_test ./grouptools/groupmems/52_groupmems_user_purge_user-gshadow_locked/groupmems.test
-run_test ./grouptools/groupmems/53_groupmems_usage/groupmems.test
-run_test ./grouptools/groupmems/54_groupmems_usage_invalid_option/groupmems.test
-run_test ./grouptools/groupmems/55_groupmems_usage-a-d/groupmems.test
-run_test ./grouptools/groupmems/56_groupmems_usage_extra_arg/groupmems.test
-run_test ./grouptools/groupmems/57_groupmems_authentication/groupmems.test
-run_test ./grouptools/groupmems/58_groupmems_authentication_failure1/groupmems.test
-run_test ./grouptools/groupmems/59_groupmems_authentication_failure2/groupmems.test
-run_test ./grouptools/groupmems/60_groupmems_authentication_failure3/groupmems.test
 run_test ./grouptools/groupmod/01_groupmod_change_gid/groupmod.test
 run_test ./grouptools/groupmod/02_groupmod_change_gid_change_primary_group/groupmod.test
 run_test ./grouptools/groupmod/03_groupmod_change_gid_no_gshadow_group/groupmod.test
@@ -669,7 +603,6 @@ run_test ./usertools/58_userdel_locked_shadow/userdel.test
 run_test ./usertools/59_userdel_locked_gshadow/userdel.test
 run_test ./usertools/60_userdel_invalid_user/userdel.test
 run_test ./usertools/61_userdel_del_homedir_with_symlinks/userdel.test
-run_test ./usertools/62_usermod_remove_supplementary_groups/usermod.test
 if [ "$USE_PAM" = "yes" ]; then
 	run_test ./usertools/chpasswd-PAM/01_chpasswd_invalid_user/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/02_chpasswd_multiple_users/chpasswd.test
@@ -678,17 +611,12 @@ if [ "$USE_PAM" = "yes" ]; then
 	run_test ./usertools/chpasswd-PAM/05_chpasswd_error_no_password/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/06_chpasswd_usage/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/07_chpasswd_usage_bad_option/chpasswd.test
-	run_test ./usertools/chpasswd-PAM/08_chpasswd_usage-e-m_exclusive/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/09_chpasswd_usage-e-c_exclusive/chpasswd.test
-	run_test ./usertools/chpasswd-PAM/10_chpasswd_usage-m-c_exclusive/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/11_chpasswd_usage-s_without-c/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/12_chpasswd_usage-s_invalid/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/13_chpasswd_usage-c_invalid/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/14_chpasswd_password_encrypted/chpasswd.test
-	run_test ./usertools/chpasswd-PAM/15_chpasswd_password_md5/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/16_chpasswd_password_NONE/chpasswd.test
-	run_test ./usertools/chpasswd-PAM/17_chpasswd_password_MD5/chpasswd.test
-	run_test ./usertools/chpasswd-PAM/18_chpasswd_password_DES/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/19_chpasswd_password_SHA256/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/20_chpasswd_password_SHA256_rounds_900/chpasswd.test
 	run_test ./usertools/chpasswd-PAM/21_chpasswd_password_SHA256_rounds_9000/chpasswd.test
@@ -714,9 +642,7 @@ else
 fi
 run_test ./usertools/chpasswd-PAM/06_chpasswd_usage/chpasswd.test
 run_test ./usertools/chpasswd-PAM/07_chpasswd_usage_bad_option/chpasswd.test
-run_test ./usertools/chpasswd-PAM/08_chpasswd_usage-e-m_exclusive/chpasswd.test
 run_test ./usertools/chpasswd-PAM/09_chpasswd_usage-e-c_exclusive/chpasswd.test
-run_test ./usertools/chpasswd-PAM/10_chpasswd_usage-m-c_exclusive/chpasswd.test
 run_test ./usertools/chpasswd-PAM/11_chpasswd_usage-s_without-c/chpasswd.test
 run_test ./usertools/chpasswd-PAM/12_chpasswd_usage-s_invalid/chpasswd.test
 run_test ./usertools/chpasswd-PAM/13_chpasswd_usage-c_invalid/chpasswd.test
@@ -924,27 +850,6 @@ run_test ./cktools/pwck/30_pwck_NIS_entries/pwck.test
 run_test ./cktools/pwck/31_pwck_shadow_entry_passwd_no_x/pwck.test
 run_test ./cktools/pwck/32_pwck_quiet/pwck.test
 if [ "$USE_PAM" != "yes" ]; then
-	run_test ./crypt/login.defs_DES-MD5_CRYPT_ENAB/01_chpasswd.test
-	run_test ./crypt/login.defs_DES/01_chpasswd.test
-	run_test ./crypt/login.defs_DES/02_chpasswd--crypt-method-MD5.test
-	run_test ./crypt/login.defs_DES/03_chpasswd--crypt-method-DES.test
-	run_test ./crypt/login.defs_DES/04_chpasswd--crypt-method-NONE.test
-	run_test ./crypt/login.defs_DES/05_chpasswd-e.test
-	run_test ./crypt/login.defs_DES/06_chpasswd-m.test
-fi
-run_test ./crypt/login.defs_DES/07_chgpasswd.test
-run_test ./crypt/login.defs_DES/08_chgpasswd--crypt-method-MD5.test
-run_test ./crypt/login.defs_DES/09_chgpasswd--crypt-method-DES.test
-run_test ./crypt/login.defs_DES/10_chgpasswd--crypt-method-NONE.test
-run_test ./crypt/login.defs_DES/11_chgpasswd-e.test
-run_test ./crypt/login.defs_DES/12_chgpasswd-m.test
-if [ "$USE_PAM" != "yes" ]; then
-	run_test ./crypt/login.defs_MD5/01_chpasswd.test
-	run_test ./crypt/login.defs_MD5_CRYPT_ENAB/01_chpasswd.test
-fi
-run_test ./crypt/login.defs_MD5/02_chgpasswd.test
-run_test ./crypt/login.defs_MD5_CRYPT_ENAB/02_chgpasswd.test
-if [ "$USE_PAM" != "yes" ]; then
 	run_test ./crypt/login.defs_SHA256-round-max/01_chpasswd.test
 	run_test ./crypt/login.defs_SHA256-round-min-max/01_chpasswd.test
 	run_test ./crypt/login.defs_SHA256-round-min/01_chpasswd.test
@@ -995,7 +900,6 @@ run_test ./newusers/34_update_password_no_shadow/newusers.test
 run_test ./newusers/35_read_from_stdin/newusers.test
 if [ "$USE_PAM" != "yes" ]; then
 	run_test ./newusers/36_create_user_encrypted/newusers.test
-	run_test ./newusers/37_create_user_encrypt_MD5/newusers.test
 	run_test ./newusers/38_update_password_no_shadow_encrypted/newusers.test
 	run_test ./newusers/39_update_password_no_shadow_password_encrypted/newusers.test
 	run_test ./newusers/40_update_password_encrypted/newusers.test
@@ -1004,19 +908,11 @@ if [ "$USE_PAM" != "yes" ]; then
 	run_test ./newusers/43_create_user_encrypt_SHA256_rounds_3000/newusers.test
 	run_test ./newusers/44_create_user_encrypt_SHA256_rounds_300/newusers.test
 	run_test ./newusers/45_create_user_encrypt_rounds_3000/newusers.test
-	run_test ./newusers/46_create_user_encrypt_MD5_ignore_rounds_3000/newusers.test
 else
-
-	run_test ./newusers/37_create_user_encrypt_MD5-PAM/newusers.test
-
-
-
 	run_test ./newusers/41_create_user_encrypt_SHA256-PAM/newusers.test
 	run_test ./newusers/42_create_user_encrypt_SHA512-PAM/newusers.test
 	run_test ./newusers/43_create_user_encrypt_SHA256_rounds_3000-PAM/newusers.test
 	run_test ./newusers/44_create_user_encrypt_SHA256_rounds_300-PAM/newusers.test
-
-
 fi
 run_test ./newusers/47_create_user_error_UID_4294967295/newusers.test
 run_test ./newusers/48_create_user_error_GID_4294967295/newusers.test
@@ -1082,8 +978,6 @@ run_test ./failures/groupdel/01_groupdel_gshadow_rename_failure/groupdel.test
 run_test ./failures/groupdel/02_groupdel_group_rename_failure/groupdel.test
 run_test ./failures/groupdel/03_groupdel_gshadow_open_failure/groupdel.test
 run_test ./failures/groupdel/04_groupdel_group_open_failure/groupdel.test
-run_test ./failures/groupmems/01_groupmems_group_open_failure/groupmems.test
-run_test ./failures/groupmems/02_groupmems_gshadow_open_failure/groupmems.test
 run_test ./failures/groupmod/01_groupmod_change_group_name_gshadow_rename_failure/groupmod.test
 run_test ./failures/groupmod/02_groupmod_change_gid_change_primary_group_passwd_rename_failure/groupmod.test
 run_test ./failures/groupmod/03_groupmod_change_group_name_group_rename_failure/groupmod.test
@@ -1184,19 +1078,6 @@ run_test ./failures/usermod/16_usermod_-W_open_subgid_failure/usermod.test
 run_test ./failures/usermod/17_usermod_-v_rename_subuid_failure/usermod.test
 run_test ./failures/usermod/18_usermod_-w_rename_subgid_failure/usermod.test
 fi
-run_test ./expiry/01_expiry_-c_no_expiry/expiry.test
-run_test ./expiry/02_expiry_-c_expired/expiry.test
-run_test ./expiry/03_expiry_-f_expired/expiry.test
-run_test ./expiry/04_expiry_no_options/expiry.test
-run_test ./expiry/05_expiry_-c_no_shadow_file/expiry.test
-run_test ./expiry/06_expiry_-c_no_shadow_entry/expiry.test
-run_test ./expiry/07_expiry_-c_expired_account/expiry.test
-run_test ./expiry/08_expiry_-c_expired_max+inact/expiry.test
-run_test ./expiry/09_expiry_-c_expired_not_inactive/expiry.test
-run_test ./expiry/10_expiry_bad_option/expiry.test
-run_test ./expiry/11_expiry_usage/expiry.test
-run_test ./expiry/12_expiry_extra_arg/expiry.test
-run_test ./expiry/13_expiry_usage-c-f/expiry.test
 run_test ./passwd/01_passwd_-S_root_locked_account/passwd.test
 run_test ./passwd/02_passwd_-S_root_valid_account/passwd.test
 run_test ./passwd/03_passwd_-S_root_empty_password/passwd.test

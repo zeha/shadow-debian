@@ -5,6 +5,7 @@ Test usermod
 from __future__ import annotations
 
 import pytest
+from passlib.hash import sha512_crypt
 from pytest_mh.conn import ProcessError
 
 from framework.roles.shadow import Shadow
@@ -38,7 +39,7 @@ def test_usermod__rename_user(shadow: Shadow):
     passwd_entry = shadow.tools.getent.passwd("tuser2")
     assert passwd_entry is not None, "User should be found"
     assert passwd_entry.name == "tuser2", "Incorrect username"
-    assert passwd_entry.uid == 1000, "Incorrect UID"
+    assert passwd_entry.uid == 1001, "Incorrect UID"
 
     shadow_entry = shadow.tools.getent.shadow("tuser2")
     assert shadow_entry is not None, "User should be found"
@@ -47,7 +48,7 @@ def test_usermod__rename_user(shadow: Shadow):
     group_entry = shadow.tools.getent.group("tuser1")
     assert group_entry is not None, "Group should be found"
     assert group_entry.name == "tuser1", "Incorrect groupname"
-    assert group_entry.gid == 1000, "Incorrect GID"
+    assert group_entry.gid == 1001, "Incorrect GID"
 
     if shadow.host.features["gshadow"]:
         gshadow_entry = shadow.tools.getent.gshadow("tuser1")
@@ -171,3 +172,224 @@ def test_usermod__set_expire_date_with_empty_date(shadow: Shadow, expiration_dat
     assert result is not None, "User should be found"
     assert result.name == "tuser1", "Incorrect username"
     assert result.expiration_date is None, "Expiration date should be empty"
+
+
+@pytest.mark.topology(KnownTopology.Shadow)
+def test_usermod__rename_user_in_group(shadow: Shadow):
+    """
+    :title: Rename user who is member of a group
+    :setup:
+        1. Create group
+        2. Create user with additional group membership
+        3. Rename user
+    :steps:
+        1. Check passwd entry
+        2. Check group entry for user's primary group
+        3. Check group entry for secondary group membership
+    :expectedresults:
+        1. Passwd entry for renamed user exists
+        2. User's primary group still exists with old name
+        3. User is member of group with new name
+    :customerscenario: False
+    """
+    shadow.groupadd("tgroup")
+    shadow.useradd("-G tgroup tuser1")
+    shadow.usermod("-l tuser2 tuser1")
+
+    passwd_entry = shadow.tools.getent.passwd("tuser2")
+    assert passwd_entry is not None, "User should be found"
+    assert passwd_entry.name == "tuser2", "Incorrect username"
+
+    group_entry = shadow.tools.getent.group("tuser1")
+    assert group_entry is not None, "Primary group should still exist"
+    assert group_entry.name == "tuser1", "Primary group should keep old name"
+
+    tgroup_group = shadow.tools.getent.group("tgroup")
+    assert tgroup_group is not None, "tgroup group should exist"
+    assert "tuser2" in tgroup_group.members, "User should be in tgroup group with new name"
+
+
+@pytest.mark.topology(KnownTopology.Shadow)
+def test_usermod__change_password(shadow: Shadow):
+    """
+    :title: Change user password
+    :setup:
+        1. Create user
+        2. Change password using usermod -p
+    :steps:
+        1. Check shadow entry has new password
+    :expectedresults:
+        1. Password is updated in shadow file
+    :customerscenario: False
+    """
+    shadow.useradd("tuser1")
+
+    password = "Secret123"
+    password_hash = sha512_crypt.hash(password)
+    shadow.usermod(f"-p '{password_hash}' tuser1")
+
+    shadow_entry = shadow.tools.getent.shadow("tuser1")
+    assert shadow_entry is not None, "User should be found"
+    assert shadow_entry.password is not None, "Password should not be None"
+    assert shadow_entry.password.startswith("$6$"), "Password should be SHA-512 crypt hash"
+    assert shadow_entry.password == password_hash, "Password hash should match the generated hash"
+
+
+@pytest.mark.topology(KnownTopology.Shadow)
+def test_usermod__unlock_password(shadow: Shadow):
+    """
+    :title: Unlock user password
+    :setup:
+        1. Create user
+        2. Set password
+    :steps:
+        1. Lock password with usermod -L
+        2. Check shadow entry has locked password
+        3. Unlock password with usermod -U
+        4. Check shadow entry has unlocked password
+    :expectedresults:
+        1. Password is locked
+        2. Password has ! prefix when locked
+        3. Password is unlocked
+        4. Password no longer has ! prefix
+    :customerscenario: False
+    """
+    shadow.useradd("tuser1")
+
+    password = "Secret123"
+    password_hash = sha512_crypt.hash(password)
+
+    shadow.usermod(f"-p '{password_hash}' tuser1")
+    shadow.usermod("-L tuser1")
+
+    shadow_entry = shadow.tools.getent.shadow("tuser1")
+    assert shadow_entry is not None, "User should be found"
+    assert shadow_entry.password is not None, "Password should not be None"
+    assert shadow_entry.password.startswith("!"), "Password should be locked with ! prefix"
+    assert shadow_entry.password == f"!{password_hash}", "Password should have ! prefix when locked"
+
+    shadow.usermod("-U tuser1")
+
+    shadow_entry = shadow.tools.getent.shadow("tuser1")
+    assert shadow_entry is not None, "User should be found"
+    assert shadow_entry.password is not None, "Password should not be None"
+    assert shadow_entry.password == password_hash, "Password should be unlocked"
+
+
+@pytest.mark.topology(KnownTopology.Shadow)
+def test_usermod__modify_multiple_attributes(shadow: Shadow):
+    """
+    :title: Change multiple user attributes at once
+    :setup:
+        1. Create test group
+        2. Create user
+        3. Change GID, comment, expiration, inactive, shell, and home
+    :steps:
+        1. Check passwd entry
+        2. Check shadow entry
+    :expectedresults:
+        1. Passwd entry for the user exists and the attributes are correct
+        2. Shadow entry for the user exists and the attributes are correct
+    :customerscenario: False
+    """
+    shadow.groupadd("tgroup -g 9999")
+    shadow.useradd("tuser1")
+    shadow.usermod("-g 9999 --comment 'Test Comment' -e 2000-09-01 -f 17 -s /bin/bash -d /tmp tuser1")
+
+    passwd_entry = shadow.tools.getent.passwd("tuser1")
+    assert passwd_entry is not None, "User should be found"
+    assert passwd_entry.gid == 9999, "GID should be 9999"
+    assert passwd_entry.gecos == "Test Comment", "Comment should be updated"
+    assert passwd_entry.shell == "/bin/bash", "Shell should be /bin/bash"
+    assert passwd_entry.home == "/tmp", "Home should be /tmp"
+
+    shadow_entry = shadow.tools.getent.shadow("tuser1")
+    assert shadow_entry is not None, "User should be found"
+    assert shadow_entry.expiration_date == 11201, "Expiration should be 2000-09-01 (11201 days since epoch)"
+    assert shadow_entry.inactivity_days == 17, "Inactive days should be 17"
+
+
+@pytest.mark.topology(KnownTopology.Shadow)
+def test_usermod__remove_user_from_existing_supplementary_group(shadow: Shadow):
+    """
+    :title: Remove user from existing supplementary group
+    :setup:
+        1. Create test user and groups
+        2. Add user to supplementary groups
+    :steps:
+        1. Remove user from one supplementary group
+        2. Check group and gshadow entries to verify user is removed from the first group
+        3. Check group and gshadow entries to verify user remains in the second group
+    :expectedresults:
+        1. User is successfully removed from specified group
+        2. group and gshadow entries don't contain user in first group
+        3. group and gshadow entries contains user in second group
+    :customerscenario: False
+    """
+    shadow.useradd("tuser1")
+    shadow.groupadd("tgroup1")
+    shadow.groupadd("tgroup2")
+    shadow.usermod("-a -G tgroup1,tgroup2 tuser1")
+
+    shadow.usermod("-rG tgroup1 tuser1")
+
+    tgroup1_passwd = shadow.tools.getent.group("tgroup1")
+    assert tgroup1_passwd is not None, "Group should be found"
+    assert "tuser1" not in tgroup1_passwd.members, "tuser1 should be removed from tgroup1"
+
+    if shadow.host.features["gshadow"]:
+        tgroup1_gshadow = shadow.tools.getent.gshadow("tgroup1")
+        assert tgroup1_gshadow is not None, "Group should be found"
+        assert "tuser1" not in tgroup1_gshadow.members, "tuser1 should be removed from tgroup1"
+
+    tgroup2_passwd = shadow.tools.getent.group("tgroup2")
+    assert tgroup2_passwd is not None, "Group should be found"
+    assert "tuser1" in tgroup2_passwd.members, "tuser1 should remain in tgroup2"
+
+    if shadow.host.features["gshadow"]:
+        tgroup2_gshadow = shadow.tools.getent.gshadow("tgroup2")
+        assert tgroup2_gshadow is not None, "Group should be found"
+        assert "tuser1" in tgroup2_gshadow.members, "tuser1 should remain in tgroup2"
+
+
+@pytest.mark.topology(KnownTopology.Shadow)
+def test_usermod__remove_user_from_nonexistent_supplementary_group(shadow: Shadow):
+    """
+    :title: Remove user from supplementary group they don't belong to
+    :setup:
+        1. Create test user and groups
+        2. Add user to only one supplementary group
+    :steps:
+        1. Attempt to remove user from group they're not in
+        2. Check group and gshadow entries to verify user remains in group
+        3. Check group and gshadow entries to verify second group membership is empty
+    :expectedresults:
+        1. Command succeeds without error
+        2. group and gshadow entries contains user in group
+        3. group and gshadow entries don't contain user in group
+    :customerscenario: False
+    """
+    shadow.useradd("tuser1")
+    shadow.groupadd("tgroup1")
+    shadow.groupadd("tgroup2")
+    shadow.usermod("-a -G tgroup1 tuser1")
+
+    shadow.usermod("-rG tgroup2 tuser1")
+
+    tgroup1_passwd = shadow.tools.getent.group("tgroup1")
+    assert tgroup1_passwd is not None, "Group should be found"
+    assert "tuser1" in tgroup1_passwd.members, "tuser1 should be in tgroup1"
+
+    if shadow.host.features["gshadow"]:
+        tgroup1_gshadow = shadow.tools.getent.gshadow("tgroup1")
+        assert tgroup1_gshadow is not None, "Group should be found"
+        assert "tuser1" in tgroup1_gshadow.members, "tuser1 should be in tgroup1"
+
+    tgroup2_passwd = shadow.tools.getent.group("tgroup2")
+    assert tgroup2_passwd is not None, "Group should be found"
+    assert "tuser2" not in tgroup2_passwd.members, "tuser1 should not be a member of tgroup2"
+
+    if shadow.host.features["gshadow"]:
+        tgroup2_gshadow = shadow.tools.getent.gshadow("tgroup1")
+        assert tgroup2_gshadow is not None, "Group should be found"
+        assert "tuser2" not in tgroup2_gshadow.members, "tuser1 should not be a member of tgroup2"

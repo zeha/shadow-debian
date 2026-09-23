@@ -1,9 +1,5 @@
 /* config.h.in.  Generated from configure.ac by autoheader.  */
 
-/* Define if account management tools should be installed setuid and
-   authenticate the callers */
-#undef ACCT_TOOLS_SETUID
-
 /* Define to support lastlog. */
 #undef ENABLE_LASTLOG
 
@@ -23,12 +19,6 @@
 /* max group name length */
 #undef GROUP_NAME_MAX_LENGTH
 
-/* Define to 1 if you have the declaration of 'pam_fail_delay' */
-#undef HAS_PAM_FAIL_DELAY
-
-/* Defined to 1 if you have the declaration of 'secure_getenv' */
-#undef HAS_SECURE_GETENV
-
 /* Define to 1 if you have the <acl/libacl.h> header file. */
 #undef HAVE_ACL_LIBACL_H
 
@@ -37,9 +27,6 @@
 
 /* Define to 1 if you have the <attr/error_context.h> header file. */
 #undef HAVE_ATTR_ERROR_CONTEXT_H
-
-/* Define to 1 if you have the <attr/libattr.h> header file. */
-#undef HAVE_ATTR_LIBATTR_H
 
 /* Define to 1 if you have the Mac OS X function CFLocaleCopyCurrent in the
    CoreFoundation framework. */
@@ -73,6 +60,10 @@
    if you don't. */
 #undef HAVE_DECL_PAM_NEW_AUTHTOK_REQD
 
+/* Define to 1 if you have the declaration of 'secure_getenv', and to 0 if you
+   don't. */
+#undef HAVE_DECL_SECURE_GETENV
+
 /* Define if you have the GNU dld library. */
 #undef HAVE_DLD
 
@@ -88,7 +79,7 @@
 /* Define to 1 if you have the 'explicit_bzero' function. */
 #undef HAVE_EXPLICIT_BZERO
 
-/* Defined to 1 if you have the declaration of 'fgetpwent_r' */
+/* Define to 1 if you have the 'fgetpwent_r' function. */
 #undef HAVE_FGETPWENT_R
 
 /* Define to 1 if you have the 'getentropy' function. */
@@ -166,6 +157,9 @@
 /* Define to 1 if you have the <semanage/semanage.h> header file. */
 #undef HAVE_SEMANAGE_SEMANAGE_H
 
+/* Define to 1 if you have the 'seprintf' function. */
+#undef HAVE_SEPRINTF
+
 /* Define to 1 if you have the 'sgetgrent' function. */
 #undef HAVE_SGETGRENT
 
@@ -189,9 +183,6 @@
 
 /* Define to 1 if you have the 'stpecpy' function. */
 #undef HAVE_STPECPY
-
-/* Define to 1 if you have the 'stpeprintf' function. */
-#undef HAVE_STPEPRINTF
 
 /* Define to 1 if you have the <strings.h> header file. */
 #undef HAVE_STRINGS_H
@@ -237,12 +228,6 @@
 
 /* Define to 1 if you have the 'updwtmpx' function. */
 #undef HAVE_UPDWTMPX
-
-/* Define to 1 if you have the <utime.h> header file. */
-#undef HAVE_UTIME_H
-
-/* Define to 1 if 'utime(file, NULL)' sets file's timestamp to the present. */
-#undef HAVE_UTIME_NULL
 
 /* Define to support vendor settings. */
 #undef HAVE_VENDORDIR
@@ -321,15 +306,19 @@
 /* Define to support Pluggable Authentication Modules */
 #undef USE_PAM
 
-/* Define to allow the SHA256 and SHA512 password encryption algorithms */
-#undef USE_SHA_CRYPT
-
 /* Define to support flushing of sssd caches */
 #undef USE_SSSD
+
+/* Define to use syslog */
+#undef USE_SYSLOG
 
 /* Enable extensions on AIX, Interix, z/OS.  */
 #ifndef _ALL_SOURCE
 # undef _ALL_SOURCE
+#endif
+/* Enable extensions on Cosmopolitan Libc. */
+#ifndef _COSMO_SOURCE
+# undef _COSMO_SOURCE
 #endif
 /* Enable general extensions on macOS.  */
 #ifndef _DARWIN_C_SOURCE
@@ -430,9 +419,6 @@
 
 /* Build shadow with ACL support */
 #undef WITH_ACL
-
-/* Build shadow with Extended Attributes support */
-#undef WITH_ATTR
 
 /* Define if you want to enable Audit messages */
 #undef WITH_AUDIT

@@ -11,7 +11,6 @@
 
 #ident "$Id$"
 
-#include <assert.h>
 #include <ctype.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -21,13 +20,9 @@
 #include <lastlog.h>
 #endif /* ENABLE_LASTLOG */
 #include <pwd.h>
-#ifdef ACCT_TOOLS_SETUID
-#ifdef USE_PAM
-#include "pam_defs.h"
-#endif				/* USE_PAM */
-#endif				/* ACCT_TOOLS_SETUID */
 #include <paths.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <strings.h>
 #include <sys/stat.h>
@@ -37,11 +32,14 @@
 #include "alloc/malloc.h"
 #include "atoi/a2i.h"
 #include "atoi/getnum.h"
+#include "btrfs.h"
 #include "chkname.h"
 #include "defines.h"
 #include "faillog.h"
 #include "getdef.h"
 #include "groupio.h"
+#include "io/fprintf.h"
+#include "io/syslog.h"
 #include "nscd.h"
 #include "prototypes.h"
 #include "pwauth.h"
@@ -68,10 +66,13 @@
 #include "string/strcmp/streq.h"
 #include "string/strcmp/strprefix.h"
 #include "string/strdup/strdup.h"
-#include "string/strerrno.h"
 #include "string/strspn/stprspn.h"
+#include "sysconf.h"
 #include "time/day_to_str.h"
 #include "typetraits.h"
+
+#undef NDEBUG
+#include <assert.h>
 
 
 /*
@@ -97,8 +98,12 @@
 #define E_SUB_UID_UPDATE 16	/* can't update the subordinate uid file */
 #define E_SUB_GID_UPDATE 18	/* can't update the subordinate gid file */
 #endif				/* ENABLE_SUBIDS */
+#define E_PASSWORDLESS	20	/* would result in a passwordless account */
 
 #define VALID(s)  (!strpbrk(s, ":\n"))
+
+/* invalid shadow time indicating missing entry */
+#define MISSING_TIME	-2
 
 /*
  * Structures
@@ -130,11 +135,11 @@ static const char *user_selinux = "";
 static const char *user_selinux_range = NULL;
 #endif				/* WITH_SELINUX */
 static char *user_newshell;
-static long user_expire;
-static long user_newexpire;
-static long user_inactive;
-static long user_newinactive;
-static long sys_ngroups;
+static long user_expire = MISSING_TIME;
+static long user_newexpire = MISSING_TIME;
+static long user_inactive = MISSING_TIME;
+static long user_newinactive = MISSING_TIME;
+static size_t sys_ngroups;
 static char **user_groups;	/* NULL-terminated list */
 
 static const char* prefix = "";
@@ -143,6 +148,7 @@ static char* prefix_user_newhome = NULL;
 
 static bool
     aflg = false,		/* append to existing secondary group set */
+    bflg = false,
     cflg = false,		/* new comment (GECOS) field */
     dflg = false,		/* new home directory */
     eflg = false,		/* days since 1970-01-01 when account becomes expired */
@@ -164,6 +170,7 @@ static bool
     Vflg = false,		/* delete subordinate uids */
     wflg = false,		/*    add subordinate gids */
     Wflg = false,		/* delete subordinate gids */
+    Sflg = false,		/* auto add subordinate ids */
 #endif				/* ENABLE_SUBIDS */
     uflg = false,		/* specify new user ID */
     Uflg = false;		/* unlock the password */
@@ -220,7 +227,6 @@ static void update_faillog (void);
 static void move_mailbox (void);
 #endif
 
-extern int allow_bad_names;
 
 /*
  * get_groups - convert a list of group names to an array of group IDs
@@ -233,7 +239,7 @@ static int get_groups (char *list)
 {
 	struct group *grp;
 	bool errors = false;
-	int ngroups = 0;
+	size_t ngroups = 0;
 
 	/*
 	 * Initialize the list to be empty
@@ -268,8 +274,7 @@ static int get_groups (char *list)
 		 * string name.
 		 */
 		if (NULL == grp) {
-			fprintf (stderr, _("%s: group '%s' does not exist\n"),
-			         Prog, g);
+			eprintf(_("%s: group '%s' does not exist\n"), Prog, g);
 			errors = true;
 		}
 
@@ -282,8 +287,7 @@ static int get_groups (char *list)
 		}
 
 		if (ngroups == sys_ngroups) {
-			fprintf (stderr,
-			         _("%s: too many groups specified (max %d).\n"),
+			eprintf(_("%s: too many groups specified (max %zu).\n"),
 			         Prog, ngroups);
 			gr_free (grp);
 			break;
@@ -321,15 +325,15 @@ getid_range(const char *str)
 	id_t             first, last;
 	const char       *pos;
 	struct id_range  result = {
-		.first = type_max(id_t),
-		.last = type_min(id_t)
+		.first = maxof(id_t),
+		.last = minof(id_t)
 	};
 
 	static_assert(is_same_type(id_t, uid_t), "");
 	static_assert(is_same_type(id_t, gid_t), "");
 
-	first = type_min(id_t);
-	last = type_max(id_t);
+	first = minof(id_t);
+	last = maxof(id_t);
 
 	if (a2i(id_t, &first, str, &pos, 10, first, last) == -1
 	    && errno != ENOTSUP)
@@ -368,14 +372,38 @@ prepend_range(const char *str, struct id_range_list_entry **head)
 
 	entry = malloc_T(1, struct id_range_list_entry);
 	if (!entry) {
-		fprintf (stderr,
-			_("%s: failed to allocate memory: %s\n"),
-			Prog, strerrno());
+		eprinte(_("%s: failed to allocate memory"), Prog);
 		return 0;
 	}
 	entry->next = *head;
 	entry->range = range;
 	*head = entry;
+	return 1;
+}
+
+static int
+find_range(struct id_range_list_entry **head, uid_t uid,
+           int (*find_fn)(uid_t uid, id_t *range_start, unsigned long *range_count))
+{
+	struct id_range_list_entry *entry;
+	struct id_range range;
+	unsigned long count;
+
+	if (find_fn(uid, &range.first, &count) != 0)
+		return 0;
+
+	range.last = range.first + count;
+
+	entry = malloc_T(1, struct id_range_list_entry);
+	if (entry == NULL) {
+		eprinte("%s: malloc", Prog);
+		return 0;
+	}
+
+	entry->next = *head;
+	entry->range = range;
+	*head = entry;
+
 	return 1;
 }
 #endif				/* ENABLE_SUBIDS */
@@ -424,6 +452,7 @@ usage (int status)
 	(void) fputs (_("  -V, --del-subuids FIRST-LAST  remove range of subordinate uids\n"), usageout);
 	(void) fputs (_("  -w, --add-subgids FIRST-LAST  add range of subordinate gids\n"), usageout);
 	(void) fputs (_("  -W, --del-subgids FIRST-LAST  remove range of subordinate gids\n"), usageout);
+	(void) fputs (_("  -S, --add-subids              add entries to sub[ug]id based on system defaults\n"), usageout);
 #endif				/* ENABLE_SUBIDS */
 #ifdef WITH_SELINUX
 	(void) fputs (_("  -Z, --selinux-user SEUSER     new SELinux user mapping for the user account\n"), usageout);
@@ -437,36 +466,36 @@ usage (int status)
  * update encrypted password string (for both shadow and non-shadow
  * passwords)
  */
-static char *new_pw_passwd (char *pw_pass)
+static char *
+new_pw_passwd(char *pw_pass, bool process_selinux)
 {
 	if (Lflg && ('!' != pw_pass[0])) {
 #ifdef WITH_AUDIT
 		audit_logger (AUDIT_USER_CHAUTHTOK,
 		              "updating-passwd", user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO, "lock user '%s' password", user_newname));
+		SYSLOG(LOG_INFO, "lock user '%s' password", user_newname);
 		pw_pass = xaprintf("!%s", pw_pass);
 	} else if (Uflg && strprefix(pw_pass, "!")) {
 		if (pw_pass[1] == '\0') {
-			fprintf (stderr,
-			         _("%s: unlocking the user's password would result in a passwordless account.\n"
-			           "You should set a password with usermod -p to unlock this user's password.\n"),
+			eprintf(_("%s: unlocking the user's password would result in a passwordless account.\n"
+			          "You should set a password with usermod -p to unlock this user's password.\n"),
 			         Prog);
-			return pw_pass;
+			fail_exit(E_PASSWORDLESS, process_selinux);
 		}
 
 #ifdef WITH_AUDIT
 		audit_logger (AUDIT_USER_CHAUTHTOK,
 		              "updating-password", user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO, "unlock user '%s' password", user_newname));
+		SYSLOG(LOG_INFO, "unlock user '%s' password", user_newname);
 		memmove(pw_pass, pw_pass + 1, strlen(pw_pass));
 	} else if (pflg) {
 #ifdef WITH_AUDIT
 		audit_logger (AUDIT_USER_CHAUTHTOK,
 		              "updating-password", user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO, "change user '%s' password", user_newname));
+		SYSLOG(LOG_INFO, "change user '%s' password", user_newname);
 		pw_pass = xstrdup (user_pass);
 	}
 	return pw_pass;
@@ -486,8 +515,7 @@ static void new_pwent (struct passwd *pwent, bool process_selinux)
 			 * It was already checked that the user doesn't
 			 * exist on the system.
 			 */
-			fprintf (stderr,
-			         _("%s: user '%s' already exists in %s\n"),
+			eprintf(_("%s: user '%s' already exists in %s\n"),
 			         Prog, user_newname, pw_dbname ());
 			fail_exit (E_NAME_IN_USE, process_selinux);
 		}
@@ -495,9 +523,8 @@ static void new_pwent (struct passwd *pwent, bool process_selinux)
 		audit_logger (AUDIT_USER_MGMT,
 		              "changing-name", user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO,
-		         "change user name '%s' to '%s'",
-		         pwent->pw_name, user_newname));
+		SYSLOG(LOG_INFO, "change user name '%s' to '%s'",
+		       pwent->pw_name, user_newname);
 		pwent->pw_name = xstrdup (user_newname);
 	}
 	/* Update the password in passwd if there is no shadow file or if
@@ -507,7 +534,7 @@ static void new_pwent (struct passwd *pwent, bool process_selinux)
 	 */
 	if (   (!is_shadow_pwd)
 	    || !streq(pwent->pw_passwd, SHADOW_PASSWD_STRING)) {
-		pwent->pw_passwd = new_pw_passwd (pwent->pw_passwd);
+		pwent->pw_passwd = new_pw_passwd(pwent->pw_passwd, process_selinux);
 	}
 
 	if (uflg) {
@@ -515,9 +542,8 @@ static void new_pwent (struct passwd *pwent, bool process_selinux)
 		audit_logger (AUDIT_USER_MGMT,
 		              "changing-uid", user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO,
-		         "change user '%s' UID from '%d' to '%d'",
-		         pwent->pw_name, pwent->pw_uid, user_newid));
+		SYSLOG(LOG_INFO, "change user '%s' UID from '%d' to '%d'",
+		       pwent->pw_name, pwent->pw_uid, user_newid);
 		pwent->pw_uid = user_newid;
 	}
 	if (gflg) {
@@ -526,9 +552,8 @@ static void new_pwent (struct passwd *pwent, bool process_selinux)
 		              "changing-primary-group",
 		              user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO,
-		         "change user '%s' GID from '%d' to '%d'",
-		         pwent->pw_name, pwent->pw_gid, user_newgid));
+		SYSLOG(LOG_INFO, "change user '%s' GID from '%d' to '%d'",
+		       pwent->pw_name, pwent->pw_gid, user_newgid);
 		pwent->pw_gid = user_newgid;
 	}
 	if (cflg) {
@@ -545,9 +570,8 @@ static void new_pwent (struct passwd *pwent, bool process_selinux)
 		              "changing-home-dir",
 		              user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO,
-		         "change user '%s' home from '%s' to '%s'",
-		         pwent->pw_name, pwent->pw_dir, user_newhome));
+		SYSLOG(LOG_INFO, "change user '%s' home from '%s' to '%s'",
+		       pwent->pw_name, pwent->pw_dir, user_newhome);
 
 		if (!streq(user_newhome, ""))
 			stpcpy(stprspn(user_newhome + 1, "/"), "");
@@ -560,9 +584,8 @@ static void new_pwent (struct passwd *pwent, bool process_selinux)
 		              "changing-shell",
 		              user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO,
-		         "change user '%s' shell from '%s' to '%s'",
-		         pwent->pw_name, pwent->pw_shell, user_newshell));
+		SYSLOG(LOG_INFO, "change user '%s' shell from '%s' to '%s'",
+		       pwent->pw_name, pwent->pw_shell, user_newshell);
 		pwent->pw_shell = user_newshell;
 	}
 }
@@ -577,8 +600,7 @@ static void new_spent (struct spwd *spent, bool process_selinux)
 {
 	if (lflg) {
 		if (spw_locate (user_newname) != NULL) {
-			fprintf (stderr,
-			         _("%s: user '%s' already exists in %s\n"),
+			eprintf(_("%s: user '%s' already exists in %s\n"),
 			         Prog, user_newname, spw_dbname ());
 			fail_exit (E_NAME_IN_USE, process_selinux);
 		}
@@ -591,9 +613,8 @@ static void new_spent (struct spwd *spent, bool process_selinux)
 		              "changing-inactive-days",
 		              user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO,
-		         "change user '%s' inactive from '%ld' to '%ld'",
-		         spent->sp_namp, spent->sp_inact, user_newinactive));
+		SYSLOG(LOG_INFO, "change user '%s' inactive from '%ld' to '%ld'",
+		       spent->sp_namp, spent->sp_inact, user_newinactive);
 		spent->sp_inact = user_newinactive;
 	}
 	if (eflg) {
@@ -607,9 +628,8 @@ static void new_spent (struct spwd *spent, bool process_selinux)
 		              "changing-expiration-date",
 		              user_newname, user_newid, 1);
 #endif
-		SYSLOG ((LOG_INFO,
-		         "change user '%s' expiration from '%s' to '%s'",
-		         spent->sp_namp, old_exp, new_exp));
+		SYSLOG(LOG_INFO, "change user '%s' expiration from '%s' to '%s'",
+		       spent->sp_namp, old_exp, new_exp);
 		spent->sp_expire = user_newexpire;
 	}
 
@@ -622,7 +642,7 @@ static void new_spent (struct spwd *spent, bool process_selinux)
 	 *  + there were already both entries
 	 *  + aging has been requested
 	 */
-	spent->sp_pwdp = new_pw_passwd (spent->sp_pwdp);
+	spent->sp_pwdp = new_pw_passwd(spent->sp_pwdp, process_selinux);
 
 	if (pflg) {
 		spent->sp_lstchg = gettime () / DAY;
@@ -641,52 +661,52 @@ NORETURN
 static void
 fail_exit (int code, bool process_selinux)
 {
-	if (gr_locked) {
-		if (gr_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, gr_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", gr_dbname ()));
+#ifdef ENABLE_SUBIDS
+	if (sub_gid_locked) {
+		if (sub_gid_unlock (process_selinux) == 0) {
+			eprintf(_("%s: failed to unlock %s\n"), Prog, sub_gid_dbname ());
+			SYSLOG(LOG_ERR, "failed to unlock %s", sub_gid_dbname());
 			/* continue */
 		}
 	}
+	if (sub_uid_locked) {
+		if (sub_uid_unlock (process_selinux) == 0) {
+			eprintf(_("%s: failed to unlock %s\n"), Prog, sub_uid_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", sub_uid_dbname());
+			/* continue */
+		}
+	}
+#endif				/* ENABLE_SUBIDS */
 #ifdef	SHADOWGRP
 	if (sgr_locked) {
 		if (sgr_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, sgr_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", sgr_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, sgr_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", sgr_dbname());
 			/* continue */
 		}
 	}
 #endif
+	if (gr_locked) {
+		if (gr_unlock (process_selinux) == 0) {
+			eprintf(_("%s: failed to unlock %s\n"), Prog, gr_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", gr_dbname());
+			/* continue */
+		}
+	}
 	if (spw_locked) {
 		if (spw_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", spw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
 			/* continue */
 		}
 	}
 	if (pw_locked) {
 		if (pw_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, pw_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
 			/* continue */
 		}
 	}
-#ifdef ENABLE_SUBIDS
-	if (sub_uid_locked) {
-		if (sub_uid_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, sub_uid_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", sub_uid_dbname ()));
-			/* continue */
-		}
-	}
-	if (sub_gid_locked) {
-		if (sub_gid_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, sub_gid_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", sub_gid_dbname ()));
-			/* continue */
-		}
-	}
-#endif				/* ENABLE_SUBIDS */
 
 #ifdef WITH_AUDIT
 	audit_logger (AUDIT_USER_MGMT,
@@ -742,8 +762,7 @@ update_group(const struct group *grp, bool process_selinux)
 
 	ngrp = __gr_dup (grp);
 	if (NULL == ngrp) {
-		fprintf (stderr,
-			 _("%s: Out of memory. Cannot update %s.\n"),
+		eprintf(_("%s: Out of memory. Cannot update %s.\n"),
 			 Prog, gr_dbname ());
 		fail_exit (E_GRP_UPDATE, process_selinux);
 	}
@@ -768,10 +787,10 @@ update_group(const struct group *grp, bool process_selinux)
 				              ngrp->gr_name,
 				              SHADOW_AUDIT_SUCCESS);
 #endif
-				SYSLOG ((LOG_INFO,
-					 "change '%s' to '%s' in group '%s'",
-					 user_name, user_newname,
-					 ngrp->gr_name));
+				SYSLOG(LOG_INFO,
+					"change '%s' to '%s' in group '%s'",
+					user_name, user_newname,
+					ngrp->gr_name);
 			}
 		} else {
 			/* User was a member but is no more a
@@ -786,9 +805,8 @@ update_group(const struct group *grp, bool process_selinux)
 			              ngrp->gr_name,
 			              SHADOW_AUDIT_SUCCESS);
 #endif
-			SYSLOG ((LOG_INFO,
-				 "delete '%s' from group '%s'",
-				 user_name, ngrp->gr_name));
+			SYSLOG(LOG_INFO, "delete '%s' from group '%s'",
+				user_name, ngrp->gr_name);
 		}
 	} else if (is_member) {
 		/* User was not a member but is now a member this
@@ -803,17 +821,16 @@ update_group(const struct group *grp, bool process_selinux)
 		              ngrp->gr_name,
 		              SHADOW_AUDIT_SUCCESS);
 #endif
-		SYSLOG ((LOG_INFO, "add '%s' to group '%s'",
-			 user_newname, ngrp->gr_name));
+		SYSLOG(LOG_INFO, "add '%s' to group '%s'",
+			user_newname, ngrp->gr_name);
 	}
 	if (!changed)
 		goto free_ngrp;
 
 	if (gr_update (ngrp) == 0) {
-		fprintf (stderr,
-			 _("%s: failed to prepare the new %s entry '%s'\n"),
+		eprintf(_("%s: failed to prepare the new %s entry '%s'\n"),
 			 Prog, gr_dbname (), ngrp->gr_name);
-		SYSLOG ((LOG_WARN, "failed to prepare the new %s entry '%s'", gr_dbname (), ngrp->gr_name));
+		SYSLOG(LOG_WARN, "failed to prepare the new %s entry '%s'", gr_dbname(), ngrp->gr_name);
 		fail_exit (E_GRP_UPDATE, process_selinux);
 	}
 
@@ -880,8 +897,7 @@ update_gshadow(const struct sgrp *sgrp, bool process_selinux)
 
 	nsgrp = __sgr_dup (sgrp);
 	if (NULL == nsgrp) {
-		fprintf (stderr,
-			 _("%s: Out of memory. Cannot update %s.\n"),
+		eprintf(_("%s: Out of memory. Cannot update %s.\n"),
 			 Prog, sgr_dbname ());
 		fail_exit (E_GRP_UPDATE, process_selinux);
 	}
@@ -899,9 +915,8 @@ update_gshadow(const struct sgrp *sgrp, bool process_selinux)
 		              user_name, AUDIT_NO_ID, "grp", nsgrp->sg_namp,
 		              SHADOW_AUDIT_SUCCESS);
 #endif
-		SYSLOG ((LOG_INFO,
-			 "change admin '%s' to '%s' in shadow group '%s'",
-			 user_name, user_newname, nsgrp->sg_namp));
+		SYSLOG(LOG_INFO, "change admin '%s' to '%s' in shadow group '%s'",
+			user_name, user_newname, nsgrp->sg_namp);
 	}
 
 	if (was_member) {
@@ -922,10 +937,9 @@ update_gshadow(const struct sgrp *sgrp, bool process_selinux)
 				              user_name, AUDIT_NO_ID, "grp",
 				              nsgrp->sg_namp, 1);
 #endif
-				SYSLOG ((LOG_INFO,
-					 "change '%s' to '%s' in shadow group '%s'",
-					 user_name, user_newname,
-					 nsgrp->sg_namp));
+				SYSLOG(LOG_INFO,
+					"change '%s' to '%s' in shadow group '%s'",
+					user_name, user_newname, nsgrp->sg_namp);
 			}
 		} else {
 			/* User was a member but is no more a
@@ -939,9 +953,8 @@ update_gshadow(const struct sgrp *sgrp, bool process_selinux)
 			              user_name, AUDIT_NO_ID, "grp",
 			              nsgrp->sg_namp, 1);
 #endif
-			SYSLOG ((LOG_INFO,
-				 "delete '%s' from shadow group '%s'",
-				 user_name, nsgrp->sg_namp));
+			SYSLOG(LOG_INFO, "delete '%s' from shadow group '%s'",
+				user_name, nsgrp->sg_namp);
 		}
 	} else if (is_member) {
 		/* User was not a member but is now a member this
@@ -955,8 +968,8 @@ update_gshadow(const struct sgrp *sgrp, bool process_selinux)
 		              user_newname, AUDIT_NO_ID, "grp",
 		              nsgrp->sg_namp, 1);
 #endif
-		SYSLOG ((LOG_INFO, "add '%s' to shadow group '%s'",
-			 user_newname, nsgrp->sg_namp));
+		SYSLOG(LOG_INFO, "add '%s' to shadow group '%s'",
+			user_newname, nsgrp->sg_namp);
 	}
 	if (!changed)
 		goto free_nsgrp;
@@ -965,11 +978,10 @@ update_gshadow(const struct sgrp *sgrp, bool process_selinux)
 	 * Update the group entry to reflect the changes.
 	 */
 	if (sgr_update (nsgrp) == 0) {
-		fprintf (stderr,
-			 _("%s: failed to prepare the new %s entry '%s'\n"),
+		eprintf(_("%s: failed to prepare the new %s entry '%s'\n"),
 			 Prog, sgr_dbname (), nsgrp->sg_namp);
-		SYSLOG ((LOG_WARN, "failed to prepare the new %s entry '%s'",
-			 sgr_dbname (), nsgrp->sg_namp));
+		SYSLOG(LOG_WARN, "failed to prepare the new %s entry '%s'",
+			sgr_dbname(), nsgrp->sg_namp);
 		fail_exit (E_GRP_UPDATE, process_selinux);
 	}
 
@@ -1040,6 +1052,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 			{"del-subuids",  required_argument, NULL, 'V'},
 			{"add-subgids",  required_argument, NULL, 'w'},
 			{"del-subgids",  required_argument, NULL, 'W'},
+			{"add-subids",   no_argument,       NULL, 'S'},
 #endif				/* ENABLE_SUBIDS */
 #ifdef WITH_SELINUX
 			{"selinux-user",  required_argument, NULL, 'Z'},
@@ -1050,7 +1063,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 		while ((c = getopt_long (argc, argv,
 		                         "abc:d:e:f:g:G:hl:Lmop:rR:s:u:UP:"
 #ifdef ENABLE_SUBIDS
-		                         "v:w:V:W:"
+		                         "v:w:V:W:S"
 #endif				/* ENABLE_SUBIDS */
 #ifdef WITH_SELINUX
 			                 "Z:"
@@ -1061,12 +1074,11 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				aflg = true;
 				break;
 			case 'b':
-				allow_bad_names = true;
+				bflg = true;
 				break;
 			case 'c':
 				if (!VALID (optarg)) {
-					fprintf (stderr,
-					         _("%s: invalid field '%s'\n"),
+					eprintf(_("%s: invalid field '%s'\n"),
 					         Prog, optarg);
 					exit (E_BAD_ARG);
 				}
@@ -1075,16 +1087,14 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				break;
 			case 'd':
 				if (!VALID (optarg)) {
-					fprintf (stderr,
-					         _("%s: invalid field '%s'\n"),
+					eprintf(_("%s: invalid field '%s'\n"),
 					         Prog, optarg);
 					exit (E_BAD_ARG);
 				}
 				dflg = true;
 				user_newhome = optarg;
 				if ((user_newhome[0] != '/') && !streq(user_newhome, "")) {
-					fprintf (stderr,
-					         _("%s: homedir must be an absolute path\n"),
+					eprintf(_("%s: homedir must be an absolute path\n"),
 					         Prog);
 					exit (E_BAD_ARG);
 				}
@@ -1092,8 +1102,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 			case 'e':
 				user_newexpire = strtoday (optarg);
 				if (user_newexpire < -1) {
-					fprintf (stderr,
-						 _("%s: invalid date '%s'\n"),
+					eprintf(_("%s: invalid date '%s'\n"),
 						 Prog, optarg);
 					exit (E_BAD_ARG);
 				}
@@ -1103,8 +1112,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				if (a2sl(&user_newinactive, optarg, NULL, 0, -1, LONG_MAX)
 				    == -1)
 				{
-					fprintf (stderr,
-					         _("%s: invalid numeric argument '%s'\n"),
+					eprintf(_("%s: invalid numeric argument '%s'\n"),
 					         Prog, optarg);
 					exit (E_BAD_ARG);
 				}
@@ -1116,8 +1124,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 
 				grp = prefix_getgr_nam_gid (optarg);
 				if (NULL == grp) {
-					fprintf (stderr,
-					         _("%s: group '%s' does not exist\n"),
+					eprintf(_("%s: group '%s' does not exist\n"),
 					         Prog, optarg);
 					exit (E_NOTFOUND);
 				}
@@ -1136,14 +1143,12 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				usage (E_SUCCESS);
 				/*@notreached@*/break;
 			case 'l':
-				if (!is_valid_user_name(optarg)) {
+				if (!is_valid_user_name(optarg, bflg)) {
 					if (errno == EILSEQ) {
-						fprintf(stderr,
-						        _("%s: invalid user name '%s': use --badname to ignore\n"),
+						eprintf(_("%s: invalid user name '%s': use --badname to ignore\n"),
 						        Prog, optarg);
 					} else {
-						fprintf(stderr,
-						        _("%s: invalid user name '%s'\n"),
+						eprintf(_("%s: invalid user name '%s'\n"),
 						        Prog, optarg);
 					}
 					exit (E_BAD_ARG);
@@ -1178,8 +1183,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				    || (   !streq(optarg, "")
 				        && ('/'  != optarg[0])
 				        && ('*'  != optarg[0]) )) {
-					fprintf (stderr,
-					         _("%s: invalid shell '%s'\n"),
+					eprintf(_("%s: invalid shell '%s'\n"),
 					         Prog, optarg);
 					exit (E_BAD_ARG);
 				}
@@ -1190,8 +1194,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				     && (   stat(optarg, &st) != 0
 				         || S_ISDIR(st.st_mode)
 				         || access(optarg, X_OK) != 0)) {
-					fprintf (stderr,
-					         _("%s: Warning: missing or non-executable shell '%s'\n"),
+					eprintf(_("%s: Warning: missing or non-executable shell '%s'\n"),
 					         Prog, optarg);
 				}
 				user_newshell = optarg;
@@ -1200,8 +1203,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 			case 'u':
 				if (   (get_uid(optarg, &user_newid) == -1)
 				    || (user_newid == (uid_t)-1)) {
-					fprintf (stderr,
-					         _("%s: invalid user ID '%s'\n"),
+					eprintf(_("%s: invalid user ID '%s'\n"),
 					         Prog, optarg);
 					exit (E_BAD_ARG);
 				}
@@ -1213,8 +1215,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 #ifdef ENABLE_SUBIDS
 			case 'v':
 				if (prepend_range (optarg, &add_sub_uids) == 0) {
-					fprintf (stderr,
-						_("%s: invalid subordinate uid range '%s'\n"),
+					eprintf(_("%s: invalid subordinate uid range '%s'\n"),
 						Prog, optarg);
 					exit(E_BAD_ARG);
 				}
@@ -1222,8 +1223,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				break;
 			case 'V':
 				if (prepend_range (optarg, &del_sub_uids) == 0) {
-					fprintf (stderr,
-						_("%s: invalid subordinate uid range '%s'\n"),
+					eprintf(_("%s: invalid subordinate uid range '%s'\n"),
 						Prog, optarg);
 					exit(E_BAD_ARG);
 				}
@@ -1231,8 +1231,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				break;
 			case 'w':
 				if (prepend_range (optarg, &add_sub_gids) == 0) {
-					fprintf (stderr,
-						_("%s: invalid subordinate gid range '%s'\n"),
+					eprintf(_("%s: invalid subordinate gid range '%s'\n"),
 						Prog, optarg);
 					exit(E_BAD_ARG);
 				}
@@ -1240,19 +1239,23 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 				break;
 			case 'W':
 				if (prepend_range (optarg, &del_sub_gids) == 0) {
-					fprintf (stderr,
-						_("%s: invalid subordinate gid range '%s'\n"),
+					eprintf(_("%s: invalid subordinate gid range '%s'\n"),
 						Prog, optarg);
 					exit(E_BAD_ARG);
 				}
 				Wflg = true;
 				break;
+			case 'S':
+				Sflg = true;
+				/* -S implies vflg and wflg */
+				vflg = true;
+				wflg = true;
+				break;
 #endif				/* ENABLE_SUBIDS */
 #ifdef WITH_SELINUX
 			case 'Z':
 				if (prefix[0]) {
-					fprintf (stderr,
-					         _("%s: -Z cannot be used with --prefix\n"),
+					eprintf(_("%s: -Z cannot be used with --prefix\n"),
 					         Prog);
 					exit (E_BAD_ARG);
 				}
@@ -1260,8 +1263,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 					user_selinux = optarg;
 					Zflg = true;
 				} else {
-					fprintf (stderr,
-					         _("%s: -Z requires SELinux enabled kernel\n"),
+					eprintf(_("%s: -Z requires SELinux enabled kernel\n"),
 					         Prog);
 					exit (E_BAD_ARG);
 				}
@@ -1288,8 +1290,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 		/* local, no need for xgetpwnam */
 		pwd = prefix_getpwnam (user_name);
 		if (NULL == pwd) {
-			fprintf (stderr,
-			         _("%s: user '%s' does not exist\n"),
+			eprintf(_("%s: user '%s' does not exist\n"),
 			         Prog, user_name);
 			exit (E_NOTFOUND);
 		}
@@ -1333,56 +1334,49 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 	}
 
 	if (!anyflag) {
-		fprintf (stderr, _("%s: no options\n"), Prog);
+		eprintf(_("%s: no options\n"), Prog);
 		usage (E_USAGE);
 	}
 
 	if (aflg && (!Gflg)) {
-		fprintf (stderr,
-		         _("%s: %s flag is only allowed with the %s flag\n"),
+		eprintf(_("%s: %s flag is only allowed with the %s flag\n"),
 		         Prog, "-a", "-G");
 		usage (E_USAGE);
 	}
 
 	if (rflg && (!Gflg)) {
-		fprintf (stderr,
-		         _("%s: %s flag is only allowed with the %s flag\n"),
+		eprintf(_("%s: %s flag is only allowed with the %s flag\n"),
 		         Prog, "-r", "-G");
 		usage (E_USAGE);
 	}
 
 	if (rflg && aflg) {
-		fprintf (stderr,
-		         _("%s: %s and %s are mutually exclusive flags\n"),
+		eprintf(_("%s: %s and %s are mutually exclusive flags\n"),
 		         Prog, "-r", "-a");
 		usage (E_USAGE);
 	}
 
 	if ((Lflg && (pflg || Uflg)) || (pflg && Uflg)) {
-		fprintf (stderr,
-		         _("%s: the -L, -p, and -U flags are exclusive\n"),
+		eprintf(_("%s: the -L, -p, and -U flags are exclusive\n"),
 		         Prog);
 		usage (E_USAGE);
 	}
 
 	if (oflg && !uflg) {
-		fprintf (stderr,
-		         _("%s: %s flag is only allowed with the %s flag\n"),
+		eprintf(_("%s: %s flag is only allowed with the %s flag\n"),
 		         Prog, "-o", "-u");
 		usage (E_USAGE);
 	}
 
 	if (mflg && !dflg) {
-		fprintf (stderr,
-		         _("%s: %s flag is only allowed with the %s flag\n"),
+		eprintf(_("%s: %s flag is only allowed with the %s flag\n"),
 		         Prog, "-m", "-d");
 		usage (E_USAGE);
 	}
 
 #ifdef WITH_SELINUX
 	if (user_selinux_range && !Zflg) {
-		fprintf (stderr,
-		         _("%s: %s flag is only allowed with the %s flag\n"),
+		eprintf(_("%s: %s flag is only allowed with the %s flag\n"),
 		         Prog, "--selinux-range", "--selinux-user");
 		usage (E_USAGE);
 	}
@@ -1431,24 +1425,19 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 	}
 
 	if (!is_shadow_pwd && (eflg || fflg)) {
-		fprintf (stderr,
-		         _("%s: shadow passwords required for -e and -f\n"),
-		         Prog);
+		eprintf(_("%s: shadow passwords required for -e and -f\n"), Prog);
 		exit (E_USAGE);
 	}
 
 	/* local, no need for xgetpwnam */
 	if (lflg && (prefix_getpwnam (user_newname) != NULL)) {
-		fprintf (stderr,
-		         _("%s: user '%s' already exists\n"),
-		         Prog, user_newname);
+		eprintf(_("%s: user '%s' already exists\n"), Prog, user_newname);
 		exit (E_NAME_IN_USE);
 	}
 
 	/* local, no need for xgetpwuid */
 	if (uflg && !oflg && (prefix_getpwuid (user_newid) != NULL)) {
-		fprintf (stderr,
-		         _("%s: UID '%lu' already exists\n"),
+		eprintf(_("%s: UID '%lu' already exists\n"),
 		         Prog, (unsigned long) user_newid);
 		exit (E_UID_IN_USE);
 	}
@@ -1456,16 +1445,14 @@ process_flags(int argc, char **argv, struct option_flags *flags)
 #ifdef ENABLE_SUBIDS
 	if (   (vflg || Vflg)
 	    && !is_sub_uid) {
-		fprintf (stderr,
-		         _("%s: %s does not exist, you cannot use the flags %s or %s\n"),
+		eprintf(_("%s: %s does not exist, you cannot use the flags %s or %s\n"),
 		         Prog, sub_uid_dbname (), "-v", "-V");
 		exit (E_USAGE);
 	}
 
 	if (   (wflg || Wflg)
 	    && !is_sub_gid) {
-		fprintf (stderr,
-		         _("%s: %s does not exist, you cannot use the flags %s or %s\n"),
+		eprintf(_("%s: %s does not exist, you cannot use the flags %s or %s\n"),
 		         Prog, sub_gid_dbname (), "-w", "-W");
 		exit (E_USAGE);
 	}
@@ -1484,134 +1471,102 @@ static void close_files(const struct option_flags *flags)
 
 	process_selinux = !flags->chroot && !flags->prefix;
 
-	if (pw_close (process_selinux) == 0) {
-		fprintf (stderr,
-		         _("%s: failure while writing changes to %s\n"),
-		         Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failure while writing changes to %s", pw_dbname ()));
-		fail_exit (E_PW_UPDATE, process_selinux);
-	}
-	if (is_shadow_pwd && (spw_close (process_selinux) == 0)) {
-		fprintf (stderr,
-		         _("%s: failure while writing changes to %s\n"),
-		         Prog, spw_dbname ());
-		SYSLOG ((LOG_ERR,
-		         "failure while writing changes to %s",
-		         spw_dbname ()));
-		fail_exit (E_PW_UPDATE, process_selinux);
-	}
-
-	if (Gflg || lflg) {
-		if (gr_close (process_selinux) == 0) {
-			fprintf (stderr,
-			         _("%s: failure while writing changes to %s\n"),
-			         Prog, gr_dbname ());
-			SYSLOG ((LOG_ERR,
-			         "failure while writing changes to %s",
-			         gr_dbname ()));
-			fail_exit (E_GRP_UPDATE, process_selinux);
-		}
-#ifdef SHADOWGRP
-		if (is_shadow_grp) {
-			if (sgr_close (process_selinux) == 0) {
-				fprintf (stderr,
-				         _("%s: failure while writing changes to %s\n"),
-				         Prog, sgr_dbname ());
-				SYSLOG ((LOG_ERR,
-				         "failure while writing changes to %s",
-				         sgr_dbname ()));
-				fail_exit (E_GRP_UPDATE, process_selinux);
-			}
-		}
-#endif
-#ifdef SHADOWGRP
-		if (is_shadow_grp) {
-			if (sgr_unlock (process_selinux) == 0) {
-				fprintf (stderr,
-				         _("%s: failed to unlock %s\n"),
-				         Prog, sgr_dbname ());
-				SYSLOG ((LOG_ERR,
-				         "failed to unlock %s",
-				         sgr_dbname ()));
-				/* continue */
-			}
-		}
-#endif
-		if (gr_unlock (process_selinux) == 0) {
-			fprintf (stderr,
-			         _("%s: failed to unlock %s\n"),
-			         Prog, gr_dbname ());
-			SYSLOG ((LOG_ERR,
-			         "failed to unlock %s",
-			         gr_dbname ()));
-			/* continue */
-		}
-	}
-
-	if (is_shadow_pwd) {
-		if (spw_unlock (process_selinux) == 0) {
-			fprintf (stderr,
-			         _("%s: failed to unlock %s\n"),
-			         Prog, spw_dbname ());
-			SYSLOG ((LOG_ERR,
-			         "failed to unlock %s",
-			         spw_dbname ()));
-			/* continue */
-		}
-	}
-	if (pw_unlock (process_selinux) == 0) {
-		fprintf (stderr,
-		         _("%s: failed to unlock %s\n"),
-		         Prog, pw_dbname ());
-		SYSLOG ((LOG_ERR, "failed to unlock %s", pw_dbname ()));
-		/* continue */
-	}
-
-	pw_locked = false;
-	spw_locked = false;
-	gr_locked = false;
-#ifdef	SHADOWGRP
-	sgr_locked = false;
-#endif
-
 #ifdef ENABLE_SUBIDS
-	if (vflg || Vflg) {
-		if (sub_uid_close (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failure while writing changes to %s\n"), Prog, sub_uid_dbname ());
-			SYSLOG ((LOG_ERR, "failure while writing changes to %s", sub_uid_dbname ()));
-			fail_exit (E_SUB_UID_UPDATE, process_selinux);
-		}
-		if (sub_uid_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, sub_uid_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", sub_uid_dbname ()));
-			/* continue */
-		}
-		sub_uid_locked = false;
-	}
-	if (wflg || Wflg) {
+	if (sub_gid_locked) {
 		if (sub_gid_close (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failure while writing changes to %s\n"), Prog, sub_gid_dbname ());
-			SYSLOG ((LOG_ERR, "failure while writing changes to %s", sub_gid_dbname ()));
+			eprintf(_("%s: failure while writing changes to %s\n"), Prog, sub_gid_dbname());
+			SYSLOG(LOG_ERR, "failure while writing changes to %s", sub_gid_dbname());
 			fail_exit (E_SUB_GID_UPDATE, process_selinux);
 		}
 		if (sub_gid_unlock (process_selinux) == 0) {
-			fprintf (stderr, _("%s: failed to unlock %s\n"), Prog, sub_gid_dbname ());
-			SYSLOG ((LOG_ERR, "failed to unlock %s", sub_gid_dbname ()));
+			eprintf(_("%s: failed to unlock %s\n"), Prog, sub_gid_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", sub_gid_dbname());
 			/* continue */
 		}
 		sub_gid_locked = false;
 	}
+	if (sub_uid_locked) {
+		if (sub_uid_close (process_selinux) == 0) {
+			eprintf(_("%s: failure while writing changes to %s\n"), Prog, sub_uid_dbname());
+			SYSLOG(LOG_ERR, "failure while writing changes to %s", sub_uid_dbname());
+			fail_exit (E_SUB_UID_UPDATE, process_selinux);
+		}
+		if (sub_uid_unlock (process_selinux) == 0) {
+			eprintf(_("%s: failed to unlock %s\n"), Prog, sub_uid_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", sub_uid_dbname());
+			/* continue */
+		}
+		sub_uid_locked = false;
+	}
 #endif				/* ENABLE_SUBIDS */
+
+	if (gr_locked) {
+#ifdef SHADOWGRP
+		if (is_shadow_grp) {
+			if (sgr_close (process_selinux) == 0) {
+				eprintf(_("%s: failure while writing changes to %s\n"),
+				         Prog, sgr_dbname ());
+				SYSLOG(LOG_ERR, "failure while writing changes to %s",
+				       sgr_dbname());
+				fail_exit (E_GRP_UPDATE, process_selinux);
+			}
+			if (sgr_unlock (process_selinux) == 0) {
+				eprintf(_("%s: failed to unlock %s\n"), Prog, sgr_dbname());
+				SYSLOG(LOG_ERR, "failed to unlock %s", sgr_dbname());
+				/* continue */
+			}
+			sgr_locked = false;
+		}
+#endif
+		if (gr_close (process_selinux) == 0) {
+			eprintf(_("%s: failure while writing changes to %s\n"),
+			         Prog, gr_dbname ());
+			SYSLOG(LOG_ERR, "failure while writing changes to %s",
+			       gr_dbname());
+			fail_exit (E_GRP_UPDATE, process_selinux);
+		}
+		if (gr_unlock (process_selinux) == 0) {
+			eprintf(_("%s: failed to unlock %s\n"), Prog, gr_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", gr_dbname());
+			/* continue */
+		}
+		gr_locked = false;
+	}
+	if (spw_locked) {
+		if (spw_close (process_selinux) == 0) {
+			eprintf(_("%s: failure while writing changes to %s\n"),
+				Prog, spw_dbname ());
+			SYSLOG(LOG_ERR, "failure while writing changes to %s", spw_dbname());
+			fail_exit (E_PW_UPDATE, process_selinux);
+		}
+		if (spw_unlock (process_selinux) == 0) {
+			eprintf(_("%s: failed to unlock %s\n"), Prog, spw_dbname());
+			SYSLOG(LOG_ERR, "failed to unlock %s", spw_dbname());
+			/* continue */
+		}
+		spw_locked = false;
+	}
+	if (pw_close (process_selinux) == 0) {
+		eprintf(_("%s: failure while writing changes to %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_ERR, "failure while writing changes to %s", pw_dbname());
+		fail_exit (E_PW_UPDATE, process_selinux);
+	}
+	if (pw_unlock (process_selinux) == 0) {
+		eprintf(_("%s: failed to unlock %s\n"), Prog, pw_dbname());
+		SYSLOG(LOG_ERR, "failed to unlock %s", pw_dbname());
+		/* continue */
+	}
+	pw_locked = false;
 
 	/*
 	 * Close the DBM and/or flat files
 	 */
-	endpwent ();
-	endspent ();
-	endgrent ();
 #ifdef	SHADOWGRP
 	endsgent ();
 #endif
+	endgrent ();
+	endspent ();
+	endpwent ();
 }
 
 /*
@@ -1622,30 +1577,26 @@ static void close_files(const struct option_flags *flags)
 static void open_files (bool process_selinux)
 {
 	if (pw_lock () == 0) {
-		fprintf (stderr,
-		         _("%s: cannot lock %s; try again later.\n"),
+		eprintf(_("%s: cannot lock %s; try again later.\n"),
 		         Prog, pw_dbname ());
 		fail_exit (E_PW_UPDATE, process_selinux);
 	}
 	pw_locked = true;
 	if (pw_open (O_CREAT | O_RDWR) == 0) {
-		fprintf (stderr,
-		         _("%s: cannot open %s\n"),
-		         Prog, pw_dbname ());
+		eprintf(_("%s: cannot open %s\n"), Prog, pw_dbname());
 		fail_exit (E_PW_UPDATE, process_selinux);
 	}
-	if (is_shadow_pwd && (spw_lock () == 0)) {
-		fprintf (stderr,
-		         _("%s: cannot lock %s; try again later.\n"),
-		         Prog, spw_dbname ());
-		fail_exit (E_PW_UPDATE, process_selinux);
-	}
-	spw_locked = true;
-	if (is_shadow_pwd && (spw_open (O_CREAT | O_RDWR) == 0)) {
-		fprintf (stderr,
-		         _("%s: cannot open %s\n"),
-		         Prog, spw_dbname ());
-		fail_exit (E_PW_UPDATE, process_selinux);
+	if (is_shadow_pwd && (lflg || pflg || eflg || fflg || Lflg || Uflg)) {
+		if (spw_lock () == 0) {
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
+				Prog, spw_dbname ());
+			fail_exit (E_PW_UPDATE, process_selinux);
+		}
+		spw_locked = true;
+		if (is_shadow_pwd && (spw_open (O_CREAT | O_RDWR) == 0)) {
+			eprintf(_("%s: cannot open %s\n"), Prog, spw_dbname());
+			fail_exit (E_PW_UPDATE, process_selinux);
+		}
 	}
 
 	if (Gflg || lflg) {
@@ -1654,30 +1605,24 @@ static void open_files (bool process_selinux)
 		 * group entries.
 		 */
 		if (gr_lock () == 0) {
-			fprintf (stderr,
-			         _("%s: cannot lock %s; try again later.\n"),
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
 			         Prog, gr_dbname ());
 			fail_exit (E_GRP_UPDATE, process_selinux);
 		}
 		gr_locked = true;
 		if (gr_open (O_CREAT | O_RDWR) == 0) {
-			fprintf (stderr,
-			         _("%s: cannot open %s\n"),
-			         Prog, gr_dbname ());
+			eprintf(_("%s: cannot open %s\n"), Prog, gr_dbname());
 			fail_exit (E_GRP_UPDATE, process_selinux);
 		}
 #ifdef SHADOWGRP
 		if (is_shadow_grp && (sgr_lock () == 0)) {
-			fprintf (stderr,
-			         _("%s: cannot lock %s; try again later.\n"),
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
 			         Prog, sgr_dbname ());
 			fail_exit (E_GRP_UPDATE, process_selinux);
 		}
 		sgr_locked = true;
 		if (is_shadow_grp && (sgr_open (O_CREAT | O_RDWR) == 0)) {
-			fprintf (stderr,
-			         _("%s: cannot open %s\n"),
-			         Prog, sgr_dbname ());
+			eprintf(_("%s: cannot open %s\n"), Prog, sgr_dbname());
 			fail_exit (E_GRP_UPDATE, process_selinux);
 		}
 #endif
@@ -1685,31 +1630,25 @@ static void open_files (bool process_selinux)
 #ifdef ENABLE_SUBIDS
 	if (vflg || Vflg) {
 		if (sub_uid_lock () == 0) {
-			fprintf (stderr,
-			         _("%s: cannot lock %s; try again later.\n"),
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
 			         Prog, sub_uid_dbname ());
 			fail_exit (E_SUB_UID_UPDATE, process_selinux);
 		}
 		sub_uid_locked = true;
 		if (sub_uid_open (O_CREAT | O_RDWR) == 0) {
-			fprintf (stderr,
-			         _("%s: cannot open %s\n"),
-			         Prog, sub_uid_dbname ());
+			eprintf(_("%s: cannot open %s\n"), Prog, sub_uid_dbname());
 			fail_exit (E_SUB_UID_UPDATE, process_selinux);
 		}
 	}
 	if (wflg || Wflg) {
 		if (sub_gid_lock () == 0) {
-			fprintf (stderr,
-			         _("%s: cannot lock %s; try again later.\n"),
+			eprintf(_("%s: cannot lock %s; try again later.\n"),
 			         Prog, sub_gid_dbname ());
 			fail_exit (E_SUB_GID_UPDATE, process_selinux);
 		}
 		sub_gid_locked = true;
 		if (sub_gid_open (O_CREAT | O_RDWR) == 0) {
-			fprintf (stderr,
-			         _("%s: cannot open %s\n"),
-			         Prog, sub_gid_dbname ());
+			eprintf(_("%s: cannot open %s\n"), Prog, sub_gid_dbname());
 			fail_exit (E_SUB_GID_UPDATE, process_selinux);
 		}
 	}
@@ -1737,8 +1676,7 @@ static void usr_update(const struct option_flags *flags)
 	 */
 	pwd = pw_locate (user_name);
 	if (NULL == pwd) {
-		fprintf (stderr,
-		         _("%s: user '%s' does not exist in %s\n"),
+		eprintf(_("%s: user '%s' does not exist in %s\n"),
 		         Prog, user_name, pw_dbname ());
 		fail_exit (E_NOTFOUND, process_selinux);
 	}
@@ -1777,7 +1715,7 @@ static void usr_update(const struct option_flags *flags)
 				 * requiring a password change */
 				spent.sp_lstchg = -1;
 			}
-			spent.sp_min    = getdef_num ("PASS_MIN_DAYS", -1);
+			spent.sp_min    = -1;
 			spent.sp_max    = getdef_num ("PASS_MAX_DAYS", -1);
 			spent.sp_warn   = getdef_num ("PASS_WARN_AGE", -1);
 			spent.sp_inact  = -1;
@@ -1789,30 +1727,26 @@ static void usr_update(const struct option_flags *flags)
 	}
 
 	if (lflg || uflg || gflg || cflg || dflg || sflg || pflg
-	    || Lflg || Uflg) {
+	    || Lflg || Uflg || spwd == &spent) {
 		if (pw_update (&pwent) == 0) {
-			fprintf (stderr,
-			         _("%s: failed to prepare the new %s entry '%s'\n"),
+			eprintf(_("%s: failed to prepare the new %s entry '%s'\n"),
 			         Prog, pw_dbname (), pwent.pw_name);
 			fail_exit (E_PW_UPDATE, process_selinux);
 		}
 		if (lflg && (pw_remove (user_name) == 0)) {
-			fprintf (stderr,
-			         _("%s: cannot remove entry '%s' from %s\n"),
+			eprintf(_("%s: cannot remove entry '%s' from %s\n"),
 			         Prog, user_name, pw_dbname ());
 			fail_exit (E_PW_UPDATE, process_selinux);
 		}
 	}
 	if ((NULL != spwd) && (lflg || eflg || fflg || pflg || Lflg || Uflg)) {
 		if (spw_update (&spent) == 0) {
-			fprintf (stderr,
-			         _("%s: failed to prepare the new %s entry '%s'\n"),
+			eprintf(_("%s: failed to prepare the new %s entry '%s'\n"),
 			         Prog, spw_dbname (), spent.sp_namp);
 			fail_exit (E_PW_UPDATE, process_selinux);
 		}
 		if (lflg && (spw_remove (user_name) == 0)) {
-			fprintf (stderr,
-			         _("%s: cannot remove entry '%s' from %s\n"),
+			eprintf(_("%s: cannot remove entry '%s' from %s\n"),
 			         Prog, user_name, spw_dbname ());
 			fail_exit (E_PW_UPDATE, process_selinux);
 		}
@@ -1834,9 +1768,7 @@ static void move_home (bool process_selinux)
 		 * If the new home directory already exists, the user
 		 * should not use -m.
 		 */
-		fprintf (stderr,
-		         _("%s: directory %s exists\n"),
-		         Prog, user_newhome);
+		eprintf(_("%s: directory %s exists\n"), Prog, user_newhome);
 		fail_exit (E_HOMEDIR, process_selinux);
 	}
 
@@ -1846,10 +1778,9 @@ static void move_home (bool process_selinux)
 		 * (but /dev/null for example).  --marekm
 		 */
 		if (!S_ISDIR (sb.st_mode)) {
-			fprintf (stderr,
-			         _("%s: The previous home directory (%s) was "
-			           "not a directory. It is not removed and no "
-			           "home directories are created.\n"),
+			eprintf(_("%s: The previous home directory (%s) was "
+			          "not a directory. It is not removed and no "
+			          "home directories are created.\n"),
 			         Prog, user_home);
 			fail_exit (E_HOMEDIR, process_selinux);
 		}
@@ -1869,8 +1800,7 @@ static void move_home (bool process_selinux)
 			if (chown_tree (prefix_user_newhome,
 			                user_id,  uflg ? user_newid  : (uid_t)-1,
 			                user_gid, gflg ? user_newgid : (gid_t)-1) != 0) {
-				fprintf (stderr,
-				         _("%s: Failed to change ownership of the home directory"),
+				eprintf(_("%s: Failed to change ownership of the home directory"),
 				         Prog);
 				fail_exit (E_HOMEDIR, process_selinux);
 			}
@@ -1884,22 +1814,19 @@ static void move_home (bool process_selinux)
 			if (EXDEV == errno) {
 #ifdef WITH_BTRFS
 				if (btrfs_is_subvolume (prefix_user_home) > 0) {
-					fprintf (stderr,
-					        _("%s: error: cannot move subvolume from %s to %s - different device\n"),
+					eprintf(_("%s: error: cannot move subvolume from %s to %s - different device\n"),
 					        Prog, prefix_user_home, prefix_user_newhome);
 					fail_exit (E_HOMEDIR, process_selinux);
 				}
 #endif
 
 				if (copy_tree (prefix_user_home, prefix_user_newhome, true,
-				               true,
 				               user_id,
 				               uflg ? user_newid : (uid_t)-1,
 				               user_gid,
 				               gflg ? user_newgid : (gid_t)-1) == 0) {
 					if (remove_tree (prefix_user_home, true) != 0) {
-						fprintf (stderr,
-						         _("%s: warning: failed to completely remove old home directory %s"),
+						eprintf(_("%s: warning: failed to completely remove old home directory %s"),
 						         Prog, prefix_user_home);
 					}
 #ifdef WITH_AUDIT
@@ -1914,15 +1841,13 @@ static void move_home (bool process_selinux)
 
 				(void) remove_tree (prefix_user_newhome, true);
 			}
-			fprintf (stderr,
-			         _("%s: cannot rename directory %s to %s\n"),
+			eprintf(_("%s: cannot rename directory %s to %s\n"),
 			         Prog, prefix_user_home, prefix_user_newhome);
 			fail_exit (E_HOMEDIR, process_selinux);
 		}
 	} else {
-		fprintf (stderr,
-		         _("%s: The previous home directory (%s) does not "
-		           "exist or is inaccessible. Move cannot be completed.\n"),
+		eprintf(_("%s: The previous home directory (%s) does not "
+		          "exist or is inaccessible. Move cannot be completed.\n"),
 		         Prog, prefix_user_home);
 	}
 }
@@ -1956,9 +1881,8 @@ static void update_lastlog (void)
 	fd = open(_PATH_LASTLOG, O_RDWR);
 
 	if (-1 == fd) {
-		fprintf (stderr,
-		         _("%s: failed to copy the lastlog entry of user %lu to user %lu: %s\n"),
-		        Prog, (unsigned long) user_id, (unsigned long) user_newid, strerrno());
+		eprinte(_("%s: failed to copy the lastlog entry of user %lu to user %lu"),
+		        Prog, (unsigned long) user_id, (unsigned long) user_newid);
 		return;
 	}
 
@@ -1968,9 +1892,8 @@ static void update_lastlog (void)
 		if (   (lseek (fd, off_newuid, SEEK_SET) != off_newuid)
 		    || (write_full(fd, &ll, sizeof(ll)) == -1)
 		    || (fsync (fd) != 0)) {
-			fprintf (stderr,
-			         _("%s: failed to copy the lastlog entry of user %lu to user %lu: %s\n"),
-			        Prog, (unsigned long) user_id, (unsigned long) user_newid, strerrno());
+			eprinte(_("%s: failed to copy the lastlog entry of user %lu to user %lu"),
+			        Prog, (unsigned long) user_id, (unsigned long) user_newid);
 		}
 	} else {
 		/* Assume lseek or read failed because there is
@@ -1984,17 +1907,15 @@ static void update_lastlog (void)
 			if (   (lseek (fd, off_newuid, SEEK_SET) != off_newuid)
 			    || (write_full(fd, &ll, sizeof(ll)) == -1)
 			    || (fsync (fd) != 0)) {
-				fprintf (stderr,
-				         _("%s: failed to copy the lastlog entry of user %lu to user %lu: %s\n"),
-				        Prog, (unsigned long) user_id, (unsigned long) user_newid, strerrno());
+				eprinte(_("%s: failed to copy the lastlog entry of user %lu to user %lu"),
+				        Prog, (unsigned long) user_id, (unsigned long) user_newid);
 			}
 		}
 	}
 
 	if (close (fd) != 0 && errno != EINTR) {
-		fprintf (stderr,
-		         _("%s: failed to copy the lastlog entry of user %ju to user %ju: %s\n"),
-		        Prog, (uintmax_t) user_id, (uintmax_t) user_newid, strerrno());
+		eprinte(_("%s: failed to copy the lastlog entry of user %ju to user %ju"),
+		        Prog, (uintmax_t) user_id, (uintmax_t) user_newid);
 	}
 }
 #endif /* ENABLE_LASTLOG */
@@ -2020,9 +1941,8 @@ static void update_faillog (void)
 	fd = open (FAILLOG_FILE, O_RDWR);
 
 	if (-1 == fd) {
-		fprintf (stderr,
-		         _("%s: failed to copy the faillog entry of user %lu to user %lu: %s\n"),
-		        Prog, (unsigned long) user_id, (unsigned long) user_newid, strerrno());
+		eprinte(_("%s: failed to copy the faillog entry of user %lu to user %lu"),
+		        Prog, (unsigned long) user_id, (unsigned long) user_newid);
 		return;
 	}
 
@@ -2032,9 +1952,8 @@ static void update_faillog (void)
 		if (   (lseek (fd, off_newuid, SEEK_SET) != off_newuid)
 		    || (write_full(fd, &fl, sizeof(fl)) == -1)
 		    || (fsync (fd) != 0)) {
-			fprintf (stderr,
-			         _("%s: failed to copy the faillog entry of user %lu to user %lu: %s\n"),
-			        Prog, (unsigned long) user_id, (unsigned long) user_newid, strerrno());
+			eprinte(_("%s: failed to copy the faillog entry of user %lu to user %lu"),
+			        Prog, (unsigned long) user_id, (unsigned long) user_newid);
 		}
 	} else {
 		/* Assume lseek or read failed because there is
@@ -2048,17 +1967,15 @@ static void update_faillog (void)
 			if (   (lseek (fd, off_newuid, SEEK_SET) != off_newuid)
 			    || (write_full(fd, &fl, sizeof(fl)) == -1))
 			{
-				fprintf (stderr,
-				         _("%s: failed to copy the faillog entry of user %lu to user %lu: %s\n"),
-				        Prog, (unsigned long) user_id, (unsigned long) user_newid, strerrno());
+				eprinte(_("%s: failed to copy the faillog entry of user %lu to user %lu"),
+				        Prog, (unsigned long) user_id, (unsigned long) user_newid);
 			}
 		}
 	}
 
 	if (close (fd) != 0 && errno != EINTR) {
-		fprintf (stderr,
-		         _("%s: failed to copy the faillog entry of user %ju to user %ju: %s\n"),
-		        Prog, (uintmax_t) user_id, (uintmax_t) user_newid, strerrno());
+		eprinte(_("%s: failed to copy the faillog entry of user %ju to user %ju"),
+		        Prog, (uintmax_t) user_id, (uintmax_t) user_newid);
 	}
 }
 
@@ -2116,7 +2033,7 @@ static void move_mailbox (void)
 	}
 	if (st.st_uid != user_id) {
 		/* better leave it alone */
-		fprintf (stderr, _("%s: warning: %s not owned by %s\n"),
+		eprintf(_("%s: warning: %s not owned by %s\n"),
 		         Prog, mailfile, user_name);
 		(void) close (fd);
 		free(mailfile);
@@ -2170,12 +2087,6 @@ static void move_mailbox (void)
  */
 int main (int argc, char **argv)
 {
-#ifdef ACCT_TOOLS_SETUID
-#ifdef USE_PAM
-	pam_handle_t *pamh = NULL;
-	int retval;
-#endif				/* USE_PAM */
-#endif				/* ACCT_TOOLS_SETUID */
 	struct option_flags  flags = {.chroot = false, .prefix = false};
 	bool process_selinux;
 
@@ -2194,7 +2105,7 @@ int main (int argc, char **argv)
 	audit_help_open ();
 #endif
 
-	sys_ngroups = sysconf (_SC_NGROUPS_MAX);
+	sys_ngroups = ngroups_max_size();
 	user_groups = xmalloc_T(sys_ngroups + 1, char *);
 	user_groups[0] = NULL;
 
@@ -2224,42 +2135,6 @@ int main (int argc, char **argv)
 		exit (E_USER_BUSY);
 	}
 
-#ifdef ACCT_TOOLS_SETUID
-#ifdef USE_PAM
-	{
-		struct passwd *pampw;
-		pampw = getpwuid (getuid ()); /* local, no need for xgetpwuid */
-		if (pampw == NULL) {
-			fprintf (stderr,
-			         _("%s: Cannot determine your user name.\n"),
-			         Prog);
-			exit (1);
-		}
-
-		retval = pam_start (Prog, pampw->pw_name, &conv, &pamh);
-	}
-
-	if (PAM_SUCCESS == retval) {
-		retval = pam_authenticate (pamh, 0);
-	}
-
-	if (PAM_SUCCESS == retval) {
-		retval = pam_acct_mgmt (pamh, 0);
-	}
-
-	if (PAM_SUCCESS != retval) {
-		fprintf (stderr, _("%s: PAM: %s\n"),
-		         Prog, pam_strerror (pamh, retval));
-		SYSLOG((LOG_ERR, "%s", pam_strerror (pamh, retval)));
-		if (NULL != pamh) {
-			(void) pam_end (pamh, retval);
-		}
-		exit (1);
-	}
-	(void) pam_end (pamh, retval);
-#endif				/* USE_PAM */
-#endif				/* ACCT_TOOLS_SETUID */
-
 #ifdef WITH_TCB
 	if (shadowtcb_set_user (user_name) == SHADOWTCB_FAILURE) {
 		exit (E_PW_UPDATE);
@@ -2279,6 +2154,19 @@ int main (int argc, char **argv)
 		grp_update (process_selinux);
 	}
 #ifdef ENABLE_SUBIDS
+	if (Sflg) {
+		if (find_range (&add_sub_uids, user_id, find_new_sub_uids) == 0) {
+			eprinte(_("%s: unable to find new subordinate uid range"), Prog);
+			SYSLOGE(LOG_WARN, "unable to find new subordinate uid range");
+			fail_exit (E_SUB_UID_UPDATE, process_selinux);
+		}
+		if (find_range (&add_sub_gids, user_id, find_new_sub_gids) == 0) {
+			eprinte(_("%s: unable to find new subordinate gid range"), Prog);
+			SYSLOGE(LOG_WARN, "unable to find new subordinate gid range");
+			fail_exit (E_SUB_GID_UPDATE, process_selinux);
+		}
+	}
+
 	if (Vflg) {
 		struct id_range_list_entry  *ptr;
 
@@ -2286,8 +2174,7 @@ int main (int argc, char **argv)
 			id_t  count = ptr->range.last - ptr->range.first + 1;
 
 			if (sub_uid_remove(user_name, ptr->range.first, count) == 0) {
-				fprintf(stderr,
-				        _("%s: failed to remove uid range %ju-%ju from '%s'\n"),
+				eprintf(_("%s: failed to remove uid range %ju-%ju from '%s'\n"),
 				        Prog,
 				        (uintmax_t) ptr->range.first,
 				        (uintmax_t) ptr->range.last,
@@ -2303,8 +2190,7 @@ int main (int argc, char **argv)
 			id_t  count = ptr->range.last - ptr->range.first + 1;
 
 			if (sub_uid_add(user_name, ptr->range.first, count) == 0) {
-				fprintf(stderr,
-				        _("%s: failed to add uid range %ju-%ju to '%s'\n"),
+				eprintf(_("%s: failed to add uid range %ju-%ju to '%s'\n"),
 				        Prog,
 				        (uintmax_t) ptr->range.first,
 				        (uintmax_t) ptr->range.last,
@@ -2320,8 +2206,7 @@ int main (int argc, char **argv)
 			id_t  count = ptr->range.last - ptr->range.first + 1;
 
 			if (sub_gid_remove(user_name, ptr->range.first, count) == 0) {
-				fprintf(stderr,
-				        _("%s: failed to remove gid range %ju-%ju from '%s'\n"),
+				eprintf(_("%s: failed to remove gid range %ju-%ju from '%s'\n"),
 				        Prog,
 				        (uintmax_t) ptr->range.first,
 				        (uintmax_t) ptr->range.last,
@@ -2337,8 +2222,7 @@ int main (int argc, char **argv)
 			id_t  count = ptr->range.last - ptr->range.first + 1;
 
 			if (sub_gid_add(user_name, ptr->range.first, count) == 0) {
-				fprintf(stderr,
-				        _("%s: failed to add gid range %ju-%ju to '%s'\n"),
+				eprintf(_("%s: failed to add gid range %ju-%ju to '%s'\n"),
 				        Prog,
 				        (uintmax_t) ptr->range.first,
 				        (uintmax_t) ptr->range.last,
@@ -2365,8 +2249,7 @@ int main (int argc, char **argv)
 	if (Zflg) {
 		if (!streq(user_selinux, "")) {
 			if (set_seuser (user_name, user_selinux, user_selinux_range) != 0) {
-				fprintf (stderr,
-				         _("%s: warning: the user name %s to %s SELinux user mapping failed.\n"),
+				eprintf(_("%s: warning: the user name %s to %s SELinux user mapping failed.\n"),
 				         Prog, user_name, user_selinux);
 #ifdef WITH_AUDIT
 				audit_logger (AUDIT_ROLE_ASSIGN,
@@ -2378,8 +2261,7 @@ int main (int argc, char **argv)
 			}
 		} else {
 			if (del_seuser (user_name) != 0) {
-				fprintf (stderr,
-				         _("%s: warning: the user name %s to SELinux user mapping removal failed.\n"),
+				eprintf(_("%s: warning: the user name %s to SELinux user mapping removal failed.\n"),
 				         Prog, user_name);
 #ifdef WITH_AUDIT
 				audit_logger (AUDIT_ROLE_REMOVE,
@@ -2436,8 +2318,7 @@ int main (int argc, char **argv)
 			                uflg ? user_newid  : (uid_t)-1,
 			                user_gid,
 			                gflg ? user_newgid : (gid_t)-1) != 0) {
-				fprintf (stderr,
-				         _("%s: Failed to change ownership of the home directory"),
+				eprintf(_("%s: Failed to change ownership of the home directory"),
 				         Prog);
 				fail_exit (E_HOMEDIR, process_selinux);
 			}

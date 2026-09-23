@@ -12,24 +12,26 @@
     <para>
       It can take one of these values: <phrase condition="bcrypt">
       <replaceable>BCRYPT</replaceable>,</phrase>
-      <replaceable>DES</replaceable> (default),
-      <replaceable>MD5</replaceable><phrase condition="sha_crypt">,
       <replaceable>SHA256</replaceable>,
-      <replaceable>SHA512</replaceable></phrase><phrase condition="yescrypt">,
+      <replaceable>SHA512</replaceable> (default),
+      <phrase condition="yescrypt">
       <replaceable>YESCRYPT</replaceable></phrase>.
-      MD5 and DES should not be used for new hashes, see
+      See
       <refentrytitle>crypt</refentrytitle><manvolnum>5</manvolnum>
       for recommendations.
-    </para>
-    <para>
-      Note: this parameter overrides the <option>MD5_CRYPT_ENAB</option>
-      variable.
     </para>
     <para condition="pam">
       Note: this only affects the generation of group passwords.
       The generation of user passwords is done by PAM and subject to the
       PAM configuration. It is recommended to set this variable
       consistently with the PAM configuration.
+    </para>
+    <para>
+      History:
+      This variable is used by other programs,
+      which may still default to unsafe algorithms such as DES.
+      To avoid using unsafe algorithms,
+      the variable should always be specified.
     </para>
   </listitem>
 </varlistentry>

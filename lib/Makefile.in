@@ -92,7 +92,7 @@ build_triplet = @build@
 host_triplet = @host@
 @HAVE_VENDORDIR_TRUE@am__append_1 = -DVENDORDIR=\"$(VENDORDIR)\"
 @WITH_TCB_TRUE@am__append_2 = tcbfuncs.c tcbfuncs.h
-@WITH_BTRFS_TRUE@am__append_3 = btrfs.c
+@WITH_BTRFS_TRUE@am__append_3 = btrfs.c btrfs.h
 @ENABLE_LASTLOG_TRUE@am__append_4 = log.c
 @ENABLE_LOGIND_TRUE@am__append_5 = logind.c
 @ENABLE_LOGIND_FALSE@am__append_6 = utmp.c
@@ -143,43 +143,39 @@ am__libshadow_la_SOURCES_DIST = addgrps.c adds.c adds.h age.c \
 	fs/readlink/readlinknul.c fs/readlink/readlinknul.h get_pid.c \
 	getdef.c getdef.h getgr_nam_gid.c getrange.c gettime.c \
 	groupio.c groupmem.c groupio.h hushed.c idmapping.h \
-	idmapping.c isexpired.c limits.c list.c lockpw.c loginprompt.c \
-	mail.c motd.c myname.c nss.c nscd.c nscd.h obscure.c \
-	pam_defs.h pam_pass.c pam_pass_non_interactive.c port.c port.h \
-	prefix_flag.c prototypes.h pwauth.c pwauth.h pwio.c pwio.h \
-	pwd_init.c pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c \
-	root_flag.c run_part.h run_part.c salt.c search/cmp/cmp.c \
-	search/cmp/cmp.h search/l/lfind.c search/l/lfind.h \
-	search/l/lsearch.c search/l/lsearch.h search/sort/qsort.c \
-	search/sort/qsort.h selinux.c semanage.c setugid.c setupenv.c \
-	sgroupio.c sgroupio.h shadow/group/sgetgrent.c \
-	shadow/group/sgetgrent.h shadow/grp/agetgroups.c \
-	shadow/grp/agetgroups.h shadow/gshadow/endsgent.c \
-	shadow/gshadow/endsgent.h shadow/gshadow/fgetsgent.c \
-	shadow/gshadow/fgetsgent.h shadow/gshadow/getsgent.c \
-	shadow/gshadow/getsgent.h shadow/gshadow/getsgnam.c \
-	shadow/gshadow/getsgnam.h shadow/gshadow/gshadow.c \
-	shadow/gshadow/gshadow.h shadow/gshadow/putsgent.c \
-	shadow/gshadow/putsgent.h shadow/gshadow/setsgent.c \
-	shadow/gshadow/setsgent.h shadow/gshadow/sgetsgent.c \
-	shadow/gshadow/sgetsgent.h shadow/gshadow/sgrp.c \
-	shadow/gshadow/sgrp.h shadow/passwd/sgetpwent.c \
-	shadow/passwd/sgetpwent.h shadow/shadow/sgetspent.c \
-	shadow/shadow/sgetspent.h shadowio.c shadowio.h shadowlog.c \
-	shadowlog.h shadowlog_internal.h shadowmem.c shell.c sizeof.h \
-	spawn.c sssd.c sssd.h \
-	string/ctype/strchrisascii/strchriscntrl.c \
-	string/ctype/strchrisascii/strchriscntrl.h \
-	string/ctype/strisascii/strisdigit.c \
-	string/ctype/strisascii/strisdigit.h \
-	string/ctype/strisascii/strisprint.c \
-	string/ctype/strisascii/strisprint.h \
-	string/ctype/strtoascii/strtolower.c \
-	string/ctype/strtoascii/strtolower.h string/memset/memzero.c \
+	idmapping.c io/fgets/fgets.c io/fgets/fgets.h io/fprintf.c \
+	io/fprintf.h io/syslog.c io/syslog.h isexpired.c limits.c \
+	list.c lockpw.c loginprompt.c mail.c motd.c myname.c nss.c \
+	nscd.c nscd.h obscure.c pam_defs.h pam_pass.c \
+	pam_pass_non_interactive.c port.c port.h prefix_flag.c \
+	prototypes.h pwauth.c pwauth.h pwio.c pwio.h pwd_init.c \
+	pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c root_flag.c \
+	run_part.h run_part.c salt.c search/cmp/cmp.c search/cmp/cmp.h \
+	search/l/lfind.c search/l/lfind.h search/l/lsearch.c \
+	search/l/lsearch.h search/sort/qsort.c search/sort/qsort.h \
+	selinux.c semanage.c setugid.c setupenv.c sgroupio.c \
+	sgroupio.h shadow/group/sgetgrent.c shadow/group/sgetgrent.h \
+	shadow/grp/agetgroups.c shadow/grp/agetgroups.h \
+	shadow/gshadow/endsgent.c shadow/gshadow/endsgent.h \
+	shadow/gshadow/fgetsgent.c shadow/gshadow/fgetsgent.h \
+	shadow/gshadow/getsgent.c shadow/gshadow/getsgent.h \
+	shadow/gshadow/getsgnam.c shadow/gshadow/getsgnam.h \
+	shadow/gshadow/gshadow.c shadow/gshadow/gshadow.h \
+	shadow/gshadow/putsgent.c shadow/gshadow/putsgent.h \
+	shadow/gshadow/setsgent.c shadow/gshadow/setsgent.h \
+	shadow/gshadow/sgetsgent.c shadow/gshadow/sgetsgent.h \
+	shadow/gshadow/sgrp.c shadow/gshadow/sgrp.h \
+	shadow/passwd/getpw.c shadow/passwd/getpw.h \
+	shadow/passwd/sgetpwent.c shadow/passwd/sgetpwent.h \
+	shadow/shadow/sgetspent.c shadow/shadow/sgetspent.h shadowio.c \
+	shadowio.h shadowlog.c shadowlog.h shadowmem.c shell.c \
+	sizeof.h spawn.c sssd.c sssd.h string/ctype/isascii.c \
+	string/ctype/isascii.h string/ctype/toascii.c \
+	string/ctype/toascii.h string/memset/memzero.c \
 	string/memset/memzero.h string/sprintf/aprintf.c \
-	string/sprintf/aprintf.h string/sprintf/snprintf.c \
-	string/sprintf/snprintf.h string/sprintf/stpeprintf.c \
-	string/sprintf/stpeprintf.h string/strchr/strchrcnt.c \
+	string/sprintf/aprintf.h string/sprintf/seprintf.c \
+	string/sprintf/seprintf.h string/sprintf/stprintf.c \
+	string/sprintf/stprintf.h string/strchr/strchrcnt.c \
 	string/strchr/strchrcnt.h string/strchr/strchrscnt.c \
 	string/strchr/strchrscnt.h string/strchr/strnul.c \
 	string/strchr/strnul.h string/strcmp/strcaseeq.c \
@@ -191,25 +187,26 @@ am__libshadow_la_SOURCES_DIST = addgrps.c adds.c adds.h age.c \
 	string/strcpy/stpecpy.h string/strcpy/strncat.c \
 	string/strcpy/strncat.h string/strcpy/strncpy.c \
 	string/strcpy/strncpy.h string/strcpy/strtcpy.c \
-	string/strcpy/strtcpy.h string/strdup/strdup.c \
+	string/strcpy/strtcpy.h string/strdup/memdup.c \
+	string/strdup/memdup.h string/strdup/strdup.c \
 	string/strdup/strdup.h string/strdup/strndupa.c \
 	string/strdup/strndupa.h string/strdup/strndup.c \
-	string/strdup/strndup.h string/strerrno.c string/strerrno.h \
-	string/strftime.c string/strftime.h string/strspn/stpspn.c \
-	string/strspn/stpspn.h string/strspn/stprcspn.c \
-	string/strspn/stprcspn.h string/strspn/stprspn.c \
-	string/strspn/stprspn.h string/strspn/strrcspn.c \
-	string/strspn/strrcspn.h string/strspn/strrspn.c \
-	string/strspn/strrspn.h string/strtok/stpsep.c \
-	string/strtok/stpsep.h string/strtok/astrsep2ls.c \
-	string/strtok/astrsep2ls.h string/strtok/strsep2arr.c \
-	string/strtok/strsep2arr.h string/strtok/strsep2ls.c \
-	string/strtok/strsep2ls.h strtoday.c sub.c subordinateio.h \
-	subordinateio.c sulog.c time/day_to_str.c time/day_to_str.h \
-	ttytype.c typetraits.h tz.c ulimit.c user_busy.c valid.c \
-	write_full.c xgetpwnam.c xprefix_getpwnam.c xgetpwuid.c \
-	xgetgrnam.c xgetgrgid.c xgetspnam.c yesno.c tcbfuncs.c \
-	tcbfuncs.h btrfs.c log.c logind.c utmp.c freezero.h freezero.c \
+	string/strdup/strndup.h string/strftime.c string/strftime.h \
+	string/strspn/stpspn.c string/strspn/stpspn.h \
+	string/strspn/stprcspn.c string/strspn/stprcspn.h \
+	string/strspn/stprspn.c string/strspn/stprspn.h \
+	string/strspn/strrcspn.c string/strspn/strrcspn.h \
+	string/strspn/strrspn.c string/strspn/strrspn.h \
+	string/strtok/stpsep.c string/strtok/stpsep.h \
+	string/strtok/astrsep2ls.c string/strtok/astrsep2ls.h \
+	string/strtok/strsep2arr.c string/strtok/strsep2arr.h \
+	string/strtok/strsep2ls.c string/strtok/strsep2ls.h strtoday.c \
+	sub.c subordinateio.h subordinateio.c sulog.c sysconf.c \
+	sysconf.h time/day_to_str.c time/day_to_str.h ttytype.c \
+	typetraits.h tz.c ulimit.c user_busy.c valid.c write_full.c \
+	xgetpwnam.c xprefix_getpwnam.c xgetpwuid.c xgetgrnam.c \
+	xgetgrgid.c xgetspnam.c yesno.c tcbfuncs.c tcbfuncs.h btrfs.c \
+	btrfs.h log.c logind.c utmp.c freezero.h freezero.c \
 	readpassphrase.h readpassphrase.c
 am__dirstamp = $(am__leading_dot)dirstamp
 @WITH_TCB_TRUE@am__objects_1 = libshadow_la-tcbfuncs.lo
@@ -248,13 +245,14 @@ am_libshadow_la_OBJECTS = libshadow_la-addgrps.lo libshadow_la-adds.lo \
 	libshadow_la-getgr_nam_gid.lo libshadow_la-getrange.lo \
 	libshadow_la-gettime.lo libshadow_la-groupio.lo \
 	libshadow_la-groupmem.lo libshadow_la-hushed.lo \
-	libshadow_la-idmapping.lo libshadow_la-isexpired.lo \
-	libshadow_la-limits.lo libshadow_la-list.lo \
-	libshadow_la-lockpw.lo libshadow_la-loginprompt.lo \
-	libshadow_la-mail.lo libshadow_la-motd.lo \
-	libshadow_la-myname.lo libshadow_la-nss.lo \
-	libshadow_la-nscd.lo libshadow_la-obscure.lo \
-	libshadow_la-pam_pass.lo \
+	libshadow_la-idmapping.lo io/fgets/libshadow_la-fgets.lo \
+	io/libshadow_la-fprintf.lo io/libshadow_la-syslog.lo \
+	libshadow_la-isexpired.lo libshadow_la-limits.lo \
+	libshadow_la-list.lo libshadow_la-lockpw.lo \
+	libshadow_la-loginprompt.lo libshadow_la-mail.lo \
+	libshadow_la-motd.lo libshadow_la-myname.lo \
+	libshadow_la-nss.lo libshadow_la-nscd.lo \
+	libshadow_la-obscure.lo libshadow_la-pam_pass.lo \
 	libshadow_la-pam_pass_non_interactive.lo libshadow_la-port.lo \
 	libshadow_la-prefix_flag.lo libshadow_la-pwauth.lo \
 	libshadow_la-pwio.lo libshadow_la-pwd_init.lo \
@@ -278,19 +276,18 @@ am_libshadow_la_OBJECTS = libshadow_la-addgrps.lo libshadow_la-adds.lo \
 	shadow/gshadow/libshadow_la-setsgent.lo \
 	shadow/gshadow/libshadow_la-sgetsgent.lo \
 	shadow/gshadow/libshadow_la-sgrp.lo \
+	shadow/passwd/libshadow_la-getpw.lo \
 	shadow/passwd/libshadow_la-sgetpwent.lo \
 	shadow/shadow/libshadow_la-sgetspent.lo \
 	libshadow_la-shadowio.lo libshadow_la-shadowlog.lo \
 	libshadow_la-shadowmem.lo libshadow_la-shell.lo \
 	libshadow_la-spawn.lo libshadow_la-sssd.lo \
-	string/ctype/strchrisascii/libshadow_la-strchriscntrl.lo \
-	string/ctype/strisascii/libshadow_la-strisdigit.lo \
-	string/ctype/strisascii/libshadow_la-strisprint.lo \
-	string/ctype/strtoascii/libshadow_la-strtolower.lo \
+	string/ctype/libshadow_la-isascii.lo \
+	string/ctype/libshadow_la-toascii.lo \
 	string/memset/libshadow_la-memzero.lo \
 	string/sprintf/libshadow_la-aprintf.lo \
-	string/sprintf/libshadow_la-snprintf.lo \
-	string/sprintf/libshadow_la-stpeprintf.lo \
+	string/sprintf/libshadow_la-seprintf.lo \
+	string/sprintf/libshadow_la-stprintf.lo \
 	string/strchr/libshadow_la-strchrcnt.lo \
 	string/strchr/libshadow_la-strchrscnt.lo \
 	string/strchr/libshadow_la-strnul.lo \
@@ -303,10 +300,10 @@ am_libshadow_la_OBJECTS = libshadow_la-addgrps.lo libshadow_la-adds.lo \
 	string/strcpy/libshadow_la-strncat.lo \
 	string/strcpy/libshadow_la-strncpy.lo \
 	string/strcpy/libshadow_la-strtcpy.lo \
+	string/strdup/libshadow_la-memdup.lo \
 	string/strdup/libshadow_la-strdup.lo \
 	string/strdup/libshadow_la-strndupa.lo \
 	string/strdup/libshadow_la-strndup.lo \
-	string/libshadow_la-strerrno.lo \
 	string/libshadow_la-strftime.lo \
 	string/strspn/libshadow_la-stpspn.lo \
 	string/strspn/libshadow_la-stprcspn.lo \
@@ -319,15 +316,16 @@ am_libshadow_la_OBJECTS = libshadow_la-addgrps.lo libshadow_la-adds.lo \
 	string/strtok/libshadow_la-strsep2ls.lo \
 	libshadow_la-strtoday.lo libshadow_la-sub.lo \
 	libshadow_la-subordinateio.lo libshadow_la-sulog.lo \
-	time/libshadow_la-day_to_str.lo libshadow_la-ttytype.lo \
-	libshadow_la-tz.lo libshadow_la-ulimit.lo \
-	libshadow_la-user_busy.lo libshadow_la-valid.lo \
-	libshadow_la-write_full.lo libshadow_la-xgetpwnam.lo \
-	libshadow_la-xprefix_getpwnam.lo libshadow_la-xgetpwuid.lo \
-	libshadow_la-xgetgrnam.lo libshadow_la-xgetgrgid.lo \
-	libshadow_la-xgetspnam.lo libshadow_la-yesno.lo \
-	$(am__objects_1) $(am__objects_2) $(am__objects_3) \
-	$(am__objects_4) $(am__objects_5) $(am__objects_6)
+	libshadow_la-sysconf.lo time/libshadow_la-day_to_str.lo \
+	libshadow_la-ttytype.lo libshadow_la-tz.lo \
+	libshadow_la-ulimit.lo libshadow_la-user_busy.lo \
+	libshadow_la-valid.lo libshadow_la-write_full.lo \
+	libshadow_la-xgetpwnam.lo libshadow_la-xprefix_getpwnam.lo \
+	libshadow_la-xgetpwuid.lo libshadow_la-xgetgrnam.lo \
+	libshadow_la-xgetgrgid.lo libshadow_la-xgetspnam.lo \
+	libshadow_la-yesno.lo $(am__objects_1) $(am__objects_2) \
+	$(am__objects_3) $(am__objects_4) $(am__objects_5) \
+	$(am__objects_6)
 libshadow_la_OBJECTS = $(am_libshadow_la_OBJECTS)
 AM_V_lt = $(am__v_lt_@AM_V@)
 am__v_lt_ = $(am__v_lt_@AM_DEFAULT_V@)
@@ -433,6 +431,7 @@ am__depfiles_remade = ./$(DEPDIR)/libshadow_la-addgrps.Plo \
 	./$(DEPDIR)/libshadow_la-sub.Plo \
 	./$(DEPDIR)/libshadow_la-subordinateio.Plo \
 	./$(DEPDIR)/libshadow_la-sulog.Plo \
+	./$(DEPDIR)/libshadow_la-sysconf.Plo \
 	./$(DEPDIR)/libshadow_la-tcbfuncs.Plo \
 	./$(DEPDIR)/libshadow_la-ttytype.Plo \
 	./$(DEPDIR)/libshadow_la-tz.Plo \
@@ -461,6 +460,9 @@ am__depfiles_remade = ./$(DEPDIR)/libshadow_la-addgrps.Plo \
 	fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo \
 	fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo \
 	fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo \
+	io/$(DEPDIR)/libshadow_la-fprintf.Plo \
+	io/$(DEPDIR)/libshadow_la-syslog.Plo \
+	io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo \
 	search/cmp/$(DEPDIR)/libshadow_la-cmp.Plo \
 	search/l/$(DEPDIR)/libshadow_la-lfind.Plo \
 	search/l/$(DEPDIR)/libshadow_la-lsearch.Plo \
@@ -476,18 +478,16 @@ am__depfiles_remade = ./$(DEPDIR)/libshadow_la-addgrps.Plo \
 	shadow/gshadow/$(DEPDIR)/libshadow_la-setsgent.Plo \
 	shadow/gshadow/$(DEPDIR)/libshadow_la-sgetsgent.Plo \
 	shadow/gshadow/$(DEPDIR)/libshadow_la-sgrp.Plo \
+	shadow/passwd/$(DEPDIR)/libshadow_la-getpw.Plo \
 	shadow/passwd/$(DEPDIR)/libshadow_la-sgetpwent.Plo \
 	shadow/shadow/$(DEPDIR)/libshadow_la-sgetspent.Plo \
-	string/$(DEPDIR)/libshadow_la-strerrno.Plo \
 	string/$(DEPDIR)/libshadow_la-strftime.Plo \
-	string/ctype/strchrisascii/$(DEPDIR)/libshadow_la-strchriscntrl.Plo \
-	string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisdigit.Plo \
-	string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisprint.Plo \
-	string/ctype/strtoascii/$(DEPDIR)/libshadow_la-strtolower.Plo \
+	string/ctype/$(DEPDIR)/libshadow_la-isascii.Plo \
+	string/ctype/$(DEPDIR)/libshadow_la-toascii.Plo \
 	string/memset/$(DEPDIR)/libshadow_la-memzero.Plo \
 	string/sprintf/$(DEPDIR)/libshadow_la-aprintf.Plo \
-	string/sprintf/$(DEPDIR)/libshadow_la-snprintf.Plo \
-	string/sprintf/$(DEPDIR)/libshadow_la-stpeprintf.Plo \
+	string/sprintf/$(DEPDIR)/libshadow_la-seprintf.Plo \
+	string/sprintf/$(DEPDIR)/libshadow_la-stprintf.Plo \
 	string/strchr/$(DEPDIR)/libshadow_la-strchrcnt.Plo \
 	string/strchr/$(DEPDIR)/libshadow_la-strchrscnt.Plo \
 	string/strchr/$(DEPDIR)/libshadow_la-strnul.Plo \
@@ -500,6 +500,7 @@ am__depfiles_remade = ./$(DEPDIR)/libshadow_la-addgrps.Plo \
 	string/strcpy/$(DEPDIR)/libshadow_la-strncat.Plo \
 	string/strcpy/$(DEPDIR)/libshadow_la-strncpy.Plo \
 	string/strcpy/$(DEPDIR)/libshadow_la-strtcpy.Plo \
+	string/strdup/$(DEPDIR)/libshadow_la-memdup.Plo \
 	string/strdup/$(DEPDIR)/libshadow_la-strdup.Plo \
 	string/strdup/$(DEPDIR)/libshadow_la-strndup.Plo \
 	string/strdup/$(DEPDIR)/libshadow_la-strndupa.Plo \
@@ -611,7 +612,6 @@ LIBADD_DL = @LIBADD_DL@
 LIBADD_DLD_LINK = @LIBADD_DLD_LINK@
 LIBADD_DLOPEN = @LIBADD_DLOPEN@
 LIBADD_SHL_LOAD = @LIBADD_SHL_LOAD@
-LIBATTR = @LIBATTR@
 LIBAUDIT = @LIBAUDIT@
 LIBBSD = @LIBBSD@
 LIBBSD_CFLAGS = @LIBBSD_CFLAGS@
@@ -627,7 +627,6 @@ LIBS = @LIBS@
 LIBSELINUX = @LIBSELINUX@
 LIBSEMANAGE = @LIBSEMANAGE@
 LIBSKEY = @LIBSKEY@
-LIBSUBID_ABI = @LIBSUBID_ABI@
 LIBSUBID_ABI_MAJOR = @LIBSUBID_ABI_MAJOR@
 LIBSUBID_ABI_MICRO = @LIBSUBID_ABI_MICRO@
 LIBSUBID_ABI_MINOR = @LIBSUBID_ABI_MINOR@
@@ -766,43 +765,39 @@ libshadow_la_SOURCES = addgrps.c adds.c adds.h age.c agetpass.c \
 	fs/readlink/readlinknul.c fs/readlink/readlinknul.h get_pid.c \
 	getdef.c getdef.h getgr_nam_gid.c getrange.c gettime.c \
 	groupio.c groupmem.c groupio.h hushed.c idmapping.h \
-	idmapping.c isexpired.c limits.c list.c lockpw.c loginprompt.c \
-	mail.c motd.c myname.c nss.c nscd.c nscd.h obscure.c \
-	pam_defs.h pam_pass.c pam_pass_non_interactive.c port.c port.h \
-	prefix_flag.c prototypes.h pwauth.c pwauth.h pwio.c pwio.h \
-	pwd_init.c pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c \
-	root_flag.c run_part.h run_part.c salt.c search/cmp/cmp.c \
-	search/cmp/cmp.h search/l/lfind.c search/l/lfind.h \
-	search/l/lsearch.c search/l/lsearch.h search/sort/qsort.c \
-	search/sort/qsort.h selinux.c semanage.c setugid.c setupenv.c \
-	sgroupio.c sgroupio.h shadow/group/sgetgrent.c \
-	shadow/group/sgetgrent.h shadow/grp/agetgroups.c \
-	shadow/grp/agetgroups.h shadow/gshadow/endsgent.c \
-	shadow/gshadow/endsgent.h shadow/gshadow/fgetsgent.c \
-	shadow/gshadow/fgetsgent.h shadow/gshadow/getsgent.c \
-	shadow/gshadow/getsgent.h shadow/gshadow/getsgnam.c \
-	shadow/gshadow/getsgnam.h shadow/gshadow/gshadow.c \
-	shadow/gshadow/gshadow.h shadow/gshadow/putsgent.c \
-	shadow/gshadow/putsgent.h shadow/gshadow/setsgent.c \
-	shadow/gshadow/setsgent.h shadow/gshadow/sgetsgent.c \
-	shadow/gshadow/sgetsgent.h shadow/gshadow/sgrp.c \
-	shadow/gshadow/sgrp.h shadow/passwd/sgetpwent.c \
-	shadow/passwd/sgetpwent.h shadow/shadow/sgetspent.c \
-	shadow/shadow/sgetspent.h shadowio.c shadowio.h shadowlog.c \
-	shadowlog.h shadowlog_internal.h shadowmem.c shell.c sizeof.h \
-	spawn.c sssd.c sssd.h \
-	string/ctype/strchrisascii/strchriscntrl.c \
-	string/ctype/strchrisascii/strchriscntrl.h \
-	string/ctype/strisascii/strisdigit.c \
-	string/ctype/strisascii/strisdigit.h \
-	string/ctype/strisascii/strisprint.c \
-	string/ctype/strisascii/strisprint.h \
-	string/ctype/strtoascii/strtolower.c \
-	string/ctype/strtoascii/strtolower.h string/memset/memzero.c \
+	idmapping.c io/fgets/fgets.c io/fgets/fgets.h io/fprintf.c \
+	io/fprintf.h io/syslog.c io/syslog.h isexpired.c limits.c \
+	list.c lockpw.c loginprompt.c mail.c motd.c myname.c nss.c \
+	nscd.c nscd.h obscure.c pam_defs.h pam_pass.c \
+	pam_pass_non_interactive.c port.c port.h prefix_flag.c \
+	prototypes.h pwauth.c pwauth.h pwio.c pwio.h pwd_init.c \
+	pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c root_flag.c \
+	run_part.h run_part.c salt.c search/cmp/cmp.c search/cmp/cmp.h \
+	search/l/lfind.c search/l/lfind.h search/l/lsearch.c \
+	search/l/lsearch.h search/sort/qsort.c search/sort/qsort.h \
+	selinux.c semanage.c setugid.c setupenv.c sgroupio.c \
+	sgroupio.h shadow/group/sgetgrent.c shadow/group/sgetgrent.h \
+	shadow/grp/agetgroups.c shadow/grp/agetgroups.h \
+	shadow/gshadow/endsgent.c shadow/gshadow/endsgent.h \
+	shadow/gshadow/fgetsgent.c shadow/gshadow/fgetsgent.h \
+	shadow/gshadow/getsgent.c shadow/gshadow/getsgent.h \
+	shadow/gshadow/getsgnam.c shadow/gshadow/getsgnam.h \
+	shadow/gshadow/gshadow.c shadow/gshadow/gshadow.h \
+	shadow/gshadow/putsgent.c shadow/gshadow/putsgent.h \
+	shadow/gshadow/setsgent.c shadow/gshadow/setsgent.h \
+	shadow/gshadow/sgetsgent.c shadow/gshadow/sgetsgent.h \
+	shadow/gshadow/sgrp.c shadow/gshadow/sgrp.h \
+	shadow/passwd/getpw.c shadow/passwd/getpw.h \
+	shadow/passwd/sgetpwent.c shadow/passwd/sgetpwent.h \
+	shadow/shadow/sgetspent.c shadow/shadow/sgetspent.h shadowio.c \
+	shadowio.h shadowlog.c shadowlog.h shadowmem.c shell.c \
+	sizeof.h spawn.c sssd.c sssd.h string/ctype/isascii.c \
+	string/ctype/isascii.h string/ctype/toascii.c \
+	string/ctype/toascii.h string/memset/memzero.c \
 	string/memset/memzero.h string/sprintf/aprintf.c \
-	string/sprintf/aprintf.h string/sprintf/snprintf.c \
-	string/sprintf/snprintf.h string/sprintf/stpeprintf.c \
-	string/sprintf/stpeprintf.h string/strchr/strchrcnt.c \
+	string/sprintf/aprintf.h string/sprintf/seprintf.c \
+	string/sprintf/seprintf.h string/sprintf/stprintf.c \
+	string/sprintf/stprintf.h string/strchr/strchrcnt.c \
 	string/strchr/strchrcnt.h string/strchr/strchrscnt.c \
 	string/strchr/strchrscnt.h string/strchr/strnul.c \
 	string/strchr/strnul.h string/strcmp/strcaseeq.c \
@@ -814,24 +809,25 @@ libshadow_la_SOURCES = addgrps.c adds.c adds.h age.c agetpass.c \
 	string/strcpy/stpecpy.h string/strcpy/strncat.c \
 	string/strcpy/strncat.h string/strcpy/strncpy.c \
 	string/strcpy/strncpy.h string/strcpy/strtcpy.c \
-	string/strcpy/strtcpy.h string/strdup/strdup.c \
+	string/strcpy/strtcpy.h string/strdup/memdup.c \
+	string/strdup/memdup.h string/strdup/strdup.c \
 	string/strdup/strdup.h string/strdup/strndupa.c \
 	string/strdup/strndupa.h string/strdup/strndup.c \
-	string/strdup/strndup.h string/strerrno.c string/strerrno.h \
-	string/strftime.c string/strftime.h string/strspn/stpspn.c \
-	string/strspn/stpspn.h string/strspn/stprcspn.c \
-	string/strspn/stprcspn.h string/strspn/stprspn.c \
-	string/strspn/stprspn.h string/strspn/strrcspn.c \
-	string/strspn/strrcspn.h string/strspn/strrspn.c \
-	string/strspn/strrspn.h string/strtok/stpsep.c \
-	string/strtok/stpsep.h string/strtok/astrsep2ls.c \
-	string/strtok/astrsep2ls.h string/strtok/strsep2arr.c \
-	string/strtok/strsep2arr.h string/strtok/strsep2ls.c \
-	string/strtok/strsep2ls.h strtoday.c sub.c subordinateio.h \
-	subordinateio.c sulog.c time/day_to_str.c time/day_to_str.h \
-	ttytype.c typetraits.h tz.c ulimit.c user_busy.c valid.c \
-	write_full.c xgetpwnam.c xprefix_getpwnam.c xgetpwuid.c \
-	xgetgrnam.c xgetgrgid.c xgetspnam.c yesno.c $(am__append_2) \
+	string/strdup/strndup.h string/strftime.c string/strftime.h \
+	string/strspn/stpspn.c string/strspn/stpspn.h \
+	string/strspn/stprcspn.c string/strspn/stprcspn.h \
+	string/strspn/stprspn.c string/strspn/stprspn.h \
+	string/strspn/strrcspn.c string/strspn/strrcspn.h \
+	string/strspn/strrspn.c string/strspn/strrspn.h \
+	string/strtok/stpsep.c string/strtok/stpsep.h \
+	string/strtok/astrsep2ls.c string/strtok/astrsep2ls.h \
+	string/strtok/strsep2arr.c string/strtok/strsep2arr.h \
+	string/strtok/strsep2ls.c string/strtok/strsep2ls.h strtoday.c \
+	sub.c subordinateio.h subordinateio.c sulog.c sysconf.c \
+	sysconf.h time/day_to_str.c time/day_to_str.h ttytype.c \
+	typetraits.h tz.c ulimit.c user_busy.c valid.c write_full.c \
+	xgetpwnam.c xprefix_getpwnam.c xgetpwuid.c xgetgrnam.c \
+	xgetgrgid.c xgetspnam.c yesno.c $(am__append_2) \
 	$(am__append_3) $(am__append_4) $(am__append_5) \
 	$(am__append_6) $(am__append_7)
 
@@ -941,6 +937,24 @@ fs/readlink/libshadow_la-areadlink.lo: fs/readlink/$(am__dirstamp) \
 	fs/readlink/$(DEPDIR)/$(am__dirstamp)
 fs/readlink/libshadow_la-readlinknul.lo: fs/readlink/$(am__dirstamp) \
 	fs/readlink/$(DEPDIR)/$(am__dirstamp)
+io/fgets/$(am__dirstamp):
+	@$(MKDIR_P) io/fgets
+	@: >>io/fgets/$(am__dirstamp)
+io/fgets/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) io/fgets/$(DEPDIR)
+	@: >>io/fgets/$(DEPDIR)/$(am__dirstamp)
+io/fgets/libshadow_la-fgets.lo: io/fgets/$(am__dirstamp) \
+	io/fgets/$(DEPDIR)/$(am__dirstamp)
+io/$(am__dirstamp):
+	@$(MKDIR_P) io
+	@: >>io/$(am__dirstamp)
+io/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) io/$(DEPDIR)
+	@: >>io/$(DEPDIR)/$(am__dirstamp)
+io/libshadow_la-fprintf.lo: io/$(am__dirstamp) \
+	io/$(DEPDIR)/$(am__dirstamp)
+io/libshadow_la-syslog.lo: io/$(am__dirstamp) \
+	io/$(DEPDIR)/$(am__dirstamp)
 search/cmp/$(am__dirstamp):
 	@$(MKDIR_P) search/cmp
 	@: >>search/cmp/$(am__dirstamp)
@@ -1021,6 +1035,8 @@ shadow/passwd/$(am__dirstamp):
 shadow/passwd/$(DEPDIR)/$(am__dirstamp):
 	@$(MKDIR_P) shadow/passwd/$(DEPDIR)
 	@: >>shadow/passwd/$(DEPDIR)/$(am__dirstamp)
+shadow/passwd/libshadow_la-getpw.lo: shadow/passwd/$(am__dirstamp) \
+	shadow/passwd/$(DEPDIR)/$(am__dirstamp)
 shadow/passwd/libshadow_la-sgetpwent.lo:  \
 	shadow/passwd/$(am__dirstamp) \
 	shadow/passwd/$(DEPDIR)/$(am__dirstamp)
@@ -1033,36 +1049,16 @@ shadow/shadow/$(DEPDIR)/$(am__dirstamp):
 shadow/shadow/libshadow_la-sgetspent.lo:  \
 	shadow/shadow/$(am__dirstamp) \
 	shadow/shadow/$(DEPDIR)/$(am__dirstamp)
-string/ctype/strchrisascii/$(am__dirstamp):
-	@$(MKDIR_P) string/ctype/strchrisascii
-	@: >>string/ctype/strchrisascii/$(am__dirstamp)
-string/ctype/strchrisascii/$(DEPDIR)/$(am__dirstamp):
-	@$(MKDIR_P) string/ctype/strchrisascii/$(DEPDIR)
-	@: >>string/ctype/strchrisascii/$(DEPDIR)/$(am__dirstamp)
-string/ctype/strchrisascii/libshadow_la-strchriscntrl.lo:  \
-	string/ctype/strchrisascii/$(am__dirstamp) \
-	string/ctype/strchrisascii/$(DEPDIR)/$(am__dirstamp)
-string/ctype/strisascii/$(am__dirstamp):
-	@$(MKDIR_P) string/ctype/strisascii
-	@: >>string/ctype/strisascii/$(am__dirstamp)
-string/ctype/strisascii/$(DEPDIR)/$(am__dirstamp):
-	@$(MKDIR_P) string/ctype/strisascii/$(DEPDIR)
-	@: >>string/ctype/strisascii/$(DEPDIR)/$(am__dirstamp)
-string/ctype/strisascii/libshadow_la-strisdigit.lo:  \
-	string/ctype/strisascii/$(am__dirstamp) \
-	string/ctype/strisascii/$(DEPDIR)/$(am__dirstamp)
-string/ctype/strisascii/libshadow_la-strisprint.lo:  \
-	string/ctype/strisascii/$(am__dirstamp) \
-	string/ctype/strisascii/$(DEPDIR)/$(am__dirstamp)
-string/ctype/strtoascii/$(am__dirstamp):
-	@$(MKDIR_P) string/ctype/strtoascii
-	@: >>string/ctype/strtoascii/$(am__dirstamp)
-string/ctype/strtoascii/$(DEPDIR)/$(am__dirstamp):
-	@$(MKDIR_P) string/ctype/strtoascii/$(DEPDIR)
-	@: >>string/ctype/strtoascii/$(DEPDIR)/$(am__dirstamp)
-string/ctype/strtoascii/libshadow_la-strtolower.lo:  \
-	string/ctype/strtoascii/$(am__dirstamp) \
-	string/ctype/strtoascii/$(DEPDIR)/$(am__dirstamp)
+string/ctype/$(am__dirstamp):
+	@$(MKDIR_P) string/ctype
+	@: >>string/ctype/$(am__dirstamp)
+string/ctype/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) string/ctype/$(DEPDIR)
+	@: >>string/ctype/$(DEPDIR)/$(am__dirstamp)
+string/ctype/libshadow_la-isascii.lo: string/ctype/$(am__dirstamp) \
+	string/ctype/$(DEPDIR)/$(am__dirstamp)
+string/ctype/libshadow_la-toascii.lo: string/ctype/$(am__dirstamp) \
+	string/ctype/$(DEPDIR)/$(am__dirstamp)
 string/memset/$(am__dirstamp):
 	@$(MKDIR_P) string/memset
 	@: >>string/memset/$(am__dirstamp)
@@ -1080,10 +1076,10 @@ string/sprintf/$(DEPDIR)/$(am__dirstamp):
 string/sprintf/libshadow_la-aprintf.lo:  \
 	string/sprintf/$(am__dirstamp) \
 	string/sprintf/$(DEPDIR)/$(am__dirstamp)
-string/sprintf/libshadow_la-snprintf.lo:  \
+string/sprintf/libshadow_la-seprintf.lo:  \
 	string/sprintf/$(am__dirstamp) \
 	string/sprintf/$(DEPDIR)/$(am__dirstamp)
-string/sprintf/libshadow_la-stpeprintf.lo:  \
+string/sprintf/libshadow_la-stprintf.lo:  \
 	string/sprintf/$(am__dirstamp) \
 	string/sprintf/$(DEPDIR)/$(am__dirstamp)
 string/strchr/$(am__dirstamp):
@@ -1139,6 +1135,8 @@ string/strdup/$(am__dirstamp):
 string/strdup/$(DEPDIR)/$(am__dirstamp):
 	@$(MKDIR_P) string/strdup/$(DEPDIR)
 	@: >>string/strdup/$(DEPDIR)/$(am__dirstamp)
+string/strdup/libshadow_la-memdup.lo: string/strdup/$(am__dirstamp) \
+	string/strdup/$(DEPDIR)/$(am__dirstamp)
 string/strdup/libshadow_la-strdup.lo: string/strdup/$(am__dirstamp) \
 	string/strdup/$(DEPDIR)/$(am__dirstamp)
 string/strdup/libshadow_la-strndupa.lo: string/strdup/$(am__dirstamp) \
@@ -1151,8 +1149,6 @@ string/$(am__dirstamp):
 string/$(DEPDIR)/$(am__dirstamp):
 	@$(MKDIR_P) string/$(DEPDIR)
 	@: >>string/$(DEPDIR)/$(am__dirstamp)
-string/libshadow_la-strerrno.lo: string/$(am__dirstamp) \
-	string/$(DEPDIR)/$(am__dirstamp)
 string/libshadow_la-strftime.lo: string/$(am__dirstamp) \
 	string/$(DEPDIR)/$(am__dirstamp)
 string/strspn/$(am__dirstamp):
@@ -1212,6 +1208,10 @@ mostlyclean-compile:
 	-rm -f fs/mkstemp/*.lo
 	-rm -f fs/readlink/*.$(OBJEXT)
 	-rm -f fs/readlink/*.lo
+	-rm -f io/*.$(OBJEXT)
+	-rm -f io/*.lo
+	-rm -f io/fgets/*.$(OBJEXT)
+	-rm -f io/fgets/*.lo
 	-rm -f search/cmp/*.$(OBJEXT)
 	-rm -f search/cmp/*.lo
 	-rm -f search/l/*.$(OBJEXT)
@@ -1230,12 +1230,8 @@ mostlyclean-compile:
 	-rm -f shadow/shadow/*.lo
 	-rm -f string/*.$(OBJEXT)
 	-rm -f string/*.lo
-	-rm -f string/ctype/strchrisascii/*.$(OBJEXT)
-	-rm -f string/ctype/strchrisascii/*.lo
-	-rm -f string/ctype/strisascii/*.$(OBJEXT)
-	-rm -f string/ctype/strisascii/*.lo
-	-rm -f string/ctype/strtoascii/*.$(OBJEXT)
-	-rm -f string/ctype/strtoascii/*.lo
+	-rm -f string/ctype/*.$(OBJEXT)
+	-rm -f string/ctype/*.lo
 	-rm -f string/memset/*.$(OBJEXT)
 	-rm -f string/memset/*.lo
 	-rm -f string/sprintf/*.$(OBJEXT)
@@ -1340,6 +1336,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libshadow_la-sub.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libshadow_la-subordinateio.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libshadow_la-sulog.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libshadow_la-sysconf.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libshadow_la-tcbfuncs.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libshadow_la-ttytype.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@./$(DEPDIR)/libshadow_la-tz.Plo@am__quote@ # am--include-marker
@@ -1368,6 +1365,9 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@io/$(DEPDIR)/libshadow_la-fprintf.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@io/$(DEPDIR)/libshadow_la-syslog.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@search/cmp/$(DEPDIR)/libshadow_la-cmp.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@search/l/$(DEPDIR)/libshadow_la-lfind.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@search/l/$(DEPDIR)/libshadow_la-lsearch.Plo@am__quote@ # am--include-marker
@@ -1383,18 +1383,16 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@shadow/gshadow/$(DEPDIR)/libshadow_la-setsgent.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@shadow/gshadow/$(DEPDIR)/libshadow_la-sgetsgent.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@shadow/gshadow/$(DEPDIR)/libshadow_la-sgrp.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@shadow/passwd/$(DEPDIR)/libshadow_la-getpw.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@shadow/passwd/$(DEPDIR)/libshadow_la-sgetpwent.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@shadow/shadow/$(DEPDIR)/libshadow_la-sgetspent.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@string/$(DEPDIR)/libshadow_la-strerrno.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/$(DEPDIR)/libshadow_la-strftime.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@string/ctype/strchrisascii/$(DEPDIR)/libshadow_la-strchriscntrl.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisdigit.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisprint.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@string/ctype/strtoascii/$(DEPDIR)/libshadow_la-strtolower.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@string/ctype/$(DEPDIR)/libshadow_la-isascii.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@string/ctype/$(DEPDIR)/libshadow_la-toascii.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/memset/$(DEPDIR)/libshadow_la-memzero.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/sprintf/$(DEPDIR)/libshadow_la-aprintf.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@string/sprintf/$(DEPDIR)/libshadow_la-snprintf.Plo@am__quote@ # am--include-marker
-@AMDEP_TRUE@@am__include@ @am__quote@string/sprintf/$(DEPDIR)/libshadow_la-stpeprintf.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@string/sprintf/$(DEPDIR)/libshadow_la-seprintf.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@string/sprintf/$(DEPDIR)/libshadow_la-stprintf.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strchr/$(DEPDIR)/libshadow_la-strchrcnt.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strchr/$(DEPDIR)/libshadow_la-strchrscnt.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strchr/$(DEPDIR)/libshadow_la-strnul.Plo@am__quote@ # am--include-marker
@@ -1407,6 +1405,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@string/strcpy/$(DEPDIR)/libshadow_la-strncat.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strcpy/$(DEPDIR)/libshadow_la-strncpy.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strcpy/$(DEPDIR)/libshadow_la-strtcpy.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@string/strdup/$(DEPDIR)/libshadow_la-memdup.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strdup/$(DEPDIR)/libshadow_la-strdup.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strdup/$(DEPDIR)/libshadow_la-strndup.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@string/strdup/$(DEPDIR)/libshadow_la-strndupa.Plo@am__quote@ # am--include-marker
@@ -1801,6 +1800,27 @@ libshadow_la-idmapping.lo: idmapping.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o libshadow_la-idmapping.lo `test -f 'idmapping.c' || echo '$(srcdir)/'`idmapping.c
 
+io/fgets/libshadow_la-fgets.lo: io/fgets/fgets.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT io/fgets/libshadow_la-fgets.lo -MD -MP -MF io/fgets/$(DEPDIR)/libshadow_la-fgets.Tpo -c -o io/fgets/libshadow_la-fgets.lo `test -f 'io/fgets/fgets.c' || echo '$(srcdir)/'`io/fgets/fgets.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) io/fgets/$(DEPDIR)/libshadow_la-fgets.Tpo io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='io/fgets/fgets.c' object='io/fgets/libshadow_la-fgets.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o io/fgets/libshadow_la-fgets.lo `test -f 'io/fgets/fgets.c' || echo '$(srcdir)/'`io/fgets/fgets.c
+
+io/libshadow_la-fprintf.lo: io/fprintf.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT io/libshadow_la-fprintf.lo -MD -MP -MF io/$(DEPDIR)/libshadow_la-fprintf.Tpo -c -o io/libshadow_la-fprintf.lo `test -f 'io/fprintf.c' || echo '$(srcdir)/'`io/fprintf.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) io/$(DEPDIR)/libshadow_la-fprintf.Tpo io/$(DEPDIR)/libshadow_la-fprintf.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='io/fprintf.c' object='io/libshadow_la-fprintf.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o io/libshadow_la-fprintf.lo `test -f 'io/fprintf.c' || echo '$(srcdir)/'`io/fprintf.c
+
+io/libshadow_la-syslog.lo: io/syslog.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT io/libshadow_la-syslog.lo -MD -MP -MF io/$(DEPDIR)/libshadow_la-syslog.Tpo -c -o io/libshadow_la-syslog.lo `test -f 'io/syslog.c' || echo '$(srcdir)/'`io/syslog.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) io/$(DEPDIR)/libshadow_la-syslog.Tpo io/$(DEPDIR)/libshadow_la-syslog.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='io/syslog.c' object='io/libshadow_la-syslog.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o io/libshadow_la-syslog.lo `test -f 'io/syslog.c' || echo '$(srcdir)/'`io/syslog.c
+
 libshadow_la-isexpired.lo: isexpired.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT libshadow_la-isexpired.lo -MD -MP -MF $(DEPDIR)/libshadow_la-isexpired.Tpo -c -o libshadow_la-isexpired.lo `test -f 'isexpired.c' || echo '$(srcdir)/'`isexpired.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libshadow_la-isexpired.Tpo $(DEPDIR)/libshadow_la-isexpired.Plo
@@ -2116,6 +2136,13 @@ shadow/gshadow/libshadow_la-sgrp.lo: shadow/gshadow/sgrp.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o shadow/gshadow/libshadow_la-sgrp.lo `test -f 'shadow/gshadow/sgrp.c' || echo '$(srcdir)/'`shadow/gshadow/sgrp.c
 
+shadow/passwd/libshadow_la-getpw.lo: shadow/passwd/getpw.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT shadow/passwd/libshadow_la-getpw.lo -MD -MP -MF shadow/passwd/$(DEPDIR)/libshadow_la-getpw.Tpo -c -o shadow/passwd/libshadow_la-getpw.lo `test -f 'shadow/passwd/getpw.c' || echo '$(srcdir)/'`shadow/passwd/getpw.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) shadow/passwd/$(DEPDIR)/libshadow_la-getpw.Tpo shadow/passwd/$(DEPDIR)/libshadow_la-getpw.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='shadow/passwd/getpw.c' object='shadow/passwd/libshadow_la-getpw.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o shadow/passwd/libshadow_la-getpw.lo `test -f 'shadow/passwd/getpw.c' || echo '$(srcdir)/'`shadow/passwd/getpw.c
+
 shadow/passwd/libshadow_la-sgetpwent.lo: shadow/passwd/sgetpwent.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT shadow/passwd/libshadow_la-sgetpwent.lo -MD -MP -MF shadow/passwd/$(DEPDIR)/libshadow_la-sgetpwent.Tpo -c -o shadow/passwd/libshadow_la-sgetpwent.lo `test -f 'shadow/passwd/sgetpwent.c' || echo '$(srcdir)/'`shadow/passwd/sgetpwent.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) shadow/passwd/$(DEPDIR)/libshadow_la-sgetpwent.Tpo shadow/passwd/$(DEPDIR)/libshadow_la-sgetpwent.Plo
@@ -2172,33 +2199,19 @@ libshadow_la-sssd.lo: sssd.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o libshadow_la-sssd.lo `test -f 'sssd.c' || echo '$(srcdir)/'`sssd.c
 
-string/ctype/strchrisascii/libshadow_la-strchriscntrl.lo: string/ctype/strchrisascii/strchriscntrl.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/ctype/strchrisascii/libshadow_la-strchriscntrl.lo -MD -MP -MF string/ctype/strchrisascii/$(DEPDIR)/libshadow_la-strchriscntrl.Tpo -c -o string/ctype/strchrisascii/libshadow_la-strchriscntrl.lo `test -f 'string/ctype/strchrisascii/strchriscntrl.c' || echo '$(srcdir)/'`string/ctype/strchrisascii/strchriscntrl.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/ctype/strchrisascii/$(DEPDIR)/libshadow_la-strchriscntrl.Tpo string/ctype/strchrisascii/$(DEPDIR)/libshadow_la-strchriscntrl.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/ctype/strchrisascii/strchriscntrl.c' object='string/ctype/strchrisascii/libshadow_la-strchriscntrl.lo' libtool=yes @AMDEPBACKSLASH@
+string/ctype/libshadow_la-isascii.lo: string/ctype/isascii.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/ctype/libshadow_la-isascii.lo -MD -MP -MF string/ctype/$(DEPDIR)/libshadow_la-isascii.Tpo -c -o string/ctype/libshadow_la-isascii.lo `test -f 'string/ctype/isascii.c' || echo '$(srcdir)/'`string/ctype/isascii.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/ctype/$(DEPDIR)/libshadow_la-isascii.Tpo string/ctype/$(DEPDIR)/libshadow_la-isascii.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/ctype/isascii.c' object='string/ctype/libshadow_la-isascii.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/ctype/strchrisascii/libshadow_la-strchriscntrl.lo `test -f 'string/ctype/strchrisascii/strchriscntrl.c' || echo '$(srcdir)/'`string/ctype/strchrisascii/strchriscntrl.c
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/ctype/libshadow_la-isascii.lo `test -f 'string/ctype/isascii.c' || echo '$(srcdir)/'`string/ctype/isascii.c
 
-string/ctype/strisascii/libshadow_la-strisdigit.lo: string/ctype/strisascii/strisdigit.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/ctype/strisascii/libshadow_la-strisdigit.lo -MD -MP -MF string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisdigit.Tpo -c -o string/ctype/strisascii/libshadow_la-strisdigit.lo `test -f 'string/ctype/strisascii/strisdigit.c' || echo '$(srcdir)/'`string/ctype/strisascii/strisdigit.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisdigit.Tpo string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisdigit.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/ctype/strisascii/strisdigit.c' object='string/ctype/strisascii/libshadow_la-strisdigit.lo' libtool=yes @AMDEPBACKSLASH@
+string/ctype/libshadow_la-toascii.lo: string/ctype/toascii.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/ctype/libshadow_la-toascii.lo -MD -MP -MF string/ctype/$(DEPDIR)/libshadow_la-toascii.Tpo -c -o string/ctype/libshadow_la-toascii.lo `test -f 'string/ctype/toascii.c' || echo '$(srcdir)/'`string/ctype/toascii.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/ctype/$(DEPDIR)/libshadow_la-toascii.Tpo string/ctype/$(DEPDIR)/libshadow_la-toascii.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/ctype/toascii.c' object='string/ctype/libshadow_la-toascii.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/ctype/strisascii/libshadow_la-strisdigit.lo `test -f 'string/ctype/strisascii/strisdigit.c' || echo '$(srcdir)/'`string/ctype/strisascii/strisdigit.c
-
-string/ctype/strisascii/libshadow_la-strisprint.lo: string/ctype/strisascii/strisprint.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/ctype/strisascii/libshadow_la-strisprint.lo -MD -MP -MF string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisprint.Tpo -c -o string/ctype/strisascii/libshadow_la-strisprint.lo `test -f 'string/ctype/strisascii/strisprint.c' || echo '$(srcdir)/'`string/ctype/strisascii/strisprint.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisprint.Tpo string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisprint.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/ctype/strisascii/strisprint.c' object='string/ctype/strisascii/libshadow_la-strisprint.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/ctype/strisascii/libshadow_la-strisprint.lo `test -f 'string/ctype/strisascii/strisprint.c' || echo '$(srcdir)/'`string/ctype/strisascii/strisprint.c
-
-string/ctype/strtoascii/libshadow_la-strtolower.lo: string/ctype/strtoascii/strtolower.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/ctype/strtoascii/libshadow_la-strtolower.lo -MD -MP -MF string/ctype/strtoascii/$(DEPDIR)/libshadow_la-strtolower.Tpo -c -o string/ctype/strtoascii/libshadow_la-strtolower.lo `test -f 'string/ctype/strtoascii/strtolower.c' || echo '$(srcdir)/'`string/ctype/strtoascii/strtolower.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/ctype/strtoascii/$(DEPDIR)/libshadow_la-strtolower.Tpo string/ctype/strtoascii/$(DEPDIR)/libshadow_la-strtolower.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/ctype/strtoascii/strtolower.c' object='string/ctype/strtoascii/libshadow_la-strtolower.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/ctype/strtoascii/libshadow_la-strtolower.lo `test -f 'string/ctype/strtoascii/strtolower.c' || echo '$(srcdir)/'`string/ctype/strtoascii/strtolower.c
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/ctype/libshadow_la-toascii.lo `test -f 'string/ctype/toascii.c' || echo '$(srcdir)/'`string/ctype/toascii.c
 
 string/memset/libshadow_la-memzero.lo: string/memset/memzero.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/memset/libshadow_la-memzero.lo -MD -MP -MF string/memset/$(DEPDIR)/libshadow_la-memzero.Tpo -c -o string/memset/libshadow_la-memzero.lo `test -f 'string/memset/memzero.c' || echo '$(srcdir)/'`string/memset/memzero.c
@@ -2214,19 +2227,19 @@ string/sprintf/libshadow_la-aprintf.lo: string/sprintf/aprintf.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/sprintf/libshadow_la-aprintf.lo `test -f 'string/sprintf/aprintf.c' || echo '$(srcdir)/'`string/sprintf/aprintf.c
 
-string/sprintf/libshadow_la-snprintf.lo: string/sprintf/snprintf.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/sprintf/libshadow_la-snprintf.lo -MD -MP -MF string/sprintf/$(DEPDIR)/libshadow_la-snprintf.Tpo -c -o string/sprintf/libshadow_la-snprintf.lo `test -f 'string/sprintf/snprintf.c' || echo '$(srcdir)/'`string/sprintf/snprintf.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/sprintf/$(DEPDIR)/libshadow_la-snprintf.Tpo string/sprintf/$(DEPDIR)/libshadow_la-snprintf.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/sprintf/snprintf.c' object='string/sprintf/libshadow_la-snprintf.lo' libtool=yes @AMDEPBACKSLASH@
+string/sprintf/libshadow_la-seprintf.lo: string/sprintf/seprintf.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/sprintf/libshadow_la-seprintf.lo -MD -MP -MF string/sprintf/$(DEPDIR)/libshadow_la-seprintf.Tpo -c -o string/sprintf/libshadow_la-seprintf.lo `test -f 'string/sprintf/seprintf.c' || echo '$(srcdir)/'`string/sprintf/seprintf.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/sprintf/$(DEPDIR)/libshadow_la-seprintf.Tpo string/sprintf/$(DEPDIR)/libshadow_la-seprintf.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/sprintf/seprintf.c' object='string/sprintf/libshadow_la-seprintf.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/sprintf/libshadow_la-snprintf.lo `test -f 'string/sprintf/snprintf.c' || echo '$(srcdir)/'`string/sprintf/snprintf.c
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/sprintf/libshadow_la-seprintf.lo `test -f 'string/sprintf/seprintf.c' || echo '$(srcdir)/'`string/sprintf/seprintf.c
 
-string/sprintf/libshadow_la-stpeprintf.lo: string/sprintf/stpeprintf.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/sprintf/libshadow_la-stpeprintf.lo -MD -MP -MF string/sprintf/$(DEPDIR)/libshadow_la-stpeprintf.Tpo -c -o string/sprintf/libshadow_la-stpeprintf.lo `test -f 'string/sprintf/stpeprintf.c' || echo '$(srcdir)/'`string/sprintf/stpeprintf.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/sprintf/$(DEPDIR)/libshadow_la-stpeprintf.Tpo string/sprintf/$(DEPDIR)/libshadow_la-stpeprintf.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/sprintf/stpeprintf.c' object='string/sprintf/libshadow_la-stpeprintf.lo' libtool=yes @AMDEPBACKSLASH@
+string/sprintf/libshadow_la-stprintf.lo: string/sprintf/stprintf.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/sprintf/libshadow_la-stprintf.lo -MD -MP -MF string/sprintf/$(DEPDIR)/libshadow_la-stprintf.Tpo -c -o string/sprintf/libshadow_la-stprintf.lo `test -f 'string/sprintf/stprintf.c' || echo '$(srcdir)/'`string/sprintf/stprintf.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/sprintf/$(DEPDIR)/libshadow_la-stprintf.Tpo string/sprintf/$(DEPDIR)/libshadow_la-stprintf.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/sprintf/stprintf.c' object='string/sprintf/libshadow_la-stprintf.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/sprintf/libshadow_la-stpeprintf.lo `test -f 'string/sprintf/stpeprintf.c' || echo '$(srcdir)/'`string/sprintf/stpeprintf.c
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/sprintf/libshadow_la-stprintf.lo `test -f 'string/sprintf/stprintf.c' || echo '$(srcdir)/'`string/sprintf/stprintf.c
 
 string/strchr/libshadow_la-strchrcnt.lo: string/strchr/strchrcnt.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/strchr/libshadow_la-strchrcnt.lo -MD -MP -MF string/strchr/$(DEPDIR)/libshadow_la-strchrcnt.Tpo -c -o string/strchr/libshadow_la-strchrcnt.lo `test -f 'string/strchr/strchrcnt.c' || echo '$(srcdir)/'`string/strchr/strchrcnt.c
@@ -2312,6 +2325,13 @@ string/strcpy/libshadow_la-strtcpy.lo: string/strcpy/strtcpy.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/strcpy/libshadow_la-strtcpy.lo `test -f 'string/strcpy/strtcpy.c' || echo '$(srcdir)/'`string/strcpy/strtcpy.c
 
+string/strdup/libshadow_la-memdup.lo: string/strdup/memdup.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/strdup/libshadow_la-memdup.lo -MD -MP -MF string/strdup/$(DEPDIR)/libshadow_la-memdup.Tpo -c -o string/strdup/libshadow_la-memdup.lo `test -f 'string/strdup/memdup.c' || echo '$(srcdir)/'`string/strdup/memdup.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/strdup/$(DEPDIR)/libshadow_la-memdup.Tpo string/strdup/$(DEPDIR)/libshadow_la-memdup.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/strdup/memdup.c' object='string/strdup/libshadow_la-memdup.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/strdup/libshadow_la-memdup.lo `test -f 'string/strdup/memdup.c' || echo '$(srcdir)/'`string/strdup/memdup.c
+
 string/strdup/libshadow_la-strdup.lo: string/strdup/strdup.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/strdup/libshadow_la-strdup.lo -MD -MP -MF string/strdup/$(DEPDIR)/libshadow_la-strdup.Tpo -c -o string/strdup/libshadow_la-strdup.lo `test -f 'string/strdup/strdup.c' || echo '$(srcdir)/'`string/strdup/strdup.c
 @am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/strdup/$(DEPDIR)/libshadow_la-strdup.Tpo string/strdup/$(DEPDIR)/libshadow_la-strdup.Plo
@@ -2332,13 +2352,6 @@ string/strdup/libshadow_la-strndup.lo: string/strdup/strndup.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/strdup/strndup.c' object='string/strdup/libshadow_la-strndup.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/strdup/libshadow_la-strndup.lo `test -f 'string/strdup/strndup.c' || echo '$(srcdir)/'`string/strdup/strndup.c
-
-string/libshadow_la-strerrno.lo: string/strerrno.c
-@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/libshadow_la-strerrno.lo -MD -MP -MF string/$(DEPDIR)/libshadow_la-strerrno.Tpo -c -o string/libshadow_la-strerrno.lo `test -f 'string/strerrno.c' || echo '$(srcdir)/'`string/strerrno.c
-@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) string/$(DEPDIR)/libshadow_la-strerrno.Tpo string/$(DEPDIR)/libshadow_la-strerrno.Plo
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='string/strerrno.c' object='string/libshadow_la-strerrno.lo' libtool=yes @AMDEPBACKSLASH@
-@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
-@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o string/libshadow_la-strerrno.lo `test -f 'string/strerrno.c' || echo '$(srcdir)/'`string/strerrno.c
 
 string/libshadow_la-strftime.lo: string/strftime.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT string/libshadow_la-strftime.lo -MD -MP -MF string/$(DEPDIR)/libshadow_la-strftime.Tpo -c -o string/libshadow_la-strftime.lo `test -f 'string/strftime.c' || echo '$(srcdir)/'`string/strftime.c
@@ -2437,6 +2450,13 @@ libshadow_la-sulog.lo: sulog.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='sulog.c' object='libshadow_la-sulog.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o libshadow_la-sulog.lo `test -f 'sulog.c' || echo '$(srcdir)/'`sulog.c
+
+libshadow_la-sysconf.lo: sysconf.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT libshadow_la-sysconf.lo -MD -MP -MF $(DEPDIR)/libshadow_la-sysconf.Tpo -c -o libshadow_la-sysconf.lo `test -f 'sysconf.c' || echo '$(srcdir)/'`sysconf.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) $(DEPDIR)/libshadow_la-sysconf.Tpo $(DEPDIR)/libshadow_la-sysconf.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='sysconf.c' object='libshadow_la-sysconf.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o libshadow_la-sysconf.lo `test -f 'sysconf.c' || echo '$(srcdir)/'`sysconf.c
 
 time/libshadow_la-day_to_str.lo: time/day_to_str.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT time/libshadow_la-day_to_str.lo -MD -MP -MF time/$(DEPDIR)/libshadow_la-day_to_str.Tpo -c -o time/libshadow_la-day_to_str.lo `test -f 'time/day_to_str.c' || echo '$(srcdir)/'`time/day_to_str.c
@@ -2595,6 +2615,8 @@ clean-libtool:
 	-rm -rf atoi/strtoi/.libs atoi/strtoi/_libs
 	-rm -rf fs/mkstemp/.libs fs/mkstemp/_libs
 	-rm -rf fs/readlink/.libs fs/readlink/_libs
+	-rm -rf io/.libs io/_libs
+	-rm -rf io/fgets/.libs io/fgets/_libs
 	-rm -rf search/cmp/.libs search/cmp/_libs
 	-rm -rf search/l/.libs search/l/_libs
 	-rm -rf search/sort/.libs search/sort/_libs
@@ -2604,9 +2626,7 @@ clean-libtool:
 	-rm -rf shadow/passwd/.libs shadow/passwd/_libs
 	-rm -rf shadow/shadow/.libs shadow/shadow/_libs
 	-rm -rf string/.libs string/_libs
-	-rm -rf string/ctype/strchrisascii/.libs string/ctype/strchrisascii/_libs
-	-rm -rf string/ctype/strisascii/.libs string/ctype/strisascii/_libs
-	-rm -rf string/ctype/strtoascii/.libs string/ctype/strtoascii/_libs
+	-rm -rf string/ctype/.libs string/ctype/_libs
 	-rm -rf string/memset/.libs string/memset/_libs
 	-rm -rf string/sprintf/.libs string/sprintf/_libs
 	-rm -rf string/strchr/.libs string/strchr/_libs
@@ -2742,6 +2762,10 @@ distclean-generic:
 	-$(am__rm_f) fs/mkstemp/$(am__dirstamp)
 	-$(am__rm_f) fs/readlink/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) fs/readlink/$(am__dirstamp)
+	-$(am__rm_f) io/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) io/$(am__dirstamp)
+	-$(am__rm_f) io/fgets/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) io/fgets/$(am__dirstamp)
 	-$(am__rm_f) search/cmp/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) search/cmp/$(am__dirstamp)
 	-$(am__rm_f) search/l/$(DEPDIR)/$(am__dirstamp)
@@ -2760,12 +2784,8 @@ distclean-generic:
 	-$(am__rm_f) shadow/shadow/$(am__dirstamp)
 	-$(am__rm_f) string/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) string/$(am__dirstamp)
-	-$(am__rm_f) string/ctype/strchrisascii/$(DEPDIR)/$(am__dirstamp)
-	-$(am__rm_f) string/ctype/strchrisascii/$(am__dirstamp)
-	-$(am__rm_f) string/ctype/strisascii/$(DEPDIR)/$(am__dirstamp)
-	-$(am__rm_f) string/ctype/strisascii/$(am__dirstamp)
-	-$(am__rm_f) string/ctype/strtoascii/$(DEPDIR)/$(am__dirstamp)
-	-$(am__rm_f) string/ctype/strtoascii/$(am__dirstamp)
+	-$(am__rm_f) string/ctype/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) string/ctype/$(am__dirstamp)
 	-$(am__rm_f) string/memset/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) string/memset/$(am__dirstamp)
 	-$(am__rm_f) string/sprintf/$(DEPDIR)/$(am__dirstamp)
@@ -2876,6 +2896,7 @@ distclean: distclean-am
 	-rm -f ./$(DEPDIR)/libshadow_la-sub.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-subordinateio.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-sulog.Plo
+	-rm -f ./$(DEPDIR)/libshadow_la-sysconf.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-tcbfuncs.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-ttytype.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-tz.Plo
@@ -2904,6 +2925,9 @@ distclean: distclean-am
 	-rm -f fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo
+	-rm -f io/$(DEPDIR)/libshadow_la-fprintf.Plo
+	-rm -f io/$(DEPDIR)/libshadow_la-syslog.Plo
+	-rm -f io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo
 	-rm -f search/cmp/$(DEPDIR)/libshadow_la-cmp.Plo
 	-rm -f search/l/$(DEPDIR)/libshadow_la-lfind.Plo
 	-rm -f search/l/$(DEPDIR)/libshadow_la-lsearch.Plo
@@ -2919,18 +2943,16 @@ distclean: distclean-am
 	-rm -f shadow/gshadow/$(DEPDIR)/libshadow_la-setsgent.Plo
 	-rm -f shadow/gshadow/$(DEPDIR)/libshadow_la-sgetsgent.Plo
 	-rm -f shadow/gshadow/$(DEPDIR)/libshadow_la-sgrp.Plo
+	-rm -f shadow/passwd/$(DEPDIR)/libshadow_la-getpw.Plo
 	-rm -f shadow/passwd/$(DEPDIR)/libshadow_la-sgetpwent.Plo
 	-rm -f shadow/shadow/$(DEPDIR)/libshadow_la-sgetspent.Plo
-	-rm -f string/$(DEPDIR)/libshadow_la-strerrno.Plo
 	-rm -f string/$(DEPDIR)/libshadow_la-strftime.Plo
-	-rm -f string/ctype/strchrisascii/$(DEPDIR)/libshadow_la-strchriscntrl.Plo
-	-rm -f string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisdigit.Plo
-	-rm -f string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisprint.Plo
-	-rm -f string/ctype/strtoascii/$(DEPDIR)/libshadow_la-strtolower.Plo
+	-rm -f string/ctype/$(DEPDIR)/libshadow_la-isascii.Plo
+	-rm -f string/ctype/$(DEPDIR)/libshadow_la-toascii.Plo
 	-rm -f string/memset/$(DEPDIR)/libshadow_la-memzero.Plo
 	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-aprintf.Plo
-	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-snprintf.Plo
-	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-stpeprintf.Plo
+	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-seprintf.Plo
+	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-stprintf.Plo
 	-rm -f string/strchr/$(DEPDIR)/libshadow_la-strchrcnt.Plo
 	-rm -f string/strchr/$(DEPDIR)/libshadow_la-strchrscnt.Plo
 	-rm -f string/strchr/$(DEPDIR)/libshadow_la-strnul.Plo
@@ -2943,6 +2965,7 @@ distclean: distclean-am
 	-rm -f string/strcpy/$(DEPDIR)/libshadow_la-strncat.Plo
 	-rm -f string/strcpy/$(DEPDIR)/libshadow_la-strncpy.Plo
 	-rm -f string/strcpy/$(DEPDIR)/libshadow_la-strtcpy.Plo
+	-rm -f string/strdup/$(DEPDIR)/libshadow_la-memdup.Plo
 	-rm -f string/strdup/$(DEPDIR)/libshadow_la-strdup.Plo
 	-rm -f string/strdup/$(DEPDIR)/libshadow_la-strndup.Plo
 	-rm -f string/strdup/$(DEPDIR)/libshadow_la-strndupa.Plo
@@ -3083,6 +3106,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f ./$(DEPDIR)/libshadow_la-sub.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-subordinateio.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-sulog.Plo
+	-rm -f ./$(DEPDIR)/libshadow_la-sysconf.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-tcbfuncs.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-ttytype.Plo
 	-rm -f ./$(DEPDIR)/libshadow_la-tz.Plo
@@ -3111,6 +3135,9 @@ maintainer-clean: maintainer-clean-am
 	-rm -f fs/mkstemp/$(DEPDIR)/libshadow_la-mkomstemp.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo
+	-rm -f io/$(DEPDIR)/libshadow_la-fprintf.Plo
+	-rm -f io/$(DEPDIR)/libshadow_la-syslog.Plo
+	-rm -f io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo
 	-rm -f search/cmp/$(DEPDIR)/libshadow_la-cmp.Plo
 	-rm -f search/l/$(DEPDIR)/libshadow_la-lfind.Plo
 	-rm -f search/l/$(DEPDIR)/libshadow_la-lsearch.Plo
@@ -3126,18 +3153,16 @@ maintainer-clean: maintainer-clean-am
 	-rm -f shadow/gshadow/$(DEPDIR)/libshadow_la-setsgent.Plo
 	-rm -f shadow/gshadow/$(DEPDIR)/libshadow_la-sgetsgent.Plo
 	-rm -f shadow/gshadow/$(DEPDIR)/libshadow_la-sgrp.Plo
+	-rm -f shadow/passwd/$(DEPDIR)/libshadow_la-getpw.Plo
 	-rm -f shadow/passwd/$(DEPDIR)/libshadow_la-sgetpwent.Plo
 	-rm -f shadow/shadow/$(DEPDIR)/libshadow_la-sgetspent.Plo
-	-rm -f string/$(DEPDIR)/libshadow_la-strerrno.Plo
 	-rm -f string/$(DEPDIR)/libshadow_la-strftime.Plo
-	-rm -f string/ctype/strchrisascii/$(DEPDIR)/libshadow_la-strchriscntrl.Plo
-	-rm -f string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisdigit.Plo
-	-rm -f string/ctype/strisascii/$(DEPDIR)/libshadow_la-strisprint.Plo
-	-rm -f string/ctype/strtoascii/$(DEPDIR)/libshadow_la-strtolower.Plo
+	-rm -f string/ctype/$(DEPDIR)/libshadow_la-isascii.Plo
+	-rm -f string/ctype/$(DEPDIR)/libshadow_la-toascii.Plo
 	-rm -f string/memset/$(DEPDIR)/libshadow_la-memzero.Plo
 	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-aprintf.Plo
-	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-snprintf.Plo
-	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-stpeprintf.Plo
+	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-seprintf.Plo
+	-rm -f string/sprintf/$(DEPDIR)/libshadow_la-stprintf.Plo
 	-rm -f string/strchr/$(DEPDIR)/libshadow_la-strchrcnt.Plo
 	-rm -f string/strchr/$(DEPDIR)/libshadow_la-strchrscnt.Plo
 	-rm -f string/strchr/$(DEPDIR)/libshadow_la-strnul.Plo
@@ -3150,6 +3175,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f string/strcpy/$(DEPDIR)/libshadow_la-strncat.Plo
 	-rm -f string/strcpy/$(DEPDIR)/libshadow_la-strncpy.Plo
 	-rm -f string/strcpy/$(DEPDIR)/libshadow_la-strtcpy.Plo
+	-rm -f string/strdup/$(DEPDIR)/libshadow_la-memdup.Plo
 	-rm -f string/strdup/$(DEPDIR)/libshadow_la-strdup.Plo
 	-rm -f string/strdup/$(DEPDIR)/libshadow_la-strndup.Plo
 	-rm -f string/strdup/$(DEPDIR)/libshadow_la-strndupa.Plo

@@ -8,7 +8,6 @@
 /etc/pam.d/chfn
 /etc/pam.d/chpasswd
 /etc/pam.d/chsh
-/etc/pam.d/groupmems
 /etc/pam.d/newusers
 /etc/pam.d/passwd
 /sbin
@@ -18,7 +17,6 @@
 /usr/bin/chage
 /usr/bin/chfn
 /usr/bin/chsh
-/usr/bin/expiry
 /usr/bin/gpasswd
 /usr/bin/passwd
 /usr/sbin
@@ -26,7 +24,6 @@
 /usr/sbin/chpasswd
 /usr/sbin/groupadd
 /usr/sbin/groupdel
-/usr/sbin/groupmems
 /usr/sbin/groupmod
 /usr/sbin/grpck
 /usr/sbin/grpconv
@@ -59,7 +56,6 @@
 /usr/share/man
 /usr/share/man/cs
 /usr/share/man/cs/man1
-/usr/share/man/cs/man1/expiry.1.gz
 /usr/share/man/cs/man1/gpasswd.1.gz
 /usr/share/man/cs/man5
 /usr/share/man/cs/man5/gshadow.5.gz
@@ -85,7 +81,6 @@
 /usr/share/man/de/man1/chage.1.gz
 /usr/share/man/de/man1/chfn.1.gz
 /usr/share/man/de/man1/chsh.1.gz
-/usr/share/man/de/man1/expiry.1.gz
 /usr/share/man/de/man1/gpasswd.1.gz
 /usr/share/man/de/man1/passwd.1.gz
 /usr/share/man/de/man5
@@ -96,7 +91,6 @@
 /usr/share/man/de/man8/chpasswd.8.gz
 /usr/share/man/de/man8/groupadd.8.gz
 /usr/share/man/de/man8/groupdel.8.gz
-/usr/share/man/de/man8/groupmems.8.gz
 /usr/share/man/de/man8/groupmod.8.gz
 /usr/share/man/de/man8/grpck.8.gz
 /usr/share/man/de/man8/grpconv.8.gz
@@ -119,7 +113,6 @@
 /usr/share/man/fr/man1/chage.1.gz
 /usr/share/man/fr/man1/chfn.1.gz
 /usr/share/man/fr/man1/chsh.1.gz
-/usr/share/man/fr/man1/expiry.1.gz
 /usr/share/man/fr/man1/gpasswd.1.gz
 /usr/share/man/fr/man1/passwd.1.gz
 /usr/share/man/fr/man5
@@ -132,7 +125,6 @@
 /usr/share/man/fr/man8/chpasswd.8.gz
 /usr/share/man/fr/man8/groupadd.8.gz
 /usr/share/man/fr/man8/groupdel.8.gz
-/usr/share/man/fr/man8/groupmems.8.gz
 /usr/share/man/fr/man8/groupmod.8.gz
 /usr/share/man/fr/man8/grpck.8.gz
 /usr/share/man/fr/man8/grpconv.8.gz
@@ -164,7 +156,6 @@
 /usr/share/man/it/man1/chage.1.gz
 /usr/share/man/it/man1/chfn.1.gz
 /usr/share/man/it/man1/chsh.1.gz
-/usr/share/man/it/man1/expiry.1.gz
 /usr/share/man/it/man1/gpasswd.1.gz
 /usr/share/man/it/man1/passwd.1.gz
 /usr/share/man/it/man5
@@ -175,7 +166,6 @@
 /usr/share/man/it/man8/chpasswd.8.gz
 /usr/share/man/it/man8/groupadd.8.gz
 /usr/share/man/it/man8/groupdel.8.gz
-/usr/share/man/it/man8/groupmems.8.gz
 /usr/share/man/it/man8/groupmod.8.gz
 /usr/share/man/it/man8/grpck.8.gz
 /usr/share/man/it/man8/grpconv.8.gz
@@ -194,7 +184,6 @@
 /usr/share/man/ja/man1/chage.1.gz
 /usr/share/man/ja/man1/chfn.1.gz
 /usr/share/man/ja/man1/chsh.1.gz
-/usr/share/man/ja/man1/expiry.1.gz
 /usr/share/man/ja/man1/gpasswd.1.gz
 /usr/share/man/ja/man1/passwd.1.gz
 /usr/share/man/ja/man5
@@ -231,7 +220,6 @@
 /usr/share/man/man1/chage.1.gz
 /usr/share/man/man1/chfn.1.gz
 /usr/share/man/man1/chsh.1.gz
-/usr/share/man/man1/expiry.1.gz
 /usr/share/man/man1/gpasswd.1.gz
 /usr/share/man/man1/passwd.1.gz
 /usr/share/man/man5
@@ -245,7 +233,6 @@
 /usr/share/man/man8/chpasswd.8.gz
 /usr/share/man/man8/groupadd.8.gz
 /usr/share/man/man8/groupdel.8.gz
-/usr/share/man/man8/groupmems.8.gz
 /usr/share/man/man8/groupmod.8.gz
 /usr/share/man/man8/grpck.8.gz
 /usr/share/man/man8/grpconv.8.gz
@@ -264,11 +251,9 @@
 /usr/share/man/pl/man1
 /usr/share/man/pl/man1/chage.1.gz
 /usr/share/man/pl/man1/chsh.1.gz
-/usr/share/man/pl/man1/expiry.1.gz
 /usr/share/man/pl/man8
 /usr/share/man/pl/man8/groupadd.8.gz
 /usr/share/man/pl/man8/groupdel.8.gz
-/usr/share/man/pl/man8/groupmems.8.gz
 /usr/share/man/pl/man8/groupmod.8.gz
 /usr/share/man/pl/man8/grpck.8.gz
 /usr/share/man/pl/man8/shadowconfig.8.gz
@@ -291,7 +276,6 @@
 /usr/share/man/ru/man1/chage.1.gz
 /usr/share/man/ru/man1/chfn.1.gz
 /usr/share/man/ru/man1/chsh.1.gz
-/usr/share/man/ru/man1/expiry.1.gz
 /usr/share/man/ru/man1/gpasswd.1.gz
 /usr/share/man/ru/man1/passwd.1.gz
 /usr/share/man/ru/man5
@@ -302,7 +286,6 @@
 /usr/share/man/ru/man8/chpasswd.8.gz
 /usr/share/man/ru/man8/groupadd.8.gz
 /usr/share/man/ru/man8/groupdel.8.gz
-/usr/share/man/ru/man8/groupmems.8.gz
 /usr/share/man/ru/man8/groupmod.8.gz
 /usr/share/man/ru/man8/grpck.8.gz
 /usr/share/man/ru/man8/grpconv.8.gz
@@ -320,7 +303,6 @@
 /usr/share/man/sv/man1
 /usr/share/man/sv/man1/chage.1.gz
 /usr/share/man/sv/man1/chsh.1.gz
-/usr/share/man/sv/man1/expiry.1.gz
 /usr/share/man/sv/man1/passwd.1.gz
 /usr/share/man/sv/man5
 /usr/share/man/sv/man5/gshadow.5.gz
@@ -328,7 +310,6 @@
 /usr/share/man/sv/man8
 /usr/share/man/sv/man8/groupadd.8.gz
 /usr/share/man/sv/man8/groupdel.8.gz
-/usr/share/man/sv/man8/groupmems.8.gz
 /usr/share/man/sv/man8/groupmod.8.gz
 /usr/share/man/sv/man8/grpck.8.gz
 /usr/share/man/sv/man8/pwck.8.gz
@@ -355,7 +336,6 @@
 /usr/share/man/zh_CN/man1/chage.1.gz
 /usr/share/man/zh_CN/man1/chfn.1.gz
 /usr/share/man/zh_CN/man1/chsh.1.gz
-/usr/share/man/zh_CN/man1/expiry.1.gz
 /usr/share/man/zh_CN/man1/gpasswd.1.gz
 /usr/share/man/zh_CN/man1/passwd.1.gz
 /usr/share/man/zh_CN/man5
@@ -366,7 +346,6 @@
 /usr/share/man/zh_CN/man8/chpasswd.8.gz
 /usr/share/man/zh_CN/man8/groupadd.8.gz
 /usr/share/man/zh_CN/man8/groupdel.8.gz
-/usr/share/man/zh_CN/man8/groupmems.8.gz
 /usr/share/man/zh_CN/man8/groupmod.8.gz
 /usr/share/man/zh_CN/man8/grpck.8.gz
 /usr/share/man/zh_CN/man8/grpconv.8.gz

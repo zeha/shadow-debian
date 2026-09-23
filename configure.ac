@@ -1,11 +1,10 @@
 dnl Process this file with autoconf to produce a configure script.
 AC_PREREQ([2.69])
-m4_define([libsubid_abi_major], [5])
+m4_define([libsubid_abi_major], [6])
 m4_define([libsubid_abi_minor], [0])
 m4_define([libsubid_abi_micro], [0])
-m4_define([libsubid_abi], [libsubid_abi_major.libsubid_abi_minor.libsubid_abi_micro])
 
-AC_INIT([shadow], [4.19.3], [pkg-shadow-devel@lists.alioth.debian.org], [],
+AC_INIT([shadow], [4.20.2], [pkg-shadow-devel@lists.alioth.debian.org], [],
 	[https://github.com/shadow-maint/shadow])
 AC_CONFIG_MACRO_DIRS([m4])
 AC_CONFIG_AUX_DIR([build-aux])
@@ -19,7 +18,6 @@ AC_SUBST([AM_DISTCHECK_CONFIGURE_FLAGS], ["$ac_configure_args"])
 AC_SUBST([LIBSUBID_ABI_MAJOR], [libsubid_abi_major])
 AC_SUBST([LIBSUBID_ABI_MINOR], [libsubid_abi_minor])
 AC_SUBST([LIBSUBID_ABI_MICRO], [libsubid_abi_micro])
-AC_SUBST([LIBSUBID_ABI], [libsubid_abi])
 
 dnl Some hacks...
 test "x$prefix" = "xNONE" && prefix="/usr"
@@ -49,7 +47,7 @@ AC_CHECK_FUNCS([arc4random_buf \
 	updwtmpx innetgr \
 	getspnam_r \
 	rpmatch \
-	memset_explicit explicit_bzero stpecpy stpeprintf])
+	memset_explicit explicit_bzero stpecpy seprintf])
 AC_SYS_LARGEFILE
 
 dnl Checks for typedefs, structures, and compiler characteristics.
@@ -63,14 +61,10 @@ AC_CHECK_MEMBERS([struct utmpx.ut_name,
                   struct utmpx.ut_xtime],[],[],[[#include <utmpx.h>]])
 
 dnl Checks for library functions.
-AC_FUNC_UTIME_NULL
 AC_REPLACE_FUNCS([putgrent putpwent putspent])
 AC_REPLACE_FUNCS([sgetgrent sgetpwent sgetspent])
 
-AC_CHECK_FUNC([setpgrp])
-AC_CHECK_FUNC([secure_getenv],
-	[AC_DEFINE([HAS_SECURE_GETENV],[1],[Defined to 1 if you have the declaration of 'secure_getenv'])]
-)
+AC_CHECK_DECLS([secure_getenv])
 
 AC_CACHE_CHECK([location of shared mail directory], [shadow_cv_maildir],
 [for shadow_cv_maildir in /var/mail /var/spool/mail /usr/spool/mail /usr/mail none; do
@@ -123,18 +117,6 @@ AC_ARG_ENABLE([man],
 	[enable_man="no"]
 )
 
-AC_ARG_ENABLE([account-tools-setuid],
-	[AS_HELP_STRING([--enable-account-tools-setuid],
-		[Install the user and group management tools setuid and authenticate the callers. This requires --with-libpam.])],
-	[case "${enableval}" in
-	 yes) enable_acct_tools_setuid="yes" ;;
-	  no) enable_acct_tools_setuid="no" ;;
-	   *) AC_MSG_ERROR([bad value ${enableval} for --enable-account-tools-setuid])
-	   ;;
-	 esac],
-	[enable_acct_tools_setuid="no"]
-)
-
 AC_ARG_ENABLE([subordinate-ids],
 	[AS_HELP_STRING([--enable-subordinate-ids],
 		[support subordinate ids @<:@default=yes@:>@])],
@@ -163,6 +145,17 @@ AC_ARG_ENABLE([logind],
 	[enable_logind="yes"]
 )
 
+AC_ARG_ENABLE([syslog],
+  [AS_HELP_STRING([--disable-syslog], [disable logging via syslog() calls])],
+  [
+    AS_CASE([${enableval}],
+        [yes|no],[],
+        [AC_MSG_ERROR([bad parameter value for --enable-syslog=${enableval}])]
+    )
+  ],
+  [enable_syslog="yes"]
+)
+
 AC_ARG_WITH([audit],
 	[AS_HELP_STRING([--with-audit], [use auditing support @<:@default=yes if found@:>@])],
 	[with_audit=$withval], [with_audit=maybe])
@@ -178,18 +171,12 @@ AC_ARG_WITH([selinux],
 AC_ARG_WITH([acl],
 	[AS_HELP_STRING([--with-acl], [use ACL support @<:@default=yes if found@:>@])],
 	[with_acl=$withval], [with_acl=maybe])
-AC_ARG_WITH([attr],
-	[AS_HELP_STRING([--with-attr], [use Extended Attribute support @<:@default=yes if found@:>@])],
-	[with_attr=$withval], [with_attr=maybe])
 AC_ARG_WITH([skey],
 	[AS_HELP_STRING([--with-skey], [use S/Key support @<:@default=no@:>@])],
 	[with_skey=$withval], [with_skey=no])
 AC_ARG_WITH([tcb],
 	[AS_HELP_STRING([--with-tcb], [use tcb support (incomplete) @<:@default=yes if found@:>@])],
 	[with_tcb=$withval], [with_tcb=maybe])
-AC_ARG_WITH([sha-crypt],
-	[AS_HELP_STRING([--with-sha-crypt], [allow the SHA256 and SHA512 password encryption algorithms @<:@default=yes@:>@])],
-	[with_sha_crypt=$withval], [with_sha_crypt=yes])
 AC_ARG_WITH([bcrypt],
 	[AS_HELP_STRING([--with-bcrypt], [allow the bcrypt password encryption algorithm @<:@default=no@:>@])],
 	[with_bcrypt=$withval], [with_bcrypt=no])
@@ -221,11 +208,7 @@ AC_DEFINE_UNQUOTED([GROUP_NAME_MAX_LENGTH], [$with_group_name_max_length], [max 
 AC_SUBST([GROUP_NAME_MAX_LENGTH])
 GROUP_NAME_MAX_LENGTH="$with_group_name_max_length"
 
-
-AM_CONDITIONAL([USE_SHA_CRYPT], [test "x$with_sha_crypt" = "xyes"])
-if test "X$with_sha_crypt" = "Xyes"; then
-	AC_DEFINE([USE_SHA_CRYPT], [1], [Define to allow the SHA256 and SHA512 password encryption algorithms])
-fi
+AS_VAR_IF([enable_syslog],["yes"],[AC_DEFINE([USE_SYSLOG], [1], [Define to use syslog])])
 
 AM_CONDITIONAL([USE_BCRYPT], [test "x$with_bcrypt" = "xyes"])
 if test "X$with_bcrypt" = "Xyes"; then
@@ -320,27 +303,18 @@ if test "$enable_subids" != "no"; then
 fi
 AM_CONDITIONAL([ENABLE_SUBIDS], [test "x$enable_subids" != "xno"])
 
-if test "X$enable_lastlog" = "Xyes" && test "X$ac_cv_header_lastlog_h" = "Xyes"; then
-	AC_CACHE_CHECK([for ll_host in struct lastlog],
-		[ac_cv_struct_lastlog_ll_host],
-		[AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <lastlog.h>]],
-					[struct lastlog ll; char *cp = ll.ll_host;])],
-			[ac_cv_struct_lastlog_ll_host=yes],
-			[ac_cv_struct_lastlog_ll_host=no])
-		]
-	)
-
-	if test "X$ac_cv_struct_lastlog_ll_host" = "Xyes"; then
-		AC_DEFINE([HAVE_LL_HOST], [1],
-			[Define if struct lastlog has ll_host])
-		AC_DEFINE([ENABLE_LASTLOG], [1], [Define to support lastlog.])
-		enable_lastlog="yes"
-	else
-		AC_MSG_ERROR([Cannot enable support for lastlog on systems where the data structures aren't available])
-		enable_lastlog="no"
-	fi
+if test "X$enable_lastlog" = "Xyes"; then
+	AC_CHECK_HEADER([lastlog.h], [
+		AC_CHECK_MEMBER([struct lastlog.ll_host], [
+			AC_DEFINE([HAVE_LL_HOST], [1],
+				[Define if struct lastlog has ll_host])
+		], [], [#include <lastlog.h>])
+	], [
+		AC_MSG_ERROR([Cannot enable support for lastlog on systems where lastlog.h is not available])
+	])
+	AC_DEFINE([ENABLE_LASTLOG], [1], [Define to support lastlog.])
 fi
-AM_CONDITIONAL([ENABLE_LASTLOG], [test "x$enable_lastlog" != "xno"])
+AM_CONDITIONAL([ENABLE_LASTLOG], [test "x$enable_lastlog" = "xyes"])
 
 AC_SUBST([LIBSYSTEMD])
 if test "X$enable_logind" = "Xyes"; then
@@ -405,32 +379,6 @@ if test "$with_acl" != "no"; then
 		fi
 	else
 		with_acl="no"
-	fi
-fi
-
-AC_SUBST([LIBATTR])
-if test "$with_attr" != "no"; then
-	AC_CHECK_HEADERS([attr/libattr.h attr/error_context.h], [attr_header="yes"], [attr_header="no"])
-	if test "X$attr_header$with_attr" = "noyes" ; then
-		AC_MSG_ERROR([attr/libattr.h or attr/error_context.h is missing])
-	elif test "X$attr_header" = "Xyes" ; then
-		AC_CHECK_LIB([attr], [attr_copy_file],
-		             [AC_CHECK_LIB([attr], [attr_copy_fd],
-		                           [attr_lib="yes"],
-		                           [attr_lib="no"])],
-		             [attr_lib="no"])
-		if test "X$attr_lib$with_attr" = "Xnoyes" ; then
-			AC_MSG_ERROR([libattr not found])
-		elif test "X$attr_lib" = "Xno" ; then
-			with_attr="no"
-		else
-			AC_DEFINE([WITH_ATTR], [1],
-			          [Build shadow with Extended Attributes support])
-			LIBATTR="-lattr"
-			with_attr="yes"
-		fi
-	else
-		with_attr="no"
 	fi
 fi
 
@@ -586,13 +534,6 @@ if test "X$with_libpam" = "Xyes"; then
 	               [], [], [[#include <security/pam_appl.h>]])
 
 
-	save_libs=$LIBS
-	LIBS="$LIBS $LIBPAM"
-	# We do not use AC_CHECK_FUNCS to avoid duplicated definition with
-	# Linux PAM.
-	AC_CHECK_FUNC([pam_fail_delay], [AC_DEFINE([HAS_PAM_FAIL_DELAY], [1], [Define to 1 if you have the declaration of 'pam_fail_delay'])])
-	LIBS=$save_libs
-
 	AC_DEFINE([USE_PAM], [1], [Define to support Pluggable Authentication Modules])
 	AC_DEFINE_UNQUOTED([SHADOW_PAM_CONVERSATION], [$pam_conv_function],[PAM conversation to use])
 
@@ -604,25 +545,6 @@ else
 	AC_MSG_RESULT([yes])
 fi
 AM_CONDITIONAL([USE_PAM], [test "X$with_libpam" = "Xyes"])
-
-if test "$enable_acct_tools_setuid" != "no"; then
-	if test "$with_libpam" != "yes"; then
-		if test "X$enable_acct_tools_setuid" = "Xyes"; then
-			AC_MSG_ERROR([PAM support is required for --enable-account-tools-setuid])
-		else
-			enable_acct_tools_setuid="no"
-		fi
-	else
-		enable_acct_tools_setuid="yes"
-	fi
-	if test "X$enable_acct_tools_setuid" = "Xyes"; then
-		AC_DEFINE([ACCT_TOOLS_SETUID],
-		          [1],
-		          [Define if account management tools should be installed setuid and authenticate the callers])
-	fi
-fi
-AM_CONDITIONAL([ACCT_TOOLS_SETUID], [test "x$enable_acct_tools_setuid" = "xyes"])
-
 
 AC_ARG_WITH([fcaps],
 	[AS_HELP_STRING([--with-fcaps], [use file capabilities instead of suid binaries for newuidmap/newgidmap @<:@default=no@:>@])],
@@ -651,7 +573,7 @@ if test "X$with_skey" = "Xyes"; then
 	]])],[AC_DEFINE([SKEY_BSD_STYLE], [1], [Define to support newer BSD S/Key API])],[])
 fi
 
-AC_CHECK_FUNC([fgetpwent_r], [AC_DEFINE([HAVE_FGETPWENT_R], [1], [Defined to 1 if you have the declaration of 'fgetpwent_r'])])
+AC_CHECK_FUNCS([fgetpwent_r])
 
 AC_DEFINE_UNQUOTED([SHELL], ["$SHELL"], [The default shell.])
 
@@ -700,15 +622,12 @@ AC_MSG_NOTICE([shadow ${PACKAGE_VERSION} has been configured with the following 
 
 	auditing support:		$with_audit
 	PAM support:			$with_libpam
-	suid account management tools:	$enable_acct_tools_setuid
 	SELinux support:		$with_selinux
 	BtrFS support:			$with_btrfs
 	ACL support:			$with_acl
-	Extended Attributes support:	$with_attr
 	tcb support (incomplete):	$with_tcb
 	shadow group support:		$enable_shadowgrp
 	S/Key support:			$with_skey
-	SHA passwords encryption:	$with_sha_crypt
 	bcrypt passwords encryption:	$with_bcrypt
 	yescrypt passwords encryption:	$with_yescrypt
 	nscd support:			$with_nscd
@@ -719,5 +638,6 @@ AC_MSG_NOTICE([shadow ${PACKAGE_VERSION} has been configured with the following 
 	use file caps:			$with_fcaps
 	install su:			$with_su
 	enabled vendor dir:             $enable_vendordir
+	enable syslog: 			$enable_syslog
 
 ])

@@ -2,6 +2,7 @@
 <!--
    SPDX-FileCopyrightText: 1991 - 1994, Julianne Frances Haugh
    SPDX-FileCopyrightText: 2007 - 2011, Nicolas François
+   SPDX-FileCopyrightText: 2025 - 2026, Hadi Chokr
    SPDX-License-Identifier: BSD-3-Clause
 -->
 <!DOCTYPE refentry PUBLIC "-//OASIS//DTD DocBook V4.5//EN"
@@ -13,7 +14,6 @@
 <!ENTITY MAIL_DIR              SYSTEM "login.defs.d/MAIL_DIR.xml">
 <!ENTITY MAX_MEMBERS_PER_GROUP SYSTEM "login.defs.d/MAX_MEMBERS_PER_GROUP.xml">
 <!ENTITY PASS_MAX_DAYS         SYSTEM "login.defs.d/PASS_MAX_DAYS.xml">
-<!ENTITY PASS_MIN_DAYS         SYSTEM "login.defs.d/PASS_MIN_DAYS.xml">
 <!ENTITY PASS_WARN_AGE         SYSTEM "login.defs.d/PASS_WARN_AGE.xml">
 <!ENTITY SUB_GID_COUNT         SYSTEM "login.defs.d/SUB_GID_COUNT.xml">
 <!ENTITY SUB_UID_COUNT         SYSTEM "login.defs.d/SUB_UID_COUNT.xml">
@@ -136,6 +136,68 @@
       </varlistentry>
       <varlistentry>
 	<term>
+	  <option>--btrfs-subvolume-home</option>
+	</term>
+	<listitem>
+	  <para>
+	    Create the user's home directory as a Btrfs subvolume.
+	  </para>
+	  <para>
+	    If this option is not specified,
+		<command>useradd</command> will follow the default behavior
+		defined by the <option>BTRFS_SUBVOLUME_HOME</option> variable
+		in <filename>/etc/default/useradd</filename>.
+	    If this variable is not set, the default value is no.
+	  </para>
+	  <para>
+	    When the <option>--btrfs-subvolume-home</option> command-line option
+	    is specified,
+		a Btrfs subvolume is created
+		regardless of any configuration file settings.
+	  </para>
+	  <para>
+	    Subvolumes are only created for regular users,
+	    whose UID is within the
+	    <option>UID_MIN</option>-<option>UID_MAX</option>
+	    range defined in <filename>/etc/login.defs</filename>.
+	    System users get a regular home directory instead.
+	    Set the <option>BTRFS_SUBVOLUME_SYSTEM</option> variable
+	    in <filename>/etc/default/useradd</filename>
+	    to <replaceable>yes</replaceable>
+	    to create subvolumes for system users as well.
+	    If this variable is not set,
+	    the default value is no.
+	  </para>
+	  <para>
+	    If the parent directory of the user's home directory is
+	    <emphasis>not</emphasis> on a Btrfs filesystem,
+	    <command>useradd</command> will <emphasis>not</emphasis> create a
+	    subvolume.
+	    Instead, it creates a regular directory,
+	    prints a warning to standard error,
+	    and logs the event via syslog at level
+	    <constant>LOG_WARN</constant>.
+	    The user account is still created successfully.
+	  </para>
+	  <para>
+	    If the filesystem type cannot be determined (e.g., because of
+	    insufficient permissions, an I/O error,
+	    or a
+	    <citerefentry>
+	      <refentrytitle>statfs</refentrytitle>
+	      <manvolnum>2</manvolnum>
+	    </citerefentry>
+	    failure),
+	    <command>useradd</command> treats this as a fatal error:
+	    the home directory is not created,
+	    the command exits with a non‑zero status
+	    (<literal>E_HOMEDIR</literal>, 12),
+	    and an error message is printed.
+	  </para>
+	</listitem>
+      </varlistentry>
+      <varlistentry>
+	<term>
 	  <option>-c</option>, <option>--comment</option>&nbsp;<replaceable>COMMENT</replaceable>
 	</term>
 	<listitem>
@@ -157,10 +219,10 @@
 	    user's login directory. The default is to append the
 	    <replaceable>LOGIN</replaceable> name to
 	    <replaceable>BASE_DIR</replaceable> and use that as the
-	    login directory name.  
+	    login directory name.
 	    The directory <replaceable>HOME_DIR</replaceable> is not created by
 	    default.  However it will be created for non-system users if either the
-	    <option>-m</option> flag is specifed or
+	    <option>-m</option> flag is specified or
 	    <replaceable>CREATE_HOME</replaceable> in
 	    <filename>login.defs</filename> is set to true.  However, it will never
 	    be created if the <option>-M</option> flag is specified.
@@ -372,7 +434,7 @@
 	</term>
 	<listitem>
 	  <para>
-	    Create the user's home directory if it does not exist. 
+	    Create the user's home directory if it does not exist.
 	    The files and directories contained in the skeleton directory
 	    (which can be defined with the <option>-k</option> option)
 	    will be copied to the home directory.
@@ -462,7 +524,7 @@
             password himself.
 	  </para>
 	  <para>
-	    <emphasis role="bold">Note:</emphasis>Avoid this option on the command  
+	    <emphasis role="bold">Note:</emphasis>Avoid this option on the command
 	     line because the password (or encrypted password) will
 	    be visible by users listing the processes.
 	  </para>
@@ -731,7 +793,7 @@
 
     <para>
       Usernames may contain only lower and upper case letters, digits,
-      underscores, or dashes. They can end with a dollar sign.
+      underscores, dashes, or dots. They can end with a dollar sign.
 
       Dashes are not allowed at the beginning of the username.
       Fully numeric usernames and usernames . or .. are
@@ -759,7 +821,6 @@
       &MAIL_DIR;
       &MAX_MEMBERS_PER_GROUP;
       &PASS_MAX_DAYS;
-      &PASS_MIN_DAYS;
       &PASS_WARN_AGE;
       &SUB_GID_COUNT; <!-- documents also SUB_GID_MAX and SUB_GID_MIN -->
       &SUB_UID_COUNT; <!-- documents also SUB_UID_MAX and SUB_UID_MIN -->
