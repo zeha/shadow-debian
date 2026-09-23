@@ -128,10 +128,6 @@ Copyright: 1999-2001, Ben Collins <bcollins@debian.org>
            2017-2022 Balint Reczey <balint@balintreczey.hu>
 License: BSD-3-clause
 
-Files: debian/passwd.expire.cron
-Copyright: 1999, Ben Collins <bcollins@debian.org>
-License: BSD-3-clause
-
 License: BSD-3-clause
  All rights reserved.
  .

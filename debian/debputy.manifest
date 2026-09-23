@@ -12,7 +12,6 @@ packages:
     - path-metadata:
         paths:
         - usr/bin/chage
-        - usr/bin/expiry
         group: "shadow"
         mode: "u=rwx,go=rxs"
   uidmap:

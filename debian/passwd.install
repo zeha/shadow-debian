@@ -3,7 +3,6 @@ debian/shadowconfig usr/sbin
 usr/bin/chage
 usr/bin/chfn
 usr/bin/chsh
-usr/bin/expiry
 usr/bin/gpasswd
 usr/bin/passwd
 usr/sbin/chgpasswd
