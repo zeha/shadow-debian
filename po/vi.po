@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow master\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2026-08-08 14:08+0200\n"
+"POT-Creation-Date: 2026-11-20 21:30+0100\n"
 "PO-Revision-Date: 2016-10-04 07:07+0700\n"
 "Last-Translator: Trần Ngọc Quân <vnwildman@gmail.com>\n"
 "Language-Team: Vietnamese <debian-l10n-vietnamese@lists.debian.org>\n"
@@ -324,59 +324,59 @@ msgstr "Không thể cấp phát sức chứa cho thông tin cấu hình.\n"
 msgid "configuration error - unknown item '%s' (notify administrator)\n"
 msgstr "lỗi cấu hình - không hiểu mục tin “%s” (báo cho người quản trị).\n"
 
-#: lib/idmapping.c:52
+#: lib/idmapping.c:53
 #, fuzzy, c-format
 #| msgid "%s: Authentication failure\n"
 msgid "%s: Memory allocation failure\n"
 msgstr "%s: lỗi xác thực\n"
 
-#: lib/idmapping.c:62 lib/idmapping.c:68 lib/idmapping.c:74
+#: lib/idmapping.c:63 lib/idmapping.c:69 lib/idmapping.c:75
 #, c-format
 msgid "%s: subuid overflow detected.\n"
 msgstr ""
 
-#: lib/idmapping.c:146
+#: lib/idmapping.c:147
 #, fuzzy, c-format
 #| msgid "%s: invalid field '%s'\n"
 msgid "%s: Invalid map file %s specified\n"
 msgstr "%s: trường không hợp lệ “%s”\n"
 
-#: lib/idmapping.c:153
+#: lib/idmapping.c:154
 #, c-format
 msgid "%s: Could not prctl(PR_SET_KEEPCAPS)\n"
 msgstr ""
 
-#: lib/idmapping.c:158
+#: lib/idmapping.c:159
 #, fuzzy, c-format
 #| msgid "Could not set name for %s\n"
 msgid "%s: Could not seteuid to %d\n"
 msgstr "Không thể đặt tên %s\n"
 
-#: lib/idmapping.c:174
+#: lib/idmapping.c:175
 #, fuzzy, c-format
 #| msgid "Could not set name for %s\n"
 msgid "%s: Could not set caps\n"
 msgstr "Không thể đặt tên %s\n"
 
-#: lib/idmapping.c:193
+#: lib/idmapping.c:194
 #, fuzzy, c-format
 #| msgid "%s: line %d: chown %s failed: %s\n"
 msgid "%s: seprintf failed!\n"
 msgstr "%s: dòng %d: lỗi chown (thay đổi quyền sở hữu) %s: %s\n"
 
-#: lib/idmapping.c:200
+#: lib/idmapping.c:201
 #, fuzzy, c-format
 #| msgid "%s: line %d: chown %s failed: %s\n"
 msgid "%s: open of %s failed"
 msgstr "%s: dòng %d: lỗi chown (thay đổi quyền sở hữu) %s: %s\n"
 
-#: lib/idmapping.c:205
+#: lib/idmapping.c:206
 #, fuzzy, c-format
 #| msgid "%s: line %d: chown %s failed: %s\n"
 msgid "%s: write to %s failed"
 msgstr "%s: dòng %d: lỗi chown (thay đổi quyền sở hữu) %s: %s\n"
 
-#: lib/idmapping.c:210
+#: lib/idmapping.c:211
 #, fuzzy, c-format
 #| msgid "%s: line %d: chown %s failed: %s\n"
 msgid "%s: closing %s failed"
@@ -1174,7 +1174,7 @@ msgid "%s: fields too long\n"
 msgstr "%s: trường quá dài\n"
 
 #: src/chfn.c:351 src/chfn.c:603 src/chsh.c:327 src/chsh.c:497
-#: src/gpasswd.c:897 src/newgidmap.c:178 src/newgrp.c:438 src/newuidmap.c:116
+#: src/gpasswd.c:897 src/newgidmap.c:172 src/newgrp.c:438 src/newuidmap.c:107
 #: src/passwd.c:901 src/su.c:761
 #, c-format
 msgid "%s: Cannot determine your user name.\n"
@@ -1194,7 +1194,7 @@ msgstr "Không thể thay đổi mã số thành siêu quản trị (root).\n"
 msgid "%s: name with non-ASCII characters: '%s'\n"
 msgstr "%s: tên chứa ký tự khác ASCII: “%s”\n"
 
-#: src/chfn.c:511
+#: src/chfn.c:510
 #, c-format
 msgid "%s: invalid name: '%s'\n"
 msgstr "%s: tên không hợp lệ: “%s”\n"
@@ -1703,8 +1703,8 @@ msgstr "tên người dùng không hợp lệ “%s”\n"
 msgid "%s: '%s' is not a valid group name\n"
 msgstr "%s: “%s” không phải là tên nhóm hợp lệ\n"
 
-#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:206
-#: src/newuidmap.c:144
+#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:200
+#: src/newuidmap.c:135
 #, fuzzy, c-format
 #| msgid "%s: cannot open %s\n"
 msgid "%s: cannot open %s"
@@ -2166,54 +2166,53 @@ msgstr "Đang nhập cuối cùng: %s vào %s"
 msgid " from %.*s"
 msgstr " từ %.*s"
 
-#: src/newgidmap.c:63
+#: src/newgidmap.c:64
 #, c-format
 msgid "%s: gid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr ""
 
-#: src/newgidmap.c:76
+#: src/newgidmap.c:77
 #, c-format
 msgid ""
-"usage: %s [<pid|fd:<pidfd>] <gid> <lowergid> <count> [ <gid> <lowergid> "
-"<count> ] ... \n"
+"usage: %s <pid> <gid> <lowergid> <count> [ <gid> <lowergid> <count> ] ... \n"
 msgstr ""
 
-#: src/newgidmap.c:103
+#: src/newgidmap.c:104
 #, c-format
 msgid "%s: kernel doesn't support setgroups restrictions\n"
 msgstr ""
 
-#: src/newgidmap.c:106
+#: src/newgidmap.c:107
 #, fuzzy, c-format
 #| msgid "%s: failed to find tcb directory for %s\n"
 msgid "%s: couldn't open process setgroups"
 msgstr "%s: gặp lỗi khi tìm thư mục tcb cho %s\n"
 
-#: src/newgidmap.c:116
+#: src/newgidmap.c:117
 #, fuzzy, c-format
 #| msgid "%s: failed to remove %s\n"
 msgid "%s: failed to read setgroups"
 msgstr "%s: gặp lỗi khi gỡ bỏ %s\n"
 
-#: src/newgidmap.c:124
+#: src/newgidmap.c:125
 #, fuzzy, c-format
 #| msgid "%s: failed to remove %s\n"
 msgid "%s: failed to seek setgroups"
 msgstr "%s: gặp lỗi khi gỡ bỏ %s\n"
 
-#: src/newgidmap.c:128
+#: src/newgidmap.c:129
 #, fuzzy, c-format
 #| msgid "%s: failed to unlock %s\n"
 msgid "%s: failed to setgroups %s policy"
 msgstr "%s: gặp lỗi khi mở khóa %s\n"
 
-#: src/newgidmap.c:186 src/newuidmap.c:124
+#: src/newgidmap.c:180 src/newuidmap.c:115
 #, fuzzy, c-format
 #| msgid "%s: Failed to create tcb directory for %s\n"
 msgid "%s: Could not stat directory for target process"
 msgstr "%s: Gặp lỗi khi tạo thư mục tcb cho %s\n"
 
-#: src/newgidmap.c:198 src/newuidmap.c:136
+#: src/newgidmap.c:192 src/newuidmap.c:127
 #, c-format
 msgid ""
 "%s: Target process is owned by a different user: uid:%lu pw_uid:%lu st_uid:"
@@ -2255,16 +2254,15 @@ msgstr "%s: “%s” không phải là tên nhóm hợp lệ\n"
 msgid "%s: GID '%lu' does not exist\n"
 msgstr "%s: GID “%lu” không tồn tại\n"
 
-#: src/newuidmap.c:58
+#: src/newuidmap.c:57
 #, c-format
 msgid "%s: uid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr ""
 
-#: src/newuidmap.c:71
+#: src/newuidmap.c:70
 #, c-format
 msgid ""
-"usage: %s [<pid>|fd:<pidfd>] <uid> <loweruid> <count> [ <uid> <loweruid> "
-"<count> ] ... \n"
+"usage: %s <pid> <uid> <loweruid> <count> [ <uid> <loweruid> <count> ] ... \n"
 msgstr ""
 
 #: src/newusers.c:131 src/pwck.c:141 src/usermod.c:427

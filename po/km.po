@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow_po_km\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2026-08-08 14:08+0200\n"
+"POT-Creation-Date: 2026-11-20 21:30+0100\n"
 "PO-Revision-Date: 2006-06-28 10:08+0700\n"
 "Last-Translator: Khoem Sokhem <khoemsokhem@khmeros.info>\n"
 "Language-Team: Khmer <support@khmeros.info>\n"
@@ -298,54 +298,54 @@ msgstr "មិន​អាច​បម្រុង​ទុក​ទំហំ​
 msgid "configuration error - unknown item '%s' (notify administrator)\n"
 msgstr "កំហុស​ការ​កំណត់​រចនាសម្ព័ន្ធ​ - មិន​ស្គាល់​ធាតុ '%s' (ជូន​ដំណឹង​អ្នក​គ្រប់គ្រង​)\n"
 
-#: lib/idmapping.c:52
+#: lib/idmapping.c:53
 #, fuzzy, c-format
 msgid "%s: Memory allocation failure\n"
 msgstr "%s ៖ PAM ការ​ផ្ទៀងផ្ទាត់​ភាព​ត្រឹមត្រូវបាន​បរាជ័យ​\n"
 
-#: lib/idmapping.c:62 lib/idmapping.c:68 lib/idmapping.c:74
+#: lib/idmapping.c:63 lib/idmapping.c:69 lib/idmapping.c:75
 #, c-format
 msgid "%s: subuid overflow detected.\n"
 msgstr ""
 
-#: lib/idmapping.c:146
+#: lib/idmapping.c:147
 #, fuzzy, c-format
 #| msgid "%s: invalid field '%s'\n"
 msgid "%s: Invalid map file %s specified\n"
 msgstr "%s ៖ វាល​មិនត្រឹមត្រូវ​ '%s'\n"
 
-#: lib/idmapping.c:153
+#: lib/idmapping.c:154
 #, c-format
 msgid "%s: Could not prctl(PR_SET_KEEPCAPS)\n"
 msgstr ""
 
-#: lib/idmapping.c:158
+#: lib/idmapping.c:159
 #, fuzzy, c-format
 msgid "%s: Could not seteuid to %d\n"
 msgstr "មិន​អាច​បម្រុង​ទុក​ទំហំ​សម្រាប់​ព័ត៌មាន​​កំណត់​រចនាសម្ព័ន្ធទេ​ ។\n"
 
-#: lib/idmapping.c:174
+#: lib/idmapping.c:175
 #, fuzzy, c-format
 msgid "%s: Could not set caps\n"
 msgstr "មិន​អាច​បម្រុង​ទុក​ទំហំ​សម្រាប់​ព័ត៌មាន​​កំណត់​រចនាសម្ព័ន្ធទេ​ ។\n"
 
-#: lib/idmapping.c:193
+#: lib/idmapping.c:194
 #, fuzzy, c-format
 #| msgid "%s: can't open file\n"
 msgid "%s: seprintf failed!\n"
 msgstr "%s ៖ មិន​អាច​បើក​​ឯកសារ​បានទេ\n"
 
-#: lib/idmapping.c:200
+#: lib/idmapping.c:201
 #, fuzzy, c-format
 msgid "%s: open of %s failed"
 msgstr "%s ៖ បន្ទាត់​ %d ៖ chown បានបរាជ័យ​\n"
 
-#: lib/idmapping.c:205
+#: lib/idmapping.c:206
 #, fuzzy, c-format
 msgid "%s: write to %s failed"
 msgstr "%s ៖ បន្ទាត់​ %d ៖ chown បានបរាជ័យ​\n"
 
-#: lib/idmapping.c:210
+#: lib/idmapping.c:211
 #, fuzzy, c-format
 msgid "%s: closing %s failed"
 msgstr "%s ៖ បន្ទាត់​ %d ៖ chown បានបរាជ័យ​\n"
@@ -1092,7 +1092,7 @@ msgid "%s: fields too long\n"
 msgstr "%s ៖ វាល គឺ​វែងវែងពេក​\n"
 
 #: src/chfn.c:351 src/chfn.c:603 src/chsh.c:327 src/chsh.c:497
-#: src/gpasswd.c:897 src/newgidmap.c:178 src/newgrp.c:438 src/newuidmap.c:116
+#: src/gpasswd.c:897 src/newgidmap.c:172 src/newgrp.c:438 src/newuidmap.c:107
 #: src/passwd.c:901 src/su.c:761
 #, c-format
 msgid "%s: Cannot determine your user name.\n"
@@ -1112,7 +1112,7 @@ msgstr "មិន​អាចផ្លាស់ប្តូរ​លេខ​ស
 msgid "%s: name with non-ASCII characters: '%s'\n"
 msgstr ""
 
-#: src/chfn.c:511
+#: src/chfn.c:510
 #, c-format
 msgid "%s: invalid name: '%s'\n"
 msgstr "%s ៖ ឈ្មោះ​មិន​ត្រឹមត្រូវ​ ៖ '%s'\n"
@@ -1561,8 +1561,8 @@ msgstr "ឈ្មោះ​អ្នក​ប្រើ​មិន​ត្រឹ
 msgid "%s: '%s' is not a valid group name\n"
 msgstr "%s  ៖ %s ជា​ឈ្មោះ​ក្រុម​មិន​ត្រឹមត្រូវ​\n"
 
-#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:206
-#: src/newuidmap.c:144
+#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:200
+#: src/newuidmap.c:135
 #, fuzzy, c-format
 msgid "%s: cannot open %s"
 msgstr "%s ៖ មិនអាច​បើក​ឯកសារ​ %s បានទេ\n"
@@ -1981,50 +1981,49 @@ msgstr "ចូល​ចុងក្រោយ ៖​ %s លើ​ %s"
 msgid " from %.*s"
 msgstr "ពី​ %.*s"
 
-#: src/newgidmap.c:63
+#: src/newgidmap.c:64
 #, c-format
 msgid "%s: gid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr ""
 
-#: src/newgidmap.c:76
+#: src/newgidmap.c:77
 #, c-format
 msgid ""
-"usage: %s [<pid|fd:<pidfd>] <gid> <lowergid> <count> [ <gid> <lowergid> "
-"<count> ] ... \n"
+"usage: %s <pid> <gid> <lowergid> <count> [ <gid> <lowergid> <count> ] ... \n"
 msgstr ""
 
-#: src/newgidmap.c:103
+#: src/newgidmap.c:104
 #, c-format
 msgid "%s: kernel doesn't support setgroups restrictions\n"
 msgstr ""
 
-#: src/newgidmap.c:106
+#: src/newgidmap.c:107
 #, fuzzy, c-format
 #| msgid "%s: can't open group file\n"
 msgid "%s: couldn't open process setgroups"
 msgstr "%s ៖ មិន​អាច​បើក​ឯកសារ​ជា​ក្រុម​បាន​ទេ​\n"
 
-#: src/newgidmap.c:116
+#: src/newgidmap.c:117
 #, fuzzy, c-format
 msgid "%s: failed to read setgroups"
 msgstr "%s ៖ បរាជ័យ​ក្នុងការ​ទម្លាក់​សិទ្ធ (%s)\n"
 
-#: src/newgidmap.c:124
+#: src/newgidmap.c:125
 #, fuzzy, c-format
 msgid "%s: failed to seek setgroups"
 msgstr "%s ៖ បរាជ័យ​ក្នុងការ​ទម្លាក់​សិទ្ធ (%s)\n"
 
-#: src/newgidmap.c:128
+#: src/newgidmap.c:129
 #, fuzzy, c-format
 msgid "%s: failed to setgroups %s policy"
 msgstr "%s ៖ វាល គឺ​វែងវែងពេក​\n"
 
-#: src/newgidmap.c:186 src/newuidmap.c:124
+#: src/newgidmap.c:180 src/newuidmap.c:115
 #, fuzzy, c-format
 msgid "%s: Could not stat directory for target process"
 msgstr "%s ៖ មិន​​អាច​បង្កើត​ថត​ %s បានឡើយ\n"
 
-#: src/newgidmap.c:198 src/newuidmap.c:136
+#: src/newgidmap.c:192 src/newuidmap.c:127
 #, c-format
 msgid ""
 "%s: Target process is owned by a different user: uid:%lu pw_uid:%lu st_uid:"
@@ -2061,16 +2060,15 @@ msgstr "%s  ៖ %s ជា​ឈ្មោះ​ក្រុម​មិន​ត
 msgid "%s: GID '%lu' does not exist\n"
 msgstr "%s ៖ មិនទាន់មានអ្នក​ប្រើ​ %s ទេ​\n"
 
-#: src/newuidmap.c:58
+#: src/newuidmap.c:57
 #, c-format
 msgid "%s: uid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr ""
 
-#: src/newuidmap.c:71
+#: src/newuidmap.c:70
 #, c-format
 msgid ""
-"usage: %s [<pid>|fd:<pidfd>] <uid> <loweruid> <count> [ <uid> <loweruid> "
-"<count> ] ... \n"
+"usage: %s <pid> <uid> <loweruid> <count> [ <uid> <loweruid> <count> ] ... \n"
 msgstr ""
 
 #: src/newusers.c:131 src/pwck.c:141 src/usermod.c:427
