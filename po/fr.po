@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow-man-pages 4.16.0\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2026-08-08 14:08+0200\n"
+"POT-Creation-Date: 2026-11-20 21:30+0100\n"
 "PO-Revision-Date: 2024-07-06 15:36+0200\n"
 "Last-Translator: bubu <bubub@no-log.org>\n"
 "Language-Team: French <debian-l10n-french@lists.debian.org>\n"
@@ -346,56 +346,56 @@ msgid "configuration error - unknown item '%s' (notify administrator)\n"
 msgstr ""
 "erreur de paramétrage - objet inconnu '%s' (avertir l'administrateur)\n"
 
-#: lib/idmapping.c:52
+#: lib/idmapping.c:53
 #, c-format
 msgid "%s: Memory allocation failure\n"
 msgstr "%s : Echec d'allocation de mémoire\n"
 
-#: lib/idmapping.c:62 lib/idmapping.c:68 lib/idmapping.c:74
+#: lib/idmapping.c:63 lib/idmapping.c:69 lib/idmapping.c:75
 #, c-format
 msgid "%s: subuid overflow detected.\n"
 msgstr "%s : débordement de subuid détecté.\n"
 
-#: lib/idmapping.c:146
+#: lib/idmapping.c:147
 #, c-format
 msgid "%s: Invalid map file %s specified\n"
 msgstr "%s : Fichier de mappage spécifié %s non valable\n"
 
-#: lib/idmapping.c:153
+#: lib/idmapping.c:154
 #, c-format
 msgid "%s: Could not prctl(PR_SET_KEEPCAPS)\n"
 msgstr "%s : prctl(PR_SET_KEECAPS) impossible\n"
 
-#: lib/idmapping.c:158
+#: lib/idmapping.c:159
 #, c-format
 msgid "%s: Could not seteuid to %d\n"
 msgstr ""
 "%s : Impossible de définir seteuid à %d\n"
 "\n"
 
-#: lib/idmapping.c:174
+#: lib/idmapping.c:175
 #, c-format
 msgid "%s: Could not set caps\n"
 msgstr "%s : Impossible de définir les plafonds\n"
 
-#: lib/idmapping.c:193
+#: lib/idmapping.c:194
 #, c-format
 msgid "%s: seprintf failed!\n"
 msgstr "%s : échec de seprintf !\n"
 
-#: lib/idmapping.c:200
+#: lib/idmapping.c:201
 #, fuzzy, c-format
 #| msgid "%s: open of %s failed: %s\n"
 msgid "%s: open of %s failed"
 msgstr "%s : échec de l'ouverture de %s : %s\n"
 
-#: lib/idmapping.c:205
+#: lib/idmapping.c:206
 #, fuzzy, c-format
 #| msgid "%s: write to %s failed: %s\n"
 msgid "%s: write to %s failed"
 msgstr "%s : échec de l'écriture sur %s : %s\n"
 
-#: lib/idmapping.c:210
+#: lib/idmapping.c:211
 #, fuzzy, c-format
 #| msgid "%s: closing %s failed: %s\n"
 msgid "%s: closing %s failed"
@@ -1213,7 +1213,7 @@ msgid "%s: fields too long\n"
 msgstr "%s : champs trop longs\n"
 
 #: src/chfn.c:351 src/chfn.c:603 src/chsh.c:327 src/chsh.c:497
-#: src/gpasswd.c:897 src/newgidmap.c:178 src/newgrp.c:438 src/newuidmap.c:116
+#: src/gpasswd.c:897 src/newgidmap.c:172 src/newgrp.c:438 src/newuidmap.c:107
 #: src/passwd.c:901 src/su.c:761
 #, c-format
 msgid "%s: Cannot determine your user name.\n"
@@ -1233,7 +1233,7 @@ msgstr "Impossible de changer l'IDentifiant à root.\n"
 msgid "%s: name with non-ASCII characters: '%s'\n"
 msgstr "%s : nom avec des caractères non-ASCII : '%s'\n"
 
-#: src/chfn.c:511
+#: src/chfn.c:510
 #, c-format
 msgid "%s: invalid name: '%s'\n"
 msgstr "%s : nom incorrect : '%s'\n"
@@ -1750,8 +1750,8 @@ msgstr "Nom de membre utilisateur '%s' non valable\n"
 msgid "%s: '%s' is not a valid group name\n"
 msgstr "%s : '%s' n'est pas un nom de groupe valable\n"
 
-#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:206
-#: src/newuidmap.c:144
+#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:200
+#: src/newuidmap.c:135
 #, fuzzy, c-format
 #| msgid "%s: cannot open %s\n"
 msgid "%s: cannot open %s"
@@ -2216,44 +2216,46 @@ msgstr "Denière connexion : %s sur %s"
 msgid " from %.*s"
 msgstr " de %.*s"
 
-#: src/newgidmap.c:63
+#: src/newgidmap.c:64
 #, c-format
 msgid "%s: gid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr "%s : éventail de GID [%lu-%lu)-> [%lu-%lu) non autorisé\n"
 
-#: src/newgidmap.c:76
-#, c-format
+#: src/newgidmap.c:77
+#, fuzzy, c-format
+#| msgid ""
+#| "usage: %s [<pid|fd:<pidfd>] <gid> <lowergid> <count> [ <gid> <lowergid> "
+#| "<count> ] ... \n"
 msgid ""
-"usage: %s [<pid|fd:<pidfd>] <gid> <lowergid> <count> [ <gid> <lowergid> "
-"<count> ] ... \n"
+"usage: %s <pid> <gid> <lowergid> <count> [ <gid> <lowergid> <count> ] ... \n"
 msgstr ""
 "utilisation : %s [<pid|fd:<pidfd>] <gid> <lowergid> <count> [ <gid> "
 "<lowergid> <count> ] ... \n"
 
-#: src/newgidmap.c:103
+#: src/newgidmap.c:104
 #, c-format
 msgid "%s: kernel doesn't support setgroups restrictions\n"
 msgstr "%s : le noyau ne prend pas en charge les restrictions setgroups\n"
 
-#: src/newgidmap.c:106
+#: src/newgidmap.c:107
 #, fuzzy, c-format
 #| msgid "%s: couldn't open process setgroups: %s\n"
 msgid "%s: couldn't open process setgroups"
 msgstr "%s : impossible d'ouvrir le processus setgroups : %s\n"
 
-#: src/newgidmap.c:116
+#: src/newgidmap.c:117
 #, fuzzy, c-format
 #| msgid "%s: failed to read setgroups: %s\n"
 msgid "%s: failed to read setgroups"
 msgstr "%s : la lecture des setgroups a échoué : %s\n"
 
-#: src/newgidmap.c:124
+#: src/newgidmap.c:125
 #, fuzzy, c-format
 #| msgid "%s: failed to seek setgroups: %s\n"
 msgid "%s: failed to seek setgroups"
 msgstr "%s : échec de la recherche setgroups : %s\n"
 
-#: src/newgidmap.c:128
+#: src/newgidmap.c:129
 #, fuzzy, c-format
 #| msgid "%s: failed to setgroups %s policy: %s\n"
 msgid "%s: failed to setgroups %s policy"
@@ -2261,13 +2263,13 @@ msgstr ""
 "%s : Echec de la politique %s setgroups : %s\n"
 " \n"
 
-#: src/newgidmap.c:186 src/newuidmap.c:124
+#: src/newgidmap.c:180 src/newuidmap.c:115
 #, fuzzy, c-format
 #| msgid "%s: Could not stat directory for target process\n"
 msgid "%s: Could not stat directory for target process"
 msgstr "%s : Impossible de statuer sur le répertoire du processus cible\n"
 
-#: src/newgidmap.c:198 src/newuidmap.c:136
+#: src/newgidmap.c:192 src/newuidmap.c:127
 #, c-format
 msgid ""
 "%s: Target process is owned by a different user: uid:%lu pw_uid:%lu st_uid:"
@@ -2308,16 +2310,18 @@ msgstr "%s : '%s' n'est pas un nom de groupe valable\n"
 msgid "%s: GID '%lu' does not exist\n"
 msgstr "%s : le GID '%lu' n'existe pas\n"
 
-#: src/newuidmap.c:58
+#: src/newuidmap.c:57
 #, c-format
 msgid "%s: uid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr "%s : gamme d'uid [%lu-%lu) -> [%lu-%lu) non autorisés\n"
 
-#: src/newuidmap.c:71
-#, c-format
+#: src/newuidmap.c:70
+#, fuzzy, c-format
+#| msgid ""
+#| "usage: %s [<pid>|fd:<pidfd>] <uid> <loweruid> <count> [ <uid> <loweruid> "
+#| "<count> ] ... \n"
 msgid ""
-"usage: %s [<pid>|fd:<pidfd>] <uid> <loweruid> <count> [ <uid> <loweruid> "
-"<count> ] ... \n"
+"usage: %s <pid> <uid> <loweruid> <count> [ <uid> <loweruid> <count> ] ... \n"
 msgstr ""
 "utilisation : %s [<pid>|fd:<pidfd>] <uid> <loweruid> <count> [ <uid> "
 "<loweruid> <count> ] ... \n"

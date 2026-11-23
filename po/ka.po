@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: shadow-utils\n"
 "Report-Msgid-Bugs-To: pkg-shadow-devel@lists.alioth.debian.org\n"
-"POT-Creation-Date: 2026-08-08 14:08+0200\n"
+"POT-Creation-Date: 2026-11-20 21:30+0100\n"
 "PO-Revision-Date: 2026-04-19 10:40+0200\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <(nothing)>\n"
@@ -321,54 +321,54 @@ msgid "configuration error - unknown item '%s' (notify administrator)\n"
 msgstr ""
 "კონფიგურაციის შეცდომა - უცნობი ჩანაწერი '%s' (შეატყობინეთ ადმინისტრატორს)\n"
 
-#: lib/idmapping.c:52
+#: lib/idmapping.c:53
 #, c-format
 msgid "%s: Memory allocation failure\n"
 msgstr "%s: მეხსიერების გამოყოფის შეცდომა\n"
 
-#: lib/idmapping.c:62 lib/idmapping.c:68 lib/idmapping.c:74
+#: lib/idmapping.c:63 lib/idmapping.c:69 lib/idmapping.c:75
 #, c-format
 msgid "%s: subuid overflow detected.\n"
 msgstr "%s: აღმოჩენილია ქვე-UID-ის გადავსება.\n"
 
-#: lib/idmapping.c:146
+#: lib/idmapping.c:147
 #, c-format
 msgid "%s: Invalid map file %s specified\n"
 msgstr "%s: მითითებული ბმების არასწორი ფაილი: %s\n"
 
-#: lib/idmapping.c:153
+#: lib/idmapping.c:154
 #, c-format
 msgid "%s: Could not prctl(PR_SET_KEEPCAPS)\n"
 msgstr "%s: ვერ prctl(PR_SET_KEEPCAPS)\n"
 
-#: lib/idmapping.c:158
+#: lib/idmapping.c:159
 #, c-format
 msgid "%s: Could not seteuid to %d\n"
 msgstr "%s: %d-ზე setuid-ის შეცდომა\n"
 
-#: lib/idmapping.c:174
+#: lib/idmapping.c:175
 #, c-format
 msgid "%s: Could not set caps\n"
 msgstr "%s: caps-ების დაყენების შედომა\n"
 
-#: lib/idmapping.c:193
+#: lib/idmapping.c:194
 #, c-format
 msgid "%s: seprintf failed!\n"
 msgstr "%s: seprintf ჩავარდა!\n"
 
-#: lib/idmapping.c:200
+#: lib/idmapping.c:201
 #, fuzzy, c-format
 #| msgid "%s: open of %s failed: %s\n"
 msgid "%s: open of %s failed"
 msgstr "%s: %s -ის გახსნის შეცდომა: %s\n"
 
-#: lib/idmapping.c:205
+#: lib/idmapping.c:206
 #, fuzzy, c-format
 #| msgid "%s: write to %s failed: %s\n"
 msgid "%s: write to %s failed"
 msgstr "%s: %s-ში ჩაწერის შეცდომა: %s\n"
 
-#: lib/idmapping.c:210
+#: lib/idmapping.c:211
 #, fuzzy, c-format
 #| msgid "%s: closing %s failed: %s\n"
 msgid "%s: closing %s failed"
@@ -1160,7 +1160,7 @@ msgid "%s: fields too long\n"
 msgstr "%s: ველები ძალიან გრძელია\n"
 
 #: src/chfn.c:351 src/chfn.c:603 src/chsh.c:327 src/chsh.c:497
-#: src/gpasswd.c:897 src/newgidmap.c:178 src/newgrp.c:438 src/newuidmap.c:116
+#: src/gpasswd.c:897 src/newgidmap.c:172 src/newgrp.c:438 src/newuidmap.c:107
 #: src/passwd.c:901 src/su.c:761
 #, c-format
 msgid "%s: Cannot determine your user name.\n"
@@ -1180,7 +1180,7 @@ msgstr "ID-ის root-ზე შეცვლა შეუძლებელი�
 msgid "%s: name with non-ASCII characters: '%s'\n"
 msgstr "%s: სახელი არა-ASCII სიმბოლოებს შეიცავს: '%s'\n"
 
-#: src/chfn.c:511
+#: src/chfn.c:510
 #, c-format
 msgid "%s: invalid name: '%s'\n"
 msgstr "%s: არასწორი სახელი: \"%s\"\n"
@@ -1672,8 +1672,8 @@ msgstr "წევრის არასწორი მომხმარებ�
 msgid "%s: '%s' is not a valid group name\n"
 msgstr "%s: %s ჯგუფის სწორ სახელს არ წარმოადგენს\n"
 
-#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:206
-#: src/newuidmap.c:144
+#: src/groupadd.c:368 src/groupadd.c:376 src/newgidmap.c:200
+#: src/newuidmap.c:135
 #, fuzzy, c-format
 #| msgid "%s: cannot open %s\n"
 msgid "%s: cannot open %s"
@@ -2131,56 +2131,58 @@ msgstr "ბოლო შესვლა: %s %s-დან"
 msgid " from %.*s"
 msgstr " %.*s -დან"
 
-#: src/newgidmap.c:63
+#: src/newgidmap.c:64
 #, c-format
 msgid "%s: gid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr "%s: gid -ის დიაპაზონი [%lu-%lu) -> [%lu-%lu) დაუშვებელია\n"
 
-#: src/newgidmap.c:76
-#, c-format
+#: src/newgidmap.c:77
+#, fuzzy, c-format
+#| msgid ""
+#| "usage: %s [<pid|fd:<pidfd>] <gid> <lowergid> <count> [ <gid> <lowergid> "
+#| "<count> ] ... \n"
 msgid ""
-"usage: %s [<pid|fd:<pidfd>] <gid> <lowergid> <count> [ <gid> <lowergid> "
-"<count> ] ... \n"
+"usage: %s <pid> <gid> <lowergid> <count> [ <gid> <lowergid> <count> ] ... \n"
 msgstr ""
 "გამოყენება: %s [<pid|fd:<pidfd>] <gid> <lowergid> <რაოდენობა> [ <gid> "
 "<lowergid> <რაოდენობა> ] ... \n"
 
-#: src/newgidmap.c:103
+#: src/newgidmap.c:104
 #, c-format
 msgid "%s: kernel doesn't support setgroups restrictions\n"
 msgstr "%s: ბირთვის setgroups -ის შეზღუდვების მხარდაჭერა არ გააჩნია\n"
 
-#: src/newgidmap.c:106
+#: src/newgidmap.c:107
 #, fuzzy, c-format
 #| msgid "%s: couldn't open process setgroups: %s\n"
 msgid "%s: couldn't open process setgroups"
 msgstr "%s: პროცესის setgroups-ის გახსნის შეცდომა: %s\n"
 
-#: src/newgidmap.c:116
+#: src/newgidmap.c:117
 #, fuzzy, c-format
 #| msgid "%s: failed to read setgroups: %s\n"
 msgid "%s: failed to read setgroups"
 msgstr "%s: setgroups-ის წაკითხვის შეცდომა: %s\n"
 
-#: src/newgidmap.c:124
+#: src/newgidmap.c:125
 #, fuzzy, c-format
 #| msgid "%s: failed to seek setgroups: %s\n"
 msgid "%s: failed to seek setgroups"
 msgstr "%s: setgroups-ში გადახვევის შეცდომა: %s\n"
 
-#: src/newgidmap.c:128
+#: src/newgidmap.c:129
 #, fuzzy, c-format
 #| msgid "%s: failed to setgroups %s policy: %s\n"
 msgid "%s: failed to setgroups %s policy"
 msgstr "%s: setgroups-ის შეცდომა %s პოლიტიკა: %s\n"
 
-#: src/newgidmap.c:186 src/newuidmap.c:124
+#: src/newgidmap.c:180 src/newuidmap.c:115
 #, fuzzy, c-format
 #| msgid "%s: Could not stat directory for target process: %s\n"
 msgid "%s: Could not stat directory for target process"
 msgstr "%s: საქაღალდის აღმოჩენის შეცდომა სამიზნე პროცესისთვის: %s\n"
 
-#: src/newgidmap.c:198 src/newuidmap.c:136
+#: src/newgidmap.c:192 src/newuidmap.c:127
 #, c-format
 msgid ""
 "%s: Target process is owned by a different user: uid:%lu pw_uid:%lu st_uid:"
@@ -2217,16 +2219,18 @@ msgstr "%s: მოწოდებული ჯგუფი სწორი ჯ�
 msgid "%s: GID '%lu' does not exist\n"
 msgstr "%s: GID '%lu' არ არსებობს\n"
 
-#: src/newuidmap.c:58
+#: src/newuidmap.c:57
 #, c-format
 msgid "%s: uid range [%lu-%lu) -> [%lu-%lu) not allowed\n"
 msgstr "%s: uid -ის დიაპაზონი [%lu-%lu) -> [%lu-%lu) დაუშვებელია\n"
 
-#: src/newuidmap.c:71
-#, c-format
+#: src/newuidmap.c:70
+#, fuzzy, c-format
+#| msgid ""
+#| "usage: %s [<pid>|fd:<pidfd>] <uid> <loweruid> <count> [ <uid> <loweruid> "
+#| "<count> ] ... \n"
 msgid ""
-"usage: %s [<pid>|fd:<pidfd>] <uid> <loweruid> <count> [ <uid> <loweruid> "
-"<count> ] ... \n"
+"usage: %s <pid> <uid> <loweruid> <count> [ <uid> <loweruid> <count> ] ... \n"
 msgstr ""
 "გამოყენება: %s [<pid>|fd:<pidfd>] <uid> <loweruid> <რაოდენობა> [ <uid> "
 "<loweruid> <რაოდენობა> ] ... \n"
