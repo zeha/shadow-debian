@@ -141,73 +141,74 @@ am__libshadow_la_SOURCES_DIST = addgrps.c adds.c adds.h age.c \
 	fs/mkstemp/mkomstemp.c fs/mkstemp/mkomstemp.h fs/open/open.c \
 	fs/open/open.h fs/readlink/areadlink.c fs/readlink/areadlink.h \
 	fs/readlink/readlinknul.c fs/readlink/readlinknul.h get_pid.c \
-	getdef.c getdef.h getgr_nam_gid.c getrange.c gettime.c \
-	groupio.c groupmem.c groupio.h hushed.c idmapping.h \
-	idmapping.c io/fgets/fgets.c io/fgets/fgets.h io/fprintf.c \
-	io/fprintf.h io/syslog.c io/syslog.h isexpired.c limits.c \
-	list.c lockpw.c loginprompt.c mail.c motd.c myname.c nss.c \
-	nscd.c nscd.h obscure.c pam_defs.h pam_pass.c \
-	pam_pass_non_interactive.c port.c port.h prefix_flag.c \
-	prototypes.h pwauth.c pwauth.h pwio.c pwio.h pwd_init.c \
-	pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c root_flag.c \
-	run_part.h run_part.c salt.c search/cmp/cmp.c search/cmp/cmp.h \
-	search/l/lfind.c search/l/lfind.h search/l/lsearch.c \
-	search/l/lsearch.h search/sort/qsort.c search/sort/qsort.h \
-	selinux.c semanage.c setugid.c setupenv.c sgroupio.c \
-	sgroupio.h shadow/group/sgetgrent.c shadow/group/sgetgrent.h \
-	shadow/grp/agetgroups.c shadow/grp/agetgroups.h \
-	shadow/gshadow/endsgent.c shadow/gshadow/endsgent.h \
-	shadow/gshadow/fgetsgent.c shadow/gshadow/fgetsgent.h \
-	shadow/gshadow/getsgent.c shadow/gshadow/getsgent.h \
-	shadow/gshadow/getsgnam.c shadow/gshadow/getsgnam.h \
-	shadow/gshadow/gshadow.c shadow/gshadow/gshadow.h \
-	shadow/gshadow/putsgent.c shadow/gshadow/putsgent.h \
-	shadow/gshadow/setsgent.c shadow/gshadow/setsgent.h \
-	shadow/gshadow/sgetsgent.c shadow/gshadow/sgetsgent.h \
-	shadow/gshadow/sgrp.c shadow/gshadow/sgrp.h \
-	shadow/passwd/getpw.c shadow/passwd/getpw.h \
-	shadow/passwd/sgetpwent.c shadow/passwd/sgetpwent.h \
-	shadow/shadow/sgetspent.c shadow/shadow/sgetspent.h shadowio.c \
-	shadowio.h shadowlog.c shadowlog.h shadowmem.c shell.c \
-	sizeof.h spawn.c sssd.c sssd.h string/ctype/isascii.c \
-	string/ctype/isascii.h string/ctype/toascii.c \
-	string/ctype/toascii.h string/memset/memzero.c \
-	string/memset/memzero.h string/sprintf/aprintf.c \
-	string/sprintf/aprintf.h string/sprintf/seprintf.c \
-	string/sprintf/seprintf.h string/sprintf/stprintf.c \
-	string/sprintf/stprintf.h string/strchr/strchrcnt.c \
-	string/strchr/strchrcnt.h string/strchr/strchrscnt.c \
-	string/strchr/strchrscnt.h string/strchr/strnul.c \
-	string/strchr/strnul.h string/strcmp/strcaseeq.c \
-	string/strcmp/strcaseeq.h string/strcmp/strcaseprefix.c \
-	string/strcmp/strcaseprefix.h string/strcmp/streq.c \
-	string/strcmp/streq.h string/strcmp/strneq.c \
-	string/strcmp/strneq.h string/strcmp/strprefix.c \
-	string/strcmp/strprefix.h string/strcpy/stpecpy.c \
-	string/strcpy/stpecpy.h string/strcpy/strncat.c \
-	string/strcpy/strncat.h string/strcpy/strncpy.c \
-	string/strcpy/strncpy.h string/strcpy/strtcpy.c \
-	string/strcpy/strtcpy.h string/strdup/memdup.c \
-	string/strdup/memdup.h string/strdup/strdup.c \
-	string/strdup/strdup.h string/strdup/strndupa.c \
-	string/strdup/strndupa.h string/strdup/strndup.c \
-	string/strdup/strndup.h string/strftime.c string/strftime.h \
-	string/strspn/stpspn.c string/strspn/stpspn.h \
-	string/strspn/stprcspn.c string/strspn/stprcspn.h \
-	string/strspn/stprspn.c string/strspn/stprspn.h \
-	string/strspn/strrcspn.c string/strspn/strrcspn.h \
-	string/strspn/strrspn.c string/strspn/strrspn.h \
-	string/strtok/stpsep.c string/strtok/stpsep.h \
-	string/strtok/astrsep2ls.c string/strtok/astrsep2ls.h \
-	string/strtok/strsep2arr.c string/strtok/strsep2arr.h \
-	string/strtok/strsep2ls.c string/strtok/strsep2ls.h strtoday.c \
-	sub.c subordinateio.h subordinateio.c sulog.c sysconf.c \
-	sysconf.h time/day_to_str.c time/day_to_str.h ttytype.c \
-	typetraits.h tz.c ulimit.c user_busy.c valid.c write_full.c \
-	xgetpwnam.c xprefix_getpwnam.c xgetpwuid.c xgetgrnam.c \
-	xgetgrgid.c xgetspnam.c yesno.c tcbfuncs.c tcbfuncs.h btrfs.c \
-	btrfs.h log.c logind.c utmp.c freezero.h freezero.c \
-	readpassphrase.h readpassphrase.c
+	getdef.c getdef.h getgr_nam_gid.c getopt/getopt.c \
+	getopt/getopt.h getrange.c gettime.c groupio.c groupmem.c \
+	groupio.h hushed.c idmapping.h idmapping.c io/fgets/fgets.c \
+	io/fgets/fgets.h io/fprintf.c io/fprintf.h io/syslog.c \
+	io/syslog.h isexpired.c limits.c list.c lockpw.c loginprompt.c \
+	mail.c motd.c myname.c nss.c nscd.c nscd.h obscure.c \
+	pam_defs.h pam_pass.c pam_pass_non_interactive.c port.c port.h \
+	prefix_flag.c prototypes.h pwauth.c pwauth.h pwio.c pwio.h \
+	pwd_init.c pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c \
+	root_flag.c run_part.h run_part.c salt.c search/cmp/cmp.c \
+	search/cmp/cmp.h search/l/lfind.c search/l/lfind.h \
+	search/l/lsearch.c search/l/lsearch.h search/sort/qsort.c \
+	search/sort/qsort.h selinux.c semanage.c setugid.c setupenv.c \
+	sgroupio.c sgroupio.h shadow/group/sgetgrent.c \
+	shadow/group/sgetgrent.h shadow/grp/agetgroups.c \
+	shadow/grp/agetgroups.h shadow/gshadow/endsgent.c \
+	shadow/gshadow/endsgent.h shadow/gshadow/fgetsgent.c \
+	shadow/gshadow/fgetsgent.h shadow/gshadow/getsgent.c \
+	shadow/gshadow/getsgent.h shadow/gshadow/getsgnam.c \
+	shadow/gshadow/getsgnam.h shadow/gshadow/gshadow.c \
+	shadow/gshadow/gshadow.h shadow/gshadow/putsgent.c \
+	shadow/gshadow/putsgent.h shadow/gshadow/setsgent.c \
+	shadow/gshadow/setsgent.h shadow/gshadow/sgetsgent.c \
+	shadow/gshadow/sgetsgent.h shadow/gshadow/sgrp.c \
+	shadow/gshadow/sgrp.h shadow/passwd/getpw.c \
+	shadow/passwd/getpw.h shadow/passwd/sgetpwent.c \
+	shadow/passwd/sgetpwent.h shadow/shadow/sgetspent.c \
+	shadow/shadow/sgetspent.h shadowio.c shadowio.h shadowlog.c \
+	shadowlog.h shadowmem.c shell.c sizeof.h spawn.c sssd.c sssd.h \
+	string/ctype/isascii.c string/ctype/isascii.h \
+	string/ctype/toascii.c string/ctype/toascii.h \
+	string/memset/memzero.c string/memset/memzero.h \
+	string/sprintf/aprintf.c string/sprintf/aprintf.h \
+	string/sprintf/seprintf.c string/sprintf/seprintf.h \
+	string/sprintf/stprintf.c string/sprintf/stprintf.h \
+	string/strchr/strchrcnt.c string/strchr/strchrcnt.h \
+	string/strchr/strchrscnt.c string/strchr/strchrscnt.h \
+	string/strchr/strnul.c string/strchr/strnul.h \
+	string/strcmp/strcaseeq.c string/strcmp/strcaseeq.h \
+	string/strcmp/strcaseprefix.c string/strcmp/strcaseprefix.h \
+	string/strcmp/streq.c string/strcmp/streq.h \
+	string/strcmp/strneq.c string/strcmp/strneq.h \
+	string/strcmp/strprefix.c string/strcmp/strprefix.h \
+	string/strcpy/stpecpy.c string/strcpy/stpecpy.h \
+	string/strcpy/strncat.c string/strcpy/strncat.h \
+	string/strcpy/strncpy.c string/strcpy/strncpy.h \
+	string/strcpy/strtcpy.c string/strcpy/strtcpy.h \
+	string/strdup/memdup.c string/strdup/memdup.h \
+	string/strdup/strdup.c string/strdup/strdup.h \
+	string/strdup/strndupa.c string/strdup/strndupa.h \
+	string/strdup/strndup.c string/strdup/strndup.h \
+	string/strftime.c string/strftime.h string/strspn/stpspn.c \
+	string/strspn/stpspn.h string/strspn/stprcspn.c \
+	string/strspn/stprcspn.h string/strspn/stprspn.c \
+	string/strspn/stprspn.h string/strspn/strrcspn.c \
+	string/strspn/strrcspn.h string/strspn/strrspn.c \
+	string/strspn/strrspn.h string/strtok/stpsep.c \
+	string/strtok/stpsep.h string/strtok/astrsep2ls.c \
+	string/strtok/astrsep2ls.h string/strtok/strsep2arr.c \
+	string/strtok/strsep2arr.h string/strtok/strsep2ls.c \
+	string/strtok/strsep2ls.h strtoday.c sub.c subordinateio.h \
+	subordinateio.c sulog.c sysconf.c sysconf.h time/day_to_str.c \
+	time/day_to_str.h ttytype.c typetraits.h tz.c ulimit.c \
+	user_busy.c valid.c write_full.c xgetpwnam.c \
+	xprefix_getpwnam.c xgetpwuid.c xgetgrnam.c xgetgrgid.c \
+	xgetspnam.c yesno.c tcbfuncs.c tcbfuncs.h btrfs.c btrfs.h \
+	log.c logind.c utmp.c freezero.h freezero.c readpassphrase.h \
+	readpassphrase.c
 am__dirstamp = $(am__leading_dot)dirstamp
 @WITH_TCB_TRUE@am__objects_1 = libshadow_la-tcbfuncs.lo
 @WITH_BTRFS_TRUE@am__objects_2 = libshadow_la-btrfs.lo
@@ -243,17 +244,18 @@ am_libshadow_la_OBJECTS = libshadow_la-addgrps.lo libshadow_la-adds.lo \
 	fs/readlink/libshadow_la-areadlink.lo \
 	fs/readlink/libshadow_la-readlinknul.lo \
 	libshadow_la-get_pid.lo libshadow_la-getdef.lo \
-	libshadow_la-getgr_nam_gid.lo libshadow_la-getrange.lo \
-	libshadow_la-gettime.lo libshadow_la-groupio.lo \
-	libshadow_la-groupmem.lo libshadow_la-hushed.lo \
-	libshadow_la-idmapping.lo io/fgets/libshadow_la-fgets.lo \
-	io/libshadow_la-fprintf.lo io/libshadow_la-syslog.lo \
-	libshadow_la-isexpired.lo libshadow_la-limits.lo \
-	libshadow_la-list.lo libshadow_la-lockpw.lo \
-	libshadow_la-loginprompt.lo libshadow_la-mail.lo \
-	libshadow_la-motd.lo libshadow_la-myname.lo \
-	libshadow_la-nss.lo libshadow_la-nscd.lo \
-	libshadow_la-obscure.lo libshadow_la-pam_pass.lo \
+	libshadow_la-getgr_nam_gid.lo getopt/libshadow_la-getopt.lo \
+	libshadow_la-getrange.lo libshadow_la-gettime.lo \
+	libshadow_la-groupio.lo libshadow_la-groupmem.lo \
+	libshadow_la-hushed.lo libshadow_la-idmapping.lo \
+	io/fgets/libshadow_la-fgets.lo io/libshadow_la-fprintf.lo \
+	io/libshadow_la-syslog.lo libshadow_la-isexpired.lo \
+	libshadow_la-limits.lo libshadow_la-list.lo \
+	libshadow_la-lockpw.lo libshadow_la-loginprompt.lo \
+	libshadow_la-mail.lo libshadow_la-motd.lo \
+	libshadow_la-myname.lo libshadow_la-nss.lo \
+	libshadow_la-nscd.lo libshadow_la-obscure.lo \
+	libshadow_la-pam_pass.lo \
 	libshadow_la-pam_pass_non_interactive.lo libshadow_la-port.lo \
 	libshadow_la-prefix_flag.lo libshadow_la-pwauth.lo \
 	libshadow_la-pwio.lo libshadow_la-pwd_init.lo \
@@ -462,6 +464,7 @@ am__depfiles_remade = ./$(DEPDIR)/libshadow_la-addgrps.Plo \
 	fs/open/$(DEPDIR)/libshadow_la-open.Plo \
 	fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo \
 	fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo \
+	getopt/$(DEPDIR)/libshadow_la-getopt.Plo \
 	io/$(DEPDIR)/libshadow_la-fprintf.Plo \
 	io/$(DEPDIR)/libshadow_la-syslog.Plo \
 	io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo \
@@ -766,73 +769,74 @@ libshadow_la_SOURCES = addgrps.c adds.c adds.h age.c agetpass.c \
 	fs/mkstemp/mkomstemp.c fs/mkstemp/mkomstemp.h fs/open/open.c \
 	fs/open/open.h fs/readlink/areadlink.c fs/readlink/areadlink.h \
 	fs/readlink/readlinknul.c fs/readlink/readlinknul.h get_pid.c \
-	getdef.c getdef.h getgr_nam_gid.c getrange.c gettime.c \
-	groupio.c groupmem.c groupio.h hushed.c idmapping.h \
-	idmapping.c io/fgets/fgets.c io/fgets/fgets.h io/fprintf.c \
-	io/fprintf.h io/syslog.c io/syslog.h isexpired.c limits.c \
-	list.c lockpw.c loginprompt.c mail.c motd.c myname.c nss.c \
-	nscd.c nscd.h obscure.c pam_defs.h pam_pass.c \
-	pam_pass_non_interactive.c port.c port.h prefix_flag.c \
-	prototypes.h pwauth.c pwauth.h pwio.c pwio.h pwd_init.c \
-	pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c root_flag.c \
-	run_part.h run_part.c salt.c search/cmp/cmp.c search/cmp/cmp.h \
-	search/l/lfind.c search/l/lfind.h search/l/lsearch.c \
-	search/l/lsearch.h search/sort/qsort.c search/sort/qsort.h \
-	selinux.c semanage.c setugid.c setupenv.c sgroupio.c \
-	sgroupio.h shadow/group/sgetgrent.c shadow/group/sgetgrent.h \
-	shadow/grp/agetgroups.c shadow/grp/agetgroups.h \
-	shadow/gshadow/endsgent.c shadow/gshadow/endsgent.h \
-	shadow/gshadow/fgetsgent.c shadow/gshadow/fgetsgent.h \
-	shadow/gshadow/getsgent.c shadow/gshadow/getsgent.h \
-	shadow/gshadow/getsgnam.c shadow/gshadow/getsgnam.h \
-	shadow/gshadow/gshadow.c shadow/gshadow/gshadow.h \
-	shadow/gshadow/putsgent.c shadow/gshadow/putsgent.h \
-	shadow/gshadow/setsgent.c shadow/gshadow/setsgent.h \
-	shadow/gshadow/sgetsgent.c shadow/gshadow/sgetsgent.h \
-	shadow/gshadow/sgrp.c shadow/gshadow/sgrp.h \
-	shadow/passwd/getpw.c shadow/passwd/getpw.h \
-	shadow/passwd/sgetpwent.c shadow/passwd/sgetpwent.h \
-	shadow/shadow/sgetspent.c shadow/shadow/sgetspent.h shadowio.c \
-	shadowio.h shadowlog.c shadowlog.h shadowmem.c shell.c \
-	sizeof.h spawn.c sssd.c sssd.h string/ctype/isascii.c \
-	string/ctype/isascii.h string/ctype/toascii.c \
-	string/ctype/toascii.h string/memset/memzero.c \
-	string/memset/memzero.h string/sprintf/aprintf.c \
-	string/sprintf/aprintf.h string/sprintf/seprintf.c \
-	string/sprintf/seprintf.h string/sprintf/stprintf.c \
-	string/sprintf/stprintf.h string/strchr/strchrcnt.c \
-	string/strchr/strchrcnt.h string/strchr/strchrscnt.c \
-	string/strchr/strchrscnt.h string/strchr/strnul.c \
-	string/strchr/strnul.h string/strcmp/strcaseeq.c \
-	string/strcmp/strcaseeq.h string/strcmp/strcaseprefix.c \
-	string/strcmp/strcaseprefix.h string/strcmp/streq.c \
-	string/strcmp/streq.h string/strcmp/strneq.c \
-	string/strcmp/strneq.h string/strcmp/strprefix.c \
-	string/strcmp/strprefix.h string/strcpy/stpecpy.c \
-	string/strcpy/stpecpy.h string/strcpy/strncat.c \
-	string/strcpy/strncat.h string/strcpy/strncpy.c \
-	string/strcpy/strncpy.h string/strcpy/strtcpy.c \
-	string/strcpy/strtcpy.h string/strdup/memdup.c \
-	string/strdup/memdup.h string/strdup/strdup.c \
-	string/strdup/strdup.h string/strdup/strndupa.c \
-	string/strdup/strndupa.h string/strdup/strndup.c \
-	string/strdup/strndup.h string/strftime.c string/strftime.h \
-	string/strspn/stpspn.c string/strspn/stpspn.h \
-	string/strspn/stprcspn.c string/strspn/stprcspn.h \
-	string/strspn/stprspn.c string/strspn/stprspn.h \
-	string/strspn/strrcspn.c string/strspn/strrcspn.h \
-	string/strspn/strrspn.c string/strspn/strrspn.h \
-	string/strtok/stpsep.c string/strtok/stpsep.h \
-	string/strtok/astrsep2ls.c string/strtok/astrsep2ls.h \
-	string/strtok/strsep2arr.c string/strtok/strsep2arr.h \
-	string/strtok/strsep2ls.c string/strtok/strsep2ls.h strtoday.c \
-	sub.c subordinateio.h subordinateio.c sulog.c sysconf.c \
-	sysconf.h time/day_to_str.c time/day_to_str.h ttytype.c \
-	typetraits.h tz.c ulimit.c user_busy.c valid.c write_full.c \
-	xgetpwnam.c xprefix_getpwnam.c xgetpwuid.c xgetgrnam.c \
-	xgetgrgid.c xgetspnam.c yesno.c $(am__append_2) \
-	$(am__append_3) $(am__append_4) $(am__append_5) \
-	$(am__append_6) $(am__append_7)
+	getdef.c getdef.h getgr_nam_gid.c getopt/getopt.c \
+	getopt/getopt.h getrange.c gettime.c groupio.c groupmem.c \
+	groupio.h hushed.c idmapping.h idmapping.c io/fgets/fgets.c \
+	io/fgets/fgets.h io/fprintf.c io/fprintf.h io/syslog.c \
+	io/syslog.h isexpired.c limits.c list.c lockpw.c loginprompt.c \
+	mail.c motd.c myname.c nss.c nscd.c nscd.h obscure.c \
+	pam_defs.h pam_pass.c pam_pass_non_interactive.c port.c port.h \
+	prefix_flag.c prototypes.h pwauth.c pwauth.h pwio.c pwio.h \
+	pwd_init.c pwd2spwd.c pwdcheck.c pwmem.c remove_tree.c \
+	root_flag.c run_part.h run_part.c salt.c search/cmp/cmp.c \
+	search/cmp/cmp.h search/l/lfind.c search/l/lfind.h \
+	search/l/lsearch.c search/l/lsearch.h search/sort/qsort.c \
+	search/sort/qsort.h selinux.c semanage.c setugid.c setupenv.c \
+	sgroupio.c sgroupio.h shadow/group/sgetgrent.c \
+	shadow/group/sgetgrent.h shadow/grp/agetgroups.c \
+	shadow/grp/agetgroups.h shadow/gshadow/endsgent.c \
+	shadow/gshadow/endsgent.h shadow/gshadow/fgetsgent.c \
+	shadow/gshadow/fgetsgent.h shadow/gshadow/getsgent.c \
+	shadow/gshadow/getsgent.h shadow/gshadow/getsgnam.c \
+	shadow/gshadow/getsgnam.h shadow/gshadow/gshadow.c \
+	shadow/gshadow/gshadow.h shadow/gshadow/putsgent.c \
+	shadow/gshadow/putsgent.h shadow/gshadow/setsgent.c \
+	shadow/gshadow/setsgent.h shadow/gshadow/sgetsgent.c \
+	shadow/gshadow/sgetsgent.h shadow/gshadow/sgrp.c \
+	shadow/gshadow/sgrp.h shadow/passwd/getpw.c \
+	shadow/passwd/getpw.h shadow/passwd/sgetpwent.c \
+	shadow/passwd/sgetpwent.h shadow/shadow/sgetspent.c \
+	shadow/shadow/sgetspent.h shadowio.c shadowio.h shadowlog.c \
+	shadowlog.h shadowmem.c shell.c sizeof.h spawn.c sssd.c sssd.h \
+	string/ctype/isascii.c string/ctype/isascii.h \
+	string/ctype/toascii.c string/ctype/toascii.h \
+	string/memset/memzero.c string/memset/memzero.h \
+	string/sprintf/aprintf.c string/sprintf/aprintf.h \
+	string/sprintf/seprintf.c string/sprintf/seprintf.h \
+	string/sprintf/stprintf.c string/sprintf/stprintf.h \
+	string/strchr/strchrcnt.c string/strchr/strchrcnt.h \
+	string/strchr/strchrscnt.c string/strchr/strchrscnt.h \
+	string/strchr/strnul.c string/strchr/strnul.h \
+	string/strcmp/strcaseeq.c string/strcmp/strcaseeq.h \
+	string/strcmp/strcaseprefix.c string/strcmp/strcaseprefix.h \
+	string/strcmp/streq.c string/strcmp/streq.h \
+	string/strcmp/strneq.c string/strcmp/strneq.h \
+	string/strcmp/strprefix.c string/strcmp/strprefix.h \
+	string/strcpy/stpecpy.c string/strcpy/stpecpy.h \
+	string/strcpy/strncat.c string/strcpy/strncat.h \
+	string/strcpy/strncpy.c string/strcpy/strncpy.h \
+	string/strcpy/strtcpy.c string/strcpy/strtcpy.h \
+	string/strdup/memdup.c string/strdup/memdup.h \
+	string/strdup/strdup.c string/strdup/strdup.h \
+	string/strdup/strndupa.c string/strdup/strndupa.h \
+	string/strdup/strndup.c string/strdup/strndup.h \
+	string/strftime.c string/strftime.h string/strspn/stpspn.c \
+	string/strspn/stpspn.h string/strspn/stprcspn.c \
+	string/strspn/stprcspn.h string/strspn/stprspn.c \
+	string/strspn/stprspn.h string/strspn/strrcspn.c \
+	string/strspn/strrcspn.h string/strspn/strrspn.c \
+	string/strspn/strrspn.h string/strtok/stpsep.c \
+	string/strtok/stpsep.h string/strtok/astrsep2ls.c \
+	string/strtok/astrsep2ls.h string/strtok/strsep2arr.c \
+	string/strtok/strsep2arr.h string/strtok/strsep2ls.c \
+	string/strtok/strsep2ls.h strtoday.c sub.c subordinateio.h \
+	subordinateio.c sulog.c sysconf.c sysconf.h time/day_to_str.c \
+	time/day_to_str.h ttytype.c typetraits.h tz.c ulimit.c \
+	user_busy.c valid.c write_full.c xgetpwnam.c \
+	xprefix_getpwnam.c xgetpwuid.c xgetgrnam.c xgetgrgid.c \
+	xgetspnam.c yesno.c $(am__append_2) $(am__append_3) \
+	$(am__append_4) $(am__append_5) $(am__append_6) \
+	$(am__append_7)
 
 # These files are unneeded for some reason, listed in
 # order of appearance:
@@ -948,6 +952,14 @@ fs/readlink/libshadow_la-areadlink.lo: fs/readlink/$(am__dirstamp) \
 	fs/readlink/$(DEPDIR)/$(am__dirstamp)
 fs/readlink/libshadow_la-readlinknul.lo: fs/readlink/$(am__dirstamp) \
 	fs/readlink/$(DEPDIR)/$(am__dirstamp)
+getopt/$(am__dirstamp):
+	@$(MKDIR_P) getopt
+	@: >>getopt/$(am__dirstamp)
+getopt/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) getopt/$(DEPDIR)
+	@: >>getopt/$(DEPDIR)/$(am__dirstamp)
+getopt/libshadow_la-getopt.lo: getopt/$(am__dirstamp) \
+	getopt/$(DEPDIR)/$(am__dirstamp)
 io/fgets/$(am__dirstamp):
 	@$(MKDIR_P) io/fgets
 	@: >>io/fgets/$(am__dirstamp)
@@ -1221,6 +1233,8 @@ mostlyclean-compile:
 	-rm -f fs/open/*.lo
 	-rm -f fs/readlink/*.$(OBJEXT)
 	-rm -f fs/readlink/*.lo
+	-rm -f getopt/*.$(OBJEXT)
+	-rm -f getopt/*.lo
 	-rm -f io/*.$(OBJEXT)
 	-rm -f io/*.lo
 	-rm -f io/fgets/*.$(OBJEXT)
@@ -1379,6 +1393,7 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@fs/open/$(DEPDIR)/libshadow_la-open.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@getopt/$(DEPDIR)/libshadow_la-getopt.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@io/$(DEPDIR)/libshadow_la-fprintf.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@io/$(DEPDIR)/libshadow_la-syslog.Plo@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo@am__quote@ # am--include-marker
@@ -1778,6 +1793,13 @@ libshadow_la-getgr_nam_gid.lo: getgr_nam_gid.c
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='getgr_nam_gid.c' object='libshadow_la-getgr_nam_gid.lo' libtool=yes @AMDEPBACKSLASH@
 @AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
 @am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o libshadow_la-getgr_nam_gid.lo `test -f 'getgr_nam_gid.c' || echo '$(srcdir)/'`getgr_nam_gid.c
+
+getopt/libshadow_la-getopt.lo: getopt/getopt.c
+@am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT getopt/libshadow_la-getopt.lo -MD -MP -MF getopt/$(DEPDIR)/libshadow_la-getopt.Tpo -c -o getopt/libshadow_la-getopt.lo `test -f 'getopt/getopt.c' || echo '$(srcdir)/'`getopt/getopt.c
+@am__fastdepCC_TRUE@	$(AM_V_at)$(am__mv) getopt/$(DEPDIR)/libshadow_la-getopt.Tpo getopt/$(DEPDIR)/libshadow_la-getopt.Plo
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	$(AM_V_CC)source='getopt/getopt.c' object='getopt/libshadow_la-getopt.lo' libtool=yes @AMDEPBACKSLASH@
+@AMDEP_TRUE@@am__fastdepCC_FALSE@	DEPDIR=$(DEPDIR) $(CCDEPMODE) $(depcomp) @AMDEPBACKSLASH@
+@am__fastdepCC_FALSE@	$(AM_V_CC@am__nodep@)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -c -o getopt/libshadow_la-getopt.lo `test -f 'getopt/getopt.c' || echo '$(srcdir)/'`getopt/getopt.c
 
 libshadow_la-getrange.lo: getrange.c
 @am__fastdepCC_TRUE@	$(AM_V_CC)$(LIBTOOL) $(AM_V_lt) --tag=CC $(AM_LIBTOOLFLAGS) $(LIBTOOLFLAGS) --mode=compile $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(libshadow_la_CPPFLAGS) $(CPPFLAGS) $(libshadow_la_CFLAGS) $(CFLAGS) -MT libshadow_la-getrange.lo -MD -MP -MF $(DEPDIR)/libshadow_la-getrange.Tpo -c -o libshadow_la-getrange.lo `test -f 'getrange.c' || echo '$(srcdir)/'`getrange.c
@@ -2637,6 +2659,7 @@ clean-libtool:
 	-rm -rf fs/mkstemp/.libs fs/mkstemp/_libs
 	-rm -rf fs/open/.libs fs/open/_libs
 	-rm -rf fs/readlink/.libs fs/readlink/_libs
+	-rm -rf getopt/.libs getopt/_libs
 	-rm -rf io/.libs io/_libs
 	-rm -rf io/fgets/.libs io/fgets/_libs
 	-rm -rf search/cmp/.libs search/cmp/_libs
@@ -2787,6 +2810,8 @@ distclean-generic:
 	-$(am__rm_f) fs/open/$(am__dirstamp)
 	-$(am__rm_f) fs/readlink/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) fs/readlink/$(am__dirstamp)
+	-$(am__rm_f) getopt/$(DEPDIR)/$(am__dirstamp)
+	-$(am__rm_f) getopt/$(am__dirstamp)
 	-$(am__rm_f) io/$(DEPDIR)/$(am__dirstamp)
 	-$(am__rm_f) io/$(am__dirstamp)
 	-$(am__rm_f) io/fgets/$(DEPDIR)/$(am__dirstamp)
@@ -2951,6 +2976,7 @@ distclean: distclean-am
 	-rm -f fs/open/$(DEPDIR)/libshadow_la-open.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo
+	-rm -f getopt/$(DEPDIR)/libshadow_la-getopt.Plo
 	-rm -f io/$(DEPDIR)/libshadow_la-fprintf.Plo
 	-rm -f io/$(DEPDIR)/libshadow_la-syslog.Plo
 	-rm -f io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo
@@ -3162,6 +3188,7 @@ maintainer-clean: maintainer-clean-am
 	-rm -f fs/open/$(DEPDIR)/libshadow_la-open.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-areadlink.Plo
 	-rm -f fs/readlink/$(DEPDIR)/libshadow_la-readlinknul.Plo
+	-rm -f getopt/$(DEPDIR)/libshadow_la-getopt.Plo
 	-rm -f io/$(DEPDIR)/libshadow_la-fprintf.Plo
 	-rm -f io/$(DEPDIR)/libshadow_la-syslog.Plo
 	-rm -f io/fgets/$(DEPDIR)/libshadow_la-fgets.Plo
