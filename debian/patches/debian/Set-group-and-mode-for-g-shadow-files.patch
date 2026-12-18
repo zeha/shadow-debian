@@ -2,17 +2,33 @@ From: Shadow package maintainers <pkg-shadow-devel@lists.alioth.debian.org>
 Date: Sat, 22 Jun 2024 17:39:41 +0200
 Subject: Set group and mode for [g]shadow files
 
-Set group 'shadow' and mode 0400.
+When /etc/shadow or /etc/gshadow is created from scratch and group
+'shadow' exists, give the file group 'shadow' and mode 0640, matching
+what shadowconfig sets. If the group does not exist, keep upstream's
+root:root 0400.
 
-Fixes: #166793
+Only the shadow and gshadow databases are affected: commonio_db gains
+st_group and st_group_mode fields, which name the group to look up for
+a new file and the mode to use when it exists. The other databases
+(passwd, group, subuid, subgid) leave st_group NULL and keep their
+upstream defaults.
+
+Existing files keep their owner and mode, as before.
+
+Bug-Debian: https://bugs.debian.org/166793
+Forwarded: not-needed
 ---
- lib/commonio.c | 12 ++++++++++++
- lib/sgroupio.c |  2 +-
- lib/shadowio.c |  2 +-
- 3 files changed, 14 insertions(+), 2 deletions(-)
+ lib/commonio.c      | 15 +++++++++++++++
+ lib/commonio.h      |  7 +++++++
+ lib/groupio.c       |  2 ++
+ lib/pwio.c          |  2 ++
+ lib/sgroupio.c      |  2 ++
+ lib/shadowio.c      |  2 ++
+ lib/subordinateio.c |  4 ++++
+ 7 files changed, 34 insertions(+)
 
 diff --git a/lib/commonio.c b/lib/commonio.c
-index da530ef..57e9f67 100644
+index da530ef..b85d6c0 100644
 --- a/lib/commonio.c
 +++ b/lib/commonio.c
 @@ -19,6 +19,7 @@
@@ -23,53 +39,116 @@ index da530ef..57e9f67 100644
  
  #include "alloc/malloc.h"
  #include "atoi/getnum.h"
-@@ -895,12 +896,23 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
- 		if (errors)
- 			goto fail;
- 	} else {
-+		struct group *grp;
- 		/*
- 		 * Default permissions for new [g]shadow files.
- 		 */
+@@ -901,6 +902,20 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
  		sb.st_mode = db->st_mode;
  		sb.st_uid = db->st_uid;
  		sb.st_gid = db->st_gid;
 +
 +		/*
-+		 * Try to retrieve the shadow's GID, and fall back to GID 0.
++		 * Use the named group and its mode, if the database has
++		 * one and the group exists. Otherwise keep the defaults.
 +		 */
-+		if (sb.st_gid == 0) {
-+			if ((grp = getgrnam("shadow")) != NULL)
++		if (NULL != db->st_group) {
++			const struct group  *grp;
++
++			grp = getgrnam(db->st_group);
++			if (NULL != grp) {
++				sb.st_mode = db->st_group_mode;
 +				sb.st_gid = grp->gr_gid;
-+			else
-+				sb.st_gid = 0;
++			}
 +		}
  	}
  
  	if (stprintf_a(tmpf, "%s.cioXXXXXX", db->filename) == -1)
+diff --git a/lib/commonio.h b/lib/commonio.h
+index 8507e0e..68594cc 100644
+--- a/lib/commonio.h
++++ b/lib/commonio.h
+@@ -98,6 +98,13 @@ struct commonio_db {
+ 	mode_t st_mode;
+ 	uid_t st_uid;
+ 	gid_t st_gid;
++	/*
++	 * Name of the group owning a newly created data file, or NULL.
++	 * If set and the group exists, it replaces st_gid, and
++	 * st_group_mode replaces st_mode.
++	 */
++	/*@observer@*/ /*@null@*/const char *st_group;
++	mode_t st_group_mode;
+ 	/*
+ 	 * Head, tail, current position in linked list.
+ 	 */
+diff --git a/lib/groupio.c b/lib/groupio.c
+index 119afa3..041dcb4 100644
+--- a/lib/groupio.c
++++ b/lib/groupio.c
+@@ -116,6 +116,8 @@ static /*@owned@*/struct commonio_db group_db = {
+ 	0644,                   /* st_mode */
+ 	0,                      /* st_uid */
+ 	0,                      /* st_gid */
++	NULL,                   /* st_group */
++	0,                      /* st_group_mode */
+ 	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
+diff --git a/lib/pwio.c b/lib/pwio.c
+index 57ed4a4..f70dcf7 100644
+--- a/lib/pwio.c
++++ b/lib/pwio.c
+@@ -89,6 +89,8 @@ static struct commonio_db passwd_db = {
+ 	0644,                   /* st_mode */
+ 	0,                      /* st_uid */
+ 	0,                      /* st_gid */
++	NULL,                   /* st_group */
++	0,                      /* st_group_mode */
+ 	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
 diff --git a/lib/sgroupio.c b/lib/sgroupio.c
-index ad3adc3..527f5be 100644
+index ad3adc3..b1c0efe 100644
 --- a/lib/sgroupio.c
 +++ b/lib/sgroupio.c
-@@ -213,7 +213,7 @@ static struct commonio_db gshadow_db = {
- #ifdef WITH_SELINUX
- 	NULL,			/* scontext */
- #endif
--	0400,                   /* st_mode */
-+	0440,                   /* st_mode */
+@@ -216,6 +216,8 @@ static struct commonio_db gshadow_db = {
+ 	0400,                   /* st_mode */
  	0,                      /* st_uid */
  	0,                      /* st_gid */
++	"shadow",               /* st_group */
++	0640,                   /* st_group_mode */
  	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
 diff --git a/lib/shadowio.c b/lib/shadowio.c
-index bf87503..be917ac 100644
+index bf87503..ab3d582 100644
 --- a/lib/shadowio.c
 +++ b/lib/shadowio.c
-@@ -87,7 +87,7 @@ static struct commonio_db shadow_db = {
- #ifdef WITH_SELINUX
- 	NULL,			/* scontext */
- #endif				/* WITH_SELINUX */
--	0400,                   /* st_mode */
-+	0440,                   /* st_mode */
+@@ -90,6 +90,8 @@ static struct commonio_db shadow_db = {
+ 	0400,                   /* st_mode */
  	0,                      /* st_uid */
  	0,                      /* st_gid */
++	"shadow",               /* st_group */
++	0640,                   /* st_group_mode */
  	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
+diff --git a/lib/subordinateio.c b/lib/subordinateio.c
+index 8542d79..63c7c44 100644
+--- a/lib/subordinateio.c
++++ b/lib/subordinateio.c
+@@ -533,6 +533,8 @@ static struct commonio_db subordinate_uid_db = {
+ 	0644,                   /* st_mode */
+ 	0,                      /* st_uid */
+ 	0,                      /* st_gid */
++	NULL,                   /* st_group */
++	0,                      /* st_group_mode */
+ 	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
+@@ -741,6 +743,8 @@ static struct commonio_db subordinate_gid_db = {
+ 	0644,                   /* st_mode */
+ 	0,                      /* st_uid */
+ 	0,                      /* st_gid */
++	NULL,                   /* st_group */
++	0,                      /* st_group_mode */
+ 	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
