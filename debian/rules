@@ -21,6 +21,8 @@ DEB_CONFIGURE_EXTRA_FLAGS := \
 	--enable-man \
 	--disable-account-tools-setuid \
 	--with-group-name-max-length=32 \
+	--with-shadow-gid=42 \
+	--with-shadow-mode=0640 \
 	--with-acl \
 	--without-su \
 	--without-tcb \
