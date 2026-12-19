@@ -1,0 +1,103 @@
+From: Claude <noreply@anthropic.com>
+Date: Fri, 18 Dec 2026 22:50:01 +0000
+Subject: Add configure options for the group and mode of new shadow files
+
+When shadow or gshadow is created from scratch, it is always root:root
+0400. Distributions that let a group read these files, such as Debian
+and openSUSE with their "shadow" group, have to fix the owner and mode
+afterwards.
+
+Add two configure options:
+
+  --with-shadow-gid=GID    group ID of new shadow and gshadow files
+                           (default 0)
+  --with-shadow-mode=MODE  mode of new shadow and gshadow files
+                           (default 0400)
+
+Without them nothing changes. Files that already exist keep their owner
+and mode, as before. The other databases (passwd, group, subuid,
+subgid) are not affected.
+
+Bug-Debian: https://bugs.debian.org/166793
+Forwarded: no
+---
+ configure.ac   | 18 ++++++++++++++++++
+ lib/sgroupio.c |  4 ++--
+ lib/shadowio.c |  4 ++--
+ 3 files changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/configure.ac b/configure.ac
+index 716360e..809d6c4 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -192,6 +192,12 @@ AC_ARG_WITH([sssd],
+ AC_ARG_WITH([group-name-max-length],
+ 	[AS_HELP_STRING([--with-group-name-max-length], [set max group name length @<:@default=32@:>@])],
+ 	[with_group_name_max_length=$withval], [with_group_name_max_length=yes])
++AC_ARG_WITH([shadow-gid],
++	[AS_HELP_STRING([--with-shadow-gid=GID], [group ID owning newly created shadow and gshadow files @<:@default=0@:>@])],
++	[with_shadow_gid=$withval], [with_shadow_gid=0])
++AC_ARG_WITH([shadow-mode],
++	[AS_HELP_STRING([--with-shadow-mode=MODE], [mode of newly created shadow and gshadow files @<:@default=0400@:>@])],
++	[with_shadow_mode=$withval], [with_shadow_mode=0400])
+ AC_ARG_WITH([su],
+ 	[AS_HELP_STRING([--with-su], [build and install su program and man page @<:@default=yes@:>@])],
+ 	[with_su=$withval], [with_su=yes])
+@@ -208,6 +214,16 @@ AC_DEFINE_UNQUOTED([GROUP_NAME_MAX_LENGTH], [$with_group_name_max_length], [max
+ AC_SUBST([GROUP_NAME_MAX_LENGTH])
+ GROUP_NAME_MAX_LENGTH="$with_group_name_max_length"
+ 
++AS_CASE([$with_shadow_gid],
++	[""|*[[!0-9]]*], [AC_MSG_ERROR([--with-shadow-gid needs a numeric group ID])])
++AC_DEFINE_UNQUOTED([SHADOW_FILE_GID], [$with_shadow_gid],
++	[Group ID of newly created shadow and gshadow files])
++AS_CASE([$with_shadow_mode],
++	[0[[0-7]][[0-7]][[0-7]]], [],
++	[AC_MSG_ERROR([--with-shadow-mode needs an octal mode like 0400])])
++AC_DEFINE_UNQUOTED([SHADOW_FILE_MODE], [$with_shadow_mode],
++	[Mode of newly created shadow and gshadow files])
++
+ AS_VAR_IF([enable_syslog],["yes"],[AC_DEFINE([USE_SYSLOG], [1], [Define to use syslog])])
+ 
+ AM_CONDITIONAL([USE_BCRYPT], [test "x$with_bcrypt" = "xyes"])
+@@ -627,6 +643,8 @@ AC_MSG_NOTICE([shadow ${PACKAGE_VERSION} has been configured with the following
+ 	ACL support:			$with_acl
+ 	tcb support (incomplete):	$with_tcb
+ 	shadow group support:		$enable_shadowgrp
++	shadow file gid:		$with_shadow_gid
++	shadow file mode:		$with_shadow_mode
+ 	S/Key support:			$with_skey
+ 	bcrypt passwords encryption:	$with_bcrypt
+ 	yescrypt passwords encryption:	$with_yescrypt
+diff --git a/lib/sgroupio.c b/lib/sgroupio.c
+index ad3adc3..543b092 100644
+--- a/lib/sgroupio.c
++++ b/lib/sgroupio.c
+@@ -213,9 +213,9 @@ static struct commonio_db gshadow_db = {
+ #ifdef WITH_SELINUX
+ 	NULL,			/* scontext */
+ #endif
+-	0400,                   /* st_mode */
++	SHADOW_FILE_MODE,       /* st_mode */
+ 	0,                      /* st_uid */
+-	0,                      /* st_gid */
++	SHADOW_FILE_GID,        /* st_gid */
+ 	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
+diff --git a/lib/shadowio.c b/lib/shadowio.c
+index bf87503..0d02efd 100644
+--- a/lib/shadowio.c
++++ b/lib/shadowio.c
+@@ -87,9 +87,9 @@ static struct commonio_db shadow_db = {
+ #ifdef WITH_SELINUX
+ 	NULL,			/* scontext */
+ #endif				/* WITH_SELINUX */
+-	0400,                   /* st_mode */
++	SHADOW_FILE_MODE,       /* st_mode */
+ 	0,                      /* st_uid */
+-	0,                      /* st_gid */
++	SHADOW_FILE_GID,        /* st_gid */
+ 	NULL,			/* head */
+ 	NULL,			/* tail */
+ 	NULL,			/* cursor */
